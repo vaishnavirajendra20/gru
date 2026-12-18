@@ -1,0 +1,55 @@
+# Build output
+build/
+.gradle/
+**/build/
+.cxx/
+*.apk
+*.aab
+*.class
+captures/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Local configuration and secrets - never commit
+local.properties
+*.jks
+*.keystore
+keystore.properties
+.env
+.env.*
+secrets.*
+
+# Models and large assets (delivered through the model catalogue, not git)
+*.tflite
+*.litertlm
+*.gguf
+*.onnx
+*.safetensors
+*.bin
+/models/
+**/assets/models/
+!teaching-library/**
+
+# Private or downloaded datasets/documents (commit manifests, not private content)
+datasets/**/private/
+datasets/**/*.pdf
+docs/spikes/data/
+*.private.*
+
+# Device pulls and benchmark raw output
+benchmark-output/
+*.hprof
+*.trace
+*.perfetto-trace
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
