@@ -3,7 +3,7 @@
 Live tracker for `AI_BUILD_PLAN.md`. Update after every task. Status codes: TODO | IN_PROGRESS | BLOCKED-HUMAN | BLOCKED-DEP | DONE | DONE-WITH-LIMITS.
 A part is DONE only when all tasks are done, Accept criteria pass, tests pass and notes are recorded. Do not start a stage until the previous stage gate is PASSED.
 
-**Current position:** Stage 0, Part 0.1 (nothing started).
+**Current position:** Stage 0, Part 0.2 next (0.1 is DONE-WITH-LIMITS, awaiting owner on HG-0-1-2).
 
 Totals: 12 stages, 122 parts.
 
@@ -12,7 +12,7 @@ Gate status: NOT PASSED
 
 | Part | Title | Status | Notes / blockers / human gates |
 |---|---|---|---|
-| 0.1 | Roles, skills and environment verification | TODO | |
+| 0.1 | Roles, skills and environment verification | DONE-WITH-LIMITS | All tasks written. Open gate: HG-0-1-2 (tablet + inventory). Only env FAIL is "no device attached". |
 | 0.2 | Repository, CI, standards and module skeleton | TODO | |
 | 0.3 | Planning and critical path | TODO | |
 | 0.4 | Evaluation and benchmark harness | TODO | |
@@ -31,7 +31,7 @@ Gate status: NOT PASSED
 | 1.5 | Prototype local AI runtimes | TODO | |
 | 1.6 | Research candidate language models | TODO | |
 | 1.7 | Research specialized models | TODO | |
-| 1.8 | Offline and privacy requirements; legal and compliance plan | TODO | |
+| 1.8 | Offline, privacy and content-safety requirements | TODO | |
 | 1.9 | Research teaching methods | TODO | |
 | 1.10 | Technical specification | TODO | |
 
@@ -103,7 +103,7 @@ Gate status: NOT PASSED
 | 5.7 | Contextual conversation, safety and over-reliance behaviour | TODO | |
 | 5.8 | Built-in teaching strategy library | TODO | |
 | 5.9 | Preference and session memory retrieval | TODO | |
-| 5.10 | Evaluate tutor quality and first learning pilot | TODO | |
+| 5.10 | Evaluate tutor quality and tester trial | TODO | |
 
 ## Stage 6 - VERIFIED REASONING AND SUBJECT-SPECIFIC TEACHING
 Gate status: NOT PASSED
@@ -196,13 +196,19 @@ Gate status: NOT PASSED
 | 11.4 | Optimize memory and storage | TODO | |
 | 11.5 | Optimize battery and thermal behaviour | TODO | |
 | 11.6 | Validate full offline operation | TODO | |
-| 11.7 | Privacy and security review | TODO | |
+| 11.7 | Privacy and security self-review | TODO | |
 | 11.8 | Reliability and recovery tests | TODO | |
 | 11.9 | Tablet compatibility and accessibility testing | TODO | |
-| 11.10 | Controlled beta and feedback loop | TODO | |
+| 11.10 | Release candidate and tester round | TODO | |
 
 ## Task-level notes
 (Add per-task notes here as work proceeds: task id, date, result, limitations; commit hash only if the owner asked for a commit.)
 
+- T0.1.1 (2026-12-19) DONE: `docs/TEAM_AND_ROLES.md`. Roles simplified (D-006): owner, agents, optional teacher, informal testers.
+- T0.1.2 (2026-12-19) DONE: `tools/env_check.ps1` checks git, SDK, Studio, JDK, adb, emulator, system image, cmdline-tools, NDK, CMake, Python, disk, RAM, adb devices; writes `docs/env/env_report.md`. Verified: exits 1 when a check FAILs (observed). The all-PASS exit-0 path is not yet exercised because no device is attached.
+- T0.1.3 (2026-12-19) DONE: ran it. 12 PASS, 1 WARN (RAM 15.7 GB, below the 16 GB comfort level), 1 FAIL (no device attached; install steps in HG-0-1-2). Note for Part 0.2: JDK on PATH is major 25; verify it against the current Android Gradle Plugin / Gradle requirements before relying on it, or use the Android Studio bundled JDK. Installed emulator images are Android 37 with 16 KB pages; no tablet-profile AVD checked.
+- T0.1.4 (2026-12-19) DONE: `docs/human-gates/README.md` (procedure, template, open and planned gates).
+- T0.1.5 (2026-12-19) PARTIAL: owner has a Samsung Galaxy M55 phone, 8 GB RAM (owner-stated). Recorded in `docs/devices/inventory.md`; chipset, storage and Android version are UNVERIFIED until the phone is connected by USB debugging and read with adb. No tablet and no stylus device yet.
+
 ## Open human gates
-(List open HG files from docs/human-gates/ here.)
+- [HG-0-1-2](docs/human-gates/HG-0-1-2.md) HG-DEVICE: list devices, attach a tablet with USB debugging.

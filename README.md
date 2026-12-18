@@ -10,4 +10,6 @@ A tablet-first (Android, Kotlin, Jetpack Compose) learning app powered by on-dev
 | `DECISION_LOG.md` | Decisions and their evidence. |
 | `AGENTS.md` / `CLAUDE.md` | Entry points for AI agents. |
 
+Built release-ready for private, on-device study use; no copyrighted material shipped.
+
 Status: planning complete, implementation not started (see `PROGRESS.md`).

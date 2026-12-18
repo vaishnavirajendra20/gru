@@ -29,6 +29,7 @@ Cloud inference is never a default or silent fallback.
 | `AI_Local_Learning_Environment_Master_Plan.txt` | The product specification. Source of truth for WHAT and WHY. Never edit it. |
 | `PROGRESS.md` | Live tracker. Which part/task is done, in progress, blocked. Update after every task. |
 | `DECISION_LOG.md` | Every technical or product decision, with evidence (Rule 30 of the master plan). |
+| `docs/PRODUCT_BRIEF.md` | The owner's own product description and the mapping of each requirement to parts. Every agent reads it. |
 | `README.md` | Human-facing summary. |
 | `.gitignore` | Git exclusions (models, build output, local secrets). |
 
@@ -45,7 +46,8 @@ Cloud inference is never a default or silent fallback.
 ### 0.4 Scope boundaries
 IN scope: everything in the master plan v2.1 except items listed below.
 OUT of scope for this plan (do not build, do not plan around):
-- Store submission, store listing, marketing, post-launch operations, public release.
+- Store listing paperwork, marketing and post-launch operations (the owner handles these later).
+- Legal reviews, compliance paperwork, formal learning studies and external expert reviews (decision D-006). The app is built RELEASE-READY anyway: release signing configuration, clean licences, no copyrighted material shipped, no debug or private data leaking into release builds.
 - iOS / desktop / web ports (keep platform code behind interfaces, nothing more).
 - Cloud sync, user accounts, teacher/parent mode, web clipping or online sources.
 - Lecture audio/video import (architecture must not block it; do not build it).
@@ -107,7 +109,7 @@ A stage is complete only when its Stage Gate checklist (end of each stage) passe
 - Performance is measured on a real device (or the gate states which measurements are waiting on a human gate).
 - Database migrations are safe (tested up from the previous schema).
 - No critical data-loss issue is open.
-- Evaluation-harness results are recorded against baseline; open legal/safety/licence items are resolved or logged.
+- Evaluation-harness results are recorded against baseline; open safety/licence items are resolved or logged.
 Do NOT start the next stage until the gate passes. If a gate item needs a human, the stage
 status is `BLOCKED-HUMAN` and you may continue only with tasks that do not depend on it.
 
@@ -149,7 +151,7 @@ R14 Keep the model runtime replaceable behind provider interfaces. No vendor API
 R15 Benchmark on real tablets before declaring support. Test every AI change against fixed datasets.
 R16 Privacy, offline reliability and recovery are architecture, not final-stage decoration.
 R17 Define launch segment, curriculum and language scope before building features that depend on them.
-R18 Validate learning benefit with real students, not only technical metrics. Maintain a licence inventory; ship no component with an unverified licence.
+R18 Check usefulness with a few real users, not only technical metrics. Maintain a licence inventory; ship no component with an unverified licence and no copyrighted material.
 R19 Prioritize correctness, teaching quality and reliability over feature count. Finish each stage checkpoint before dependent work.
 R20 Every durable memory records provenance (explicit vs inferred, source, time, confidence, editable, superseded).
 R21 NEVER commit, push, tag or open PRs unless the owner explicitly asks in chat (per request, not standing permission).
@@ -158,7 +160,7 @@ R22 NEVER attribute work to an AI anywhere: no Co-Authored-By, no "coded/generat
 ---------------------------------------------------------------------------
 ## 3. HUMAN GATES
 ---------------------------------------------------------------------------
-Some work an agent cannot do or must not fake: real-tablet testing, buying devices, student studies, educator/legal review, owner decisions, providing documents, approving downloads.
+Some work an agent cannot do or must not fake: real-tablet testing, buying devices, informal tester sessions, optional teacher review, owner decisions, providing documents, approving downloads.
 
 ### 3.1 Procedure
 1. Create `docs/human-gates/HG-<stage>-<part>-<n>.md` containing: what is needed, why, exact steps for the human (commands to run, forms, devices), what output to paste back, and which tasks stay blocked.
@@ -171,8 +173,8 @@ Some work an agent cannot do or must not fake: real-tablet testing, buying devic
 - HG-DEVICE: a physical tablet must run something (benchmarks, stylus tests, thermal runs, offline airplane-mode tests).
 - HG-OWNER: a product decision the owner must make (launch segment, feature scope, app name).
 - HG-ASSET: owner must provide or approve documents, models or datasets.
-- HG-STUDENTS: sessions with real students (needs consent and, for minors, parental consent).
-- HG-EXPERT: educator, statistician or legal reviewer.
+- HG-STUDENTS: informal tester sessions with the owner and friends. No consent forms or formal study.
+- HG-EXPERT: OPTIONAL review by the owner's teacher or another trusted person. It never blocks a part: if nobody is available, the agent records a self-review and the part continues.
 - HG-ACCOUNT: developer or service accounts the agent must not create alone.
 
 The full registry of planned gates is in Appendix B.
@@ -236,7 +238,7 @@ Mark each as measured in the stage gates. These are targets to test against, not
 | Q6 | Mid-tier tablet: time to first token <= 3 s for a typical grounded question; sustained >= 8 tokens/s (revise after real measurement) |
 | Q7 | Reader page navigation <= 200 ms; cold app start <= 3 s; keyword search <= 300 ms on 10k chunks |
 | Q8 | Import + index throughput measured and stated per page; no UI jank (frames) during indexing |
-| Q9 | Grading agreement with human reviewers: Cohen kappa >= 0.6 on rubric points; false full-marks on wrong answers <= 2% |
+| Q9 | Grading agrees with a human reviewer on a sample (threshold set in QUALITY_TARGETS); false full-marks on wrong answers <= 2% |
 | Q10 | Handwriting: character/word error rates measured per style; uncertain regions always flagged |
 | Q11 | Zero known data-loss defects at stage gates; backup restore round-trip byte-identical for originals |
 | Q12 | All core flows pass in airplane mode on each supported test device |
@@ -383,7 +385,7 @@ Purpose: make later stages measured and planned instead of guessed.
 Master: Stage 0 Part 0.1, section 17 | Depends: none | Human gate: HG-OWNER (confirm roles/advisors), HG-DEVICE (list devices owned)
 Goal: record who/what does what, verify the build environment, and list gaps that need humans.
 Tasks:
-- T0.1.1 Create `docs/TEAM_AND_ROLES.md`: Owner (decisions), AI builder agents (implementation), external advisors needed (practising teacher/educator, statistician, legal/compliance, accessibility reviewer, student testers). Mark each advisor as needed-by stage (educator by 1.9/5.8, statistician by 5.10, legal by 1.8/11.7, students by 1.2/2.16/4.10/5.10/11.10).
+- T0.1.1 Create `docs/TEAM_AND_ROLES.md`: Owner (decisions), AI builder agents (implementation), optional helpers (a teacher for review, a few student testers). Mark when each is useful (teacher at 1.9/5.8, testers at 1.2/2.16/4.10/5.10/11.10). Neither blocks progress.
 - T0.1.2 Create `tools/env_check.ps1` that checks: git, JDK version, Android Studio/SDK paths, platform-tools/adb, emulator, system image, NDK/CMake, Python version, free disk, connected devices (`adb devices`). Output PASS/FAIL table and write `docs/env/env_report.md`.
 - T0.1.3 Run it; for each FAIL write exact install steps for the owner (do not install system software without the owner's approval) as HG-ACCOUNT/HG-OWNER gates.
 - T0.1.4 Create `docs/human-gates/README.md` with the gate procedure (plan section 3) and a registry table; seed with the Appendix B gates of Stage 0-1.
@@ -414,13 +416,13 @@ Goal: dependency map, risk-ordered schedule and human-gate calendar derived from
 Tasks:
 - T0.3.1 Generate `docs/PLAN_SCHEDULE.md`: dependency graph of all 122 parts (Mermaid), critical path highlighted (Stages 0->1->2->3->4->5 for the core loop).
 - T0.3.2 Estimate effort per part in agent-sessions with low/likely/high ranges; flag high-uncertainty parts (device-dependent, research-dependent).
-- T0.3.3 Human-gate calendar: for each gate, the latest stage/part it must be resolved by, expected lead time (devices, student sessions, legal review need weeks).
+- T0.3.3 Human-gate calendar: for each gate, the latest stage/part it must be resolved by, expected lead time (devices, tester sessions).
 - T0.3.4 Resource list: devices to acquire by stage (entry/mid/high, stylus), accounts, advisors, budget lines for the owner to approve.
 - T0.3.5 Define the review cadence: re-plan at every stage gate (update the schedule, risks, estimates).
 Accept: schedule, risk-ordered critical path and human-gate calendar exist and reference part IDs of this plan.
 
 ### PART 0.4 - Evaluation and benchmark harness
-Master: Stage 0 Part 0.4, sections 5.12, 17.2-17.3 | Depends: 0.2 | Human gate: HG-ASSET (owner supplies/approves seed documents), HG-EXPERT (answer keys reviewed where needed)
+Master: Stage 0 Part 0.4, sections 5.12, 17.2-17.3 | Depends: 0.2 | Human gate: HG-ASSET (owner supplies/approves seed documents), HG-EXPERT optional (answer keys reviewed where a teacher is available)
 Goal: tooling that runs versioned datasets against the pipeline and benchmarks on real devices, stores results, and compares against baseline.
 Tasks:
 - T0.4.1 Define dataset format: `datasets/<name>/v<N>/` with `manifest.json` (name, version, description, language, licence, task type, schema version, checksum) and `*.jsonl` records. Define record schemas for: retrieval (question, expected chunk/page ids), grounded-answer (question, expected facts, must-abstain flag), strategy-selection (scenario, expected strategy, acceptable alternatives), hint-ladder (scenario, expected level behaviour), misconception (student answer, expected classification), question-generation (source, constraints, checks), grading (question, rubric, student answer, human marks), handwriting (stroke file, ground truth), speech (audio, transcript), diagram (source, expected nodes/edges), recommendation (profile, expected revision list), verified-math (problem, solution steps, expected result, step-error injection), structured-output (prompt, schema), safety/injection (input, expected behaviour), multilingual variants.
@@ -471,7 +473,7 @@ Purpose: decide what is built, for whom, on what hardware and models, and how te
 Master: Stage 1 Part 1.1, sections 1, 1A, 13A, 2 | Depends: 0.3 | Human gate: HG-OWNER (launch segment, language scope, feature scope, app name), HG-EXPERT optional
 Goal: a PRD with acceptance criteria for every major feature, with owner decisions recorded.
 Tasks:
-- T1.1.1 Owner decision workshop doc `docs/decisions/launch-segment.md` offering 2-3 concrete options each (education level, region, curriculum/exam boards, primary subjects, minors yes/no) with a recommendation and consequences (language, notation, safety). Record the owner's choice (D-003).
+- T1.1.1 Owner decision workshop doc `docs/decisions/launch-segment.md` offering 2-3 concrete options each (education level, curriculum/exam boards, primary subjects; the owner's stated default subjects are mathematics, physics and chemistry) with a recommendation and consequences (language, notation, safety). Record the owner's choice (D-003).
 - T1.1.2 Language scope decision (UI, document, tutoring, speech languages) and the per-component language test plan (D-004).
 - T1.1.3 Candidate feature decisions for section 13A (camera scan, flashcards, study planner, past-paper mode, accessibility supports, device migration/encrypted backup; lecture import deferred; teacher mode out; web clipping out) (D-005).
 - T1.1.4 Final app name and package id (D-002 resolved) and rename script if different from the placeholder.
@@ -486,7 +488,7 @@ Goal: validated UX for the reader-plus-tutor workflow on tablets.
 Tasks:
 - T1.2.1 UX spec `docs/ux/UX_SPEC.md`: navigation map (Home, Library, Notebook, AI Tutor, Testbook, Progress/Revision, Settings/Models/Memory), screen inventory, layouts for landscape/portrait/split-screen, touch targets, stylus interactions, keyboard use, accessibility (TalkBack, text scaling, contrast, dyslexia-friendly option, reduced clutter), empty/error/loading states.
 - T1.2.2 Clickable prototype: Compose prototype module (throwaway, `docs/prototypes/`) of reader + tutor panel + selection toolbar (Explain, Test, Visualize, Expand, Shorten, Ask AI) with fake data.
-- T1.2.3 Usability test kit `docs/research/usability-1/`: tasks, script, consent form (parental consent variant if minors), data-handling rules (no private content kept), standard usability questionnaire, issue log template.
+- T1.2.3 Usability test kit `docs/research/usability-1/`: tasks, script, data-handling rules (no private content kept), standard usability questionnaire, issue log template.
 - T1.2.4 Run sessions with real students (HG-STUDENTS), record issues, triage, update UX spec.
 Accept: UX spec reflects findings; navigation validated; the tablet layouts for reader-plus-tutor are decided.
 
@@ -540,18 +542,18 @@ Tasks:
 - T1.7.8 For each component record: offline? replaceable? licence? size? per-language support? Put in `docs/models/SPECIALIZED.md`.
 Accept: shortlist per component with data; each is replaceable behind its provider interface.
 
-### PART 1.8 - Offline and privacy requirements; legal and compliance plan
-Master: Stage 1 Part 1.8, sections 14, 14A, 2.1, 15.4 | Depends: 1.1 | Human gate: HG-EXPERT (legal), HG-OWNER
+### PART 1.8 - Offline, privacy and content-safety requirements
+Master: Stage 1 Part 1.8, sections 14, 14A, 2.1, 15.4 | Depends: 1.1 | Human gate: HG-OWNER
+Goal: fix what runs offline, what is never uploaded, how the tutor stays educational, and that nothing copyrighted or unlicensed ships.
 Tasks:
 - T1.8.1 Offline requirements table: every feature -> must work offline / optionally online / never uploaded. Default: everything core offline; model/catalogue download is the only network use.
-- T1.8.2 Data classification and "never upload" list (documents, notes, answers, handwriting, audio, memory, conversations) and consent model for any optional cloud/ telemetry.
-- T1.8.3 Minors and child-privacy analysis for the launch segment (GDPR-K, COPPA or local equivalents); age-appropriate defaults; parental controls need; no manipulative engagement.
-- T1.8.4 Content-safety spec: distress/self-harm handling, harassment, inappropriate requests, not over-refusing educational content, region-specific crisis resources as static assets, over-reliance/wellbeing behaviours.
-- T1.8.5 Copyright and imported-material policy; DRM handling (do not circumvent; explain); terms-of-use draft.
-- T1.8.6 Licence inventory file `docs/licences/INVENTORY.md` (models, OCR, speech, math engine, fonts, libs) and process; legal review request pack.
+- T1.8.2 Data classification and "never upload" list (documents, notes, answers, handwriting, audio, memory, conversations). Any optional cloud or telemetry is off by default.
+- T1.8.3 Educational-scope boundaries: the tutor stays on study topics (the launch subjects), politely declines unrelated or harmful requests, does not over-refuse legitimate educational content, and uses no manipulative engagement.
+- T1.8.4 Content-safety spec: distress/self-harm handling, harassment, inappropriate requests, not over-refusing educational content, a static region-neutral crisis-help message asset, over-reliance/wellbeing behaviours.
+- T1.8.5 Copyright policy: the app ships no copyrighted books, papers or datasets; users import their own files; DRM-protected files are not circumvented (explain to the user); fonts, icons, sounds and sample content are original or openly licensed with the licence recorded.
+- T1.8.6 Licence inventory file `docs/licences/INVENTORY.md` (models, OCR, speech, math engine, fonts, libs) and the process that keeps it current. Redistribution terms of every model are checked before it enters the catalogue.
 - T1.8.7 Untrusted-content / prompt-injection threat model and tool-permission boundaries.
-- T1.8.8 Platform policy review notes (AI-generated-content reporting, large downloads, permissions, data-safety declarations).
-Accept: legal/compliance plan and licence inventory exist; legal reviewer engaged or gate logged.
+Accept: requirements table, safety spec, copyright policy and licence inventory exist.
 
 ### PART 1.9 - Research teaching methods
 Master: Stage 1 Part 1.9, section 6 | Depends: 1.1 | Human gate: HG-EXPERT (educator review)
@@ -561,7 +563,8 @@ Tasks:
 - T1.9.2 Strategy library schema `teaching-library/schema/strategy.schema.json` with all fields of master 6.2 (id, version, name, purpose, objective, task types, conditions, required context, procedure, example language, when not to use, expected response, success evaluation, research refs, limitations).
 - T1.9.3 Draft strategies (first 20-30) as `teaching-library/strategies/*.json`, plus draft hint-ladder spec (levels 1-6), teaching modes (Learn With Me, Explain Clearly, Practice, Exam Practice, Quick Answer, Deep Dive) and adaptive explanation levels.
 - T1.9.4 Draft test cases per strategy for later datasets (scenarios and expected behaviour).
-- T1.9.5 Educator review package and feedback log (HG-EXPERT).
+- T1.9.5 Optional teacher review package and feedback log (HG-EXPERT).
+- T1.9.6 Explainer rulebook: use online research (credible sources, URLs and access dates recorded, summarized in your own words, nothing copied wholesale) to write the rules the local AI follows to explain well: structure of a good explanation, depth levels, analogies, worked examples, how to check understanding, how to shorten and expand without losing meaning. Store as versioned rule files in `teaching-library/` (data, not code). Repeat per launch subject in Part 6.9.
 Accept: draft teaching specification with traceable research notes; educator review requested or completed.
 
 ### PART 1.10 - Technical specification
@@ -1039,7 +1042,7 @@ Accept: diagnosis measured against human labels; uncertain cases ask, not assert
 Master: Stage 5 Part 5.7, sections 14A.2, 14A.3, 6.11, 6.12 | Depends: 5.1, 2.5 | Human gate: HG-EXPERT (safety review)
 Tasks:
 - T5.7.1 Follow-up handling with bounded context + rolling summary; reference resolution ("that step", "the previous formula") using session state, not entire transcripts.
-- T5.7.2 `core/safety`: local rule layer + model classification for distress/self-harm, harassment, inappropriate requests; responses use static, region-specific crisis resources asset; do not over-refuse legitimate educational content (history, biology, literature); works offline.
+- T5.7.2 `core/safety`: local rule layer + model classification for distress/self-harm, harassment, inappropriate requests; responses use a static crisis-help message asset (region-neutral by default, local numbers can be added later); do not over-refuse legitimate educational content (history, biology, literature); works offline.
 - T5.7.3 Over-reliance behaviours: encourage an attempt first in guided modes while honouring the student's choice of direct answers; honest uncertainty statements; no engagement-maximizing nudges or streak pressure.
 - T5.7.4 Feedback rules enforced in grading/feedback templates: refer to the student's actual answer; what is right; what is wrong/missing; why; concrete next step; chance to apply.
 - T5.7.5 Metacognitive prompts (goal setting, prediction, monitoring, reflection) used sparingly at useful moments.
@@ -1054,7 +1057,8 @@ Tasks:
 - T5.8.2 Author approved strategies (target: all research areas from 1.9, each with objective, task types, conditions, required context, procedure, example language, when-not-to-use, expected response, evaluation method, references, limitations).
 - T5.8.3 Link strategies to the policy engine's selection rules and to the evaluation dataset (strategy-selection scenarios from 1.9 plus new ones).
 - T5.8.4 Strategy outcome tracking hooks (`TeachingStrategyOutcome`) written after interactions (observations, not causal claims).
-- T5.8.5 Release process: any strategy change -> version bump -> regression run -> educator sign-off recorded; the running AI cannot modify the library.
+- T5.8.5 Release process: any strategy change -> version bump -> regression run -> optional teacher sign-off recorded; the running AI cannot modify the library.
+- T5.8.6 Model tuning (optional, measured): compare the chosen local model with rules and prompts only against the same model with a lightweight fine-tune (for example LoRA adapters, if the runtime supports them; verify at the time) trained on original or openly licensed teaching examples. Adopt tuning only if it beats the rules-only baseline on the explanation, hint-ladder and grounding datasets and still runs on-device within the tier budgets. Training data and adapters are versioned and recorded in the licence inventory. Never train from scratch.
 Tests: schema validation, loader tests, strategy-selection dataset.
 Accept: library versioned and traceable; selection accuracy measured.
 
@@ -1069,15 +1073,15 @@ Tasks:
 Tests: dedup/contradiction handling; relevance filtering (no unrelated memory in prompts); provenance completeness.
 Accept: relevant preferences and session state reach prompts; noisy memory is not created.
 
-### PART 5.10 - Evaluate tutor quality and first learning pilot
-Master: Stage 5 Part 5.10, sections 6.13, 17A.2 | Depends: 5.1-5.9 | Human gate: HG-EXPERT (educator, statistician), HG-STUDENTS
+### PART 5.10 - Evaluate tutor quality and tester trial
+Master: Stage 5 Part 5.10, sections 6.13, 17A.2 | Depends: 5.1-5.9 | Human gate: HG-STUDENTS (informal testers)
 Tasks:
 - T5.10.1 Build the tutor evaluation suite: correctness, helpfulness, hint quality, directness, source grounding, misconception handling; automated judges only as assistants; human-reviewed samples.
 - T5.10.2 Regression datasets for strategy selection, hint ladder, misconception diagnosis wired into `tools/eval`.
-- T5.10.3 Learning-efficacy pilot design (17A.2): conditions (material only / Quick Answer / guided tutor), pre-test, immediate post-test, delayed test (1-2 weeks), transfer item, success criteria and minimum effect defined BEFORE running, sample size with a statistician, consent (parental where required), local opt-in instrumentation (17A.3).
-- T5.10.4 Run the pilot (HG-STUDENTS), analyze, report honestly including negative results; apply decision rule 17A.4 and record in DECISION_LOG.md.
+- T5.10.3 Tester trial design: a few testers (owner and friends) study real material for about a week, some with the guided tutor and some with Quick Answer; write the success criteria BEFORE running; record what helped, what confused, and what they asked for.
+- T5.10.4 Run the trial, report honestly including negative results, and record the decision in DECISION_LOG.md.
 - T5.10.5 Feed findings into the teaching library only via versioned releases.
-Accept: tutor suite baseline stored; pilot completed (or gate logged) and reviewed.
+Accept: tutor suite baseline stored; tester trial completed (or gate logged) and written up.
 
 ### STAGE 5 GATE
 Deliverables: contextual tutor, teaching policy, hint-first guided solving, Explain/Expand/Shorten, memory retrieval, evaluation suite, pilot results.
@@ -1091,7 +1095,7 @@ Purpose: make quantitative and subject-specific tutoring trustworthy: the model 
 ### PART 6.1 - Subject families for the launch segment
 Master: Stage 5.5 Part 5.5.1, section 6A.1 | Depends: 5.10, 1.1 | Human gate: HG-OWNER (confirm launch subjects), HG-EXPERT (subject teacher)
 Tasks:
-- T6.1.1 For each launch subject family (mathematics/quantitative, physical/life sciences, programming, languages, humanities, applied) write `docs/subjects/<family>.md`: notation, typical question types, typical misconceptions, verification method, hint-ladder variations, test formats, source-document features.
+- T6.1.1 For each launch subject family (default launch subjects: mathematics, physics, chemistry; any other family only if the owner adds it in Part 1.1) write `docs/subjects/<family>.md`: notation, typical question types, typical misconceptions, verification method, hint-ladder variations, test formats, source-document features.
 - T6.1.2 Mark which families need full verified reasoning at launch vs best-effort; only build modules (6.8) for launch-scope families.
 - T6.1.3 Extend the misconception taxonomy and teaching strategies per family.
 Accept: per-family specs reviewed by a subject teacher.
@@ -1155,15 +1159,15 @@ Accept: no unverified numeric answer is presented as verified.
 ### PART 6.8 - Optional subject modules
 Master: Stage 5.5 Part 5.5.8, sections 6A.4-6A.6 | Depends: 6.1, 6.3 | Human gate: HG-OWNER (confirm which modules are in launch scope)
 Tasks (build only modules in launch scope):
-- T6.8.1 Programming: restricted local code execution sandbox (time/memory limits, no network/file access), test-case runner, error explanation, syntax highlighting.
-- T6.8.2 Language learning: vocabulary/grammar practice workflows, pronunciation feedback hooks to Stage 9 voice, spaced vocabulary review hooks to Stage 10.
+- T6.8.1 (NOT built by default; only if the owner adds programming) Programming: restricted local code execution sandbox (time/memory limits, no network/file access), test-case runner, error explanation, syntax highlighting.
+- T6.8.2 (NOT built by default; only if the owner adds languages) Language learning: vocabulary/grammar practice workflows, pronunciation feedback hooks to Stage 9 voice, spaced vocabulary review hooks to Stage 10.
 - T6.8.3 Science notation: chemical formula/equation parsing, balancing check, unit conversion, physics diagram helpers.
 Accept: each built module passes its dataset; excluded modules are documented as out of scope.
 
 ### PART 6.9 - Subject-specific strategies and datasets
 Master: Stage 5.5 Part 5.5.9, section 6A.7 | Depends: 6.1, 5.8 | Human gate: HG-EXPERT
 Tasks:
-- T6.9.1 Add subject-specific teaching strategies to the library (versioned, reviewed).
+- T6.9.1 Add subject-specific teaching strategies and explainer rules to the library (versioned, reviewed), researched online from credible sources (URLs and dates recorded, own wording).
 - T6.9.2 Build per-subject datasets (verified answers, step errors, misconceptions, tests) in `datasets/`.
 - T6.9.3 Wire into `tools/eval` with thresholds.
 Accept: datasets versioned and reviewed.
@@ -1242,6 +1246,7 @@ Tasks:
 - T7.7.1 Typed answers first (with equation input helper); autosave drafts; timers for exam mode; offline guaranteed.
 - T7.7.2 Integrate selected handwriting regions (after Stage 8 recognition) and voice answers (after Stage 9) through the same `AnswerInput` interface; show recognized text for confirmation.
 - T7.7.3 Reveal-answer rules and assistance policy per mode (visible, user-controlled).
+- T7.7.4 Exam-mode integrity tracking: in Exam Practice mode, detect and record integrity flags during a test (app leaves the foreground, split-screen or multi-window opened, screenshots/screen recording blocked where the platform allows, large pasted text, AI/help actions attempted). Flags are saved with the attempt and shown on the result; the app does not claim perfect cheating detection and cannot see other apps (verify what Android allows). Works offline.
 Accept: answers stored with timing and help-used metadata.
 
 ### PART 7.8 - Rubric-based answer evaluation
@@ -1252,6 +1257,7 @@ Tasks:
 - T7.8.3 Conservative scoring when confidence is low: flag for review, offer "ask me to clarify", or request re-evaluation instead of guessing; never give full marks on unverifiable claims.
 - T7.8.4 Quantitative answers graded with the step checker and units (Stage 6); partial credit for correct method with arithmetic slip per rubric.
 - T7.8.5 Feedback generation follows feedback rules (5.7.4) and misconception diagnosis hooks.
+- T7.8.6 Result view leads with everything the student got wrong and everything they missed (each with evidence from their answer and the source passage), not with a marks table. Numeric marks stay available but secondary and can be hidden. All of it is saved to the Testbook.
 Tests: grading dataset (varied-correct, partial, misconception, correct-number wrong-reasoning, right-reasoning minor slip, ambiguous, long missing-concept).
 Accept: agreement with humans at Q9 thresholds or limitations logged.
 
@@ -1268,7 +1274,7 @@ Accept: Testbook is persistent, inspectable, and feeds learning evidence.
 ### PART 7.10 - Evaluate grading reliability
 Master: Stage 6 Part 6.10, section 8.7 | Depends: 7.8, 7.9 | Human gate: HG-EXPERT (human-reviewed dataset)
 Tasks:
-- T7.10.1 Build a human-reviewed answer dataset (all categories in 8.7); at least two reviewers on a sample; compute inter-rater agreement.
+- T7.10.1 Build a human-reviewed answer dataset (all categories in 8.7); reviewed by the owner or a teacher on a sample.
 - T7.10.2 Measure agreement, consistency (same answer graded repeatedly), partial-credit behaviour, false marking, uncertainty calibration.
 - T7.10.3 Set UI behaviour for low-confidence grades (flag, ask clarification, request human review).
 - T7.10.4 Publish `docs/eval-results/stage7/REPORT.md`.
@@ -1293,9 +1299,9 @@ Tasks:
 Accept: no stroke loss in kill tests; round-trip fidelity exact.
 
 ### PART 8.2 - Research local handwriting recognition
-Master: Stage 7 Part 7.2 | Depends: 0.5, 1.7 | Human gate: HG-DEVICE, HG-ASSET (handwriting samples with consent)
+Master: Stage 7 Part 7.2 | Depends: 0.5, 1.7 | Human gate: HG-DEVICE, HG-ASSET (handwriting samples from the owner and friends)
 Tasks:
-- T8.2.1 Collect handwriting samples with consent from real students (print, cursive, mixed, fast/slow, different pens) and label ground truth into `datasets/handwriting/`.
+- T8.2.1 Collect handwriting samples from the owner and willing friends (print, cursive, mixed, fast/slow, different pens) and label ground truth into `datasets/handwriting/`.
 - T8.2.2 Benchmark candidate offline recognizers (platform-provided and open models): CER/WER, latency, size, language support, device tiers.
 - T8.2.3 ADR choosing provider(s) behind `HandwritingRecognitionProvider`; plan fallbacks.
 Accept: recognition accuracy numbers on real student handwriting recorded.
@@ -1306,7 +1312,7 @@ Tasks:
 - T8.3.1 Recognition orchestration service invoked only by explicit user action (select region -> "Transcribe"), never continuous background analysis; cancel support; memory scheduling with other models.
 - T8.3.2 Output: recognized text with word-level confidence, alternates, and uncertain regions flagged; never invent unreadable text (show placeholders).
 - T8.3.3 Persist as a separate `RecognizedText` record linked to stroke ids and page (never replaces strokes).
-- T8.3.4 Student correction UI for recognized text (edits recorded as corrections, usable as future evaluation data with consent).
+- T8.3.4 Student correction UI for recognized text (edits recorded as corrections, usable as future evaluation data only if the user opts in).
 Accept: transcription works offline with confidence shown.
 
 ### PART 8.4 - Layout recognition
@@ -1474,7 +1480,7 @@ Milestone 2 (Stages 7-9) review: complete learning toolset. Record in PROJECT_LO
 Purpose: durable learning evidence, concept relationships, revision scheduling, personalization and honest analytics. (Master: Stage 9.)
 
 ### PART 10.1 - Durable preference memory and memory controls (backup included)
-Master: Stage 9 Part 9.1, sections 4.6, 13.8, 14.3, 13A | Depends: 5.9 | Human gate: HG-DEVICE (restore test), HG-EXPERT (security review)
+Master: Stage 9 Part 9.1, sections 4.6, 13.8, 14.3, 13A | Depends: 5.9 | Human gate: HG-DEVICE (restore test)
 Tasks:
 - T10.1.1 Durable preference memory (depth, language, notation, hint-first preference, example/diagram types, accessibility, goals/exam dates only when explicit) with provenance, last-confirmed, supersession, editability; relevance-aware retrieval.
 - T10.1.2 Memory & privacy screens: view preferences, learning profile and evidence, document index status; correct, delete, export; clear conversation; clear document; "what stays on this device".
@@ -1493,7 +1499,7 @@ Tasks:
 Accept: every profile claim traces to evidence records.
 
 ### PART 10.3 - Concept mastery evidence
-Master: Stage 9 Part 9.3, sections 2.6, 12.2-12.3 | Depends: 10.2 | Human gate: HG-EXPERT (statistician review of update rules)
+Master: Stage 9 Part 9.3, sections 2.6, 12.2-12.3 | Depends: 10.2 | Human gate: HG-EXPERT optional (review of update rules)
 Tasks:
 - T10.3.1 `ConceptMasteryEvidence` records: concept, attempt/source, question type (recall/explanation/transfer), difficulty, hints used, correctness, independence, context variety, timestamp, confidence.
 - T10.3.2 Mastery states (not encountered / encountered / studied / practised with help / demonstrated independently / demonstrated in new context / needs revision) computed by transparent rules using recency, attempts, difficulty, help, independence, variety; no percentages unless validated.
@@ -1548,7 +1554,7 @@ Master: Stage 9 Part 9.9, sections 4.7, 6.7 | Depends: 10.3, 10.4, 5.2 | Human g
 Tasks:
 - T10.9.1 Policy engine consumes mastery state, misconception history, preferences and teaching-outcome memory to choose depth, examples, hint level start, revision tasks; teaching outcome observations recorded (`TeachingStrategyOutcome`) without causal claims.
 - T10.9.2 Relevance guards: unrelated memory never injected; "why am I seeing this?" explanation.
-- T10.9.3 A/B-style offline evaluation using simulated and real session logs with consent; personalization must not reduce correctness metrics.
+- T10.9.3 A/B-style offline evaluation using simulated and real session logs if the user opts in; personalization must not reduce correctness metrics.
 Accept: personalization improves measured appropriateness and does not leak irrelevant memory.
 
 ### PART 10.10 - Learning analytics
@@ -1567,7 +1573,7 @@ Checkpoint (master): the app uses evidence from previous sessions to recommend u
 ===========================================================================
 # STAGE 11 - INTEGRATION, OPTIMIZATION, SECURITY AND BETA
 ===========================================================================
-Purpose: make everything work together reliably, fast, safely and offline, then run a controlled beta. (Master: Stage 10.) Store submission and post-launch operations are OUT of scope.
+Purpose: make everything work together reliably, fast, safely and offline, then run a small tester round and produce a release-ready build. (Master: Stage 10.) Store listing and post-launch operations are handled by the owner later.
 
 ### PART 11.1 - Integrate all modules
 Master: Stage 10 Part 10.1 | Depends: Stages 0-10 | Human gate: HG-DEVICE
@@ -1618,14 +1624,13 @@ Tasks:
 - T11.6.3 Publish `docs/offline/OFFLINE_REPORT.md` with per-device results.
 Accept: Q12 met on supported devices.
 
-### PART 11.7 - Privacy and security review
-Master: Stage 10 Part 10.7, sections 14, 14A | Depends: 11.1 | Human gate: HG-EXPERT (legal/security reviewer)
+### PART 11.7 - Privacy and security self-review
+Master: Stage 10 Part 10.7, sections 14, 14A | Depends: 11.1 | Human gate: none
 Tasks:
 - T11.7.1 Review storage, permissions, backups, logs (content-free verification by log scanning), encryption and key handling, deletion semantics, export, optional cloud pathways (disabled by default), prompt-injection defenses.
 - T11.7.2 Run the safety/injection datasets and a manual red-team of documents/handwriting/voice inputs; fix findings.
-- T11.7.3 Complete licence inventory and generated licence report; third-party notices screen; legal sign-off recorded.
-- T11.7.4 Minors/child-privacy compliance checklist for the launch segment; platform policy checklist (AI-generated content reporting, large downloads, permissions, data safety declarations).
-Accept: review report with all critical/high findings closed or owner-accepted.
+- T11.7.3 Complete the licence inventory and generated licence report; third-party notices screen; confirm no copyrighted material, test files or private data are in the release build.
+Accept: review report with all critical/high findings closed.
 
 ### PART 11.8 - Reliability and recovery tests
 Master: Stage 10 Part 10.8, section 15.3 | Depends: 11.1 | Human gate: HG-DEVICE
@@ -1636,22 +1641,22 @@ Tasks:
 Accept: all scenarios recover gracefully; Q11 holds.
 
 ### PART 11.9 - Tablet compatibility and accessibility testing
-Master: Stage 10 Part 10.9 | Depends: 11.1 | Human gate: HG-DEVICE, HG-EXPERT (accessibility)
+Master: Stage 10 Part 10.9 | Depends: 11.1 | Human gate: HG-DEVICE
 Tasks:
 - T11.9.1 Matrix test across device tiers, screen sizes, stylus hardware, orientations, keyboard, Android versions in scope; split-screen/foldables.
 - T11.9.2 Accessibility audit (TalkBack, text scaling, contrast, switch access basics, dyslexia supports, motor accessibility of stylus UI); fix.
 - T11.9.3 Publish `docs/devices/COMPATIBILITY_REPORT.md` and the final declared supported-device list (only devices actually tested).
 Accept: declared support is evidence-backed.
 
-### PART 11.10 - Controlled beta and feedback loop
-Master: Stage 10 Part 10.10, section 17A.1 | Depends: 11.1-11.9 | Human gate: HG-STUDENTS, HG-ACCOUNT, HG-OWNER
+### PART 11.10 - Release candidate and tester round
+Master: Stage 10 Part 10.10, section 17A.1 | Depends: 11.1-11.9 | Human gate: HG-STUDENTS (informal testers), HG-ACCOUNT (release signing key, owner only), HG-OWNER
 Tasks:
-- T11.10.1 Produce a signed beta build for a controlled group (distribution mechanism chosen by the owner; no store submission in this plan).
-- T11.10.2 Opt-in feedback and crash/performance reporting that never includes private learning content; in-app feedback form; local diagnostics export the user can choose to send.
-- T11.10.3 Known-limitations list and beta onboarding material; consent flows (parental where required).
-- T11.10.4 Final learning-efficacy follow-up (17A.2) with beta users if feasible; prioritize correctness, offline reliability and teaching quality over new features.
+- T11.10.1 Produce a signed release-candidate build (the owner creates and holds the signing key; the owner chooses how it is distributed later; no store paperwork in this plan).
+- T11.10.2 Optional in-app feedback and a local diagnostics export the user can choose to send; no telemetry by default; private learning content is never included.
+- T11.10.3 Known-limitations list and onboarding material.
+- T11.10.4 Informal follow-up with testers; prioritize correctness, offline reliability and teaching quality over new features.
 - T11.10.5 Triage loop: severity rules, fix cadence, regression reruns of all datasets for every fix.
-Accept: beta running with working feedback loop; issues triaged.
+Accept: release candidate installs and runs offline; tester feedback triaged.
 
 ### STAGE 11 GATE
 Deliverables: integrated application, optimized local AI experience, privacy/security review, device compatibility report, offline test report, beta build, known-limitations list.
@@ -1683,7 +1688,7 @@ Every master-plan section maps to at least one part. If you find a requirement w
 | 13 UX and screens (dashboard, library, reader, tutor, notebook, Testbook, memory, model manager) | 1.2, 4.1-4.9, 7.9, 10.1, 10.10, 2.9 |
 | 13A Candidate features | 1.1 (decisions), 3.1 (camera), 7.1 (past paper), 10.1 (migration), 10.6 (flashcards, planner), 4.9 (accessibility) |
 | 14 Privacy, security, data ownership, deletion | 1.8, 1.10, 4.2, 10.1, 11.7 |
-| 14A Safety, minors, copyright, licensing, injection | 1.8, 2.7, 5.7, 11.7 |
+| 14A Safety, copyright, licensing, injection (legal/minors paperwork dropped, D-006) | 1.8, 2.7, 5.7, 11.7 |
 | 15 Performance, reliability, failure handling, offline validation | 2.10, 4.10, 11.3-11.8 |
 | 16 Roadmap | Stages 0-11 of this plan (renumbered, plan section 0.5) |
 | 17 Methodology, test suites, datasets, human review, versioning, gates | Plan sections 1, 7; 0.4, 0.6; stage gates |
@@ -1701,9 +1706,9 @@ Every master-plan section maps to at least one part. If you find a requirement w
 |---|---|---|
 | Owner decisions | 0.1, 0.3, 1.1, 1.10, 2.9, 6.1, 6.8, 11.10 | Roles/budget; launch segment, languages, feature scope, app name; spec approval; catalogue hosting; launch subjects/modules; beta distribution |
 | Devices | 0.5, 1.4, 1.5, 1.6, 2.2, 2.6, 2.8, 2.10, 2.13, 2.15, 3.2, 3.5, 4.3, 4.7, 4.8, 4.10, 6.2, 6.6, 7.7, 8.1-8.3, 8.5, 8.6, 8.10, 9.3, 9.6, 9.7, 9.9, 9.10, 10.1, 11.1-11.9 | Physical tablets of entry/mid/high tier, at least one with stylus; running benchmarks/tests; airplane-mode checks |
-| Assets | 0.4, 1.7, 3.1, 8.2, 8.5 | Seed documents (licences verified), model/dataset download approvals, handwriting and math samples with consent |
-| Students | 1.2, 2.16, 4.10, 5.10, 8.10, 9.10, 10.10, 11.10 | Real-student sessions, pilot and beta; consent (parental where minors) |
-| Experts | 1.8, 1.9, 3.10, 4.9, 5.5-5.8, 5.10, 6.1, 6.4, 6.9, 6.10, 7.2, 7.4, 7.5, 7.8, 7.10, 8.9, 9.1, 9.5, 10.1, 10.3, 10.6, 11.7, 11.9 | Educator/subject teacher, statistician, legal/compliance, security and accessibility reviewers |
+| Assets | 0.4, 1.7, 3.1, 8.2, 8.5 | Seed documents (licences verified), model/dataset download approvals, handwriting and math samples from the owner and friends |
+| Testers (informal) | 1.2, 2.16, 4.10, 5.10, 8.10, 9.10, 10.10, 11.10 | A few real users (owner and friends) try the app |
+| Teacher review (optional, never blocks) | 1.9, 3.10, 5.5-5.8, 6.1, 6.4, 6.9, 6.10, 7.2, 7.4, 7.5, 7.8, 7.10, 8.9, 9.1, 9.5, 10.3, 10.6 | The owner's teacher or another trusted person reviews a sample |
 | Accounts | 0.1, 0.2, 11.10 | CI host/remote, signing keys for beta; the agent never creates accounts or handles credentials |
 
 ---------------------------------------------------------------------------

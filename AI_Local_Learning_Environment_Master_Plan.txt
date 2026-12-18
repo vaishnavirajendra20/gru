@@ -17,7 +17,8 @@ Changes from version 2.0, made after a plan review:
   matrix, onboarding and model delivery).
 - Added Section 6A (subject families and verified reasoning).
 - Added Section 13A (candidate extended features pending scope decisions).
-- Added Section 14A (safety, minors, copyright, licensing, untrusted content).
+- Added Section 14A (safety, copyright, licensing, untrusted content).
+- Owner decision D-006: legal/compliance, minors/consent, formal studies, external expert reviews and store-policy paperwork were removed from this text. AI_BUILD_PLAN.md is the working plan.
 - Added Section 17A (user research and learning-efficacy study design).
 - Moved the evaluation harness from Stage 3 to Stage 0.
 - Extended Parts 1.1, 1.2, 1.4, 1.7, 1.8, 1.10, 2.7, 3.10 and 4.9, the
@@ -136,7 +137,6 @@ for one launch segment. Before Stage 2 the team records a decision on:
 - Curriculum or exam boards.
 - Primary subjects (these determine which subject families in Section 6A
   need verified reasoning first).
-- Whether users are minors (this triggers Section 14A.1).
 This decision drives language, notation, question styles, syllabus structure,
 tone, safety requirements and the evaluation datasets. Revisit it only
 through the decision log.
@@ -1740,22 +1740,18 @@ Do not make cloud sync a prerequisite for the first release. If introduced:
 - Never assume server storage is equivalent to local memory.
 
 =======================================================================
-14A. SAFETY, MINORS, COPYRIGHT AND LICENSING
+14A. SAFETY, COPYRIGHT AND LICENSING
 =======================================================================
 
-14A.1 Minors and child privacy
-- Determine whether under-18 users are in scope and which laws apply (for
-  example GDPR-K, COPPA or local equivalents).
-- Use age-appropriate defaults. Collect no data by default. Require consent
-  for any telemetry.
-- Offer optional parental controls where required.
+14A.1 Privacy defaults
+- Collect no data by default. Any telemetry or feedback is opt-in.
 - Avoid manipulative engagement mechanics such as streak pressure.
 
 14A.2 Content safety
 - Define tutor behaviour for distress or self-harm signals, harassment and
   inappropriate requests, using local rules plus the model so it works
   offline.
-- Ship region-appropriate crisis resources as static, versioned assets.
+- Ship a static, versioned crisis-help message (region-neutral by default).
 - Do not over-refuse legitimate educational content, such as history,
   biology or literature that covers sensitive topics.
 - Maintain a safety evaluation dataset and run it on every model or prompt
@@ -1771,14 +1767,14 @@ Do not make cloud sync a prerequisite for the first release. If introduced:
 - Users import their own material. The product does not distribute books.
 - Derived data stays local and is tied to the user's own files.
 - Do not circumvent DRM. Explain clearly when a protected file cannot be read.
-- Provide terms of use that explain these points.
+- Ship no copyrighted books, papers, datasets, fonts or sounds; anything bundled is original or openly licensed.
 
 14A.5 Licence inventory
 - Keep an inventory of every model, OCR engine, speech component, math engine,
   font and library: licence, commercial use, redistribution, attribution and
   use restrictions.
 - Check model licence terms before offering a model in the catalogue.
-- Generate a licence report in CI and complete legal review before beta.
+- Generate a licence report in CI and check it before release.
 
 14A.6 Untrusted content and prompt injection
 - Treat document text, OCR output, handwriting and tool output as data, never
@@ -1788,10 +1784,6 @@ Do not make cloud sync a prerequisite for the first release. If introduced:
 - Bound tool use (code sandbox, math engine) by permissions and resource
   limits.
 - Include injection cases in the safety evaluation dataset.
-
-14A.7 Platform policy
-Review store policies on AI-generated content (including in-app reporting),
-large downloads, permissions and data-safety declarations before beta.
 
 =======================================================================
 15. PERFORMANCE, RELIABILITY AND FAILURE HANDLING
@@ -1883,9 +1875,8 @@ Purpose: make later stages measured and planned instead of guessed.
 
 Part 0.1 — Define team, roles and skills
 Identify needed skills: Android/Kotlin, on-device ML, search and retrieval,
-learning science, UX for tablets, QA and evaluation, legal and compliance.
-Name skill gaps and external advisors, such as a practising teacher and a
-statistician.
+learning science, UX for tablets, and QA and evaluation.
+Name skill gaps. An optional teacher can review samples.
 
 Part 0.2 — Repository, CI and engineering standards
 Set up the modular repository, CI with unit tests and static analysis, a
@@ -1972,8 +1963,8 @@ replaced independently.
 
 Part 1.8 — Define offline and privacy requirements
 List which features must work offline, which may be optional online, and
-which data must never be uploaded without explicit consent. Produce the legal
-and compliance plan covering minors, content safety, copyright, licensing and
+which data must never be uploaded without explicit consent. Produce the safety
+and licensing plan covering content safety, copyright, licensing and
 untrusted content (Section 14A).
 
 Part 1.9 — Research teaching methods
@@ -1997,7 +1988,7 @@ Stage 1 deliverables:
 - Launch segment, curriculum and language decision record.
 - Candidate-feature scope decisions.
 - Device-tier feature matrix draft.
-- Legal, safety and licence inventory plan.
+- Safety and licence inventory plan.
 
 Stage 1 checkpoint:
 The team can explain the product, demonstrate local inference on at least one
@@ -2584,8 +2575,8 @@ Part 10.9 — Complete tablet compatibility and accessibility testing
 Test supported device tiers, screen sizes, stylus hardware, orientation,
 keyboard, accessibility and Android versions.
 
-Part 10.10 — Beta release and feedback loop
-Release to a controlled group. Collect opt-in feedback and crash/performance
+Part 10.10 — Release candidate and feedback loop
+Produce a signed release-ready build and try it with a few testers. Collect opt-in feedback and crash/performance
 reports that do not expose private learning content. Prioritize correctness,
 offline reliability and teaching quality over feature count.
 
@@ -2595,7 +2586,7 @@ Stage 10 deliverables:
 - Privacy/security review.
 - Device compatibility report.
 - Offline test report.
-- Beta build and known-limitations list.
+- Release-candidate build and known-limitations list.
 
 Stage 10 checkpoint:
 The application is stable on its declared supported devices, works offline
@@ -2698,7 +2689,7 @@ Do not begin a dependent stage until:
 - Data migrations are safe.
 - No critical data-loss issue remains.
 - Evaluation-harness results for the stage are recorded against the baseline.
-- Open legal, safety and licence items for the stage are resolved or logged.
+- Open safety and licence items for the stage are resolved or logged.
 
 =======================================================================
 17A. USER RESEARCH AND LEARNING-EFFICACY STUDY
@@ -2709,8 +2700,7 @@ Run usability sessions with real students at Part 1.2, Part 2.5.6, Part 4.10
 and Part 10.10, with a learning pilot at the Stage 5 checkpoint.
 - Use defined tasks, observation and a standard usability measure.
 - Record issues, triage them and link them to work packages.
-- Obtain consent (including parental consent for minors) and keep study data
-  free of private study content.
+- Keep study data free of private study content.
 
 17A.2 Learning-efficacy study
 Test whether the tutor helps students learn. Do not assume it does.
@@ -2721,7 +2711,7 @@ Test whether the tutor helps students learn. Do not assume it does.
   transfer item. Also record time on task, hint use, satisfaction and
   frustration.
 - Define success criteria and the minimum meaningful effect before the study.
-- Involve an educator or statistician for design, sample size and analysis.
+- Ask a teacher to look over the design if one is available.
 - Report negative or mixed results honestly.
 - Feed findings back into the teaching library only through deliberate,
   versioned releases.
@@ -2836,9 +2826,8 @@ Risk 14: The product does not actually improve learning
 Mitigation: user research and the learning-efficacy study (Section 17A) with
 pre-defined success criteria.
 
-Risk 15: Legal, licensing, copyright or minors-compliance problems
-Mitigation: Section 14A, the Stage 1 legal plan, a licence inventory and legal
-review before beta.
+Risk 15: Licensing or copyright problems
+Mitigation: Section 14A, a licence inventory and licence checks before release.
 
 Risk 16: Wrong target segment or language mismatch
 Mitigation: launch-segment and language decision (Section 1A) before Stage 2.
