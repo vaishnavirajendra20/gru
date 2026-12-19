@@ -1,6 +1,6 @@
 # Device inventory
 
-Task T0.1.5. The agent cannot read this from the owner's hardware; the owner fills the table (gate HG-0-1-2). Unknown values stay `UNVERIFIED`. Never fill in guesses.
+Task T0.1.5. Values below were read over adb from the attached device unless marked owner-stated. Unknown values stay `UNVERIFIED`. Never fill in guesses.
 
 ## Target tiers (plan section 0 / Part 1.4 to refine)
 
@@ -15,7 +15,7 @@ Task T0.1.5. The agent cannot read this from the owner's hardware; the owner fil
 
 | # | Model | Type | Chipset | RAM | Storage | Android version | Stylus | Tier | USB debugging works |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | Samsung Galaxy M55 (owner-stated) | Phone | UNVERIFIED (read with adb once connected) | 8 GB (owner-stated) | UNVERIFIED | UNVERIFIED | No (not reported) | Mid by RAM only; tier not final until measured | not yet tested |
+| 1 | Samsung SM-M556B (Galaxy M55) | Phone | Qualcomm SM7450 (platform `taro`), 8 cores, Adreno GPU | Owner says 8 GB; device reports MemTotal ~11.3 GB (UNVERIFIED which is right) | ~223 GB data partition (115 GB used) | Android 16, API 36, arm64-v8a, 4 KB pages | No stylus feature reported | Mid by RAM only; tier not final until measured | Yes (adb `device`) |
 
 ## Development host (verified by `tools/env_check.ps1`, see `docs/env/env_report.md`)
 

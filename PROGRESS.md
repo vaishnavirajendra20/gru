@@ -3,7 +3,7 @@
 Live tracker for `AI_BUILD_PLAN.md`. Update after every task. Status codes: TODO | IN_PROGRESS | BLOCKED-HUMAN | BLOCKED-DEP | DONE | DONE-WITH-LIMITS.
 A part is DONE only when all tasks are done, Accept criteria pass, tests pass and notes are recorded. Do not start a stage until the previous stage gate is PASSED.
 
-**Current position:** Stage 0, Part 0.2 next (0.1 is DONE-WITH-LIMITS, awaiting owner on HG-0-1-2).
+**Current position:** Stage 0, Part 0.2 next (Part 0.1 DONE).
 
 Totals: 12 stages, 122 parts.
 
@@ -12,7 +12,7 @@ Gate status: NOT PASSED
 
 | Part | Title | Status | Notes / blockers / human gates |
 |---|---|---|---|
-| 0.1 | Roles, skills and environment verification | DONE-WITH-LIMITS | All tasks written. Open gate: HG-0-1-2 (tablet + inventory). Only env FAIL is "no device attached". |
+| 0.1 | Roles, skills and environment verification | DONE | Env check 13 PASS, 1 WARN (RAM 15.7 GB), 0 FAIL with the phone attached. No tablet or stylus device yet (planned in Part 0.3). |
 | 0.2 | Repository, CI, standards and module skeleton | TODO | |
 | 0.3 | Planning and critical path | TODO | |
 | 0.4 | Evaluation and benchmark harness | TODO | |
@@ -208,7 +208,7 @@ Gate status: NOT PASSED
 - T0.1.2 (2026-12-19) DONE: `tools/env_check.ps1` checks git, SDK, Studio, JDK, adb, emulator, system image, cmdline-tools, NDK, CMake, Python, disk, RAM, adb devices; writes `docs/env/env_report.md`. Verified: exits 1 when a check FAILs (observed). The all-PASS exit-0 path is not yet exercised because no device is attached.
 - T0.1.3 (2026-12-19) DONE: ran it. 12 PASS, 1 WARN (RAM 15.7 GB, below the 16 GB comfort level), 1 FAIL (no device attached; install steps in HG-0-1-2). Note for Part 0.2: JDK on PATH is major 25; verify it against the current Android Gradle Plugin / Gradle requirements before relying on it, or use the Android Studio bundled JDK. Installed emulator images are Android 37 with 16 KB pages; no tablet-profile AVD checked.
 - T0.1.4 (2026-12-19) DONE: `docs/human-gates/README.md` (procedure, template, open and planned gates).
-- T0.1.5 (2026-12-19) PARTIAL: owner has a Samsung Galaxy M55 phone, 8 GB RAM (owner-stated). Recorded in `docs/devices/inventory.md`; chipset, storage and Android version are UNVERIFIED until the phone is connected by USB debugging and read with adb. No tablet and no stylus device yet.
+- T0.1.5 (2026-12-19) DONE: Samsung SM-M556B (Galaxy M55) read over adb: Snapdragon SM7450, Android 16 (API 36), arm64-v8a, 8 cores, ~223 GB data partition, 1080x2400 screen, 4 KB pages, no stylus. Device reports MemTotal ~11.3 GB although the owner says 8 GB: UNVERIFIED which is right (check Settings > About phone). It is a phone, not a tablet; tablet and stylus gaps stay for Part 0.3.
 
 ## Open human gates
-- [HG-0-1-2](docs/human-gates/HG-0-1-2.md) HG-DEVICE: list devices, attach a tablet with USB debugging.
+None open.

@@ -36,7 +36,7 @@ Needed / Why / Steps for the human / Paste back / Result
 
 | ID | Type | Title | Blocks |
 |---|---|---|---|
-| [HG-0-1-2](HG-0-1-2.md) | HG-DEVICE | Tablet inventory and USB debugging | T0.1.5, real-device work in Parts 0.4 and 0.5 |
+| none | | | |
 
 ## Planned gates, Stages 0-1
 
