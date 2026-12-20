@@ -12,4 +12,14 @@ A tablet-first (Android, Kotlin, Jetpack Compose) learning app powered by on-dev
 
 Built release-ready for private, on-device study use; no copyrighted material shipped.
 
-Status: planning complete, implementation not started (see `PROGRESS.md`).
+## Build and check
+
+```powershell
+powershell -File tools\check.ps1          # build, ktlint, detekt, lint, tests, architecture rules, licence report
+powershell -File tools\device_check.ps1   # instrumented tests on an attached device
+powershell -File tools\env_check.ps1      # verify the development environment
+```
+
+See `docs/engineering/CONTRIBUTING.md` for the full workflow. Module layout and dependency rules: `AI_BUILD_PLAN.md` section 6.
+
+Status: see `PROGRESS.md`.

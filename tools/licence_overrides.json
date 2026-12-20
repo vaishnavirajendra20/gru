@@ -1,0 +1,4 @@
+{
+  "_comment": "Entries are 'group:artifact' keys with {licence, source, adr}. Use only for a licence verified by reading its source, or an ADR-approved exception.",
+  "overrides": {}
+}

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Local Tutor</string>
+    <string name="hello_title">Hello</string>
+    <string name="hello_subtitle">Local Tutor is starting up.</string>
+    <string name="window_class_compact">Compact window</string>
+    <string name="window_class_medium">Medium window</string>
+    <string name="window_class_expanded">Expanded window</string>
+</resources>

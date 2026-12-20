@@ -3,7 +3,7 @@
 Live tracker for `AI_BUILD_PLAN.md`. Update after every task. Status codes: TODO | IN_PROGRESS | BLOCKED-HUMAN | BLOCKED-DEP | DONE | DONE-WITH-LIMITS.
 A part is DONE only when all tasks are done, Accept criteria pass, tests pass and notes are recorded. Do not start a stage until the previous stage gate is PASSED.
 
-**Current position:** Stage 0, Part 0.2 next (Part 0.1 DONE).
+**Current position:** Stage 0, Part 0.3 next (Parts 0.1 and 0.2 DONE).
 
 Totals: 12 stages, 122 parts.
 
@@ -13,7 +13,7 @@ Gate status: NOT PASSED
 | Part | Title | Status | Notes / blockers / human gates |
 |---|---|---|---|
 | 0.1 | Roles, skills and environment verification | DONE | Env check 13 PASS, 1 WARN (RAM 15.7 GB), 0 FAIL with the phone attached. No tablet or stylus device yet (planned in Part 0.3). |
-| 0.2 | Repository, CI, standards and module skeleton | TODO | |
+| 0.2 | Repository, CI, standards and module skeleton | DONE | `tools/check.ps1` green; smoke test passed on the Galaxy M55 (SM-M556B, Android 16) and the emulator. Limit: CI workflow never run (no remote, HG-ACCOUNT). |
 | 0.3 | Planning and critical path | TODO | |
 | 0.4 | Evaluation and benchmark harness | TODO | |
 | 0.5 | Early risk spikes | TODO | |
@@ -209,6 +209,14 @@ Gate status: NOT PASSED
 - T0.1.3 (2026-12-19) DONE: ran it. 12 PASS, 1 WARN (RAM 15.7 GB, below the 16 GB comfort level), 1 FAIL (no device attached; install steps in HG-0-1-2). Note for Part 0.2: JDK on PATH is major 25; verify it against the current Android Gradle Plugin / Gradle requirements before relying on it, or use the Android Studio bundled JDK. Installed emulator images are Android 37 with 16 KB pages; no tablet-profile AVD checked.
 - T0.1.4 (2026-12-19) DONE: `docs/human-gates/README.md` (procedure, template, open and planned gates).
 - T0.1.5 (2026-12-19) DONE: Samsung SM-M556B (Galaxy M55) read over adb: Snapdragon SM7450, Android 16 (API 36), arm64-v8a, 8 cores, ~223 GB data partition, 1080x2400 screen, 4 KB pages, no stylus. Device reports MemTotal ~11.3 GB although the owner says 8 GB: UNVERIFIED which is right (check Settings > About phone). It is a phone, not a tablet; tablet and stylus gaps stay for Part 0.3.
+
+- T0.2.1-T0.2.9 (2026-12-20): Part 0.2 built. Versions verified online and recorded in D-007 (AGP 9.5.3, Gradle 9.9.4, Kotlin 2.4.21 because Hilt 2.61 rejects Kotlin 2.5 metadata, KSP 2.3.16, compileSdk 37.1, minSdk 24 provisional, targetSdk 36). 40 modules (`app`, `benchmark`, 19 `core`, 8 `ai`, 10 `feature`, `tools:arch-tests`) each with README; `core:model` is pure Kotlin/JVM. Convention plugins in `build-logic/` (AGP 9 built-in Kotlin, no kapt). ktlint, detekt 2.0.0-alpha.8, Android Lint with warnings as errors, Kotlin warnings as errors.
+- T0.2.4 verified: 15 architecture tests (module graph rules, no cycles, Room only in `core:database`, files only in `core:storage`, vendor runtime types only in `ai/*`, no cloud SDK). A deliberate violation (feature -> ai dependency plus a Room import in a feature module) made 2 tests fail; removed afterwards and tests pass again. Fixed a bug found on the way: the test task originally ignored repository changes (up-to-date), now declared as inputs.
+- T0.2.5-T0.2.6: `tools/check.ps1` (build, assemble debug + androidTest, ktlint, detekt, lint, unit + architecture tests, licence report) passes, exit 0. `tools/gen_licence_report.py` wrote `docs/licences/dependencies.md`: 129 components, 0 denylisted or unverified licences (denylist in `tools/licence_denylist.txt`; missing POMs are read from Maven Central metadata).
+- T0.2.7: `.github/workflows/ci.yml` written, UNVERIFIED (never run, no remote). Enabling it is an HG-ACCOUNT step if the owner wants it.
+- T0.2.8: `.gitignore` finalized, `docs/engineering/CONTRIBUTING.md` written (commit convention, no AI attribution, pinned versions, release signing via local `keystore.properties`).
+- T0.2.9: Compose app shell with Hilt, navigation host, one Hello screen, light/dark Material 3 theme, window-size handling, no INTERNET permission. `MainActivitySmokeTest` passed on the emulator (1 test, 0 failures, Android 37, EMULATOR-ONLY). Screenshot confirmed the Hello screen.
+- Environment notes: this machine needs `-Djavax.net.ssl.trustStoreType=Windows-ROOT` for Java downloads (check.ps1 sets it); wrapper `validateDistributionUrl=false` for the same reason, the SHA-256 checksum still guards the download. Device run on the physical Galaxy M55 (SM-M556B, Android 16, 2026-12-20): `tools\device_check.ps1` exit 0, MainActivitySmokeTest 1 test, 0 failures.
 
 ## Open human gates
 None open.

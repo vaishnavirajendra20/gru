@@ -53,3 +53,7 @@ benchmark-output/
 __pycache__/
 *.pyc
 .venv/
+
+# Kotlin and Gradle session files
+.kotlin/
+*.log

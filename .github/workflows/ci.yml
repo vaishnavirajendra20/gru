@@ -1,0 +1,29 @@
+# CI for the local-tutor project. Enable it by adding a GitHub remote (human gate HG-ACCOUNT).
+# UNVERIFIED: this workflow has not been run yet; no remote exists.
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Android platform and build tools
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.1" "build-tools;36.0.0"
+      - name: Build, lint, detekt, tests, architecture rules
+        run: ./gradlew assembleDebug assembleDebugAndroidTest check exportDependencies --console=plain
+      - name: Licence report (fails on denylisted or unverified licences)
+        run: python tools/gen_licence_report.py

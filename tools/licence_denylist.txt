@@ -1,0 +1,10 @@
+# One regular expression per line (case-insensitive), matched against the licence name of every dependency.
+# A match fails the build unless an ADR-approved override exists in tools/licence_overrides.json.
+AGPL
+Affero
+SSPL
+Server Side Public
+Commons Clause
+Non-?Commercial
+(?<![A-Za-z])GPL(?![A-Za-z])
+GNU General Public
