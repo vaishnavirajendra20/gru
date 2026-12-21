@@ -13,6 +13,7 @@ Set-Location $repoRoot
 
 $sdk = $env:ANDROID_HOME
 if (-not $sdk) { $sdk = Join-Path $env:LOCALAPPDATA 'Android\Sdk' }
+if (-not $env:ANDROID_HOME -and -not (Test-Path (Join-Path $repoRoot 'local.properties'))) { $env:ANDROID_HOME = $sdk }
 $adb = Join-Path $sdk 'platform-tools\adb.exe'
 if (-not (Test-Path $adb)) { Write-Host 'adb not found; run tools\env_check.ps1' -ForegroundColor Red; exit 1 }
 

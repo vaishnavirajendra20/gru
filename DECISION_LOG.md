@@ -39,7 +39,7 @@ Decision (all pinned in gradle/libs.versions.toml):
 - Gradle 9.9.4 (current release), wrapper pinned with its published SHA-256.
 - Kotlin 2.4.21, not the newest 2.5.0: Hilt 2.61 fails with Kotlin metadata 2.5.0 ("maximum supported version is 2.4.0"). Revisit when Hilt supports 2.5.
 - AGP 9 has built-in Kotlin: the `org.jetbrains.kotlin.android` plugin is NOT applied. KSP 2.3.16 runs Hilt (no kapt).
-- compileSdk 37.1, targetSdk 36, minSdk 24 (provisional; navigation-runtime 2.10.2 requires 24, so 23 does not build). Final values are decided in Part 1.3.
+- compileSdk 37.1, targetSdk 36, minSdk 24 (provisional; navigation-runtime 2.10.2 requires 24, so 23 does not build). Final values were decided in Part 1.3: minSdk is now 26 (D-013).
 - Compose BOM 2026.12.00, Navigation Compose 2.10.2, Hilt 2.61, Activity Compose 1.13.1.
 - ktlint plugin 15.0.1 (engine 1.8.0). detekt 2.0.0-alpha.8 (group `dev.detekt`): 1.23.x targets older Kotlin; the 2.0 line is alpha, so treat detekt results as advisory-but-enforced and revisit at its first stable release.
 - Konsist 0.17.3 (stable; 1.0.0-beta.1 exists) for architecture tests, plus build-file graph checks.
@@ -101,6 +101,21 @@ Consequences: the "(13A)" parts of the plan are all built.
 Date: 2026-12-22 | Status: proposed (awaiting owner approval of the PRD) | Part: 1.1
 Decision: `docs/PRD.md`, `docs/features/FEATURES.md` (F-001 to F-082 with Given/When/Then criteria) and `docs/features/QUALITY_TARGETS.md` (Q1-Q12 ratified, Q13-Q15 added; Q9 agreement threshold set to 0.80 on at least 50 reviewed answers) are the requirements baseline.
 Consequences: later parts trace to F-IDs; a changed target needs a new entry here.
+
+## D-012 - Initial platform: Android, Kotlin, Compose, Room, WorkManager
+Date: 2026-12-22 | Status: accepted (agent, within master plan 3.1 and the owner's brief) | Part: 1.3
+Context: master 3.1 recommends Android tablets first; the owner's brief says tablet, on-device AI, offline.
+Options considered: Android-only first (chosen); cross-platform framework now (rejected: master 3.1 says not to spend the first cycle on several platforms, and the on-device AI runtimes, stylus and OCR options are platform-specific); web (rejected: the AI must run on the device).
+Decision: Android first with Kotlin, Jetpack Compose, Room over SQLite, app-private storage, WorkManager. Platform-specific and vendor-specific code only behind the provider interfaces listed in `docs/engineering/PLATFORM.md` section 1. Cross-platform revisit trigger recorded there (section 3).
+Consequences: no iOS, web or desktop work. Evidence: `docs/engineering/PLATFORM.md`, skeleton build passes with the real libraries (T1.3.3).
+
+## D-013 - SDK levels and library versions for the platform libraries
+Date: 2026-12-22 | Status: accepted (minSdk provisional) | Part: 1.3
+Context: T1.3.2 needs SDK levels chosen from runtime requirements and the device matrix.
+Evidence: library minimums read from AAR manifests and AndroidX release notes (table in `docs/engineering/PLATFORM.md` section 2): LiteRT-LM 0.21.0 needs 24, WorkManager 2.12.0 needs 24, Room 2.8.5 needs 23, ML Kit text recognition 16.0.1 needs 23 per docs. The app builds and merges manifests with all of them.
+Decision: compileSdk 37.1, targetSdk 36, **minSdk 26** (raised from the provisional 24 in D-007). Provisional: Part 1.4 and the device round may raise it; no Android version is claimed supported until tested on a device. Added to `gradle/libs.versions.toml`: Room 2.8.5, androidx.sqlite-bundled 2.7.1 (the latest stable; 2.8.0 is only at rc01), WorkManager 2.12.0, hilt-work 1.4.0, LiteRT-LM 0.21.0, ML Kit text-recognition 16.0.1. Full-text search will use the bundled SQLite driver, not the platform SQLite (FTS5 is not guaranteed there). Text selection and extraction from PDFs will not rely on the platform PdfRenderer below Android 15 (see PLATFORM.md).
+Consequences: `Sdk.MIN` changed to 26 in `build-logic`; licence report now 260 components, 0 problems; every new native library needs a 16 KB alignment check; `versions.json` unaffected (it tracks data and model versions, not build libraries).
+Links: `docs/engineering/PLATFORM.md`, `docs/engineering/PLATFORM_RESULTS.md`, D-007.
 
 ## OPEN DECISIONS (to be resolved in the part shown)
 - Runtime, models, embedding, vector index, PDF/OCR, handwriting, speech, symbolic engine, math renderer - Parts 0.5, 1.5-1.7 and the parts listed in AI_BUILD_PLAN.md section 5.2

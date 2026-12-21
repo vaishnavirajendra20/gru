@@ -25,6 +25,7 @@ There is no tablet, and the owner does not want to connect devices repeatedly. E
 | Q-008 | 1.4 | Device info record per test device (chipset, RAM, storage, accelerators, thermal support) | `tools/device-info` (created in Part 1.4) | complete record | each device | PREP |
 | Q-009 | 1.2 | Usability sessions with students (about 5) on the reader-plus-tutor prototype or app | follow `docs/research/usability-1/README.md` and `TASKS.md` | SUS reported with n; task success per `TASKS.md`; issues triaged | students, tablet if available | QUEUED (final tester round, Part 11.10) |
 | Q-010 | 1.2 | Real-tablet UX checks: touch-target comfort, stylus palm rejection and hover, readability, split-screen with another app, rotation state | manual checklist from `docs/ux/UX_SPEC.md` sections 2, 6 and 7 | each item pass/fail noted | tablet and stylus | QUEUED |
+| Q-011 | 1.3 | FTS5 probe and app smoke test on each device and Android version in the test set, to confirm bundled SQLite works and to see which devices lack FTS5 in the platform SQLite | `powershell -File tools\device_check.ps1 -RequireDevice` then read `FRAMEWORK_FTS5` in logcat | `bundledSqliteSupportsFts5` passes on every device | every test device | QUEUED (passed on the Android 37 emulator, EMULATOR-ONLY) |
 
 Entries for later parts are appended by the agent working on them.
 
