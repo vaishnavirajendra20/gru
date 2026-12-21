@@ -23,6 +23,8 @@ There is no tablet, and the owner does not want to connect devices repeatedly. E
 | Q-006 | 0.4 | On-device benchmark of the seed retrieval workload on a real device | `powershell -File tools\pull_benchmarks.ps1 -Run` | on-device recall@5 equals host (1.0); numbers recorded | any device | QUEUED (emulator result exists, EMULATOR-ONLY) |
 | Q-007 | 0.2 | App launch smoke test on each tier | `powershell -File tools\device_check.ps1 -RequireDevice` | passes | any device | QUEUED (passed once on Galaxy M55 phone, Android 16, 2026-12-21) |
 | Q-008 | 1.4 | Device info record per test device (chipset, RAM, storage, accelerators, thermal support) | `tools/device-info` (created in Part 1.4) | complete record | each device | PREP |
+| Q-009 | 1.2 | Usability sessions with students (about 5) on the reader-plus-tutor prototype or app | follow `docs/research/usability-1/README.md` and `TASKS.md` | SUS reported with n; task success per `TASKS.md`; issues triaged | students, tablet if available | QUEUED (final tester round, Part 11.10) |
+| Q-010 | 1.2 | Real-tablet UX checks: touch-target comfort, stylus palm rejection and hover, readability, split-screen with another app, rotation state | manual checklist from `docs/ux/UX_SPEC.md` sections 2, 6 and 7 | each item pass/fail noted | tablet and stylus | QUEUED |
 
 Entries for later parts are appended by the agent working on them.
 

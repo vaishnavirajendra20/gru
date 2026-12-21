@@ -3,7 +3,7 @@
 Live tracker for `AI_BUILD_PLAN.md`. Update after every task. Status codes: TODO | IN_PROGRESS | BLOCKED-HUMAN | BLOCKED-DEP | DONE | DONE-WITH-LIMITS | DONE-DEVICE-PENDING (done on host/emulator; real-device checks queued in `docs/device-queue.md`, decision D-010).
 A part is DONE only when all tasks are done, Accept criteria pass, tests pass and notes are recorded. Do not start a stage until the previous stage gate is PASSED.
 
-**Current position:** Stage 1, Part 1.2 next (Part 1.1 done with limits; Stage 0 gate passed with limits; device checks queued, see `docs/device-queue.md`; no device needed until the final round, D-010).
+**Current position:** Stage 1, Part 1.3 next (Parts 1.1 and 1.2 done; Stage 0 gate passed with limits; device checks queued, see `docs/device-queue.md`; no device needed until the final round, D-010).
 
 Totals: 12 stages, 122 parts.
 
@@ -25,7 +25,7 @@ Gate status: NOT PASSED
 | Part | Title | Status | Notes / blockers / human gates |
 |---|---|---|---|
 | 1.1 | Finalize product requirements | DONE-WITH-LIMITS | PRD, FEATURES (F-001..F-082), QUALITY_TARGETS and decision docs written; D-002 (Gru, `com.gru.app`), D-003 (senior secondary), D-004 (English only), D-005 (all 13A defaults in) logged. `tools\check.ps1` ALL CHECKS PASSED after the rename (134 licence components). Limits: owner has not yet read or approved the PRD (D-011 proposed); Q9 agreement threshold 0.80 is an agent proposal; package id `com.gru.app` was chosen by the agent. |
-| 1.2 | Define the tablet experience | TODO | |
+| 1.2 | Define the tablet experience | DONE-DEVICE-PENDING | `docs/ux/UX_SPEC.md` (navigation, 19 screens, layouts for compact/medium/expanded, touch, stylus, keyboard, accessibility, states), throwaway prototype `docs/prototypes/reader-tutor` (built, run on the emulator at 3 window sizes), usability kit `docs/research/usability-1/`, walkthrough findings W-01..W-10 applied to the spec. All findings EMULATOR-ONLY self-review. Queued: Q-009 student sessions, Q-010 real-tablet and stylus UX checks. |
 | 1.3 | Confirm initial platform | TODO | |
 | 1.4 | Define device tiers | TODO | |
 | 1.5 | Prototype local AI runtimes | TODO | |
@@ -230,6 +230,8 @@ Gate status: NOT PASSED
 - Working agreement (2026-12-21, plan changed 2026-12-22 as D-010): the owner has no tablet and does not want to keep connecting the phone. ALL real-device and tester testing is deferred to one Device Validation Round (Part 11.1) and a final tester round (Part 11.10); the plan, AGENTS.md and the gate types were updated; `docs/device-queue.md` lists the queued checks. Work continues on the PC and emulator. SPIKE-A is ready to run in one command once a device is attached (model downloaded and verified in `E:\\gru-models\\`, spike app builds). Results stay PENDING, never inferred from the emulator.
 
 - T1.1.1-T1.1.7 (2026-12-22): `docs/decisions/{launch-segment,language-scope,feature-scope}.md`, `docs/PRD.md`, `docs/features/FEATURES.md` (F-001..F-082), `docs/features/QUALITY_TARGETS.md`; D-002..D-005 resolved, D-011 proposed. `tools/rename_app.ps1` renamed the app (82 files, folders moved); `tools\check.ps1` ALL CHECKS PASSED after the rename. Environment fixes on this machine (owner approved the downloads): Gradle 9.9.4 fetched with curl (SHA-256 matched the wrapper) because the JVM download timed out; Android SDK Platform 37.1 installed by Gradle. Found and fixed: this Windows checkout converted `datasets/` to CRLF and broke their LF checksums (4 eval tests); added `.gitattributes` (`datasets/** text eol=lf`) and converted 20 files back to LF.
+
+- T1.2.1-T1.2.4 (2026-12-22): UX spec, prototype, usability kit, emulator walkthrough done. Findings: state lost on resize (W-01), medium overlay hid the selection (W-02), inline toolbar shifted text (W-03), compact toolbar cut off (W-04), sheet covered the passage (W-05), cramped tutor header (W-06), header under status bar (W-07); spec updated for each. Prototype builds with `gradlew.bat -p docs\prototypes\reader-tutor assembleDebug` (needs ANDROID_HOME). `ImportRulesTest` now also skips `docs/prototypes/`. Emulator note: at 2560x1600 the emulator froze (System UI not responding); 1280x800 at 160 dpi gives the same dp sizes and works.
 
 ## Open human gates
 No gate blocks work. Open, non-blocking:

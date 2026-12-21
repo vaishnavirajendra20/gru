@@ -13,6 +13,8 @@ Chronological, one line per stage gate or major event. Decisions have their own 
 | 2026-12-22 | Device and tester testing deferred to one final round | D-010 |
 | 2026-12-22 | Part 0.6 done (decision log template, versions.json, project log, progress sync) | PROGRESS.md |
 | 2026-12-22 | **Stage 0 gate PASSED-WITH-LIMITS** | below |
+| 2026-12-22 | Part 1.1 done with limits (Gru, senior secondary, English only, 13A defaults in) | D-002 to D-005, D-011 |
+| 2026-12-22 | Part 1.2 done, device pending (UX spec, prototype, usability kit) | docs/ux/UX_SPEC.md |
 
 ## Milestone reviews
 Milestone 1 (Stages 0-6), Milestone 2 (Stages 7-9), Milestone 3 (Stages 10-11): not reached.

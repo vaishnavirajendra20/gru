@@ -10,7 +10,11 @@ class ImportRulesTest {
     private val productFiles: List<KoFileDeclaration> by lazy {
         Konsist.scopeFromProject().files.filter { file ->
             val path = file.path.replace('\\', '/')
-            path.contains("/src/") && !path.contains("/tools/arch-tests/") && !path.contains("/docs/spikes/") && !path.contains("/build/")
+            path.contains("/src/") &&
+                !path.contains("/tools/arch-tests/") &&
+                !path.contains("/docs/spikes/") &&
+                !path.contains("/docs/prototypes/") &&
+                !path.contains("/build/")
         }
     }
 
