@@ -3,7 +3,7 @@
 Live tracker for `AI_BUILD_PLAN.md`. Update after every task. Status codes: TODO | IN_PROGRESS | BLOCKED-HUMAN | BLOCKED-DEP | DONE | DONE-WITH-LIMITS | DONE-DEVICE-PENDING (done on host/emulator; real-device checks queued in `docs/device-queue.md`, decision D-010).
 A part is DONE only when all tasks are done, Accept criteria pass, tests pass and notes are recorded. Do not start a stage until the previous stage gate is PASSED.
 
-**Current position:** Stage 1, Part 1.4 next (Parts 1.1 to 1.3 done; Stage 0 gate passed with limits; device checks queued, see `docs/device-queue.md`; no device needed until the final round, D-010).
+**Current position:** Stage 1, Part 1.5 next (Parts 1.1 to 1.4 done; Stage 0 gate passed with limits; device checks queued, see `docs/device-queue.md`; no device needed until the final round, D-010).
 
 Totals: 12 stages, 122 parts.
 
@@ -27,7 +27,7 @@ Gate status: NOT PASSED
 | 1.1 | Finalize product requirements | DONE-WITH-LIMITS | PRD, FEATURES (F-001..F-082), QUALITY_TARGETS and decision docs written; D-002 (Gru, `com.gru.app`), D-003 (senior secondary), D-004 (English only), D-005 (all 13A defaults in) logged. `tools\check.ps1` ALL CHECKS PASSED after the rename (134 licence components). Limits: owner has not yet read or approved the PRD (D-011 proposed); Q9 agreement threshold 0.80 is an agent proposal; package id `com.gru.app` was chosen by the agent. |
 | 1.2 | Define the tablet experience | DONE-DEVICE-PENDING | `docs/ux/UX_SPEC.md` (navigation, 19 screens, layouts for compact/medium/expanded, touch, stylus, keyboard, accessibility, states), throwaway prototype `docs/prototypes/reader-tutor` (built, run on the emulator at 3 window sizes), usability kit `docs/research/usability-1/`, walkthrough findings W-01..W-10 applied to the spec. All findings EMULATOR-ONLY self-review. Queued: Q-009 student sessions, Q-010 real-tablet and stylus UX checks. |
 | 1.3 | Confirm initial platform | DONE-DEVICE-PENDING | D-012, D-013; `docs/engineering/PLATFORM.md`; minSdk 26 provisional; device checks queued as Q-011 |
-| 1.4 | Define device tiers | TODO | |
+| 1.4 | Define device tiers | DONE-DEVICE-PENDING | D-014; `docs/devices/`; `tools\device_info.ps1`; classifier in `core/device`; no real tablets yet (Q-008, Q-012) |
 | 1.5 | Prototype local AI runtimes | TODO | |
 | 1.6 | Research candidate language models | TODO | |
 | 1.7 | Research specialized models | TODO | |

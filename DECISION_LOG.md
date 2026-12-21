@@ -117,6 +117,12 @@ Decision: compileSdk 37.1, targetSdk 36, **minSdk 26** (raised from the provisio
 Consequences: `Sdk.MIN` changed to 26 in `build-logic`; licence report now 260 components, 0 problems; every new native library needs a 16 KB alignment check; `versions.json` unaffected (it tracks data and model versions, not build libraries).
 Links: `docs/engineering/PLATFORM.md`, `docs/engineering/PLATFORM_RESULTS.md`, D-007.
 
+## D-014 - Device tiers are rules plus a benchmark; all thresholds DRAFT
+Date: 2026-12-22 | Status: accepted as a draft design (agent) | Part: 1.4
+Context: master 3.6 and 3B.1 say tiers are test categories, never classified by RAM alone, and the feature matrix comes from measurement.
+Decision: `core/device` holds a pure-Kotlin `TierClassifier`. RAM only sets a ceiling; idle free RAM, CPU cores, free storage and a benchmark can only lower it; with no benchmark the result is capped at MID and provisional. Benchmark score = reference tokens per second divided by 8 (the Q6 sustained rate). The device record tool is `tools\device_info.ps1` (adb), not an app screen, because no app screen is needed until the Android collector in Part 2.10. All numeric thresholds and every cell of the feature matrix are DRAFT and replaced by measurement (Q-008, Q-012, Part 2.10, device round).
+Consequences: no real devices are in the matrix yet (open gate HG-0-3-1, D-010); the emulator record is EMULATOR-ONLY. Evidence: `docs/devices/` (MATRIX, TIER_CLASSIFIER, FEATURE_MATRIX), 7 unit tests, `tools\check.ps1` green.
+
 ## OPEN DECISIONS (to be resolved in the part shown)
 - Runtime, models, embedding, vector index, PDF/OCR, handwriting, speech, symbolic engine, math renderer - Parts 0.5, 1.5-1.7 and the parts listed in AI_BUILD_PLAN.md section 5.2
 

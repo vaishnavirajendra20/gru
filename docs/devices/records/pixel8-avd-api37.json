@@ -1,0 +1,57 @@
+﻿{
+    "label":  "pixel8-avd-api37",
+    "kind":  "emulator",
+    "resultLabel":  "EMULATOR-ONLY",
+    "recordedAt":  "2026-12-22",
+    "manufacturer":  "Google",
+    "model":  "sdk_gphone16k_x86_64",
+    "androidVersion":  "17",
+    "sdkInt":  "37",
+    "securityPatch":  "2026-08-05",
+    "abis":  "x86_64,arm64-v8a",
+    "pageSizeBytes":  "16384",
+    "chipset":  {
+                    "soc":  "ranchu",
+                    "socMaker":  "AOSP",
+                    "cpuCores":  4
+                },
+    "ram":  {
+                "totalMb":  3912,
+                "availableMb":  2506,
+                "note":  "MemTotal can differ from the marketed size; availability changes with running apps"
+            },
+    "storageData":  {
+                        "totalKb":  10167132,
+                        "usedKb":  2318628,
+                        "freeKb":  7701048
+                    },
+    "gpu":  {
+                "egl":  "emulation",
+                "vulkan":  "1.4"
+            },
+    "accelerators":  {
+                         "nnapiFeature":  "UNVERIFIED (NPU use is decided by a runtime test in Part 1.5, not read from properties)",
+                         "note":  "Only the GPU and Vulkan facts above are reported by the platform without running a model"
+                     },
+    "battery":  {
+                    "capacityMah":  "UNVERIFIED",
+                    "present":  true
+                },
+    "thermal":  {
+                    "thermalServiceStatus":  0,
+                    "skinTempCAtRecording":  "30.1",
+                    "measuredSustained":  "NOT MEASURED (needs sustained inference runs, Part 1.5 and the device round)"
+                },
+    "stylus":  {
+                   "stylusFeatureFlag":  false,
+                   "touchscreenReportsStylusSource":  true,
+                   "externalStylusPresence":  "NONE",
+                   "confirmed":  false,
+                   "note":  "Touchscreens often report a stylus source even without a pen, so this is not proof. Confirm with a real pen on the device"
+               },
+    "screen":  {
+                   "sizePx":  "1080x2400",
+                   "densityDpi":  "420",
+                   "touch":  true
+               }
+}

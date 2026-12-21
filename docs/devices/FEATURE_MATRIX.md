@@ -1,0 +1,18 @@
+# Feature matrix per tier (T1.4.4)
+
+Values: Full, Reduced, Off. **Every cell is DRAFT** until measured in Part 2.10 on real devices (device round). Source: master plan 3B.1. It will be shipped as versioned data (`feature-matrix` version in `versions.json`) in Part 2.10; the interface must explain a Reduced or Off cell instead of failing silently.
+
+| Feature | Entry | Mid | High | What Reduced means (draft) |
+|---|---|---|---|---|
+| Language model size and context | Reduced DRAFT | Full DRAFT | Full DRAFT | Smaller model, shorter context, fewer retrieved passages |
+| Reranker | Off DRAFT | Reduced DRAFT | Full DRAFT | Reduced: rerank fewer candidates |
+| Concurrent models | Off DRAFT | Reduced DRAFT | Full DRAFT | Off: load one model at a time and unload when idle |
+| Voice input and output | Reduced DRAFT | Full DRAFT | Full DRAFT | Reduced: push-to-talk, shorter utterances, system voice |
+| Handwriting and math recognition | Reduced DRAFT | Full DRAFT | Full DRAFT | Reduced: recognise on pen-up, not live |
+| Diagram generation | Off DRAFT | Reduced DRAFT | Full DRAFT | Reduced: simpler diagrams, no regeneration loops |
+| Test (question) generation | Reduced DRAFT | Full DRAFT | Full DRAFT | Reduced: fewer questions per request |
+| Background indexing speed | Reduced DRAFT | Full DRAFT | Full DRAFT | Reduced: index only while charging or idle |
+
+Rules that do not depend on the tier: document reading, notes, search by keyword, and everything that needs no model stay on at every tier, and every Off cell shows its reason and what the student can still do. Hot devices (thermal status severe) lower one level at run time regardless of tier.
+
+Measurement plan: per cell, run the Suite C performance cases (latency, RAM, thermal) on each tier device; a cell becomes Full only if it meets the Q6 to Q8 targets, Reduced if it meets a relaxed target agreed by the owner, otherwise Off. Until then nothing in the app may promise a feature on a tier.

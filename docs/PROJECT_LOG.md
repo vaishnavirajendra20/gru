@@ -16,6 +16,7 @@ Chronological, one line per stage gate or major event. Decisions have their own 
 | 2026-12-22 | Part 1.1 done with limits (Gru, senior secondary, English only, 13A defaults in) | D-002 to D-005, D-011 |
 | 2026-12-22 | Part 1.2 done, device pending (UX spec, prototype, usability kit) | docs/ux/UX_SPEC.md |
 | 2026-12-22 | Part 1.3 done, device pending (Android confirmed, minSdk 26, Room/WorkManager/Hilt/LiteRT-LM/ML Kit wired) | D-012, D-013 |
+| 2026-12-22 | Part 1.4 done, device pending (tier classifier, device-info tool, matrices, all DRAFT) | D-014 |
 
 ## Milestone reviews
 Milestone 1 (Stages 0-6), Milestone 2 (Stages 7-9), Milestone 3 (Stages 10-11): not reached.
