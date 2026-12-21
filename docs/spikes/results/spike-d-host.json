@@ -1,0 +1,8 @@
+{
+  "label": "HOST-JVM (Windows 11, java 25.0.1); Android timing not measured",
+  "records": 60, "resultCorrect": 60, "injectedErrors": 20, "detected": 20,
+  "falseFlagsOnCorrect": 0, "uncheckedSteps": 0, "firstCallMs": 5.67,
+  "warmLatencyMsPerProblem": {"p50": 0.0288, "p99": 0.2005, "max": 1.9190},
+  "p99ByKind": {"linear": 0.0710, "quadratic": 0.0765, "derivative": 0.2344, "integral": 0.1251, "fractions": 0.0533},
+  "failures": []
+}

@@ -1,0 +1,53 @@
+{
+  "resultSchema": 1,
+  "timestamp": "2026-12-21T18:09:07.195797Z",
+  "device": {
+    "manufacturer": "Google",
+    "model": "sdk_gphone16k_x86_64",
+    "socModel": "ranchu",
+    "androidRelease": "17",
+    "sdkInt": 37,
+    "abis": [
+      "x86_64",
+      "arm64-v8a"
+    ],
+    "totalRamMb": 3914,
+    "availRamMbAtStart": 2154,
+    "dataFreeMb": 7572,
+    "screen": "1080x2400@420dpi",
+    "cores": 4
+  },
+  "label": "EMULATOR-ONLY",
+  "workload": "seed-retrieval\/v1 on seed-docs\/v1, 5 iterations, lexical BM25",
+  "timingsMs": {
+    "indexPerPassageP50": 1.78439444,
+    "searchP50": 1.434896,
+    "searchP90": 11.40418,
+    "searchP99": 21.566005
+  },
+  "quality": {
+    "recallAt5": 1,
+    "answerable": 100
+  },
+  "memory": {
+    "totalPssKb": 56712,
+    "peakResidentKb": 171212
+  },
+  "battery": {
+    "levelBefore": 100,
+    "levelAfter": 100,
+    "charging": true,
+    "note": "delta over a short run is not an energy claim"
+  },
+  "thermal": {
+    "before": 0,
+    "after": 0
+  },
+  "model": null,
+  "modelMetrics": {
+    "modelLoadMs": null,
+    "timeToFirstTokenMs": null,
+    "tokensPerSecond": null,
+    "reason": "NOT-MEASURED: no model runtime until Stage 2"
+  }
+}

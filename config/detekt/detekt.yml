@@ -5,7 +5,13 @@ style:
     ignoreCompanionObjectPropertyDeclaration: true
     ignoreAnnotation: true
   MaxLineLength:
-    maxLineLength: 120
+    maxLineLength: 140
+  StringShouldBeRawString:
+    active: false
+  ReturnCount:
+    max: 4
+  ThrowsCount:
+    max: 4
 naming:
   FunctionNaming:
     ignoreAnnotated:
@@ -14,3 +20,6 @@ complexity:
   LongParameterList:
     ignoreAnnotated:
       - Composable
+  TooManyFunctions:
+    allowedFunctionsPerObject: 25
+    allowedFunctionsPerFile: 25

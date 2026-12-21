@@ -1,23 +1,23 @@
 # PROGRESS
 
-Live tracker for `AI_BUILD_PLAN.md`. Update after every task. Status codes: TODO | IN_PROGRESS | BLOCKED-HUMAN | BLOCKED-DEP | DONE | DONE-WITH-LIMITS.
+Live tracker for `AI_BUILD_PLAN.md`. Update after every task. Status codes: TODO | IN_PROGRESS | BLOCKED-HUMAN | BLOCKED-DEP | DONE | DONE-WITH-LIMITS | DONE-DEVICE-PENDING (done on host/emulator; real-device checks queued in `docs/device-queue.md`, decision D-010).
 A part is DONE only when all tasks are done, Accept criteria pass, tests pass and notes are recorded. Do not start a stage until the previous stage gate is PASSED.
 
-**Current position:** Stage 0, Part 0.3 next (Parts 0.1 and 0.2 DONE).
+**Current position:** Stage 0 gate passed with limits; Stage 1, Part 1.1 next (Parts 0.1-0.6 done; device checks queued, see `docs/device-queue.md`; no device needed until the final round, D-010).
 
 Totals: 12 stages, 122 parts.
 
 ## Stage 0 - PROJECT SETUP, EVALUATION HARNESS AND RISK SPIKES
-Gate status: NOT PASSED
+Gate status: PASSED-WITH-LIMITS (2026-12-22; see docs/PROJECT_LOG.md. Device checks queued, SPIKE-A/B/C undecided)
 
 | Part | Title | Status | Notes / blockers / human gates |
 |---|---|---|---|
 | 0.1 | Roles, skills and environment verification | DONE | Env check 13 PASS, 1 WARN (RAM 15.7 GB), 0 FAIL with the phone attached. No tablet or stylus device yet (planned in Part 0.3). |
 | 0.2 | Repository, CI, standards and module skeleton | DONE | `tools/check.ps1` green; smoke test passed on the Galaxy M55 (SM-M556B, Android 16) and the emulator. Limit: CI workflow never run (no remote, HG-ACCOUNT). |
-| 0.3 | Planning and critical path | TODO | |
-| 0.4 | Evaluation and benchmark harness | TODO | |
-| 0.5 | Early risk spikes | TODO | |
-| 0.6 | Decision log, project log and version registry | TODO | |
+| 0.3 | Planning and critical path | DONE-WITH-LIMITS | Schedule, estimates, gate calendar, resource plan written. Limit: gate HG-0-3-1 (budget, tablets, time) open; estimates are formula-based planning numbers, not measurements. |
+| 0.4 | Evaluation and benchmark harness | DONE-DEVICE-PENDING | Eval runner, regression detection, device benchmark and synthetic seed sets work and are tested. Device run only on the emulator (queue Q-006). Limits: no real documents yet (HG-0-4-1, not blocking); answer keys UNREVIEWED. |
+| 0.5 | Early risk spikes | DONE-DEVICE-PENDING | SPIKE-D done (GO WITH CONDITIONS, host numbers). SPIKE-A (model download approved, model verified, runner ready), SPIKE-C and device timing of SPIKE-B are queued for the Device Validation Round (Q-001 to Q-004). SPIKE-B also needs real documents (HG-0-4-1, not blocking). A, B, C stay undecided until the round; later stages use provider interfaces (R14). |
+| 0.6 | Decision log, project log and version registry | DONE | ADR template, `versions.json` (12 entries) + `tools/bump_version.ps1`, `docs/PROJECT_LOG.md`, `tools/gen_progress.py` (--check keeps PROGRESS.md in sync). D-001, D-002 and the spike decisions are logged. |
 
 ## Stage 1 - PRODUCT FOUNDATION AND TECHNICAL VALIDATION
 Gate status: NOT PASSED
@@ -190,7 +190,7 @@ Gate status: NOT PASSED
 
 | Part | Title | Status | Notes / blockers / human gates |
 |---|---|---|---|
-| 11.1 | Integrate all modules | TODO | |
+| 11.1 | Integrate all modules and run the Device Validation Round | TODO | |
 | 11.2 | Finalize model management | TODO | |
 | 11.3 | Optimize inference and retrieval | TODO | |
 | 11.4 | Optimize memory and storage | TODO | |
@@ -218,5 +218,20 @@ Gate status: NOT PASSED
 - T0.2.9: Compose app shell with Hilt, navigation host, one Hello screen, light/dark Material 3 theme, window-size handling, no INTERNET permission. `MainActivitySmokeTest` passed on the emulator (1 test, 0 failures, Android 37, EMULATOR-ONLY). Screenshot confirmed the Hello screen.
 - Environment notes: this machine needs `-Djavax.net.ssl.trustStoreType=Windows-ROOT` for Java downloads (check.ps1 sets it); wrapper `validateDistributionUrl=false` for the same reason, the SHA-256 checksum still guards the download. Device run on the physical Galaxy M55 (SM-M556B, Android 16, 2026-12-20): `tools\device_check.ps1` exit 0, MainActivitySmokeTest 1 test, 0 failures.
 
+- T0.3.1-T0.3.5 (2026-12-21): `tools/gen_plan_schedule.py` parses `AI_BUILD_PLAN.md` and writes `docs/PLAN_SCHEDULE.md`: Mermaid dependency graph of all 122 parts (263 edges, no cycles), critical path (core loop 0.1 to 5.10 about 108.5 likely sessions; full path to 11.10 about 156.5; project total 420.5 likely, range 294.5 to 832), per-part low/likely/high estimates with high-uncertainty flags, risk ranking, human-gate calendar and review cadence. Estimates come from a stated formula (tasks, device and research multipliers), PLANNING ESTIMATES only; recalibrate at each stage gate. `docs/RESOURCE_PLAN.md` lists devices by stage (tablet, stylus, entry, high: all GAP), accounts, people and budget lines (prices UNVERIFIED). Gate `docs/human-gates/HG-0-3-1.md` opened for the owner.
+
+- T0.4.1-T0.4.8 (2026-12-21): Dataset format with checksummed manifests and schemas for 15 task types (`datasets/SCHEMAS.md`, enforced by `RecordSchemas`). `:tools:eval` (JVM, `tools\eval.ps1`): `Evaluable` interface, metrics (recall@k, precision@k, MRR, nDCG, exact/partial match, kappa, WER/CER, citation correctness, groundedness with injected checker, abstention accuracy, latency percentiles, 95% intervals), result files in `docs/eval-results/`, baseline compare with tolerance and non-zero exit on regression. 17 unit tests incl. known metric values and an injected worse result failing against baseline. First baseline accepted: `bm25-baseline` on `seed-retrieval/v1` (120 records): recall@5 1.00, precision@5 0.20, MRR 0.948, nDCG@10 0.962, abstention accuracy 0.95. These are SYNTHETIC-data numbers for a lexical stand-in, not product quality.
+- Seed data (synthetic, CC0, authored by the agent, UNREVIEWED): `datasets/` seed-docs (6 texts, 50 passages), seed-retrieval (100 + 20 unanswerable), tutoring-scenarios (30), verified-math (60, 20 with injected step error), structured-output (50), safety (30); generated by `tools/gen_seed_datasets.py`, registry in `datasets/REGISTRY.md`. Real documents NOT included: gate `HG-0-4-1`.
+- T0.4.3: `:benchmark` androidTest runs the seed retrieval workload on a device and writes JSON to app-private storage; `tools\pull_benchmarks.ps1 -Run` installs, runs and pulls it into `docs/benchmark-results/`. Ran on the emulator (EMULATOR-ONLY): on-device recall@5 1.0 (matches host), search p50 1.4 ms, peak resident 171 MB. Model load, time to first token and tokens per second are null until Stage 2. Not run on the phone (disconnected).
+- Docs: `docs/eval/HOWTO.md`. Decision D-008 (harness design, line length 140, detekt tweaks).
+
+- T0.5.1-T0.5.5 (2026-12-21): `docs/spikes/` has SPIKE-A, B, C, D and SUMMARY. Thresholds were written before any run. SPIKE-D ran (throwaway code in `docs/spikes/code/spike-d/`, raw results `docs/spikes/results/spike-d-host.json`): in-house exact engine, 60/60 results, 20/20 injected errors detected, 0 false flags, p99 0.2 ms HOST-JVM, about 42 KB; Android timing NOT measured. SPIKE-A, B, C have NO numbers: they need a tablet, a stylus, real documents and download approval. Public metadata for candidate models and the LiteRT-LM runtime (Apache-2.0, 0.21.0) was read; nothing was downloaded. Finding: Symja is LGPL-3.0 and the licence denylist missed LGPL, now fixed (134 components still pass). Decision D-009. Gates opened: HG-0-5-1.
+
+- Working agreement (2026-12-21, plan changed 2026-12-22 as D-010): the owner has no tablet and does not want to keep connecting the phone. ALL real-device and tester testing is deferred to one Device Validation Round (Part 11.1) and a final tester round (Part 11.10); the plan, AGENTS.md and the gate types were updated; `docs/device-queue.md` lists the queued checks. Work continues on the PC and emulator. SPIKE-A is ready to run in one command once a device is attached (model downloaded and verified in `E:\\gru-models\\`, spike app builds). Results stay PENDING, never inferred from the emulator.
+
 ## Open human gates
-None open.
+No gate blocks work. Open, non-blocking:
+- HG-0-3-1 (HG-OWNER): tablet, stylus and time plans. Only needed before the Device Validation Round (Part 11.1).
+- HG-0-4-1 (HG-ASSET): real seed documents with licences, for SPIKE-B and real-document datasets.
+- HG-0-5-1 (HG-OWNER): option 1 (Qwen3-0.6B) approved and downloaded; option 2 (Gemma 4 E2B, 2482 MB) only needed for the round.
+Device and tester checks are in `docs/device-queue.md`, not in gates.

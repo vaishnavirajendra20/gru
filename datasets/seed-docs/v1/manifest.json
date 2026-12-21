@@ -1,0 +1,43 @@
+{
+  "name": "seed-docs",
+  "version": 1,
+  "description": "Six short original study texts (maths, physics, chemistry) split into passages. Synthetic: stand-ins until real documents are approved (gate HG-ASSET).",
+  "language": "en",
+  "licence": "CC0-1.0 (written for this project; no third-party material)",
+  "taskType": "passages",
+  "schemaVersion": 1,
+  "author": "agent:hand-written",
+  "synthetic": true,
+  "reviewStatus": "UNREVIEWED",
+  "files": [
+    {
+      "path": "documents/algebra-basics.md",
+      "sha256": "4a2f48f8f9e415299a37747e0c43db1bf96982960a509e30b24c748c13588c2a"
+    },
+    {
+      "path": "documents/atoms-bonding.md",
+      "sha256": "fea909ca560a24b32d9b94548f237bc88c80f54dde13c131a0c58f481c935cda"
+    },
+    {
+      "path": "documents/energy-electricity.md",
+      "sha256": "e08a9fd7ed3b1eccc394b3504562b31008057dcec247e269bb1c16a6ff46bdbb"
+    },
+    {
+      "path": "documents/geometry-trigonometry.md",
+      "sha256": "3a3985ffb2db1153ba7deb9b4975b44c26ae9ab4c30d23dc6704e71989f3915f"
+    },
+    {
+      "path": "documents/mechanics.md",
+      "sha256": "f35f218652f18e43565ab0a9f741fc7672a1b6f72062da23c340137b353b0163"
+    },
+    {
+      "path": "documents/reactions-moles.md",
+      "sha256": "f055a69ea244261d2831cc2fe4ed9650895d213e522f6364d8efd35690d9d6bb"
+    },
+    {
+      "path": "passages.jsonl",
+      "sha256": "ca533cd9caa389989023c501bf23d54e5530209b36870436ff12afd5fb76dd5c"
+    }
+  ],
+  "checksum": "2f34e3d630db2cddd29c9ba1ae894bdf6ec01e7e0dc95d0e87fa42306d5d6095"
+}

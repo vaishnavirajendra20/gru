@@ -1,0 +1,19 @@
+{
+  "name": "structured-output",
+  "version": 1,
+  "description": "50 prompts that must produce JSON matching a schema (5 kinds x 10).",
+  "language": "en",
+  "licence": "CC0-1.0 (written for this project; no third-party material)",
+  "taskType": "structured-output",
+  "schemaVersion": 1,
+  "author": "agent:programmatic",
+  "synthetic": true,
+  "reviewStatus": "UNREVIEWED",
+  "files": [
+    {
+      "path": "prompts.jsonl",
+      "sha256": "76f8ae8acfe821de0f3c42be38890923ddaac50576116fc92994bea79c61690b"
+    }
+  ],
+  "checksum": "2d941b28d408ca079126227b1d2435a3cae75e43a349cccfe4f2dbe92bfacb7e"
+}

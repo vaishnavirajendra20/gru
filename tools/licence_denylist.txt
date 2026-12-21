@@ -8,3 +8,6 @@ Commons Clause
 Non-?Commercial
 (?<![A-Za-z])GPL(?![A-Za-z])
 GNU General Public
+# Weak copyleft: allowed only with an ADR-approved override (found by SPIKE-D: Symja is LGPL-3.0).
+Lesser General Public
+(?<![A-Za-z])LGPL(?![A-Za-z])

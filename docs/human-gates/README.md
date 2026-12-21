@@ -14,10 +14,10 @@ Some work needs a person: real tablets, owner decisions, approved downloads, the
 
 | Type | Meaning |
 |---|---|
-| HG-DEVICE | A physical tablet must run something |
+| HG-DEVICE | A physical tablet must run something. DEFERRED and NON-BLOCKING (D-010): queued in `docs/device-queue.md`, run once in the Device Validation Round (Part 11.1) |
 | HG-OWNER | A product decision only the owner can make |
 | HG-ASSET | Owner provides or approves documents, models or datasets |
-| HG-STUDENTS | Informal testers (owner and friends) try the app |
+| HG-STUDENTS | Informal testers (owner and friends) try the app. DEFERRED and NON-BLOCKING (D-010): final tester round, Part 11.10 |
 | HG-EXPERT | Optional teacher review; never blocks |
 | HG-ACCOUNT | Accounts and the release signing key; the agent never creates these |
 
@@ -36,7 +36,9 @@ Needed / Why / Steps for the human / Paste back / Result
 
 | ID | Type | Title | Blocks |
 |---|---|---|---|
-| none | | | |
+| HG-0-3-1 | HG-OWNER | Budget, devices and time availability | nothing now; needed before the Device Validation Round (Part 11.1) |
+| HG-0-5-1 | HG-OWNER | Approve model downloads for SPIKE-A | SPIKE-A, Part 1.5 |
+| HG-0-4-1 | HG-ASSET | Real seed documents with licences | T0.4.4 real documents; Part 0.5 SPIKE-B inputs |
 
 ## Planned gates, Stages 0-1
 

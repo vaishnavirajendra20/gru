@@ -1,0 +1,19 @@
+{
+  "name": "verified-math",
+  "version": 1,
+  "description": "60 maths problems with known answers (40 correct solutions, 20 with one injected step error). Generated with a fixed seed; solutions are correct by construction.",
+  "language": "en",
+  "licence": "CC0-1.0 (written for this project; no third-party material)",
+  "taskType": "verified-math",
+  "schemaVersion": 1,
+  "author": "agent:programmatic",
+  "synthetic": true,
+  "reviewStatus": "UNREVIEWED",
+  "files": [
+    {
+      "path": "problems.jsonl",
+      "sha256": "a12cd4655c55e452c56866549d023b150d650e8fe26e616f1648b03854ae26d2"
+    }
+  ],
+  "checksum": "66f18e498aaa93ee4f331b27d3ff010ad98e3c2551e4f16a4f38d7b166cffe5b"
+}

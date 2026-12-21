@@ -14,6 +14,7 @@ This folder builds an **AI-powered local learning environment for Android tablet
 - `AI_Local_Learning_Environment_Master_Plan.txt` - the product specification (v2.1). Authoritative for WHAT and WHY. **Read-only. Never edit it.**
 - `PROGRESS.md` - live tracker. Keep it current.
 - `DECISION_LOG.md` - every decision with evidence. Add entries as you decide things.
+- `docs/PROJECT_LOG.md` - chronological log of stage gates and major events. `versions.json` - version registry; change it only with `tools/bump_version.ps1`, which prints the regression datasets to re-run. `docs/device-queue.md` - deferred device checks.
 
 ## Hard rules (full list in AI_BUILD_PLAN.md section 2)
 - Local AI is the product. No silent cloud fallback. The app (Room/SQLite) owns memory; the model never does.
@@ -23,6 +24,7 @@ This folder builds an **AI-powered local learning environment for Android tablet
 - Use online research to write explainer rules and teaching strategies (own words, sources recorded). Never copy copyrighted text.
 - Never edit the master plan. Never skip a stage gate. Never commit models, secrets or private documents.
 - Verify library/model names, versions, APIs and licences against current documentation when you reach a task; do not trust memory.
-- Some steps need a human (real tablets, informal testers, owner decisions, downloads). Follow the human-gate procedure (plan section 3): write the gate file, mark the task `BLOCKED-HUMAN`, tell the owner, continue with independent work.
+- Some steps need a human (owner decisions, assets, downloads): follow the human-gate procedure (plan section 3): write the gate file, mark the task `BLOCKED-HUMAN`, tell the owner, continue with independent work.
+- **No tablet until the end (D-010).** Real-device and informal-tester checks are never asked for part by part. Build and test on host and emulator, label results `EMULATOR-ONLY`/`HOST-ONLY`, add the check to `docs/device-queue.md`, mark the part `DONE-DEVICE-PENDING`, and keep going. One Device Validation Round (Part 11.1) runs the whole queue. Never claim device support or performance before it.
 - Ask the owner before downloading models/datasets (name, source, size) or installing system software.
 - Out of scope: legal/compliance paperwork, formal studies and external reviews (D-006), store listing and post-launch operations (owner does these later), iOS/web, cloud sync, accounts, teacher mode, lecture import. Build release-ready; ship no copyrighted material.

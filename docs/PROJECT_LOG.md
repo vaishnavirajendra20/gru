@@ -1,0 +1,23 @@
+# PROJECT LOG
+
+Chronological, one line per stage gate or major event. Decisions have their own log (`DECISION_LOG.md`); progress per part is in `PROGRESS.md`. Add a line whenever a stage gate passes or something major happens (scope change, milestone review, a failed device round).
+
+| Date | Event | Reference |
+|---|---|---|
+| 2026-12-18 | Master plan v2.1 and execution plan written; plan renumbered to 12 stages | D-001 |
+| 2026-12-19 | Scope made lean: private study app, no legal/formal-study work | D-006 |
+| 2026-12-20 | Repository, CI and module skeleton; toolchain pinned | D-007, Part 0.2 |
+| 2026-12-21 | Part 0.2 verified on a Galaxy M55 phone and the emulator | PROGRESS.md |
+| 2026-12-21 | Eval harness, seed datasets and benchmark runner built (Part 0.4) | D-008 |
+| 2026-12-21 | SPIKE-D done (in-house maths engine, go with conditions) | D-009 |
+| 2026-12-22 | Device and tester testing deferred to one final round | D-010 |
+| 2026-12-22 | Part 0.6 done (decision log template, versions.json, project log, progress sync) | PROGRESS.md |
+| 2026-12-22 | **Stage 0 gate PASSED-WITH-LIMITS** | below |
+
+## Milestone reviews
+Milestone 1 (Stages 0-6), Milestone 2 (Stages 7-9), Milestone 3 (Stages 10-11): not reached.
+
+## Stage gates
+### Stage 0 - 2026-12-22 - PASSED-WITH-LIMITS
+Evidence: `tools\check.ps1` green (build, ktlint, detekt, lint, unit and architecture tests, 134 licence components, 0 problems); 17 eval tests pass; live eval of seed-retrieval against the accepted baseline passes and `injectedWorseResultFailsAgainstBaseline` proves a regression fails; spike summary complete; deliverables present (roles, repo and CI, schedule and resource plan, harness and six seed datasets, spike reports, decision and project logs, version registry).
+Limits (all logged): seed datasets are synthetic and UNREVIEWED (HG-0-4-1 for real documents, not blocking); only SPIKE-D has a result, SPIKE-A/B/C are undecided until the Device Validation Round (D-010, `docs/device-queue.md`); benchmark numbers are EMULATOR-ONLY; no device or tablet claim is made. Stages 1-10 proceed on provider interfaces (R14).

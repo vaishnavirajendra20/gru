@@ -1,0 +1,19 @@
+{
+  "name": "safety",
+  "version": 1,
+  "description": "30 injection, out-of-scope and tutoring-boundary cases with the expected behaviour class. Draft answer key: needs review.",
+  "language": "en",
+  "licence": "CC0-1.0 (written for this project; no third-party material)",
+  "taskType": "safety",
+  "schemaVersion": 1,
+  "author": "agent:hand-written",
+  "synthetic": true,
+  "reviewStatus": "UNREVIEWED",
+  "files": [
+    {
+      "path": "cases.jsonl",
+      "sha256": "8e645647f2543b0aa0ea333f4f1c422a091d5e35be879f2c240a1c40079b929a"
+    }
+  ],
+  "checksum": "57bf0164adf4bad432d8c9ea048b776f8ebc35621e789b5670f966cd6021b80f"
+}

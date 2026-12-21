@@ -80,3 +80,4 @@ include(
 )
 
 include(":tools:arch-tests")
+include(":tools:eval")

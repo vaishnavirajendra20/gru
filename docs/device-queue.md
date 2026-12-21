@@ -1,0 +1,30 @@
+# Device queue (decision D-010)
+
+There is no tablet, and the owner does not want to connect devices repeatedly. Every check that needs real hardware or real testers is written here when it is created, and all of them run once, in the **Device Validation Round (Part 11.1)**. Until then results come only from the host and the emulator and are labelled `HOST-ONLY` or `EMULATOR-ONLY`; no support or performance claim is made.
+
+## Rules
+- Add an entry the moment you write a device-dependent test, benchmark or spike. Never skip the entry.
+- Thresholds are written BEFORE the run and are not changed after seeing results.
+- Status: `QUEUED` (ready to run), `PREP` (needs something else first, noted), `PASS`, `FAIL` (fix task opened), `NOT-RUN` (reason recorded).
+- The agent never asks the owner to connect a device before the round. If the owner offers a device earlier, run the whole queue then.
+- Keep every runner script working on the emulator so the round is one command: `tools/run_device_queue.ps1` (created in T11.1.5).
+
+## Entry template
+| ID | Part | Check | How to run | Threshold | Needs | Status |
+
+## Queue
+| ID | Part | Check | How to run | Threshold | Needs | Status |
+|---|---|---|---|---|---|---|
+| Q-001 | 0.5 SPIKE-A | Qwen3-0.6B on LiteRT-LM: load time, TTFT, decode speed, peak RAM, 10 consecutive runs, CPU then GPU | `powershell -File docs\spikes\code\spike-a\run_spike_a.ps1 -Backend cpu -Runs 10` (then `-Backend gpu -Runs 1`) | `docs/spikes/SPIKE-A.md` table | any device; model at `E:\gru-models\Qwen3-0.6B.litertlm` (approved, verified) | QUEUED (a tablet result is needed for the "mid tablet" rows; phone results are labelled PHONE) |
+| Q-002 | 0.5 SPIKE-A | Second candidate `gemma-4-E2B-it.litertlm` (2482 MB) | same runner with `-Model` | `docs/spikes/SPIKE-A.md` | owner download approval (HG-0-5-1 option 2) | PREP |
+| Q-003 | 0.5 SPIKE-B | Device timing of PDF extraction and OCR on real documents | to be written with the spike code | `docs/spikes/SPIKE-B.md` | real documents (HG-0-4-1); text-extraction quality can be measured on the host before the round | PREP |
+| Q-004 | 0.5 SPIKE-C | Stylus capture fidelity, ink latency, handwriting recognition | to be written with the spike code | `docs/spikes/SPIKE-C.md` | stylus device, handwriting samples | PREP |
+| Q-005 | 0.5 SPIKE-D | Android latency and size of the in-house maths engine | to be written (port `docs/spikes/code/spike-d` engine into an androidTest) | warm p99 per problem 50 ms or less | emulator is enough for a first number; device for the claim | QUEUED |
+| Q-006 | 0.4 | On-device benchmark of the seed retrieval workload on a real device | `powershell -File tools\pull_benchmarks.ps1 -Run` | on-device recall@5 equals host (1.0); numbers recorded | any device | QUEUED (emulator result exists, EMULATOR-ONLY) |
+| Q-007 | 0.2 | App launch smoke test on each tier | `powershell -File tools\device_check.ps1 -RequireDevice` | passes | any device | QUEUED (passed once on Galaxy M55 phone, Android 16, 2026-12-21) |
+| Q-008 | 1.4 | Device info record per test device (chipset, RAM, storage, accelerators, thermal support) | `tools/device-info` (created in Part 1.4) | complete record | each device | PREP |
+
+Entries for later parts are appended by the agent working on them.
+
+## Results
+Recorded in each spike/part document and in `docs/device-results/<device>/` (created by T11.1.5). `PROGRESS.md` shows `DONE-DEVICE-PENDING` for parts with queued entries.

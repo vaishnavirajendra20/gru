@@ -92,12 +92,13 @@ Every part is a list of tasks `T<stage>.<part>.<n>`. For each task:
 5. Write unit tests, then integration tests for cross-module behaviour.
 6. Run the check command. Everything must pass.
 7. For AI behaviour: run the relevant evaluation dataset (section 7.6) and record numbers.
-8. For device-dependent work: run on a real tablet (human gate if no device is attached).
+8. For device-dependent work (D-010, no tablet available): implement and verify on the host and emulator, label results `EMULATOR-ONLY` or `HOST-ONLY`, and add an entry to `docs/device-queue.md`. Do NOT ask the owner to connect a device and do NOT stop. All queued checks run once, in the Device Validation Round (Part 11.1).
 9. Document decisions and known limitations (DECISION_LOG.md and part notes in PROGRESS.md).
 10. Update PROGRESS.md. Do NOT commit unless the owner has explicitly asked you to (section 1.4).
 
 ### 1.2 Status codes (PROGRESS.md)
-`TODO` | `IN_PROGRESS` | `BLOCKED-HUMAN` (waiting on a human gate) | `BLOCKED-DEP` | `DONE` | `DONE-WITH-LIMITS` (done, limitations logged).
+`TODO` | `IN_PROGRESS` | `BLOCKED-HUMAN` (waiting on a human gate) | `BLOCKED-DEP` | `DONE` | `DONE-WITH-LIMITS` (done, limitations logged) | `DONE-DEVICE-PENDING` (done and tested on host/emulator; its real-device or tester checks are queued in `docs/device-queue.md`).
+`DONE-DEVICE-PENDING` counts as done for dependency order and stage gates, but never as proof of device behaviour, performance or support (D-010).
 A part is DONE only when every task is done, its `Accept` criteria pass, tests pass and
 its notes are recorded. A task that "compiles" is not done.
 
@@ -106,12 +107,13 @@ A stage is complete only when its Stage Gate checklist (end of each stage) passe
 - All deliverables exist.
 - Acceptance tests pass; the four test suites (functional, AI quality, performance, offline) for that stage are green.
 - Known limitations are documented.
-- Performance is measured on a real device (or the gate states which measurements are waiting on a human gate).
+- Performance and device behaviour: until the Device Validation Round (Part 11.1) there is no tablet, so measurements are host/emulator only and labelled; every device-dependent check of the stage is written into `docs/device-queue.md` with its command and pass threshold (D-010).
 - Database migrations are safe (tested up from the previous schema).
 - No critical data-loss issue is open.
 - Evaluation-harness results are recorded against baseline; open safety/licence items are resolved or logged.
-Do NOT start the next stage until the gate passes. If a gate item needs a human, the stage
+Do NOT start the next stage until the gate passes. If a gate item needs a human (owner decision, assets, downloads), the stage
 status is `BLOCKED-HUMAN` and you may continue only with tasks that do not depend on it.
+Device and tester items (HG-DEVICE, HG-STUDENTS) never block a stage gate: they are queued (D-010).
 
 ### 1.4 Git, commits and attribution (STRICT)
 - **NEVER COMMIT unless the owner explicitly asks you to in chat.** Do the work, leave changes in the working tree, update PROGRESS.md, and tell the owner what changed. Permission to commit once does not carry over to later work: ask again each time.
@@ -148,7 +150,7 @@ R11 Treat imported documents, OCR text and handwriting as untrusted data. Embedd
 R12 Handwriting analysis runs only on request. Keep strokes / recognized text / AI interpretation separate.
 R13 Diagrams are generated as validated structured data and rendered natively; never image-only.
 R14 Keep the model runtime replaceable behind provider interfaces. No vendor API in UI, domain or memory code.
-R15 Benchmark on real tablets before declaring support. Test every AI change against fixed datasets.
+R15 Benchmark on real tablets before declaring support. Test every AI change against fixed datasets. No tablet exists until the end of the project (D-010): develop and test on host and emulator, queue every device check in `docs/device-queue.md`, run them together in the Device Validation Round (Part 11.1), and make no support or performance claim before that round.
 R16 Privacy, offline reliability and recovery are architecture, not final-stage decoration.
 R17 Define launch segment, curriculum and language scope before building features that depend on them.
 R18 Check usefulness with a few real users, not only technical metrics. Maintain a licence inventory; ship no component with an unverified licence and no copyrighted material.
@@ -162,18 +164,28 @@ R22 NEVER attribute work to an AI anywhere: no Co-Authored-By, no "coded/generat
 ---------------------------------------------------------------------------
 Some work an agent cannot do or must not fake: real-tablet testing, buying devices, informal tester sessions, optional teacher review, owner decisions, providing documents, approving downloads.
 
+### 3.0 Deferred device and tester testing (decision D-010)
+The owner has no tablet and does not want to keep connecting a phone or tablet. Therefore:
+- All real-device work is deferred to ONE Device Validation Round at the end of development (Part 11.1, before the optimization parts). Until then the agent never asks the owner to connect a device.
+- Wherever a part, task, Accept line or Checkpoint below names a real tablet, a device tier, a stylus, thermal or battery measurement, an airplane-mode run or informal testers, read it as: build and verify on host/emulator now, label results `EMULATOR-ONLY` or `HOST-ONLY`, queue the device portion, and the part may be `DONE-DEVICE-PENDING`. This rule overrides those lines.
+- Informal tester sessions (HG-STUDENTS) are likewise deferred to the final tester round (Part 11.10) unless the owner chooses to run one earlier. Earlier parts use an emulator walkthrough and self-review.
+- Scripts for the round are kept ready and working: `tools/device_check.ps1`, `tools/pull_benchmarks.ps1`, spike runners; Part 11.1 adds `tools/run_device_queue.ps1`.
+- Design consequence: no code may depend on a device result. Runtime, model, OCR, speech and handwriting engines stay behind provider interfaces so a failed device check changes a configuration, not the architecture (R14).
+- If no tablet exists when the round happens, it runs on the phone and the emulator, and the declared supported-device list contains only what was actually tested.
+
 ### 3.1 Procedure
 1. Create `docs/human-gates/HG-<stage>-<part>-<n>.md` containing: what is needed, why, exact steps for the human (commands to run, forms, devices), what output to paste back, and which tasks stay blocked.
 2. Set the task `BLOCKED-HUMAN` in PROGRESS.md and tell the owner plainly in your reply.
 3. Continue with other tasks in the part or later tasks that do not depend on the gate result. Never mark the part DONE while a blocking gate is open.
 4. When the human supplies results, record them in the gate file, verify them (sanity check), and unblock.
 5. Never substitute emulator numbers for real-device numbers in any support claim. Emulator results are labelled `EMULATOR-ONLY`.
+6. Gates of type HG-DEVICE and HG-STUDENTS use the queue instead of steps 1-3 (section 3.0): they never set a task to `BLOCKED-HUMAN`.
 
 ### 3.2 Gate types
-- HG-DEVICE: a physical tablet must run something (benchmarks, stylus tests, thermal runs, offline airplane-mode tests).
+- HG-DEVICE: a physical tablet must run something (benchmarks, stylus tests, thermal runs, offline airplane-mode tests). DEFERRED and NON-BLOCKING (D-010): queued in `docs/device-queue.md`, run in the Device Validation Round (Part 11.1).
 - HG-OWNER: a product decision the owner must make (launch segment, feature scope, app name).
 - HG-ASSET: owner must provide or approve documents, models or datasets.
-- HG-STUDENTS: informal tester sessions with the owner and friends. No consent forms or formal study.
+- HG-STUDENTS: informal tester sessions with the owner and friends. No consent forms or formal study. DEFERRED and NON-BLOCKING (D-010): final tester round, Part 11.10.
 - HG-EXPERT: OPTIONAL review by the owner's teacher or another trusted person. It never blocks a part: if nobody is available, the agent records a self-review and the part continues.
 - HG-ACCOUNT: developer or service accounts the agent must not create alone.
 
@@ -184,7 +196,7 @@ The full registry of planned gates is in Appendix B.
 ---------------------------------------------------------------------------
 Host: Windows 11 (PowerShell and Git Bash available). Work in `E:\gru`.
 Required: Git; JDK 17 or newer (confirm what the current Android Gradle Plugin requires); Android Studio (stable) with Android SDK, platform-tools (adb), command-line tools, emulator and system images; Gradle via wrapper; Python 3.11+ for evaluation/analysis scripts; at least 60 GB free disk (models, indexes, emulators); enough RAM for Android Studio plus an emulator.
-For on-device AI work: at least one physical Android tablet with USB debugging, ideally one mid-tier (about 8 GB RAM) and, over time, an entry and a high tier device with a stylus.
+For on-device AI work: no tablet is available now (D-010). Development uses the host and the emulator. For the final Device Validation Round (Part 11.1) at least one physical Android tablet with USB debugging is needed, ideally one mid-tier (about 8 GB RAM) and, if possible, an entry and a high tier device with a stylus; the owner's phone can serve as a fallback test device.
 Native builds (llama.cpp path): Android NDK and CMake via SDK Manager.
 `tools/env_check.ps1` (created in Part 0.1) reports every item above as PASS/FAIL. An agent must not assume any of it exists.
 
@@ -446,7 +458,7 @@ Tasks:
 - T0.5.3 SPIKE-C stylus + handwriting: capture strokes with pressure/time on a stylus-capable tablet; run one on-device handwriting recognizer on sample writing (several people/styles if available); measure recognition accuracy and latency; verify stroke storage fidelity.
 - T0.5.4 SPIKE-D symbolic engine on Android: embed a candidate CAS/expression engine; solve/simplify/compare on the verified-math dataset; measure correctness, latency, APK size, licence.
 - T0.5.5 Consolidate `docs/spikes/SUMMARY.md`: go/no-go per assumption, changes needed in Stage 1 plan, risk register updates (feeds Part 1.10 risk register).
-Accept: four spike reports with real numbers (or clearly labelled blocked gates); summary written; any no-go has a fallback plan recorded in DECISION_LOG.md.
+Accept: four spike reports with real numbers (or clearly labelled blocked gates); summary written; any no-go has a fallback plan recorded in DECISION_LOG.md. [D-010: device/tester portion deferred to the Device Validation Round (Part 11.1) and queued; verify on host/emulator now.]
 Notes: spike code lives under `docs/spikes/code/` or a throwaway module excluded from the product build; production code is written later.
 
 ### PART 0.6 - Decision log, project log and version registry
@@ -461,7 +473,7 @@ Accept: logs exist and are referenced from AGENTS.md; version registry is machin
 
 ### STAGE 0 GATE
 Deliverables: team/skills plan, working repo + CI, dependency map and schedule, evaluation + benchmark harness with seed datasets, four spike results, decision log.
-Checkpoint (master): the team can run a benchmark and an evaluation dataset on a real device, and the riskiest assumptions have recorded go/no-go results.
+Checkpoint (master): the team can run a benchmark and an evaluation dataset on a real device, and the riskiest assumptions have recorded go/no-go results. [D-010: device/tester portion deferred to the Device Validation Round (Part 11.1) and queued; verify on host/emulator now.]
 Checklist: gate procedure of section 1.3 plus: `tools/check.ps1` green; harness regression detection proven; spike summary complete.
 
 ===========================================================================
@@ -489,8 +501,8 @@ Tasks:
 - T1.2.1 UX spec `docs/ux/UX_SPEC.md`: navigation map (Home, Library, Notebook, AI Tutor, Testbook, Progress/Revision, Settings/Models/Memory), screen inventory, layouts for landscape/portrait/split-screen, touch targets, stylus interactions, keyboard use, accessibility (TalkBack, text scaling, contrast, dyslexia-friendly option, reduced clutter), empty/error/loading states.
 - T1.2.2 Clickable prototype: Compose prototype module (throwaway, `docs/prototypes/`) of reader + tutor panel + selection toolbar (Explain, Test, Visualize, Expand, Shorten, Ask AI) with fake data.
 - T1.2.3 Usability test kit `docs/research/usability-1/`: tasks, script, data-handling rules (no private content kept), standard usability questionnaire, issue log template.
-- T1.2.4 Run sessions with real students (HG-STUDENTS), record issues, triage, update UX spec.
-Accept: UX spec reflects findings; navigation validated; the tablet layouts for reader-plus-tutor are decided.
+- T1.2.4 Self-review walkthrough of the UX spec on the emulator now; queue sessions with real students (HG-STUDENTS) for the final tester round (D-010), then record issues, triage, update UX spec.
+Accept: UX spec reflects findings; navigation validated; the tablet layouts for reader-plus-tutor are decided. [D-010: device/tester portion deferred to the Device Validation Round (Part 11.1) and queued; verify on host/emulator now.]
 
 ### PART 1.3 - Confirm initial platform
 Master: Stage 1 Part 1.3, section 3.1 | Depends: 0.5 | Human gate: none
@@ -508,7 +520,7 @@ Tasks:
 - T1.4.2 Device matrix `docs/devices/MATRIX.md` for each test tablet (entry/mid/high); never classify by RAM alone; include measured thermal behaviour from sustained inference runs.
 - T1.4.3 Tier classifier design (`core/device`): rules plus measured micro-benchmark; spec for runtime recommendation.
 - T1.4.4 Draft the feature matrix per tier (plan section 3B.1): Full/Reduced/Off for LLM size and context, reranker, concurrent models, voice, handwriting/math recognition, diagram/test generation, background indexing. Mark every cell `DRAFT` until measured in Part 2.10.
-Accept: matrix lists real devices with measured values (or open gates); feature matrix draft exists.
+Accept: matrix lists real devices with measured values (or open gates); feature matrix draft exists. [D-010: device/tester portion deferred to the Device Validation Round (Part 11.1) and queued; verify on host/emulator now.]
 
 ### PART 1.5 - Prototype local AI runtimes
 Master: Stage 1 Part 1.5, sections 3.3-3.4 | Depends: 0.5, 1.4 | Human gate: HG-DEVICE, HG-OWNER (download approvals)
@@ -518,7 +530,7 @@ Tasks:
 - T1.5.3 Investigate AICore/Gemini Nano availability (optional); record device support; keep optional.
 - T1.5.4 Run the common benchmark (load time, TTFT, tokens/s, RAM, battery, thermal) on all available devices; check constrained/structured output support and cancellation behaviour in each runtime.
 - T1.5.5 `docs/runtimes/COMPARISON.md` with raw results and recommendation; ADR for primary + fallback runtime.
-Accept: at least one runtime demonstrates local inference on a target tablet with recorded numbers.
+Accept: at least one runtime demonstrates local inference on a target tablet with recorded numbers. [D-010: device/tester portion deferred to the Device Validation Round (Part 11.1) and queued; verify on host/emulator now.]
 
 ### PART 1.6 - Research candidate language models
 Master: Stage 1 Part 1.6, section 3.5 | Depends: 1.5, 0.4 | Human gate: HG-OWNER (approve model downloads), HG-DEVICE
@@ -581,7 +593,7 @@ Accept: specification set complete; owner approves.
 
 ### STAGE 1 GATE
 Deliverables: PRD, UX prototype, device matrix, runtime/model shortlist, data architecture, teaching strategy draft with research notes, risk register, staged acceptance criteria.
-Checkpoint (master): the team can explain the product, demonstrate local inference on at least one target tablet, identify realistic hardware constraints and describe how teaching, memory and retrieval work.
+Checkpoint (master): the team can explain the product, demonstrate local inference on at least one target tablet, identify realistic hardware constraints and describe how teaching, memory and retrieval work. [D-010: device/tester portion deferred to the Device Validation Round (Part 11.1) and queued; verify on host/emulator now.]
 
 ===========================================================================
 # STAGE 2 - LOCAL AI ENGINE, MODEL MANAGEMENT AND EARLY VERTICAL SLICE
@@ -607,7 +619,7 @@ Tasks:
 - T2.2.3 Map runtime exceptions to the typed error model (model missing/corrupt, unsupported device, OOM, runtime crash, cancelled).
 - T2.2.4 Provide a `FakeLanguageModelProvider` (deterministic, scriptable) for tests of everything above the runtime.
 Tests: provider contract test suite (same tests run against fake and real provider on device): streaming order, cancellation, unload, reuse, error mapping.
-Accept: a real model answers a prompt on a target tablet through the interface only.
+Accept: a real model answers a prompt on a target tablet through the interface only. [D-010: device/tester portion deferred to the Device Validation Round (Part 11.1) and queued; verify on host/emulator now.]
 
 ### PART 2.3 - Load a compatible local model
 Master: Stage 2 Part 2.3, sections 3.5, 3B.3 | Depends: 2.2 | Human gate: HG-OWNER (approve model/licence), HG-DEVICE
@@ -629,7 +641,7 @@ Tasks:
 - T2.4.5 Structured-output hooks: pass optional JSON schema/grammar to the provider where supported; otherwise fallback to prompt-instructed JSON validated by the reliability layer (Part 2.7).
 - T2.4.6 Token counting (provider-native or estimator) to enforce context budgets.
 Tests: cancellation mid-stream leaves no leaked session; UI stays responsive (frame-time benchmark while generating); streaming ordering.
-Accept: responsive streaming and cancel on a real tablet.
+Accept: responsive streaming and cancel on a real tablet. [D-010: device/tester portion deferred to the Device Validation Round (Part 11.1) and queued; verify on host/emulator now.]
 
 ### PART 2.5 - Conversation sessions
 Master: Stage 2 Part 2.5, section 4.1D | Depends: 2.4, 1.10 | Human gate: none
@@ -650,7 +662,7 @@ Tasks:
 - T2.6.4 Handle low-memory kill/restart: detect unclean shutdown, mark model "needs reload".
 - T2.6.5 Expose status (loaded model, RAM use estimate, accelerator) to the Settings/Model manager.
 Tests: simulated memory pressure; rapid load/unload cycles (no leak); concurrent request serialization.
-Accept: no crash on repeated load/unload and on background/foreground during generation (device run).
+Accept: no crash on repeated load/unload and on background/foreground during generation (device run). [D-010: device/tester portion deferred to the Device Validation Round (Part 11.1) and queued; verify on host/emulator now.]
 
 ### PART 2.7 - Runtime/provider abstraction and reliability-layer foundation
 Master: Stage 2 Part 2.7, sections 3.4, 3A | Depends: 2.2, 1.10 | Human gate: none
@@ -670,7 +682,7 @@ Tasks:
 - T2.8.2 Verify actual accelerator use (profiling/log evidence), not just a setting; record when a setting silently falls back.
 - T2.8.3 Auto-select the best working path per device with a safe fallback to CPU; cache the choice in the capability profile with invalidation on OS/runtime update.
 - T2.8.4 Record per-device findings in `docs/devices/ACCELERATION.md`.
-Accept: acceleration behaviour documented with real data; fallback path proven.
+Accept: acceleration behaviour documented with real data; fallback path proven. [D-010: device/tester portion deferred to the Device Validation Round (Part 11.1) and queued; verify on host/emulator now.]
 
 ### PART 2.9 - Model manager
 Master: Stage 2 Part 2.9, sections 3.5, 3B, 13.9 | Depends: 2.3, 2.6 | Human gate: HG-OWNER (catalogue hosting decision)
@@ -735,7 +747,7 @@ Tasks:
 - T2.15.1 Reader (rendered PDF pages) beside a chat panel; landscape split.
 - T2.15.2 Chat shows streamed answer and tappable citations that open the cited page with the passage highlighted.
 - T2.15.3 Visible states: indexing, model loading, generating, not-found, error.
-Accept: end-to-end flow works on a tablet with the internet disabled.
+Accept: end-to-end flow works on a tablet with the internet disabled. [D-010: device/tester portion deferred to the Device Validation Round (Part 11.1) and queued; verify on host/emulator now.]
 
 ### PART 2.16 - Slice evaluation and learning
 Master: Stage 2.5 Part 2.5.6, section 17A.1 | Depends: 2.15 | Human gate: HG-STUDENTS, HG-DEVICE
@@ -865,7 +877,7 @@ Accept: baseline stored; any change to parser/chunker/embedder/retriever re-runs
 
 ### STAGE 3 GATE
 Deliverables: PDF (and image) ingestion pipeline, structure + chunk storage, FTS + vector search, hybrid retrieval, page-aware citations, retrieval evaluation dataset.
-Checkpoint (master): a student imports a book, disconnects, asks questions and receives answers supported by the correct passages and pages (device airplane-mode run recorded).
+Checkpoint (master): a student imports a book, disconnects, asks questions and receives answers supported by the correct passages and pages (device airplane-mode run recorded). [D-010: device/tester portion deferred to the Device Validation Round (Part 11.1) and queued; verify on host/emulator now.]
 
 ===========================================================================
 # STAGE 4 - DIGITAL LEARNING WORKSPACE
@@ -900,7 +912,7 @@ Tasks:
 - T4.3.5 Support non-PDF content views (text/Markdown/DOCX-derived) with consistent selection model.
 - T4.3.6 Performance: navigation <= 200 ms target (Q7); no jank scrolling.
 Tests: selection coordinate accuracy; rendering memory under stress; rotation/split-screen state retention.
-Accept: reading experience smooth on mid-tier tablet; selection yields exact SourceRef.
+Accept: reading experience smooth on mid-tier tablet; selection yields exact SourceRef. [D-010: device/tester portion deferred to the Device Validation Round (Part 11.1) and queued; verify on host/emulator now.]
 
 ### PART 4.4 - Highlighting and annotations
 Master: Stage 4 Part 4.4 | Depends: 4.3 | Human gate: none
@@ -940,7 +952,7 @@ Tasks:
 - T4.7.4 Text, image and ink on the same page; hit-testing for selection regions (word/line/region/page selection groundwork for Stage 8).
 - T4.7.5 Export strokes (SVG/PNG/PDF) and round-trip fidelity test.
 Tests: stroke fidelity (write -> store -> reload identical); undo/redo property tests; latency measurement on device.
-Accept: natural writing feel on a real stylus tablet; strokes preserved exactly.
+Accept: natural writing feel on a real stylus tablet; strokes preserved exactly. [D-010: device/tester portion deferred to the Device Validation Round (Part 11.1) and queued; verify on host/emulator now.]
 
 ### PART 4.8 - Split-screen study
 Master: Stage 4 Part 4.8, section 13 | Depends: 4.5, 4.7 | Human gate: HG-DEVICE
@@ -949,7 +961,7 @@ Tasks:
 - T4.8.2 State retention across rotation/multi-window; drag selected text into notebook; copy AI answer to notebook as labelled AI block.
 - T4.8.3 Window-size-class driven adaptive navigation (rail on tablets).
 Tests: configuration-change tests; screenshot tests of layouts.
-Accept: useful layouts on tablet sizes; no state loss on resize.
+Accept: useful layouts on tablet sizes; no state loss on resize. [D-010: device/tester portion deferred to the Device Validation Round (Part 11.1) and queued; verify on host/emulator now.]
 
 ### PART 4.9 - Navigation and accessibility
 Master: Stage 4 Part 4.9, sections 1A.4, 7.5 | Depends: 4.1-4.8 | Human gate: HG-EXPERT (accessibility review optional)
@@ -1081,7 +1093,7 @@ Tasks:
 - T5.10.3 Tester trial design: a few testers (owner and friends) study real material for about a week, some with the guided tutor and some with Quick Answer; write the success criteria BEFORE running; record what helped, what confused, and what they asked for.
 - T5.10.4 Run the trial, report honestly including negative results, and record the decision in DECISION_LOG.md.
 - T5.10.5 Feed findings into the teaching library only via versioned releases.
-Accept: tutor suite baseline stored; tester trial completed (or gate logged) and written up.
+Accept: tutor suite baseline stored; tester trial completed (or gate logged) and written up. [D-010: device/tester portion deferred to the Device Validation Round (Part 11.1) and queued; verify on host/emulator now.]
 
 ### STAGE 5 GATE
 Deliverables: contextual tutor, teaching policy, hint-first guided solving, Explain/Expand/Shorten, memory retrieval, evaluation suite, pilot results.
@@ -1107,7 +1119,7 @@ Tasks:
 - T6.2.2 Check licence, size, startup time, memory; run on all device tiers; sandbox with timeouts and memory limits; graceful failure.
 - T6.2.3 Engine unit tests on the verified-math dataset (correctness vs known answers).
 - T6.2.4 Version it in `versions.json`.
-Accept: engine correct on the dataset within latency budget on the mid tablet.
+Accept: engine correct on the dataset within latency budget on the mid tablet. [D-010: device/tester portion deferred to the Device Validation Round (Part 11.1) and queued; verify on host/emulator now.]
 
 ### PART 6.3 - Tool-call interface
 Master: Stage 5.5 Part 5.5.3 | Depends: 6.2, 2.7 | Human gate: none
@@ -1304,7 +1316,7 @@ Tasks:
 - T8.2.1 Collect handwriting samples from the owner and willing friends (print, cursive, mixed, fast/slow, different pens) and label ground truth into `datasets/handwriting/`.
 - T8.2.2 Benchmark candidate offline recognizers (platform-provided and open models): CER/WER, latency, size, language support, device tiers.
 - T8.2.3 ADR choosing provider(s) behind `HandwritingRecognitionProvider`; plan fallbacks.
-Accept: recognition accuracy numbers on real student handwriting recorded.
+Accept: recognition accuracy numbers on real student handwriting recorded. [D-010: device/tester portion deferred to the Device Validation Round (Part 11.1) and queued; verify on host/emulator now.]
 
 ### PART 8.3 - Text recognition on request
 Master: Stage 7 Part 7.3, section 9.2 | Depends: 8.2 | Human gate: HG-DEVICE
@@ -1372,7 +1384,7 @@ Tasks:
 - T8.10.1 Test varied handwriting styles, speeds, layouts, equations and noisy input on all device tiers; record CER/WER, latency, battery.
 - T8.10.2 Verify uncertainty display instead of fabricated text; verify originals unchanged.
 - T8.10.3 Publish `docs/eval-results/stage8/REPORT.md` and set the feature-matrix cell for handwriting per tier.
-Accept: Q10 measured; limitations documented per tier.
+Accept: Q10 measured; limitations documented per tier. [D-010: device/tester portion deferred to the Device Validation Round (Part 11.1) and queued; verify on host/emulator now.]
 
 ### STAGE 8 GATE
 Deliverables: stable canvas, on-request recognition, separate original/recognized/interpreted artifacts, handwritten solution checking, recognition benchmark.
@@ -1408,7 +1420,7 @@ Tasks:
 - T9.3.2 Layout algorithms (radial tree for mind maps, force-directed/layered for concept maps) with deterministic seeds; layout hints respected; incremental relayout on edits.
 - T9.3.3 Node-to-source links open the reader at the passage.
 - T9.3.4 Save to notebook as an attachment (separate from student writing); export PNG/PDF and structured JSON.
-Accept: editable, source-linked maps render smoothly on mid-tier.
+Accept: editable, source-linked maps render smoothly on mid-tier. [D-010: device/tester portion deferred to the Device Validation Round (Part 11.1) and queued; verify on host/emulator now.]
 
 ### PART 9.4 - Flowcharts and process diagrams
 Master: Stage 8 Part 8.4 | Depends: 9.3 | Human gate: none
@@ -1575,14 +1587,17 @@ Checkpoint (master): the app uses evidence from previous sessions to recommend u
 ===========================================================================
 Purpose: make everything work together reliably, fast, safely and offline, then run a small tester round and produce a release-ready build. (Master: Stage 10.) Store listing and post-launch operations are handled by the owner later.
 
-### PART 11.1 - Integrate all modules
-Master: Stage 10 Part 10.1 | Depends: Stages 0-10 | Human gate: HG-DEVICE
+### PART 11.1 - Integrate all modules and run the Device Validation Round
+Master: Stage 10 Part 10.1 | Depends: Stages 0-10 | Human gate: HG-DEVICE (the one consolidated device session, D-010), HG-OWNER (tablet availability)
 Tasks:
 - T11.1.1 End-to-end flows through stable interfaces: reader -> action -> tutor -> memory update; test -> grade -> Testbook -> evidence -> scheduler; handwriting -> check -> feedback; voice -> answer -> speech; diagram -> source link.
 - T11.1.2 Remove slice leftovers, duplicate code, dead feature flags; unify navigation, settings, theming.
 - T11.1.3 Integration test suite with a scripted "student week" scenario (import books, study, test, write, speak, revise) run on device.
 - T11.1.4 Dependency audit: ensure module boundaries clean; update docs.
-Accept: scripted scenario passes end to end offline.
+- T11.1.5 Device Validation Round, preparation: write `tools/run_device_queue.ps1` that runs every runnable entry of `docs/device-queue.md` on the attached device, stores results under `docs/device-results/<device>/`, and labels each result with the device model; review the queue with the owner and agree the device list (tablet tiers, stylus, or phone/emulator only).
+- T11.1.6 Device Validation Round, execution: one session. Run all queued checks (runtime and model speed, SPIKE-A/B/C re-runs, benchmarks, stylus and handwriting, offline airplane-mode flows, restore tests, tester-facing flows). Record pass/fail against each pre-registered threshold. Do not change thresholds after seeing results.
+- T11.1.7 Re-plan from the results: update go/no-go for SPIKE-A/B/C, the feature matrix per tier, model catalogue defaults and the risk register; open fixes as tasks in Parts 11.2-11.9. A failed check changes configuration or scope (R14), and is logged in DECISION_LOG.md.
+Accept: scripted scenario passes end to end offline on the available device(s), and every queue entry has a recorded result (pass, fail with fix task, or `NOT-RUN` with the reason).
 
 ### PART 11.2 - Finalize model management
 Master: Stage 10 Part 10.2 | Depends: 2.9, 2.10 | Human gate: HG-DEVICE

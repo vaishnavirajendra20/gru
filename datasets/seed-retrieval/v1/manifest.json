@@ -1,0 +1,20 @@
+{
+  "name": "seed-retrieval",
+  "version": 1,
+  "description": "100 answerable retrieval questions and 20 unanswerable ones (abstention) over seed-docs v1.",
+  "language": "en",
+  "licence": "CC0-1.0 (written for this project; no third-party material)",
+  "taskType": "retrieval",
+  "schemaVersion": 1,
+  "author": "agent:hand-written",
+  "synthetic": true,
+  "reviewStatus": "UNREVIEWED",
+  "files": [
+    {
+      "path": "questions.jsonl",
+      "sha256": "5576dea0e2af3aa92ff92b02674428b482ca6952ef5cd9d5fa03591ad70b6e9b"
+    }
+  ],
+  "checksum": "845fc89189ccae0ae4f28b9f8b104b960297e430f124989437fbf976fd59f6d4",
+  "corpus": "seed-docs/v1"
+}
