@@ -1,5 +1,5 @@
 plugins {
-    id("localtutor.jvm.library")
+    id("gru.jvm.library")
 }
 
 dependencies {
@@ -11,7 +11,7 @@ tasks.register<JavaExec>("eval") {
     group = "verification"
     description = "Runs a versioned dataset against a component and compares with the accepted baseline."
     classpath = sourceSets["main"].runtimeClasspath
-    mainClass.set("com.example.localtutor.eval.MainKt")
+    mainClass.set("com.gru.app.eval.MainKt")
     workingDir = rootProject.projectDir
     args((project.findProperty("evalArgs") as String? ?: "").split(" ").filter { it.isNotBlank() })
 }

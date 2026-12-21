@@ -21,8 +21,9 @@ Decision: AI_BUILD_PLAN.md has no ".5" stages. The master's Stage 2.5 parts beca
 Consequences: every part in the plan carries a `Master:` reference to both numberings (plan section 0.5).
 
 ## D-002 - Application name and package id
-Date: 2026-12-18 | Status: proposed (provisional) | Part: 0.2 / 1.1
-Decision: placeholder application id `com.example.localtutor` until the owner chooses a final name (Part 1.1, task T1.1.4). Keep rename scripted.
+Date: 2026-12-18 | Status: accepted (resolved 2026-12-22, Part 1.1) | Part: 0.2 / 1.1
+Decision: placeholder application id `com.example.localtutor` was used until the owner chose a name. The owner chose the name **Gru** (in chat, 2026-12-22). The agent set the package id to `com.gru.app` (the owner gave no id; change it with the rename script if wanted). Done with `tools/rename_app.ps1`: package, folders, class and theme names, display name, plugin ids and root project name.
+Consequences: `com.example.*` is no longer used. A different id later needs `tools/rename_app.ps1 -OldPackage com.gru.app -NewPackage <id> ...` plus a clean check. The installed debug app on any phone/emulator is a different app (new id); the old one can be uninstalled.
 
 ## D-006 - Lean scope: release-ready build, no formal reviews or paperwork
 Date: 2026-12-19 | Status: accepted (owner, in chat) | Part: 0.1
@@ -76,10 +77,32 @@ Decision:
 - The agent never asks the owner to connect a device before the round.
 Consequences: SPIKE-A, B and C stay undecided until the round, so Stages 1-10 proceed on provider interfaces (R14) with the runtime, OCR and handwriting engines replaceable by configuration. Risk: a late failed check (for example the model is too slow on the owner's hardware) forces scope or model changes late; the round re-plans (T11.1.7). Keep every device runner working on the emulator so the round is one command.
 
+## D-003 - Launch segment
+Date: 2026-12-22 | Status: accepted by the owner (in chat) | Part: 1.1
+Context: master 1A.1 requires one launch segment before Stage 2. Options and consequences: `docs/decisions/launch-segment.md`.
+Options considered: A senior secondary (recommended), B early undergraduate STEM, C lower secondary.
+Decision: **A: senior secondary / pre-university (about 15-18), mathematics, physics, chemistry, region-neutral, no named exam board.**
+Consequences: verified reasoning targets algebra, basic calculus, units and chemical equations first; datasets are written at this level; no official curriculum alignment is claimed.
+
+## D-004 - Language scope
+Date: 2026-12-22 | Status: accepted by the owner (in chat) | Part: 1.1
+Context: master 1A.3. Options and the per-component test plan: `docs/decisions/language-scope.md`.
+Options considered: English only (recommended), English plus one, multilingual.
+Decision: **English only** for UI, documents, tutoring, speech input and speech output. Other languages are disclosed as unsupported.
+Consequences: one language to test per component; all UI text lives in string resources so a language can be added later.
+
+## D-005 - Extended feature scope (master 13A)
+Date: 2026-12-22 | Status: accepted by the owner (in chat) | Part: 1.1
+Context: master 13A needs an in/out decision per candidate. Table: `docs/decisions/feature-scope.md`.
+Decision: IN: camera scan, flashcards, study planner, past-paper mode, learning-difference accessibility supports, encrypted backup and device migration. DEFERRED: lecture audio/video import (architecture must not block it). OUT: teacher/parent mode, web clipping.
+Consequences: the "(13A)" parts of the plan are all built.
+
+## D-011 - Product requirements, feature list and quality targets ratified
+Date: 2026-12-22 | Status: proposed (awaiting owner approval of the PRD) | Part: 1.1
+Decision: `docs/PRD.md`, `docs/features/FEATURES.md` (F-001 to F-082 with Given/When/Then criteria) and `docs/features/QUALITY_TARGETS.md` (Q1-Q12 ratified, Q13-Q15 added; Q9 agreement threshold set to 0.80 on at least 50 reviewed answers) are the requirements baseline.
+Consequences: later parts trace to F-IDs; a changed target needs a new entry here.
+
 ## OPEN DECISIONS (to be resolved in the part shown)
-- D-003 Launch segment (education level, region, curriculum, subjects, minors) - Part 1.1
-- D-004 Language scope - Part 1.1
-- D-005 Candidate features (master section 13A) in/out - Part 1.1
 - Runtime, models, embedding, vector index, PDF/OCR, handwriting, speech, symbolic engine, math renderer - Parts 0.5, 1.5-1.7 and the parts listed in AI_BUILD_PLAN.md section 5.2
 
 ## Master plan change proposals

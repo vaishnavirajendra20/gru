@@ -1,3 +1,3 @@
 plugins {
-    id("localtutor.android.library")
+    id("gru.android.library")
 }

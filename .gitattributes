@@ -1,0 +1,2 @@
+# Dataset checksums are computed on LF bytes; never convert them on checkout.
+datasets/** text eol=lf

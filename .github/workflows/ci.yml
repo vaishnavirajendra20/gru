@@ -1,4 +1,4 @@
-# CI for the local-tutor project. Enable it by adding a GitHub remote (human gate HG-ACCOUNT).
+# CI for the gru project. Enable it by adding a GitHub remote (human gate HG-ACCOUNT).
 # UNVERIFIED: this workflow has not been run yet; no remote exists.
 name: ci
 

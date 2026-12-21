@@ -26,7 +26,7 @@ if (-not $Serial) {
     if ($devices.Count -gt 1) { Write-Host "Several devices attached ($($devices -join ', ')); pass -Serial." -ForegroundColor Red; exit 1 }
     $Serial = $devices[0]
 }
-$pkg = 'com.example.localtutor.benchmark.test'
+$pkg = 'com.gru.app.benchmark.test'
 $out = Join-Path $repoRoot 'docs\benchmark-results'
 New-Item -ItemType Directory -Force $out | Out-Null
 
@@ -35,7 +35,7 @@ if ($Run) {
     $env:ANDROID_SERIAL = $Serial
     & (Join-Path $repoRoot 'gradlew.bat') ':benchmark:installDebugAndroidTest' --console=plain -q
     if ($LASTEXITCODE -ne 0) { exit 1 }
-    & $adb -s $Serial shell am instrument -w -e class com.example.localtutor.benchmark.BenchmarkRunnerTest "$pkg/androidx.test.runner.AndroidJUnitRunner"
+    & $adb -s $Serial shell am instrument -w -e class com.gru.app.benchmark.BenchmarkRunnerTest "$pkg/androidx.test.runner.AndroidJUnitRunner"
     if ($LASTEXITCODE -ne 0) { exit 1 }
 }
 

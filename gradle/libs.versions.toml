@@ -63,8 +63,8 @@ kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serializa
 
 [plugins]
 # Convention plugins (defined in build-logic)
-localtutor-android-application = { id = "localtutor.android.application" }
-localtutor-android-library = { id = "localtutor.android.library" }
-localtutor-jvm-library = { id = "localtutor.jvm.library" }
-localtutor-compose = { id = "localtutor.android.compose" }
-localtutor-hilt = { id = "localtutor.android.hilt" }
+gru-android-application = { id = "gru.android.application" }
+gru-android-library = { id = "gru.android.library" }
+gru-jvm-library = { id = "gru.jvm.library" }
+gru-compose = { id = "gru.android.compose" }
+gru-hilt = { id = "gru.android.hilt" }

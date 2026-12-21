@@ -3,7 +3,7 @@
 Live tracker for `AI_BUILD_PLAN.md`. Update after every task. Status codes: TODO | IN_PROGRESS | BLOCKED-HUMAN | BLOCKED-DEP | DONE | DONE-WITH-LIMITS | DONE-DEVICE-PENDING (done on host/emulator; real-device checks queued in `docs/device-queue.md`, decision D-010).
 A part is DONE only when all tasks are done, Accept criteria pass, tests pass and notes are recorded. Do not start a stage until the previous stage gate is PASSED.
 
-**Current position:** Stage 0 gate passed with limits; Stage 1, Part 1.1 next (Parts 0.1-0.6 done; device checks queued, see `docs/device-queue.md`; no device needed until the final round, D-010).
+**Current position:** Stage 1, Part 1.2 next (Part 1.1 done with limits; Stage 0 gate passed with limits; device checks queued, see `docs/device-queue.md`; no device needed until the final round, D-010).
 
 Totals: 12 stages, 122 parts.
 
@@ -24,7 +24,7 @@ Gate status: NOT PASSED
 
 | Part | Title | Status | Notes / blockers / human gates |
 |---|---|---|---|
-| 1.1 | Finalize product requirements | TODO | |
+| 1.1 | Finalize product requirements | DONE-WITH-LIMITS | PRD, FEATURES (F-001..F-082), QUALITY_TARGETS and decision docs written; D-002 (Gru, `com.gru.app`), D-003 (senior secondary), D-004 (English only), D-005 (all 13A defaults in) logged. `tools\check.ps1` ALL CHECKS PASSED after the rename (134 licence components). Limits: owner has not yet read or approved the PRD (D-011 proposed); Q9 agreement threshold 0.80 is an agent proposal; package id `com.gru.app` was chosen by the agent. |
 | 1.2 | Define the tablet experience | TODO | |
 | 1.3 | Confirm initial platform | TODO | |
 | 1.4 | Define device tiers | TODO | |
@@ -228,6 +228,8 @@ Gate status: NOT PASSED
 - T0.5.1-T0.5.5 (2026-12-21): `docs/spikes/` has SPIKE-A, B, C, D and SUMMARY. Thresholds were written before any run. SPIKE-D ran (throwaway code in `docs/spikes/code/spike-d/`, raw results `docs/spikes/results/spike-d-host.json`): in-house exact engine, 60/60 results, 20/20 injected errors detected, 0 false flags, p99 0.2 ms HOST-JVM, about 42 KB; Android timing NOT measured. SPIKE-A, B, C have NO numbers: they need a tablet, a stylus, real documents and download approval. Public metadata for candidate models and the LiteRT-LM runtime (Apache-2.0, 0.21.0) was read; nothing was downloaded. Finding: Symja is LGPL-3.0 and the licence denylist missed LGPL, now fixed (134 components still pass). Decision D-009. Gates opened: HG-0-5-1.
 
 - Working agreement (2026-12-21, plan changed 2026-12-22 as D-010): the owner has no tablet and does not want to keep connecting the phone. ALL real-device and tester testing is deferred to one Device Validation Round (Part 11.1) and a final tester round (Part 11.10); the plan, AGENTS.md and the gate types were updated; `docs/device-queue.md` lists the queued checks. Work continues on the PC and emulator. SPIKE-A is ready to run in one command once a device is attached (model downloaded and verified in `E:\\gru-models\\`, spike app builds). Results stay PENDING, never inferred from the emulator.
+
+- T1.1.1-T1.1.7 (2026-12-22): `docs/decisions/{launch-segment,language-scope,feature-scope}.md`, `docs/PRD.md`, `docs/features/FEATURES.md` (F-001..F-082), `docs/features/QUALITY_TARGETS.md`; D-002..D-005 resolved, D-011 proposed. `tools/rename_app.ps1` renamed the app (82 files, folders moved); `tools\check.ps1` ALL CHECKS PASSED after the rename. Environment fixes on this machine (owner approved the downloads): Gradle 9.9.4 fetched with curl (SHA-256 matched the wrapper) because the JVM download timed out; Android SDK Platform 37.1 installed by Gradle. Found and fixed: this Windows checkout converted `datasets/` to CRLF and broke their LF checksums (4 eval tests); added `.gitattributes` (`datasets/** text eol=lf`) and converted 20 files back to LF.
 
 ## Open human gates
 No gate blocks work. Open, non-blocking:

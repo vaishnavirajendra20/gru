@@ -1,3 +1,3 @@
 plugins {
-    id("localtutor.jvm.library")
+    id("gru.jvm.library")
 }

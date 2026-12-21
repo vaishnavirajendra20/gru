@@ -27,7 +27,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "local-tutor"
+rootProject.name = "gru"
 
 // Module graph: see AI_BUILD_PLAN.md section 6. Dependency rules are enforced by :tools:arch-tests.
 include(":app")

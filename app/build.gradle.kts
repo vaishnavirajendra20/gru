@@ -1,9 +1,9 @@
 import java.util.Properties
 
 plugins {
-    id("localtutor.android.application")
-    id("localtutor.android.compose")
-    id("localtutor.android.hilt")
+    id("gru.android.application")
+    id("gru.android.compose")
+    id("gru.android.hilt")
 }
 
 // Release signing is optional and local: keystore.properties is git-ignored and owned by the owner.
@@ -15,7 +15,7 @@ val keystoreProperties =
 
 android {
     defaultConfig {
-        applicationId = "com.example.localtutor" // placeholder, see DECISION_LOG D-002
+        applicationId = "com.gru.app" // placeholder, see DECISION_LOG D-002
         versionCode = 1
         versionName = "0.1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

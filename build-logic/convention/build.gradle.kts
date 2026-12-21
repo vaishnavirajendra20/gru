@@ -2,7 +2,7 @@ plugins {
     `kotlin-dsl`
 }
 
-group = "com.example.localtutor.buildlogic"
+group = "com.gru.app.buildlogic"
 
 java {
     sourceCompatibility = JavaVersion.VERSION_17
@@ -28,24 +28,24 @@ dependencies {
 gradlePlugin {
     plugins {
         register("androidApplication") {
-            id = "localtutor.android.application"
-            implementationClass = "com.example.localtutor.buildlogic.AndroidApplicationConventionPlugin"
+            id = "gru.android.application"
+            implementationClass = "com.gru.app.buildlogic.AndroidApplicationConventionPlugin"
         }
         register("androidLibrary") {
-            id = "localtutor.android.library"
-            implementationClass = "com.example.localtutor.buildlogic.AndroidLibraryConventionPlugin"
+            id = "gru.android.library"
+            implementationClass = "com.gru.app.buildlogic.AndroidLibraryConventionPlugin"
         }
         register("jvmLibrary") {
-            id = "localtutor.jvm.library"
-            implementationClass = "com.example.localtutor.buildlogic.JvmLibraryConventionPlugin"
+            id = "gru.jvm.library"
+            implementationClass = "com.gru.app.buildlogic.JvmLibraryConventionPlugin"
         }
         register("androidCompose") {
-            id = "localtutor.android.compose"
-            implementationClass = "com.example.localtutor.buildlogic.AndroidComposeConventionPlugin"
+            id = "gru.android.compose"
+            implementationClass = "com.gru.app.buildlogic.AndroidComposeConventionPlugin"
         }
         register("androidHilt") {
-            id = "localtutor.android.hilt"
-            implementationClass = "com.example.localtutor.buildlogic.AndroidHiltConventionPlugin"
+            id = "gru.android.hilt"
+            implementationClass = "com.gru.app.buildlogic.AndroidHiltConventionPlugin"
         }
     }
 }
