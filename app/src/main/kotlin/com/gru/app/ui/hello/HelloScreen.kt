@@ -23,6 +23,7 @@ import com.gru.app.di.GreetingKey
 fun HelloScreen(
     onOpenModels: () -> Unit,
     onAsk: () -> Unit,
+    onOpenLibrary: () -> Unit,
     viewModel: HelloViewModel = hiltViewModel(),
 ) {
     val windowClass = currentWindowAdaptiveInfoV2().windowSizeClass
@@ -53,6 +54,7 @@ fun HelloScreen(
             Text(text = stringResource(title), style = MaterialTheme.typography.displayMedium)
             Text(text = stringResource(R.string.hello_subtitle), style = MaterialTheme.typography.bodyLarge)
             Text(text = stringResource(windowLabel), style = MaterialTheme.typography.labelLarge)
+            Button(onClick = onOpenLibrary) { Text(stringResource(R.string.open_library)) }
             Button(onClick = onOpenModels) { Text(stringResource(R.string.open_models)) }
             Button(onClick = onAsk) { Text(stringResource(R.string.open_ask)) }
         }

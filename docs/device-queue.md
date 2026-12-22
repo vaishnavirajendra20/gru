@@ -39,6 +39,7 @@ There is no tablet, and the owner does not want to connect devices repeatedly. E
 | Q-022 | 2.6 | Model lifecycle on a real tablet: repeated load and unload, Home and return during an answer, real memory pressure, idle unload, memory use of a loaded model | load, ask, Home, return; open large apps; wait 5 min; `adb shell dumpsys meminfo com.gru.app` | no crash; the next question loads again; memory returns to the unloaded level | tablet | PREP |
 | Q-023 | 2.8 | CPU, GPU and NPU on each tier device: tokens/s, first token, memory, power, heat over a longer run, same answers, and which one really ran; then the app's own choice | `powershell -File tools\probe_acceleration.ps1 -Model <model>`; then load the model in the app twice | a section per device in `docs/devices/ACCELERATION.md`; no crash; the app picks a working path | each tablet tier | PREP |
 | Q-024 | 2.10 | Model benchmark on each tier device, unplugged, with the 20-minute continuous run; then fix the feature matrix, default model and context | `tools\pull_benchmarks.ps1 -Run -Model <file> -SoakMinutes 20`, then `python tools/bench_report.py` | report has REAL-DEVICE rows; Q6 targets judged | tablets of each tier (phone for a first look) | PREP |
+| Q-025 | 2.11 | Import real school PDFs on a device: time per page, memory on a large book, protected and scanned files | My files screen | page text readable; no crash; times recorded | real PDFs (HG-0-4-1); any device | PREP |
 
 Entries for later parts are appended by the agent working on them.
 

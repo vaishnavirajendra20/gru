@@ -51,3 +51,5 @@ Indexes: (documentVersionId, order), sectionId, contentHash. Full-text table (FT
 
 ## Migrations
 Room `exportSchema` on; every schema change has a written migration and a test from each earlier version; no destructive fallback. Indexes and vectors are derived and rebuildable; originals and student work are not. Bump `dbSchema` in `versions.json`.
+
+Built in schema 3 (Part 2.11): a minimal `document` (with `state` and `error`) and `document_page` keyed by document and number. Part 3.1 adds versions with a migration.

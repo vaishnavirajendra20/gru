@@ -5,6 +5,7 @@ enum class AppError {
     StorageFull,
     FileUnreadable,
     FileProtected,
+    FileTooLarge,
     UnsupportedFormat,
     UnsupportedLanguage,
     ParseFailed,

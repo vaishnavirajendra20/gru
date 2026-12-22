@@ -3,8 +3,8 @@
     "registry":  1,
     "entries":  {
                     "dbSchema":  {
-                                     "version":  "2.0.0",
-                                     "notes":  "Conversation tables (D-023).",
+                                     "version":  "3.0.0",
+                                     "notes":  "Document and page tables (D-029).",
                                      "regression":  [
                                                         "migration-tests"
                                                     ]

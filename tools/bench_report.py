@@ -97,6 +97,21 @@ def main():
             f"| {show(median([t['firstTokenMs'] for t in tasks]))} | {show(median([speed(t) for t in tasks]), 1)} "
             f"| {r.get('peakResidentKb', 0) / 1024:.0f} |"
         )
+    out += [
+        "",
+        "## Device conditions",
+        "| Context | When | Battery % | Power | Battery temperature C | Thermal status |",
+        "|---|---|---|---|---|---|",
+    ]
+    for r in runs:
+        for when, key in [("before", "conditions"), ("after", "conditionsAfter")]:
+            c = r.get(key)
+            if c:
+                out.append(
+                    f"| {r['contextLength']} | {when} | {c['batteryPercent']} | {'plugged in' if c['plugged'] else 'battery'} "
+                    f"| {c['batteryTenthsC'] / 10:.1f} | {c['thermalStatus']} |"
+                )
+    out += ["", "Other running apps are not recorded by the harness; close them before a device run."]
     out += ["", "## Answers (rough automatic checks)", "| Context | Backend | From the passage | Says it does not know | Schema-valid | Maths result |", "|---|---|---|---|---|---|"]
     for r in runs:
         cells = []
@@ -104,6 +119,22 @@ def main():
             group = [t for t in r.get("tasks", []) if t["kind"] == kind]
             cells.append(f"{sum(map(passed, group))}/{len(group)}")
         out.append(f"| {r['contextLength']} | {r['accelerator']} | " + " | ".join(cells) + " |")
+    if runs:
+        scores = [
+            100 * sum(map(passed, g)) / len(g)
+            for k in ["grounded", "abstain", "structured", "maths"]
+            if (g := [t for t in runs[0].get("tasks", []) if t["kind"] == k])
+        ]
+        out += [
+            "",
+            "```mermaid",
+            "xychart-beta",
+            f'    title "Passed, percent ({runs[0]["label"]}, context {runs[0]["contextLength"]})"',
+            "    x-axis [passage, unanswerable, schema, maths]",
+            '    y-axis "percent" 0 --> 100',
+            f"    bar [{', '.join(f'{v:.0f}' for v in scores)}]",
+            "```",
+        ]
     out += ["", "## Continuous run"]
     for r in runs:
         rounds = r.get("soak")
@@ -117,6 +148,23 @@ def main():
             f"{before['batteryPercent']}% to {after.get('batteryPercent')}% ({'plugged in' if before['plugged'] else 'on battery'}); "
             f"thermal status {before['thermalStatus']} to {after.get('thermalStatus')}."
         )
+        hours = rounds[-1]["atMs"] / 3_600_000
+        if before["plugged"]:
+            out.append("  Battery drain per 10 minutes: not measurable while plugged in.")
+        else:
+            drop = before["batteryPercent"] - after.get("batteryPercent", before["batteryPercent"])
+            out.append(f"  Battery drain per 10 minutes: {drop / (hours * 6):.1f} percentage points.")
+        speeds = [v for v in map(speed, rounds) if v is not None]
+        out += [
+            "",
+            "```mermaid",
+            "xychart-beta",
+            '    title "Tokens per second, reply by reply"',
+            f"    x-axis [{', '.join(str(i + 1) for i in range(len(speeds)))}]",
+            f'    y-axis "tokens/s" 0 --> {max(speeds) * 1.2:.0f}',
+            f"    line [{', '.join(f'{v:.1f}' for v in speeds)}]",
+            "```",
+        ]
     out += [
         "",
         "## What these numbers do and do not show",

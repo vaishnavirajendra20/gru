@@ -6,6 +6,8 @@ import androidx.sqlite.execSQL
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.gru.app.core.model.Conversation
+import com.gru.app.core.model.Document
+import com.gru.app.core.model.DocumentPage
 import com.gru.app.core.model.Role
 import com.gru.app.core.model.SessionSummary
 import kotlinx.coroutines.runBlocking
@@ -36,9 +38,36 @@ class ConversationDatabaseTest {
             execSQL("INSERT INTO probe (id, label) VALUES (1, 'x')")
             close()
         }
-        // Validates the result against the exported version 2 schema.
-        helper.runMigrationsAndValidate(2, listOf(MIGRATION_1_2)).close()
+        // Validates the result against the exported schema.
+        helper.runMigrationsAndValidate(3, listOf(MIGRATION_1_2, MIGRATION_2_3)).close()
     }
+
+    @Test
+    fun migratesFromVersion2KeepingConversations() {
+        helper.createDatabase(2).apply {
+            execSQL("INSERT INTO conversation (id, title, createdAt, updatedAt) VALUES ('c', 't', 1, 1)")
+            close()
+        }
+        helper.runMigrationsAndValidate(3, listOf(MIGRATION_2_3)).apply {
+            prepare("SELECT COUNT(*) FROM conversation").use {
+                it.step()
+                assertEquals(1L, it.getLong(0))
+            }
+            close()
+        }
+    }
+
+    @Test
+    fun removingADocumentRemovesItsPages() =
+        runBlocking {
+            val database = GruDatabase.open(instrumentation.targetContext, file)
+            val store = RoomDocumentStore(database.documents())
+            store.insert(Document("d", "Cells", "hash", 10, 1))
+            store.addPage(DocumentPage("d", 1, "text"))
+            store.delete("d")
+            assertEquals(0, store.pages("d").size)
+            database.close()
+        }
 
     @Test
     fun keepsAConversationAcrossReopeningAndDeletesAllOfIt() =

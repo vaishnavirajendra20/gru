@@ -256,6 +256,13 @@ Evidence (EMULATOR-ONLY): 2048 and 4096 gave the same rough scores and speed, so
 Consequences: run the harness on each tier device (Q-024) and then fix matrix cells and defaults.
 Links: `docs/eval-results/stage2-benchmark/REPORT.md`, `benchmark/`.
 
+## D-029 - PDF text for the first slice: PdfBox-Android (interim)
+Date: 2026-12-23 | Status: accepted, interim | Part: 2.11
+Context: T2.11.2 names the library chosen in SPIKE-B, but SPIKE-B has not run (real documents missing, HG-0-4-1). The platform `PdfRenderer` gives no text on all supported versions.
+Decision: `com.tom-roush:pdfbox-android` 2.0.27.0 (Apache-2.0, pure Java), behind `PdfTextExtractor`. Limits: 100 MB and 2000 pages. Imports run in an app-wide scope; the resumable pipeline with document versions is Part 3.1.
+Consequences: the app package grows (fonts and BouncyCastle for protected files). BouncyCastle contains permissive TLS trust managers that lint rejects; `lint.xml` exempts that library only from the check, and without the INTERNET permission the code cannot be used on a connection. Reading order, tables, equations and scans are untested; SPIKE-B may replace the library.
+Links: `core/ingestion/`, `docs/spikes/SPIKE-B.md`.
+
 ## OPEN DECISIONS (to be resolved in the part shown)
 - Runtime, models, embedding, vector index, PDF/OCR, handwriting, speech, symbolic engine, math renderer - Parts 0.5, 1.5-1.7 and the parts listed in AI_BUILD_PLAN.md section 5.2
 

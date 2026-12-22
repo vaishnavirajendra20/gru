@@ -40,7 +40,7 @@ interface ConversationStore {
 
     companion object {
         /** The store on the app's database. Call once per process. */
-        fun open(context: Context): ConversationStore = RoomConversationStore(GruDatabase.open(context).conversations())
+        fun open(context: Context): ConversationStore = RoomConversationStore(GruDatabase.shared(context).conversations())
     }
 }
 

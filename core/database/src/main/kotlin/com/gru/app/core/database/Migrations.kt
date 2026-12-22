@@ -29,3 +29,21 @@ internal val MIGRATION_1_2 =
     object : Migration(1, 2) {
         override fun migrate(connection: SQLiteConnection) = TO_VERSION_2.forEach(connection::execSQL)
     }
+
+/** Documents and their page text (Part 2.11). */
+private val TO_VERSION_3 =
+    listOf(
+        "CREATE TABLE IF NOT EXISTS `document` (`id` TEXT NOT NULL, `title` TEXT NOT NULL, `sha256` TEXT NOT " +
+            "NULL, `sizeBytes` INTEGER NOT NULL, `createdAt` INTEGER NOT NULL, `updatedAt` INTEGER NOT NULL, " +
+            "`state` TEXT NOT NULL, `pageCount` INTEGER NOT NULL, `textPages` INTEGER NOT NULL, `error` TEXT, " +
+            "PRIMARY KEY(`id`))",
+        "CREATE UNIQUE INDEX IF NOT EXISTS `index_document_sha256` ON `document` (`sha256`)",
+        "CREATE TABLE IF NOT EXISTS `document_page` (`documentId` TEXT NOT NULL, `number` INTEGER NOT NULL, " +
+            "`text` TEXT NOT NULL, PRIMARY KEY(`documentId`, `number`), FOREIGN KEY(`documentId`) REFERENCES " +
+            "`document`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+    )
+
+internal val MIGRATION_2_3 =
+    object : Migration(2, 3) {
+        override fun migrate(connection: SQLiteConnection) = TO_VERSION_3.forEach(connection::execSQL)
+    }

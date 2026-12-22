@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<lint>
+    <!-- BouncyCastle (through PdfBox, D-029) has permissive TLS trust managers. The app has no network permission
+         (D-018), so that code cannot open a connection. Only that library is exempt from this check. -->
+    <issue id="TrustAllX509TrustManager">
+        <ignore regexp="bcpkix" />
+    </issue>
+</lint>

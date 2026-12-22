@@ -3,7 +3,7 @@
 Live tracker for `AI_BUILD_PLAN.md`. Update after every task. Status codes: TODO | IN_PROGRESS | BLOCKED-HUMAN | BLOCKED-DEP | DONE | DONE-WITH-LIMITS | DONE-DEVICE-PENDING (done on host/emulator; real-device checks queued in `docs/device-queue.md`, decision D-010).
 A part is DONE only when all tasks are done, Accept criteria pass, tests pass and notes are recorded. Do not start a stage until the previous stage gate is PASSED.
 
-**Current position:** Stage 1 gate passed with limits; Stage 2, Part 2.11 next (Parts 1.1 to 2.10 done; Stage 0 gate passed with limits; device checks queued, see `docs/device-queue.md`; no device needed until the final round, D-010).
+**Current position:** Stage 1 gate passed with limits; Stage 2, Part 2.12 next (Parts 1.1 to 2.11 done; Stage 0 gate passed with limits; device checks queued, see `docs/device-queue.md`; no device needed until the final round, D-010).
 
 Totals: 12 stages, 122 parts.
 
@@ -50,7 +50,7 @@ Gate status: NOT PASSED
 | 2.8 | Test hardware acceleration | DONE-DEVICE-PENDING | Probe tool; automatic choice with CPU fallback, crash protection and caching (D-026); findings in `docs/devices/ACCELERATION.md`. `check.ps1` passes; on the emulator the GPU fails cleanly and the NPU silently runs on the CPU (EMULATOR-ONLY). No real accelerator measured: Q-023. |
 | 2.9 | Model manager | DONE-DEVICE-PENDING | Bundled catalogue, file import with resume, compatibility and recommendation, override with warning, remove and version roll back (D-027; no downloads, D-018). Unit tests and `check.ps1` pass; import, load, unload, remove and resume after a killed app run on the emulator (EMULATOR-ONLY). Version roll back covered by unit tests only (one version exists). Device run queued (Q-020). |
 | 2.10 | Benchmark local inference | DONE-DEVICE-PENDING | Model benchmark, report script and `docs/eval-results/stage2-benchmark/REPORT.md` (D-028). Run on the emulator only (EMULATOR-ONLY, one model): no matrix cell is measured yet, so that acceptance line waits for Q-024. |
-| 2.11 | Slice: minimal import | TODO | |
+| 2.11 | Slice: minimal import | DONE-WITH-LIMITS | "My files" screen: PDF import, unchanged copy with SHA-256, page text in Room (schema 3), duplicate, damaged and retry states (D-029). Tests and `check.ps1` pass; import run on the emulator with a generated 2-page PDF. No real school PDF tried (Q-025). |
 | 2.12 | Slice: minimal chunking and keyword retrieval | TODO | |
 | 2.13 | Slice: minimal vector retrieval | TODO | |
 | 2.14 | Slice: grounded answer with citations and abstention | TODO | |

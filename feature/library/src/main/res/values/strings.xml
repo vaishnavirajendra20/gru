@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="library_back">Back</string>
+    <string name="library_title">My files</string>
+    <string name="library_import">Import a PDF</string>
+    <string name="library_empty">No files yet.</string>
+    <string name="library_untitled">Untitled</string>
+    <string name="library_copying">Copying the file</string>
+    <string name="library_duplicate">You have already imported this file.</string>
+    <string name="library_reading">Reading page %1$d of %2$d</string>
+    <string name="library_ready">Ready. Pages: %1$d</string>
+    <string name="library_no_text">Pages without readable text: %1$d. They may be scans or pictures, which cannot be read yet.</string>
+    <string name="library_retry">Try again</string>
+    <string name="library_remove">Remove</string>
+    <string name="library_keep">Keep</string>
+    <string name="library_remove_warning">Remove "%1$s" and its text from the app? The file you imported from is not touched.</string>
+    <string name="library_error_format">Only PDF files can be imported for now.</string>
+    <string name="library_error_large">This file is too large (up to 100 MB and 2000 pages).</string>
+    <string name="library_error_protected">This PDF needs a password. Save a copy without one and import that.</string>
+    <string name="library_error_damaged">This PDF could not be read. It may be damaged.</string>
+    <string name="library_error_storage">Not enough free space on this device.</string>
+    <string name="library_error_unreadable">The file could not be opened.</string>
+    <string name="library_error_interrupted">Reading was interrupted. Try again.</string>
+    <string name="library_error_other">Something went wrong. Try again.</string>
+</resources>

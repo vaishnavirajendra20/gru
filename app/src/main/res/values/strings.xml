@@ -3,6 +3,7 @@
     <string name="app_name">Gru</string>
     <string name="hello_title">Hello</string>
     <string name="hello_subtitle">Gru is starting up.</string>
+    <string name="open_library">My files</string>
     <string name="open_models">AI models</string>
     <string name="open_ask">Ask the model</string>
     <string name="window_class_compact">Compact window</string>
