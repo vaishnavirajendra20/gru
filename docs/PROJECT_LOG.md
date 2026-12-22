@@ -37,3 +37,6 @@ Qwen3 0.6B int8 `.litertlm` entered the in-app catalogue as an interim choice (D
 
 ### 2026-12-23 - systemPrompts 1.0.0
 First versioned prompts: `tutor-basic@1`, `json-only@1` (D-022). Prompt regression datasets not run: no runner for the in-app model yet.
+
+### 2026-12-23 - dbSchema 2, systemPrompts 1.1.0
+Conversation tables (migration 1 to 2 tested); prompts `summarize-session@1`, `earlier-summary@1` (D-023). Prompt regression datasets not run.

@@ -3,8 +3,8 @@
     "registry":  1,
     "entries":  {
                     "dbSchema":  {
-                                     "version":  "0.0.0",
-                                     "notes":  "Room schema; no database yet (Part 5.x).",
+                                     "version":  "2.0.0",
+                                     "notes":  "Conversation tables (D-023).",
                                      "regression":  [
                                                         "migration-tests"
                                                     ]
@@ -50,8 +50,8 @@
                                                          ]
                                       },
                     "systemPrompts":  {
-                                          "version":  "1.0.0",
-                                          "notes":  "tutor-basic@1, json-only@1 (D-022).",
+                                          "version":  "1.1.0",
+                                          "notes":  "Added summarize-session@1 and earlier-summary@1 (D-023).",
                                           "regression":  [
                                                              "tutoring-scenarios",
                                                              "structured-output",

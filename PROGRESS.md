@@ -3,7 +3,7 @@
 Live tracker for `AI_BUILD_PLAN.md`. Update after every task. Status codes: TODO | IN_PROGRESS | BLOCKED-HUMAN | BLOCKED-DEP | DONE | DONE-WITH-LIMITS | DONE-DEVICE-PENDING (done on host/emulator; real-device checks queued in `docs/device-queue.md`, decision D-010).
 A part is DONE only when all tasks are done, Accept criteria pass, tests pass and notes are recorded. Do not start a stage until the previous stage gate is PASSED.
 
-**Current position:** Stage 1 gate passed with limits; Stage 2, Part 2.5 next (Parts 1.1 to 2.4 done; Stage 0 gate passed with limits; device checks queued, see `docs/device-queue.md`; no device needed until the final round, D-010).
+**Current position:** Stage 1 gate passed with limits; Stage 2, Part 2.6 next (Parts 1.1 to 2.5 done; Stage 0 gate passed with limits; device checks queued, see `docs/device-queue.md`; no device needed until the final round, D-010).
 
 Totals: 12 stages, 122 parts.
 
@@ -44,7 +44,7 @@ Gate status: NOT PASSED
 | 2.2 | Integrate the primary runtime | DONE-DEVICE-PENDING | LiteRT-LM provider and fake; Qwen3-0.6B answers through the interface on an emulator (EMULATOR-ONLY); unit and instrumented tests pass. D-020. Device run queued (Q-019). |
 | 2.3 | Load a compatible local model | DONE-DEVICE-PENDING | Catalogue (Qwen3-0.6B, interim, D-021), licence screen, file import, pre-load checks, load/unload in `core/modelmanager` and the AI models screen. Unit tests and `check.ps1` pass; import, rejection of a truncated file, load, unload and restart run on the emulator (EMULATOR-ONLY). Device run queued (Q-020). |
 | 2.4 | Model input and streaming output | DONE-DEVICE-PENDING | `PromptRunner` with versioned system prompt, presets, budget check, schema hook and token batching in `core/reliability`; "Ask the model" screen with Stop and Try again (D-022). Unit tests and `check.ps1` pass; streaming, Stop, backgrounding and leaving verified on the emulator (EMULATOR-ONLY). Device run queued (Q-021). |
-| 2.5 | Conversation sessions | TODO | |
+| 2.5 | Conversation sessions | DONE-DEVICE-PENDING | Conversations, messages and summaries in Room (schema 2, migration tested); resume, new, list, export and delete; rolling summary with a truncate-with-notice fallback (D-023). `check.ps1` and database tests pass; follow-up, resume, a real summary, export and delete verified on the emulator (EMULATOR-ONLY). No new device check. |
 | 2.6 | Model lifecycle management | TODO | |
 | 2.7 | Runtime/provider abstraction and reliability-layer foundation | TODO | |
 | 2.8 | Test hardware acceleration | TODO | |
@@ -238,6 +238,8 @@ Gate status: NOT PASSED
 - T2.3.1-T2.3.5 (2026-12-23): Part 2.3 done on host and emulator (D-021). Owner chose to keep Qwen3-0.6B for now ("we'll look for betterment later"); candidates to revisit are listed in D-021. Download delivery is not built (D-018). Copy cancel works by design and is untested on the emulator; resume and WorkManager are left to Part 2.9. EMULATOR-ONLY load times: one timed load 15 s (8.7 s checksum, 6.4 s runtime, caches already present); the first load after import took over 3 minutes, cause not established. `versions.json` languageModel 1.0.0: its regression datasets were NOT re-run (no runner runs them against the in-app model yet). Build note: from a tool shell on this machine Gradle needed `-Djdk.net.unixdomain.tmpdir=%USERPROFILE%\.gradle\tmp` to start its daemon.
 
 - T2.4.1-T2.4.6 (2026-12-23): Part 2.4 done on host and emulator. CPU of the app fell to idle after Stop, Home and Back. Frame times during one short answer on a headless software-rendered emulator: 135 frames, median 18 ms, 90th percentile 34 ms, 75% flagged janky; not meaningful for a tablet, rechecked in Q-021. Rotation during an answer not tried. The schema fallback path is covered by unit tests only (the current runtime constrains output). `versions.json` systemPrompts 1.0.0; its regression datasets were NOT run (no in-app model runner yet).
+
+- T2.5.1-T2.5.4 (2026-12-23): Part 2.5 done on host and emulator. The real model wrote a valid summary of a seeded long conversation; it covered only the later topics (input was cut to fit) and the 0.6B model then ignored the newest messages in its answer. `versions.json` dbSchema 2, systemPrompts 1.1.0; prompt regression datasets NOT run.
 
 ## Open human gates
 No gate blocks work. Open, non-blocking:

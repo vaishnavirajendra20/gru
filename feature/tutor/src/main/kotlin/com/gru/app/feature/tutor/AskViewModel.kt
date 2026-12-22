@@ -2,34 +2,50 @@ package com.gru.app.feature.tutor
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.gru.app.core.memory.ContextBuilder
+import com.gru.app.core.memory.SessionManager
 import com.gru.app.core.model.AppError
-import com.gru.app.core.model.ChatMessage
 import com.gru.app.core.model.CompletionReason
+import com.gru.app.core.model.Conversation
 import com.gru.app.core.model.GenerationEvent
 import com.gru.app.core.model.Role
+import com.gru.app.core.model.SessionSummary
+import com.gru.app.core.model.StoredMessage
 import com.gru.app.core.reliability.PromptRunner
 import com.gru.app.core.reliability.PromptSpec
 import com.gru.app.core.reliability.Prompts
 import com.gru.app.core.reliability.batchTokens
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
 enum class AskPhase { IDLE, THINKING, ANSWERING, DONE, STOPPED, FAILED }
 
+/** [answer] is the reply being written; once saved it moves into [messages]. */
 data class AskState(
     val phase: AskPhase = AskPhase.IDLE,
-    val question: String = "",
+    val conversations: List<Conversation> = emptyList(),
+    val conversationId: String? = null,
+    val messages: List<StoredMessage> = emptyList(),
+    val earlier: SessionSummary? = null,
     val answer: String = "",
     val error: AppError? = null,
     val cutOff: Boolean = false,
 ) {
     val running get() = phase == AskPhase.THINKING || phase == AskPhase.ANSWERING
+
+    val canRetry
+        get() =
+            !running &&
+                conversationId != null &&
+                (phase == AskPhase.FAILED || phase == AskPhase.STOPPED || messages.lastOrNull()?.role == Role.USER)
 }
 
 @HiltViewModel
@@ -37,28 +53,121 @@ class AskViewModel
     @Inject
     constructor(
         private val runner: PromptRunner,
+        private val sessions: SessionManager,
+        private val context: ContextBuilder,
     ) : ViewModel() {
         private val mutable = MutableStateFlow(AskState())
         val state: StateFlow<AskState> = mutable.asStateFlow()
+
+        /** The one thing in progress: a reply, or opening or clearing a conversation. */
         private var job: Job? = null
+
+        init {
+            // Carry on where the student left off.
+            job = viewModelScope.launch { show(sessions.conversations().firstOrNull()?.id) }
+        }
 
         fun send(question: String) {
             if (question.isBlank() || mutable.value.running) return
-            mutable.value = AskState(AskPhase.THINKING, question)
-            val spec = PromptSpec(Prompts.TUTOR_BASIC, listOf(ChatMessage(Role.USER, question)), MAX_ANSWER_TOKENS)
-            job = viewModelScope.launch { runner.run(spec).batchTokens(FRAME_MS).collect(::show) }
+            val previous = job
+            mutable.update { it.copy(phase = AskPhase.THINKING, error = null, cutOff = false) }
+            job =
+                viewModelScope.launch {
+                    previous?.join()
+                    val id = mutable.value.conversationId ?: sessions.start(question).id
+                    sessions.add(id, Role.USER, question)
+                    reply(id)
+                }
         }
 
-        /** Keeps what was written so far. Leaving the screen cancels through [viewModelScope] without this. */
+        /** Keeps what was written so far. */
         fun stop() {
             if (!mutable.value.running) return
             job?.cancel()
             mutable.update { it.copy(phase = AskPhase.STOPPED) }
         }
 
-        fun retry() = send(mutable.value.question)
+        fun retry() {
+            val id = mutable.value.conversationId ?: return
+            if (mutable.value.running) return
+            val previous = job
+            mutable.update { it.copy(phase = AskPhase.THINKING, error = null, cutOff = false) }
+            job =
+                viewModelScope.launch {
+                    previous?.join()
+                    sessions.dropLastReply(id)
+                    reply(id)
+                }
+        }
 
-        private fun show(event: GenerationEvent) {
+        /** Null starts an empty conversation; it is stored once something is asked. */
+        fun open(conversationId: String?) {
+            stop()
+            val previous = job
+            job =
+                viewModelScope.launch {
+                    previous?.join()
+                    show(conversationId)
+                }
+        }
+
+        fun clear() {
+            val id = mutable.value.conversationId ?: return
+            stop()
+            val previous = job
+            job =
+                viewModelScope.launch {
+                    previous?.join()
+                    sessions.clear(id)
+                    show(null)
+                }
+        }
+
+        suspend fun exportText(): String? = mutable.value.conversationId?.let { sessions.export(it) }
+
+        private suspend fun show(conversationId: String?) {
+            val session = conversationId?.let { sessions.session(it) }
+            mutable.value =
+                AskState(
+                    conversations = sessions.conversations(),
+                    conversationId = conversationId,
+                    messages = session?.messages.orEmpty(),
+                    earlier = session?.earlier,
+                )
+        }
+
+        private suspend fun reply(id: String) {
+            try {
+                refresh(id)
+                val prompt = context.build(id, Prompts.TUTOR_BASIC, MAX_ANSWER_TOKENS)
+                mutable.update { it.copy(earlier = prompt.earlier) }
+                val spec = PromptSpec(Prompts.TUTOR_BASIC, prompt.turns, MAX_ANSWER_TOKENS)
+                runner.run(spec).batchTokens(FRAME_MS).collect(::receive)
+            } finally {
+                // Also after Stop or leaving the screen: what was written is kept.
+                withContext(NonCancellable) {
+                    val written = mutable.value.answer
+                    if (written.isNotBlank()) sessions.add(id, Role.ASSISTANT, written)
+                    refresh(id)
+                }
+            }
+        }
+
+        private suspend fun refresh(id: String) {
+            val session = sessions.session(id)
+            val all = sessions.conversations()
+            mutable.update {
+                it.copy(
+                    conversations = all,
+                    conversationId = id,
+                    messages = session.messages,
+                    earlier = session.earlier,
+                    answer = "",
+                )
+            }
+        }
+
+        private fun receive(event: GenerationEvent) {
             mutable.update {
                 when (event) {
                     is GenerationEvent.Token -> {

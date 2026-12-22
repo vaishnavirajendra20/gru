@@ -52,6 +52,7 @@ dependencies {
     implementation(project(":core:ingestion"))
     implementation(project(":core:modelmanager"))
     implementation(project(":core:reliability"))
+    implementation(project(":core:memory"))
     implementation(project(":feature:settings"))
     implementation(project(":feature:tutor"))
     implementation(project(":ai:litert"))

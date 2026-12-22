@@ -10,6 +10,8 @@ data class PromptRef(
 
 object Prompts {
     val TUTOR_BASIC = PromptRef("tutor-basic", 1)
+    val SUMMARIZE_SESSION = PromptRef("summarize-session", 1)
+    val EARLIER_SUMMARY = PromptRef("earlier-summary", 1)
     internal val JSON_ONLY = PromptRef("json-only", 1)
 
     fun text(ref: PromptRef): String {

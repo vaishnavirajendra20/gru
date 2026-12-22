@@ -195,6 +195,16 @@ Decision:
 Consequences: unloading a model while it is answering waits for the answer to end (Part 2.6 owns that). The "Ask the model" screen is a test surface; it is ungrounded and says so.
 Links: `core/reliability/`, `feature/tutor/`, D-020.
 
+## D-023 - Conversations, context window and summaries
+Date: 2026-12-23 | Status: accepted | Part: 2.5
+Decision:
+- `ConversationStore` (`core/database`, schema 2) is the only way to the tables; `SessionManager` and `ContextBuilder` live in `core/memory`.
+- The model gets the newest messages that fit (context minus 512 for the answer, the system prompt and 300 for a summary). When they do not fit, all but the newest (down to half the budget) are folded into one rolling summary (`summarize-session@1`, JSON with a `summary` string, at most 900 characters).
+- If that fails, the older messages are left out and the screen says so. Messages are never deleted by summarising.
+- A question with no reply is not resent. A partial reply is saved on Stop or on leaving. Export is a text file at a place the student picks.
+Consequences: when one fold holds more text than fits the summariser's input, its oldest part is not summarised. Schema validation here is a plain parse; Part 2.7 replaces it.
+Links: `core/memory/`, `core/database/`, D-022.
+
 ## OPEN DECISIONS (to be resolved in the part shown)
 - Runtime, models, embedding, vector index, PDF/OCR, handwriting, speech, symbolic engine, math renderer - Parts 0.5, 1.5-1.7 and the parts listed in AI_BUILD_PLAN.md section 5.2
 

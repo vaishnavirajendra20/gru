@@ -1,30 +1,33 @@
 package com.gru.app.core.database
 
-import androidx.room.Dao
+import android.content.Context
 import androidx.room.Database
-import androidx.room.Entity
-import androidx.room.Insert
-import androidx.room.PrimaryKey
-import androidx.room.Query
+import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.sqlite.driver.bundled.BundledSQLiteDriver
+import kotlinx.coroutines.Dispatchers
+import java.io.File
 
-/** Proves Room, KSP and the bundled SQLite driver work (Part 1.3). Replaced by real tables (Parts 2.5, 2.9, 3.1). */
-@Entity(tableName = "probe")
-data class ProbeEntity(
-    @PrimaryKey val id: Long,
-    val label: String,
-)
+/** The one database (rule R2). Every version change needs a migration here and a test from each earlier version. */
+@Database(entities = [ConversationEntity::class, MessageEntity::class, SummaryEntity::class], version = 2, exportSchema = true)
+internal abstract class GruDatabase : RoomDatabase() {
+    abstract fun conversations(): ConversationDao
 
-@Dao
-interface ProbeDao {
-    @Insert
-    suspend fun insert(entity: ProbeEntity)
+    companion object {
+        /** Inside the app-private `database` folder of `core/storage`. */
+        private const val PATH = "database/gru.db"
 
-    @Query("SELECT COUNT(*) FROM probe")
-    suspend fun count(): Int
-}
-
-@Database(entities = [ProbeEntity::class], version = 1, exportSchema = true)
-abstract class GruDatabase : RoomDatabase() {
-    abstract fun probeDao(): ProbeDao
+        fun open(
+            context: Context,
+            file: File = File(context.filesDir, PATH),
+        ): GruDatabase {
+            file.parentFile?.mkdirs()
+            return Room
+                .databaseBuilder(context, GruDatabase::class.java, file.absolutePath)
+                .setDriver(BundledSQLiteDriver())
+                .setQueryCoroutineContext(Dispatchers.IO)
+                .addMigrations(MIGRATION_1_2)
+                .build()
+        }
+    }
 }

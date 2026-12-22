@@ -16,4 +16,17 @@
     <string name="ask_error_long">That question is too long. Shorten it and try again.</string>
     <string name="ask_error_memory">Not enough memory. Close other apps and try again.</string>
     <string name="ask_error_other">The model could not answer. Try again.</string>
+    <string name="ask_new">New</string>
+    <string name="ask_past">Past conversations</string>
+    <string name="ask_export">Export</string>
+    <string name="ask_clear">Delete</string>
+    <string name="ask_keep">Keep</string>
+    <string name="ask_clear_title">Delete this conversation?</string>
+    <string name="ask_clear_text">Its messages and summary are removed from this device. This cannot be undone. Files you exported stay where you saved them.</string>
+    <string name="ask_exported">Saved.</string>
+    <string name="ask_export_failed">Could not save the file.</string>
+    <string name="ask_you">You</string>
+    <string name="ask_model">Model</string>
+    <string name="ask_summarised">The model now gets a summary of the earlier messages, not the messages themselves.</string>
+    <string name="ask_left_out">Earlier messages are no longer sent to the model.</string>
 </resources>

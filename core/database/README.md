@@ -2,6 +2,6 @@
 
 **Purpose:** Room database, DAOs, migrations and FTS tables.
 
-**Public API:** none yet (empty module created in Part 0.2).
+**Public API:** `ConversationStore` (`ConversationStore.open(context)` once per process). Room types stay internal.
 
-**Invariants:** The only module that touches Room. Schema export is on and every migration has a test.
+**Invariants:** The only module that touches Room. Schema export is on (`schemas/`) and every migration has a test (`connectedDebugAndroidTest`).

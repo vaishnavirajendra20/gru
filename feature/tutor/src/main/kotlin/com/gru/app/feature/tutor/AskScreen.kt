@@ -20,6 +20,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -32,6 +33,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.gru.app.core.model.AppError
+import com.gru.app.core.model.Role
 
 @Composable
 fun AskScreen(
@@ -40,49 +42,91 @@ fun AskScreen(
     viewModel: AskViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    var question by rememberSaveable { mutableStateOf("") }
     val activity = LocalActivity.current
     // Going to the background stops the model; turning the device does not.
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) {
         if (activity?.isChangingConfigurations != true) viewModel.stop()
     }
+    val scroll = rememberScrollState()
+    // Follow the newest text as it arrives.
+    LaunchedEffect(state.messages.size, state.answer.length, state.phase) { scroll.animateScrollTo(scroll.maxValue) }
     Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-        Column(
-            modifier = Modifier.safeDrawingPadding().verticalScroll(rememberScrollState()).padding(24.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
-        ) {
-            TextButton(onClick = onBack) { Text(stringResource(R.string.ask_back)) }
-            Text(stringResource(R.string.ask_title), style = MaterialTheme.typography.headlineMedium)
-            Text(stringResource(R.string.ask_note), style = MaterialTheme.typography.bodySmall)
-            OutlinedTextField(
-                value = question,
-                onValueChange = { question = it },
-                label = { Text(stringResource(R.string.ask_question)) },
-                modifier = Modifier.fillMaxWidth(),
-            )
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                if (state.running) {
-                    Button(onClick = viewModel::stop) { Text(stringResource(R.string.ask_stop)) }
-                } else {
-                    Button(onClick = { viewModel.send(question) }, enabled = question.isNotBlank()) {
-                        Text(stringResource(R.string.ask_send))
-                    }
-                }
-                if (state.phase == AskPhase.FAILED || state.phase == AskPhase.STOPPED) {
-                    OutlinedButton(onClick = viewModel::retry) { Text(stringResource(R.string.ask_retry)) }
-                }
-                if (state.error == AppError.ModelMissing) {
-                    TextButton(onClick = onOpenModels) { Text(stringResource(R.string.ask_models)) }
+        Column(modifier = Modifier.safeDrawingPadding().padding(horizontal = 24.dp, vertical = 8.dp)) {
+            Column(
+                modifier = Modifier.weight(1f).verticalScroll(scroll),
+                verticalArrangement = Arrangement.spacedBy(16.dp),
+            ) {
+                TextButton(onClick = onBack) { Text(stringResource(R.string.ask_back)) }
+                Text(stringResource(R.string.ask_title), style = MaterialTheme.typography.headlineMedium)
+                Text(stringResource(R.string.ask_note), style = MaterialTheme.typography.bodySmall)
+                SessionMenu(state, viewModel)
+                Transcript(state)
+                Reply(state)
+            }
+            Composer(state, viewModel, onOpenModels)
+        }
+    }
+}
+
+/** The question box and its buttons stay in view however long the conversation is. */
+@Composable
+private fun Composer(
+    state: AskState,
+    viewModel: AskViewModel,
+    onOpenModels: () -> Unit,
+) {
+    var question by rememberSaveable { mutableStateOf("") }
+    OutlinedTextField(
+        value = question,
+        onValueChange = { question = it },
+        label = { Text(stringResource(R.string.ask_question)) },
+        modifier = Modifier.fillMaxWidth(),
+        maxLines = 4,
+    )
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        if (state.running) {
+            Button(onClick = viewModel::stop) { Text(stringResource(R.string.ask_stop)) }
+        } else {
+            Button(
+                onClick = {
+                    viewModel.send(question)
+                    question = ""
+                },
+                enabled = question.isNotBlank(),
+            ) { Text(stringResource(R.string.ask_send)) }
+        }
+        if (state.canRetry) {
+            OutlinedButton(onClick = viewModel::retry) { Text(stringResource(R.string.ask_retry)) }
+        }
+        if (state.error == AppError.ModelMissing) {
+            TextButton(onClick = onOpenModels) { Text(stringResource(R.string.ask_models)) }
+        }
+    }
+}
+
+/** Every message kept; the model may see only the newest of them. */
+@Composable
+private fun Transcript(state: AskState) {
+    state.earlier?.let {
+        val note = if (it.byModel) R.string.ask_summarised else R.string.ask_left_out
+        Text(stringResource(note), style = MaterialTheme.typography.bodySmall)
+    }
+    SelectionContainer {
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            state.messages.forEach { message ->
+                Column {
+                    val who = if (message.role == Role.USER) R.string.ask_you else R.string.ask_model
+                    Text(stringResource(who), style = MaterialTheme.typography.labelMedium)
+                    Text(message.text)
                 }
             }
-            Reply(state)
         }
     }
 }
 
 @Composable
 private fun Reply(state: AskState) {
-    if (state.answer.isNotEmpty()) SelectionContainer { Text(state.answer) }
+    if (state.answer.isNotEmpty()) Text(state.answer)
     when (state.phase) {
         AskPhase.THINKING -> {
             Status(R.string.ask_thinking)
