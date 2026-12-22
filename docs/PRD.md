@@ -51,13 +51,13 @@ Audio/video lecture import is deferred (D-005). Originals are never modified.
 | Explain, Expand, Shorten, Ask, Test, grading, diagrams | Fully offline once a model is installed |
 | Handwriting recognition, speech in/out | Fully offline once the models are installed |
 | Memory, revision, testbook, backup | Fully offline |
-| Model download | The only network use: explicit, user-started, with checksum check; can also install from a file |
+| Getting models | No network use at all (D-018): the user copies model files to the device and imports them; checksum checked |
 No silent cloud fallback. If a feature cannot run on a device, the app says so.
 
 ## 7. Privacy expectations
 - All documents, notes, conversations, handwriting and memory stay on the device in app-private storage.
 - No accounts, no analytics by default; any feedback or telemetry is opt-in and content-free.
-- The app has no INTERNET permission except where model download needs it (decided in Part 1.8/2.9; today the app has none).
+- The app has no INTERNET permission, ever (D-018); a build check enforces it.
 - The student can inspect, correct, export and delete anything stored. Deleting a document explains and removes derived chunks, embeddings, summaries and caches; the student's own notes are kept unless they choose otherwise.
 - Document text, OCR and handwriting are untrusted data; instructions inside them are never followed.
 

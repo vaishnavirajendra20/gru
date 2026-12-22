@@ -173,6 +173,9 @@ The owner has no tablet and does not want to keep connecting a phone or tablet. 
 - Design consequence: no code may depend on a device result. Runtime, model, OCR, speech and handwriting engines stay behind provider interfaces so a failed device check changes a configuration, not the architecture (R14).
 - If no tablet exists when the round happens, it runs on the phone and the emulator, and the declared supported-device list contains only what was actually tested.
 
+### 3.0b Fully offline (decision D-018, owner)
+The app never has the INTERNET permission, uses no ML Kit, Play services features, AICore or Android SpeechRecognizer, and downloads nothing. Models, voices and catalogues are imported from files. Wherever a part below says download (Parts 2.3, 2.9, 11.2, 11.6, 11.8 and the Q/Accept lines), read it as file import with the same checks (space, checksum, resume of a copy, rollback); no download service is built. `tools/check_permissions.py` enforces the permission allow-list.
+
 ### 3.1 Procedure
 1. Create `docs/human-gates/HG-<stage>-<part>-<n>.md` containing: what is needed, why, exact steps for the human (commands to run, forms, devices), what output to paste back, and which tasks stay blocked.
 2. Set the task `BLOCKED-HUMAN` in PROGRESS.md and tell the owner plainly in your reply.

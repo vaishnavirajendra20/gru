@@ -9,7 +9,7 @@ Status: DRAFT. Decisions marked **[DECIDED]** are made now; items marked **[VERI
 3. **Hints before answers.** The tutor panel shows a hint ladder; "Show answer" is always available but one step away.
 4. **Sources are always shown.** Every AI answer shows citations that jump to the cited page.
 5. **AI content is visibly separate** from the student's own notes and from source text (different colour band and label).
-6. **Nothing happens by surprise.** Handwriting is read only when asked; models never download without confirmation; no streaks or pressure mechanics.
+6. **Nothing happens by surprise.** Handwriting is read only when asked; the app never goes online; no streaks or pressure mechanics.
 7. **Honest states.** Loading, empty, error and "cannot run on this device" are designed screens, not afterthoughts.
 
 ## 2. Window size classes and layout rules **[DECIDED]**
@@ -56,8 +56,8 @@ Each screen lists its regions and key states. Empty/loading/error states are in 
 
 | ID | Screen | Content | Features |
 |---|---|---|---|
-| S-01 | Onboarding / first run | Device check, recommended model, storage warning, download or install from file, optional skippable preferences; workspace usable while models download | F-003, F-004 |
-| S-02 | Home | Continue studying, recent documents, current goals, revision due, recent tests, model/offline status, indexing/download status | F-080 |
+| S-01 | Onboarding / first run | Device check, recommended model, storage warning, import a model from a file, optional skippable preferences; workspace usable while a model imports | F-003, F-004 |
+| S-02 | Home | Continue studying, recent documents, current goals, revision due, recent tests, model/offline status, indexing/import status | F-080 |
 | S-03 | Library | Grid/list of documents, folders, subject and tag filters, search, import (files, camera scan), indexing status per item, select documents for a question | F-010 to F-016 |
 | S-04 | Import / scan | File picker, camera scan with page edges, multi-page, progress, result and warnings | F-010 to F-013 |
 | S-05 | Reader | Page view, page/section navigation, search, highlights, annotations, bookmarks, selection toolbar, tutor panel | F-020, F-081 |
@@ -151,7 +151,7 @@ Material 3 (already in the app), a calm neutral palette with one accent. AI cont
 | Importing | Progress with page count, cancel, and "you can keep using the app" |
 | Indexing | Per-document progress chip; the document is readable while indexing; search/AI show "still indexing" with an estimate |
 | No model installed | The workspace works; AI buttons show "Install a model to use this" linking to the model manager |
-| Model downloading | Progress, resume, pause; storage and network note |
+| Model importing | Progress, resume, cancel; storage note |
 | Model loading | Skeleton bubble "Getting the tutor ready"; first token progress |
 | Generating | Streaming text with Stop |
 | Source has no answer | "I could not find this in your library." plus offers: widen to other documents, answer without a source (clearly labelled) |

@@ -31,7 +31,7 @@ There is no tablet, and the owner does not want to connect devices repeatedly. E
 | Q-014 | 1.6 | Speed, peak RAM, battery drop and thermal state for each shortlisted language model, per device tier | `benchmark/` runner with each model's `.litertlm` build (to be extended in the round) | SPIKE-A thresholds (`docs/spikes/SPIKE-A.md`) | each device; model downloads approved by the owner | PREP |
 | Q-015 | 1.7 | Embedding and reranker latency and peak RAM (all-MiniLM-L6-v2 int8, ms-marco reranker) on ONNX Runtime Android | to be written in Part 2.13 | query embedding 100 ms or less; numbers recorded | any device | PREP |
 | Q-016 | 1.7 | Flat int8 vector search over 10k and 100k vectors | port `docs/spikes/code/vector-bench/FlatScan.java` | p95 200 ms or less at 100k | any device | PREP |
-| Q-017 | 1.7 | OCR on real scans: PaddleOCR models against ML Kit (accuracy, speed) | to be written | character and word error rates recorded | real scans (HG-0-4-1); any device | PREP |
+| Q-017 | 1.7 | OCR on real scans with PaddleOCR models (accuracy, speed) | to be written | character and word error rates recorded | real scans (HG-0-4-1); any device | PREP |
 | Q-018 | 1.7 | Speech: whisper.cpp tiny.en latency and accuracy with real student voices; offline Android voices in airplane mode | to be written | real-time factor under 1.0; numbers recorded | device with microphone | PREP |
 
 Entries for later parts are appended by the agent working on them.

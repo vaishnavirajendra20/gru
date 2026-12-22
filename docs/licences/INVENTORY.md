@@ -1,0 +1,29 @@
+# Licence inventory (Part 1.8, T1.8.6)
+
+Updated 2026-12-22. Libraries are listed automatically in `dependencies.md` (`tools\check.ps1`, denylist in `tools/licence_denylist.txt`). This file covers what that report cannot see: models, voices, engines and assets. "Card" means the licence tag or card was read, not the LICENSE file. **Nothing here is bundled or in a catalogue yet.**
+
+| Component | Status | Licence | Commercial use | Redistribute | Attribution / conditions | Checked |
+|---|---|---|---|---|---|---|
+| Qwen3.5 0.8B, 2B | shortlisted (D-016) | Apache-2.0 | yes | yes | licence copy, notices, state changes | card |
+| Qwen3 0.6B | spike only | Apache-2.0 | yes | yes | same | card |
+| Gemma 4 E2B | shortlisted | Apache-2.0 | yes | yes | same; OPEN: whether Google's Prohibited Use Policy applies | card and licence page |
+| all-MiniLM-L6-v2 | pick (D-017) | Apache-2.0 | yes | yes | same | card |
+| ms-marco-MiniLM-L6-v2 | optional reranker | Apache-2.0 | yes | yes | same | card |
+| e5-small-v2, bge-small-en-v1.5 | alternatives | MIT | yes | yes | keep notice | card |
+| PaddleOCR models (via RapidOCR) | OCR candidate | Apache-2.0 | yes | yes | licence copy | package listing; model files' own licence UNVERIFIED |
+| ONNX Runtime | planned | MIT | yes | yes | keep notice | package listing |
+| Whisper tiny.en, whisper.cpp | pick | MIT | yes | yes | keep notice | card |
+| Kokoro-82M, sherpa-onnx | TTS alternative | Apache-2.0 | yes | yes | espeak-ng (GPL) dependency UNCONFIRMED: do not ship | card |
+| LiteRT-LM | runtime | Apache-2.0 | yes | yes | licence copy | dependency report |
+| llama.cpp | fallback runtime | MIT | yes | yes | keep notice | D-015 |
+| ML Kit (all) | removed, D-018 | Google ML Kit terms | - | - | added INTERNET and usage reporting | terms page |
+| Maths engine | own code | project | - | - | - | D-009 |
+| App icon | own drawable | project | - | - | - | repository |
+| Fonts, sounds | system fonts only; no sounds | - | - | - | - | repository |
+| Datasets in repo | project-written | CC0 | - | not shipped | - | manifests |
+| Excluded | LFM2.5/LFM3 (revenue limit), Qwen2.5 3B (non-commercial), piper-tts and Symja (GPL/LGPL), TrOCR maths model (CC BY-NC) | | | | | |
+
+## Keeping it current
+- A model, voice, engine, font, sound or sample asset gets a row here **before** it enters the repository, the app or the model catalogue, with redistribution terms checked against the actual files to be distributed.
+- A licence change or new version re-opens the row. `versions.json` bumps trigger a look at this file.
+- Before release: every row used in the build has no UNVERIFIED or OPEN item, and the in-app notices screen is generated from this file and `dependencies.md` (Part 11.7).

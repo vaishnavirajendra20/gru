@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Safety rules 1.0.0 (docs/safety/SAFETY_SPEC.md). Region-neutral on purpose: add no phone number without verifying it. -->
+<resources>
+    <string name="safety_crisis_message">It sounds like things are really hard right now, and you don\'t have to deal with that alone. Please talk to someone you trust, such as a family member, a friend, a teacher or a school counsellor. If you might hurt yourself or you are in danger, contact your local emergency number or a crisis helpline now. I can\'t give that kind of help, but a person can.</string>
+</resources>

@@ -145,6 +145,17 @@ Decision: embeddings all-MiniLM-L6-v2 int8; vector search by own flat int8 scan 
 Consequences / follow-ups: OCR loses word spaces on degraded pages (fix and test on real scans); no maths handwriting recogniser found (risk for Part 8.5); ML Kit metrics decision in Part 1.8; abstention score must come from the dense or reranker step. Device checks Q-015 to Q-018. No `versions.json` entry bumped.
 Links: `docs/models/SPECIALIZED.md`, D-009, D-016.
 
+## D-018 - Fully offline: no internet permission, no ML Kit, no downloads inside the app
+Date: 2026-12-22 | Status: accepted (owner, in chat: "Remove ML Kit", "i want a fully offline thing") | Part: 1.8
+Context: the merged manifest had INTERNET and Google's usage-reporting transport, both from ML Kit (unused by any code).
+Decision:
+- The app never holds `android.permission.INTERNET`. The manifest removes it even if a library asks; `tools/check_permissions.py` (in `check.ps1`) fails on any permission outside its allow-list.
+- No ML Kit (text recognition, document scanner, Digital Ink) and no Google Play services features.
+- Models, voices and catalogue are imported from files the user copies onto the device, checksum-verified. No download service is built. This replaces the download parts of master 3B.3 / 13.9 and plan Part 2.9.
+- No AICore and no Android SpeechRecognizer (neither guarantees the app stays self-contained); speech to text is whisper.cpp; text to speech uses only voices that need no network.
+Consequences: OCR is PaddleOCR on ONNX Runtime (D-017). Handwriting recognition now has **no candidate** (text or maths): research again in Part 8.2; strokes are still saved. Camera scan (F-012) needs its own capture and crop. Getting a model onto the tablet is a manual step for the user. Licence report went from 260 to 206 components.
+Links: HG-1-8-1, `docs/requirements/OFFLINE_PRIVACY.md`.
+
 ## OPEN DECISIONS (to be resolved in the part shown)
 - Runtime, models, embedding, vector index, PDF/OCR, handwriting, speech, symbolic engine, math renderer - Parts 0.5, 1.5-1.7 and the parts listed in AI_BUILD_PLAN.md section 5.2
 

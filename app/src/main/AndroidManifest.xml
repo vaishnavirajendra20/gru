@@ -2,7 +2,10 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Intentionally no INTERNET permission: the core product is fully offline. -->
+    <!-- Fully offline (D-018): no INTERNET permission, and any library's request for it is removed at merge time. -->
+    <uses-permission
+        android:name="android.permission.INTERNET"
+        tools:node="remove" />
 
     <application
         android:name=".GruApplication"

@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Full project check: build, ktlint, detekt, Android Lint, unit tests, architecture tests, licence report.
+  Full project check: build, ktlint, detekt, Android Lint, unit tests, architecture tests, permission allow-list, licence report.
 .DESCRIPTION
   Must pass before a part is declared DONE (plan section 7.9). Exit code 0 only when everything passes.
   Instrumented tests are separate: tools/device_check.ps1.
@@ -36,6 +36,8 @@ function Invoke-Step([string]$Name, [scriptblock]$Action) {
 Invoke-Step 'Build, ktlint, detekt, lint, unit tests, architecture tests' {
     & (Join-Path $repoRoot 'gradlew.bat') assembleDebug assembleDebugAndroidTest check exportDependencies --console=plain
 }
+
+Invoke-Step 'Permission allow-list (fully offline, D-018)' { python (Join-Path $repoRoot 'tools\check_permissions.py') }
 
 if (-not $SkipLicences) {
     Invoke-Step 'Licence report' { python (Join-Path $repoRoot 'tools\gen_licence_report.py') }

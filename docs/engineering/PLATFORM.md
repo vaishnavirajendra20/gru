@@ -12,7 +12,7 @@ Android-only or vendor-specific code is allowed only in the modules named here, 
 |---|---|---|
 | `LanguageModelProvider` (`core:ai-api`, plan 8.1) | LiteRT-LM (`ai:litert`), llama.cpp (`ai:llamacpp`), AICore (`ai:aicore`) | Runtime decided by device measurement (SPIKE-A is queued); a failed check must change a configuration only |
 | `EmbeddingProvider`, `RerankingProvider` (`core:ai-api`) | `ai:embedding` | Model and runtime may change |
-| `OCRProvider` (`core:ai-api`) | ML Kit text recognition (`ai:ocr`) | Quality unknown until SPIKE-B; fallback engines possible |
+| `OCRProvider` (`core:ai-api`) | PaddleOCR models on ONNX Runtime (`ai:ocr`, D-017, D-018) | Loses word spaces on poor scans; needs real-scan tests |
 | `HandwritingRecognitionProvider`, `MathRecognitionProvider` (`core:ai-api`) | `ai:ink` | SPIKE-C is queued |
 | `SpeechRecognitionProvider`, `SpeechSynthesisProvider` (`core:ai-api`) | `ai:speech` | Engine choice per device tier |
 | `VerificationEngine` (`core:verification`; see D-009) | in-house engine (`ai:math`) | Decided in D-009; other engines possible |
@@ -40,7 +40,7 @@ Compose UI code in `feature:*` and `app` is Android-only by design; business log
 | WorkManager | 2.12.0 | 24 | AndroidX release notes (API 23 to 24 in 2.12.0); AAR manifest agrees |
 | Room | 2.8.5 | 23 | AndroidX release notes (API 21 to 23 in 2.8.0) |
 | androidx.sqlite bundled | 2.7.1 | 23 (release notes for 2.6.0) | AndroidX release notes; its native library is verified by the test below |
-| ML Kit text recognition v2 (bundled) | 16.0.1 | 23 per docs; AAR manifest says 21 | ML Kit docs page |
+| ML Kit | removed (D-018) | - | it added INTERNET and usage reporting |
 | Hilt work | 1.4.0 | 23 | AAR manifest |
 | Compose, Navigation, Activity | per `gradle/libs.versions.toml` | below 24 | already building at 24 |
 | androidx.pdf (Jetpack PDF) | 1.0.0-beta01, no stable | 28 per alpha18 notes | AndroidX release notes; not used yet |
@@ -57,8 +57,8 @@ The highest library requirement is 24, and the app built and merged manifests at
 |---|---|---|
 | SQLite FTS5 | The framework SQLite differs by Android version and FTS5 is not guaranteed there. The bundled driver is probed by `Fts5ProbeTest` (core:database androidTest) | The product uses the bundled SQLite driver, never the platform one, for full-text search (Part 3.6). Probe result in section 4 |
 | PdfRenderer | Selection and text APIs arrive with Android 15 (API 35) and S extensions 13; `PdfRendererPreV` exposes the Android 15 APIs on API 30-34; password-protected PDFs need the Android 15 API | Text selection and extraction cannot rely on the platform renderer across 26-34; plan: own text extraction (Part 3.2, SPIKE-B) and use PdfRenderer only for page images |
-| 16 KB pages | Android 15+ devices may use 16 KB pages. The 64-bit native libraries of LiteRT-LM and ML Kit OCR are 16 KB aligned (ELF check). The emulator image used here has 16 KB pages | Re-check alignment for every native library added (llama.cpp build in Part 1.5) |
-| ML Kit scanner and models | The document scanner downloads models and UI through Google Play services and needs 1.7 GB RAM | The camera-scan feature (F-012) needs Play services; if absent it must say so. The bundled text recogniser has no such dependency |
+| 16 KB pages | Android 15+ devices may use 16 KB pages. The 64-bit native libraries of LiteRT-LM are 16 KB aligned (ELF check). The emulator image used here has 16 KB pages | Re-check alignment for every native library added (llama.cpp build in Part 1.5) |
+| Camera scan (F-012) | ML Kit document scanner is not used (D-018) | Needs own capture, crop and deskew (CameraX) |
 | Hilt and WorkManager | Verified together: Hilt worker factory, default initializer removed, build and lint pass | See section 4 |
 
 ## 3. Cross-platform revisit trigger (T1.3.4)

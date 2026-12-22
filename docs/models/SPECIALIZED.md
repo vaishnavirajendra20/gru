@@ -10,10 +10,10 @@ Run: `docs/spikes/code/specialized/run_specialized.py <retrieval|vec|ocr|stt>` i
 | Embeddings | all-MiniLM-L6-v2, int8 ONNX (23 MB) | e5-small-v2, bge-small-en-v1.5 | EmbeddingProvider |
 | Vector search | Own flat scan over int8 vectors | sqlite-vec | retrieval (behind VectorIndex) |
 | Reranker | Optional, off by default: ms-marco-MiniLM-L6-v2 int8 (23 MB) | none | RerankingProvider |
-| OCR | PaddleOCR models on ONNX Runtime | ML Kit Text Recognition (see privacy point) | OCRProvider |
-| Handwriting (text) | ML Kit Digital Ink, pending the privacy decision | none verified | HandwritingRecognitionProvider |
+| OCR | PaddleOCR models on ONNX Runtime | Tesseract (untested) | OCRProvider |
+| Handwriting (text) | **none** (ML Kit removed, D-018) | - | HandwritingRecognitionProvider |
 | Handwriting (maths) | **none found** | - | HandwritingRecognitionProvider |
-| Speech to text | whisper.cpp tiny.en (78 MB) | base.en q5 (60 MB), Android recogniser | SpeechToTextProvider |
+| Speech to text | whisper.cpp tiny.en (78 MB) | base.en q5 (60 MB) | SpeechToTextProvider |
 | Text to speech | Android TextToSpeech, offline voices only | Kokoro-82M via sherpa-onnx | TextToSpeechProvider |
 | Maths verification | In-house exact engine (D-009) | - | MathProvider |
 
@@ -72,8 +72,8 @@ Not tested (needs a device). Use Android voices for which `Voice.isNetworkConnec
 - ML Kit Digital Ink works offline, downloads a language pack, returns ranked candidates, and documents **no maths recognition**.
 - The only offline handwritten-maths model found (one search, not exhaustive) is non-commercial (CC BY-NC 4.0). **Risk:** maths handwriting checking (Part 8.5) has no component yet. Fallbacks: type or confirm the recognised line, or train/convert an open model later.
 
-## Privacy point for Part 1.8 (ML Kit)
-Google's ML Kit terms say input data stays on the device, but the APIs may contact Google servers and **send performance and usage metrics**, and the app must tell users. No opt-out was found in the pages read. That affects both OCR and handwriting. Decide in Part 1.8 whether this is acceptable for an offline app.
+## Decision since this report (D-018)
+ML Kit is removed and the app has no network use. Statements above about ML Kit record why. Handwriting recognition has no candidate now.
 
 ## Sources (read 2026-12-22)
 developers.google.com/ml-kit (digital ink, text recognition v2, terms); developer.android.com (SpeechRecognizer, Voice, BundledSQLiteDriver); github.com/asg017/sqlite-vec; github.com/k2-fsa/sherpa-onnx; huggingface.co (model cards and listings above).
