@@ -3,7 +3,7 @@
 Live tracker for `AI_BUILD_PLAN.md`. Update after every task. Status codes: TODO | IN_PROGRESS | BLOCKED-HUMAN | BLOCKED-DEP | DONE | DONE-WITH-LIMITS | DONE-DEVICE-PENDING (done on host/emulator; real-device checks queued in `docs/device-queue.md`, decision D-010).
 A part is DONE only when all tasks are done, Accept criteria pass, tests pass and notes are recorded. Do not start a stage until the previous stage gate is PASSED.
 
-**Current position:** Stage 1, Part 1.10 next (Parts 1.1 to 1.9 done; Stage 0 gate passed with limits; device checks queued, see `docs/device-queue.md`; no device needed until the final round, D-010).
+**Current position:** Stage 1 gate passed with limits; Stage 2, Part 2.1 next (Parts 1.1 to 1.10 done; Stage 0 gate passed with limits; device checks queued, see `docs/device-queue.md`; no device needed until the final round, D-010).
 
 Totals: 12 stages, 122 parts.
 
@@ -20,7 +20,7 @@ Gate status: PASSED-WITH-LIMITS (2026-12-22; see docs/PROJECT_LOG.md. Device che
 | 0.6 | Decision log, project log and version registry | DONE | ADR template, `versions.json` (12 entries) + `tools/bump_version.ps1`, `docs/PROJECT_LOG.md`, `tools/gen_progress.py` (--check keeps PROGRESS.md in sync). D-001, D-002 and the spike decisions are logged. |
 
 ## Stage 1 - PRODUCT FOUNDATION AND TECHNICAL VALIDATION
-Gate status: NOT PASSED
+Gate status: PASSED-WITH-LIMITS (2026-12-22; see docs/PROJECT_LOG.md)
 
 | Part | Title | Status | Notes / blockers / human gates |
 |---|---|---|---|
@@ -33,7 +33,7 @@ Gate status: NOT PASSED
 | 1.7 | Research specialized models | DONE-DEVICE-PENDING | D-017 provisional; `docs/models/SPECIALIZED.md`. Host tests of embeddings, reranker, vector search, OCR, speech. Handwriting and TTS untested; no maths handwriting recogniser found; ML Kit metrics question goes to 1.8. Queue Q-015 to Q-018. |
 | 1.8 | Offline, privacy and content-safety requirements | DONE | Requirements, safety spec, threat model, copyright, licence inventory, crisis message. D-018: fully offline; ML Kit removed, INTERNET stripped, permission check in `check.ps1`. |
 | 1.9 | Research teaching methods | DONE-WITH-LIMITS | 12 research notes, strategy schema, 25 draft strategies, explainer rules, spec, validator. No educator review (optional, requested); EEF, OECD and Dunlosky not readable; mixing problem types unverified. |
-| 1.10 | Technical specification | TODO | |
+| 1.10 | Technical specification | DONE | `docs/TECH_SPEC.md` and linked documents; approved by the owner (HG-1-10-1). |
 
 ## Stage 2 - LOCAL AI ENGINE, MODEL MANAGEMENT AND EARLY VERTICAL SLICE
 Gate status: NOT PASSED

@@ -13,6 +13,8 @@ Chronological, one line per stage gate or major event. Decisions have their own 
 | 2026-12-22 | Device and tester testing deferred to one final round | D-010 |
 | 2026-12-22 | Part 0.6 done (decision log template, versions.json, project log, progress sync) | PROGRESS.md |
 | 2026-12-22 | **Stage 0 gate PASSED-WITH-LIMITS** | below |
+| 2026-12-22 | Fully offline: ML Kit and INTERNET removed | D-018 |
+| 2026-12-22 | Technical specification approved; **Stage 1 gate PASSED-WITH-LIMITS** | below |
 | 2026-12-22 | Part 1.1 done with limits (Gru, senior secondary, English only, 13A defaults in) | D-002 to D-005, D-011 |
 | 2026-12-22 | Part 1.2 done, device pending (UX spec, prototype, usability kit) | docs/ux/UX_SPEC.md |
 | 2026-12-22 | Part 1.3 done, device pending (Android confirmed, minSdk 26, Room/WorkManager/Hilt/LiteRT-LM/ML Kit wired) | D-012, D-013 |
@@ -25,3 +27,7 @@ Milestone 1 (Stages 0-6), Milestone 2 (Stages 7-9), Milestone 3 (Stages 10-11): 
 ### Stage 0 - 2026-12-22 - PASSED-WITH-LIMITS
 Evidence: `tools\check.ps1` green (build, ktlint, detekt, lint, unit and architecture tests, 134 licence components, 0 problems); 17 eval tests pass; live eval of seed-retrieval against the accepted baseline passes and `injectedWorseResultFailsAgainstBaseline` proves a regression fails; spike summary complete; deliverables present (roles, repo and CI, schedule and resource plan, harness and six seed datasets, spike reports, decision and project logs, version registry).
 Limits (all logged): seed datasets are synthetic and UNREVIEWED (HG-0-4-1 for real documents, not blocking); only SPIKE-D has a result, SPIKE-A/B/C are undecided until the Device Validation Round (D-010, `docs/device-queue.md`); benchmark numbers are EMULATOR-ONLY; no device or tablet claim is made. Stages 1-10 proceed on provider interfaces (R14).
+
+### Stage 1 - 2026-12-22 - PASSED-WITH-LIMITS
+Evidence: deliverables present (PRD, UX spec and prototype with screenshots, device matrix, runtime and model shortlists, data model, teaching draft with research notes, risk register, acceptance list); owner approved the specification; `tools\check.ps1` green (including permission allow-list and teaching schema); seed-retrieval eval passes against baseline.
+Limits: local inference shown on the emulator and models tested on the PC, not on a tablet (D-010); handwriting has no recogniser; model and component picks are provisional; teaching rules unreviewed; datasets synthetic. No database yet, so no migration to test.

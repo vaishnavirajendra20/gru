@@ -156,6 +156,13 @@ Decision:
 Consequences: OCR is PaddleOCR on ONNX Runtime (D-017). Handwriting recognition now has **no candidate** (text or maths): research again in Part 8.2; strokes are still saved. Camera scan (F-012) needs its own capture and crop. Getting a model onto the tablet is a manual step for the user. Licence report went from 260 to 206 components.
 Links: HG-1-8-1, `docs/requirements/OFFLINE_PRIVACY.md`.
 
+## D-019 - Technical specification and plan adjustments
+Date: 2026-12-22 | Status: accepted (owner approved, 2026-12-22) | Part: 1.10
+Context: T1.10.7: findings from Parts 1.1 to 1.9 change some later parts.
+Decision: the specification is `docs/TECH_SPEC.md`; its section "Changes to later parts" applies to Parts 2.2, 2.3, 2.9, 3.2, 3.8, 3.9, 7.2, 8.2 and 11.2. No cloud provider interface (D-018).
+Consequences: the plan text is read together with that section; the master plan is unchanged.
+Links: `docs/TECH_SPEC.md`, `docs/RISKS.md`.
+
 ## OPEN DECISIONS (to be resolved in the part shown)
 - Runtime, models, embedding, vector index, PDF/OCR, handwriting, speech, symbolic engine, math renderer - Parts 0.5, 1.5-1.7 and the parts listed in AI_BUILD_PLAN.md section 5.2
 
