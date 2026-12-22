@@ -23,4 +23,9 @@ data class PromptSpec(
     val preset: SamplingPreset = SamplingPreset.BALANCED,
     val stopSequences: List<String> = emptyList(),
     val outputSchema: String? = null,
+    /**
+     * The system prompt already shows the shape of the reply: do not constrain the output or add the schema to the
+     * prompt. The reply is still validated against [outputSchema].
+     */
+    val shapeInPrompt: Boolean = false,
 )

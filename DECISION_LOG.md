@@ -279,6 +279,14 @@ Result: `docs/eval-results/stage2-retrieval/REPORT.md`.
 Consequences: the app package grows (ONNX Runtime native code for each processor type). The model holds its own memory and is released when the library screen is left; it is not yet under the lifecycle owner of D-026 (about 67 MB measured on the emulator). Mixed-topic chunks can miss a differently worded question; layout-aware chunking (Part 3.4) and the reranker are the follow-ups.
 Links: `ai/embedding/`, `core/retrieval/`.
 
+## D-032 - Grounded answers: example-shaped prompt, checked citations, no constrained decoding
+Date: 2026-12-23 | Status: accepted, DRAFT | Part: 2.14
+Context: Part 2.14 needs answers from the student's files only, with verified citations and a clear "not found". With LiteRT-LM constrained decoding, Qwen3 0.6B returned `", "` and `notFound: true` to every question. The same setting was on in the 2.10 benchmark, whose "schema-valid" structured replies include values that are only punctuation.
+Decision: `grounded-answer@0` shows an example reply; `PromptSpec.shapeInPrompt` sends it without constraint and `StructuredGenerator` validates it. `GroundedAnswerer`: no matching passage means the model is not asked; a citation must name a supplied passage and any quote must be in it; at least half the longer words of the answer must come from the cited passages; otherwise nothing is shown but the passages.
+Result (EMULATOR-ONLY): `docs/eval-results/stage2-grounded/REPORT.md`.
+Consequences: other structured calls (session summaries, repair) still use constrained decoding and need the same check. The word-overlap test catches answers from memory, not subtle errors, and would reject a correct answer worded very differently from the source.
+Links: `core/retrieval/`, `core/reliability/`.
+
 ## OPEN DECISIONS (to be resolved in the part shown)
 - Runtime, models, embedding, vector index, PDF/OCR, handwriting, speech, symbolic engine, math renderer - Parts 0.5, 1.5-1.7 and the parts listed in AI_BUILD_PLAN.md section 5.2
 

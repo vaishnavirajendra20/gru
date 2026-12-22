@@ -33,7 +33,7 @@ class StructuredGenerator(
     suspend fun generate(
         spec: PromptSpec,
         maxRetries: Int = DEFAULT_RETRIES,
-        rules: (JsonObject) -> List<String> = { emptyList() },
+        rules: suspend (JsonObject) -> List<String> = { emptyList() },
     ): Structured {
         val schema = Json.parseToJsonElement(requireNotNull(spec.outputSchema) { "no schema" }).jsonObject
         val key = MetricKey(runner.modelId().orEmpty(), spec.systemPrompt)

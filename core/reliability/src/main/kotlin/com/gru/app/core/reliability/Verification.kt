@@ -97,7 +97,7 @@ val CitationCheck =
     }
 
 /**
- * DRAFT heuristic until the evaluated check of Part 2.14: at least half of the answer's longer words must occur in
+ * DRAFT heuristic (D-032): at least half of the answer's longer words must occur in
  * the sources. It catches answers about something else, not subtle errors.
  */
 val GroundednessCheck =

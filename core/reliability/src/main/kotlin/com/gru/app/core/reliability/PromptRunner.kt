@@ -45,9 +45,10 @@ class PromptRunner(
         spec: PromptSpec,
         capabilities: ProviderCapabilities,
     ): GenerationRequest {
+        val schema = spec.outputSchema?.takeUnless { spec.shapeInPrompt }
         val constrained = capabilities.supportsConstrainedDecoding
         val instruction =
-            spec.outputSchema
+            schema
                 ?.takeUnless { constrained }
                 ?.let { "\n" + Prompts.text(Prompts.JSON_ONLY).replace("{schema}", it) }
                 .orEmpty()
@@ -56,7 +57,7 @@ class PromptRunner(
             maxTokens = spec.maxTokens,
             sampling = spec.preset.params,
             stopSequences = spec.stopSequences,
-            outputSchema = spec.outputSchema.takeIf { constrained },
+            outputSchema = schema.takeIf { constrained },
         )
     }
 

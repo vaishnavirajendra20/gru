@@ -18,6 +18,7 @@ dependencies {
     api(project(":core:common"))
     api(project(":core:database"))
     api(project(":core:model"))
+    api(project(":core:reliability"))
     api(libs.kotlinx.coroutines.core)
 
     testImplementation(libs.kotlinx.coroutines.test)
