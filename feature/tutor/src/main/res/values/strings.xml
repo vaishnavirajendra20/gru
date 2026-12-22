@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ask_title">Ask the model</string>
+    <string name="ask_back">Back</string>
+    <string name="ask_note">A test screen. Answers come from the model alone, not from your books, and may be wrong.</string>
+    <string name="ask_question">Your question</string>
+    <string name="ask_send">Send</string>
+    <string name="ask_stop">Stop</string>
+    <string name="ask_retry">Try again</string>
+    <string name="ask_models">AI models</string>
+    <string name="ask_thinking">Thinking…</string>
+    <string name="ask_answering">Writing…</string>
+    <string name="ask_stopped">Stopped</string>
+    <string name="ask_cut">The answer reached the length limit and was cut off.</string>
+    <string name="ask_error_no_model">No model is loaded. Load one in AI models, then try again.</string>
+    <string name="ask_error_long">That question is too long. Shorten it and try again.</string>
+    <string name="ask_error_memory">Not enough memory. Close other apps and try again.</string>
+    <string name="ask_error_other">The model could not answer. Try again.</string>
+</resources>

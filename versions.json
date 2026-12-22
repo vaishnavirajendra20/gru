@@ -50,8 +50,8 @@
                                                          ]
                                       },
                     "systemPrompts":  {
-                                          "version":  "0.0.0",
-                                          "notes":  "None yet.",
+                                          "version":  "1.0.0",
+                                          "notes":  "tutor-basic@1, json-only@1 (D-022).",
                                           "regression":  [
                                                              "tutoring-scenarios",
                                                              "structured-output",

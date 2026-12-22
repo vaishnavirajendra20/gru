@@ -34,3 +34,6 @@ Limits: local inference shown on the emulator and models tested on the PC, not o
 
 ### 2026-12-23 - languageModel 1.0.0
 Qwen3 0.6B int8 `.litertlm` entered the in-app catalogue as an interim choice (D-021). Regression datasets for the language model not re-run: no runner for the in-app model yet.
+
+### 2026-12-23 - systemPrompts 1.0.0
+First versioned prompts: `tutor-basic@1`, `json-only@1` (D-022). Prompt regression datasets not run: no runner for the in-app model yet.

@@ -16,6 +16,7 @@ import com.gru.app.core.device.DeviceMonitor
 import com.gru.app.core.model.ModelCatalogue
 import com.gru.app.core.modelmanager.ModelManager
 import com.gru.app.core.modelmanager.ModelServices
+import com.gru.app.core.reliability.PromptRunner
 import com.gru.app.core.storage.FileStore
 import dagger.Module
 import dagger.Provides
@@ -61,6 +62,9 @@ object CoreModule {
     fun deviceMonitor(
         @ApplicationContext context: Context,
     ): DeviceMonitor = AndroidDeviceMonitor(context)
+
+    @Provides
+    fun promptRunner(provider: LanguageModelProvider): PromptRunner = PromptRunner(provider)
 
     /** Its scope lives as long as the process, so a model copy continues when the student leaves the screen. */
     @Provides

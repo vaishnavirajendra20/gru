@@ -184,6 +184,17 @@ To revisit (owner: "betterment later"):
 - The Qwen3-0.6B card says thinking is on unless disabled; check in Part 2.4.
 Links: `core/modelmanager/`, `docs/models/SHORTLIST.md`, D-016, D-020.
 
+## D-022 - How features ask the model (prompts, streaming, stopping)
+Date: 2026-12-23 | Status: accepted | Part: 2.4
+Decision:
+- Features call `PromptRunner` in `core/reliability`, not the provider. Part 2.7's validation and retries sit on the same layer.
+- System prompts are versioned files (`src/main/resources/prompts/<id>@<version>.txt`). Sampling is chosen by preset (PRECISE, BALANCED, VARIED).
+- Context budget: estimated prompt tokens (3 characters a token, plus 8 a turn) plus the answer's maximum must fit the loaded context, else `PromptTooLong` (new error).
+- A schema goes to the runtime when it can constrain output; otherwise it is written into the system prompt and the caller validates (Part 2.7).
+- Tokens are batched to one update per 32 ms. An answer is cancelled on Stop, on leaving the screen and on going to the background, not on rotation; the partial text stays.
+Consequences: unloading a model while it is answering waits for the answer to end (Part 2.6 owns that). The "Ask the model" screen is a test surface; it is ungrounded and says so.
+Links: `core/reliability/`, `feature/tutor/`, D-020.
+
 ## OPEN DECISIONS (to be resolved in the part shown)
 - Runtime, models, embedding, vector index, PDF/OCR, handwriting, speech, symbolic engine, math renderer - Parts 0.5, 1.5-1.7 and the parts listed in AI_BUILD_PLAN.md section 5.2
 

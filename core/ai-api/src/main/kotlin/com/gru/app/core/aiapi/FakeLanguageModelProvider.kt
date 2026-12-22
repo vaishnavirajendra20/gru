@@ -9,6 +9,7 @@ import com.gru.app.core.model.GenerationRequest
 import com.gru.app.core.model.LoadConfig
 import com.gru.app.core.model.ModelAsset
 import com.gru.app.core.model.ProviderCapabilities
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import java.io.File
@@ -25,6 +26,13 @@ class FakeLanguageModelProvider(
     private var loaded: ProviderCapabilities? = null
 
     val requests = mutableListOf<GenerationRequest>()
+
+    /** Sessions created and not yet closed. */
+    var openSessions = 0
+        private set
+
+    /** Pause before each token, to test cancelling mid-reply. */
+    var tokenDelayMs = 0L
 
     override fun capabilities(): ProviderCapabilities? = loaded
 
@@ -44,7 +52,7 @@ class FakeLanguageModelProvider(
     }
 
     override fun createSession(): AppResult<ModelSession> =
-        if (loaded == null) AppResult.Err(AppError.ModelMissing) else AppResult.Ok(Session())
+        if (loaded == null) AppResult.Err(AppError.ModelMissing) else AppResult.Ok(Session().also { openSessions++ })
 
     override suspend fun countTokens(text: String): AppResult<Int> = AppResult.Ok(text.split(' ').count { it.isNotEmpty() })
 
@@ -56,11 +64,16 @@ class FakeLanguageModelProvider(
                 if (error != null) {
                     emit(GenerationEvent.Failed(error))
                 } else {
-                    reply(request).forEach { emit(GenerationEvent.Token(it)) }
+                    reply(request).forEach {
+                        delay(tokenDelayMs)
+                        emit(GenerationEvent.Token(it))
+                    }
                     emit(GenerationEvent.Completed(CompletionReason.END_OF_TEXT))
                 }
             }
 
-        override fun close() = Unit
+        override fun close() {
+            openSessions--
+        }
     }
 }

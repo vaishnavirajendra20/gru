@@ -10,7 +10,7 @@ sealed interface AppResult<out T> {
 
 enum class AppError {
     StorageFull, FileUnreadable, FileProtected, UnsupportedFormat, UnsupportedLanguage, ParseFailed, OcrFailed,
-    ModelMissing, ModelCorrupt, ModelIncompatible, LicenceNotAccepted, OutOfMemory, ThermalLimit, Cancelled, Timeout,
+    ModelMissing, ModelCorrupt, ModelIncompatible, LicenceNotAccepted, PromptTooLong, OutOfMemory, ThermalLimit, Cancelled, Timeout,
     InvalidOutput, ToolRejected, DatabaseFailed, IndexCorrupt, BackupInvalid, Unknown,
 }
 

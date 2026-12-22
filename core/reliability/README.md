@@ -1,7 +1,7 @@
 # :core:reliability
 
-**Purpose:** Schema validation, bounded retries, verification passes, fallbacks and reliability metrics.
+**Purpose:** The layer between features and a model: prompt submission, context budget, token batching. Schema validation, bounded retries, verification passes, fallbacks and metrics arrive in Part 2.7.
 
-**Public API:** none yet (empty module created in Part 0.2).
+**Public API:** `PromptRunner`, `PromptSpec`, `PromptRef`, `Prompts`, `SamplingPreset`, `batchTokens`.
 
-**Invariants:** Critical results (grades, citations, numeric answers, memory writes) never rely on one unchecked generation.
+**Invariants:** Prompts are versioned files (`src/main/resources/prompts/<id>@<version>.txt`); a changed prompt is a new version. A session is closed however a reply ends. Critical results (grades, citations, numeric answers, memory writes) never rely on one unchecked generation.

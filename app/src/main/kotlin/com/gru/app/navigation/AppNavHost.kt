@@ -5,6 +5,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.gru.app.feature.settings.ModelsScreen
+import com.gru.app.feature.tutor.AskScreen
 import com.gru.app.ui.hello.HelloScreen
 
 /** Navigation host. Feature graphs are added here as feature modules appear. */
@@ -12,7 +13,15 @@ import com.gru.app.ui.hello.HelloScreen
 fun AppNavHost() {
     val navController = rememberNavController()
     NavHost(navController = navController, startDestination = Routes.HELLO) {
-        composable(Routes.HELLO) { HelloScreen(onOpenModels = { navController.navigate(Routes.MODELS) }) }
+        composable(Routes.HELLO) {
+            HelloScreen(
+                onOpenModels = { navController.navigate(Routes.MODELS) },
+                onAsk = { navController.navigate(Routes.ASK) },
+            )
+        }
+        composable(Routes.ASK) {
+            AskScreen(onBack = { navController.popBackStack() }, onOpenModels = { navController.navigate(Routes.MODELS) })
+        }
         composable(Routes.MODELS) { ModelsScreen(onBack = { navController.popBackStack() }) }
     }
 }

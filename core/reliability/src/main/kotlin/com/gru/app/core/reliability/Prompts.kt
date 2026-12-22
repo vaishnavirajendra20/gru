@@ -1,0 +1,19 @@
+package com.gru.app.core.reliability
+
+/** Names one version of a prompt file, so results can be traced to the exact wording (plan section 7.12). */
+data class PromptRef(
+    val id: String,
+    val version: Int,
+) {
+    override fun toString() = "$id@$version"
+}
+
+object Prompts {
+    val TUTOR_BASIC = PromptRef("tutor-basic", 1)
+    internal val JSON_ONLY = PromptRef("json-only", 1)
+
+    fun text(ref: PromptRef): String {
+        val stream = requireNotNull(Prompts::class.java.getResourceAsStream("/prompts/$ref.txt")) { "no prompt $ref" }
+        return stream.bufferedReader().use { it.readText().trim() }
+    }
+}

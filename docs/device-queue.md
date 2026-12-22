@@ -35,6 +35,7 @@ There is no tablet, and the owner does not want to connect devices repeatedly. E
 | Q-018 | 1.7 | Speech: whisper.cpp tiny.en latency and accuracy with real student voices; offline Android voices in airplane mode | to be written | real-time factor under 1.0; numbers recorded | device with microphone | PREP |
 | Q-019 | 2.2 | `LiteRtProviderTest` on a real device: answer, stop, length limit, cancel, JSON schema; peak memory and speed (on a 4 GB emulator Android killed the process at about 1.15 GB) | push the model, `gradlew :ai:litert:connectedDebugAndroidTest` | all tests pass; memory and tokens/s recorded | phone or tablet | PREP |
 | Q-020 | 2.3 | Model screen on a real device: import from internal storage and from USB or SD, check and load times, cancel during copy, low-storage and low-memory messages | copy `Qwen3-0.6B.litertlm` to the device, then AI models > Import file > Load | loads; times recorded; errors readable | phone or tablet, USB or SD | PREP |
+| Q-021 | 2.4 | Streaming and stopping on a real tablet: first-token time, frame times while an answer streams, Stop, background and rotation during an answer | load the model, AI ask screen; `adb shell dumpsys gfxinfo com.gru.app reset`, ask a long question, then `adb shell dumpsys gfxinfo com.gru.app` | feels responsive; 90th percentile frame 32 ms or less (draft); CPU idle within 3 s of Stop | tablet | PREP |
 
 Entries for later parts are appended by the agent working on them.
 

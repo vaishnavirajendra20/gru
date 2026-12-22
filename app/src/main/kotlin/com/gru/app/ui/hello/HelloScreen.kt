@@ -22,6 +22,7 @@ import com.gru.app.di.GreetingKey
 @Composable
 fun HelloScreen(
     onOpenModels: () -> Unit,
+    onAsk: () -> Unit,
     viewModel: HelloViewModel = hiltViewModel(),
 ) {
     val windowClass = currentWindowAdaptiveInfoV2().windowSizeClass
@@ -53,6 +54,7 @@ fun HelloScreen(
             Text(text = stringResource(R.string.hello_subtitle), style = MaterialTheme.typography.bodyLarge)
             Text(text = stringResource(windowLabel), style = MaterialTheme.typography.labelLarge)
             Button(onClick = onOpenModels) { Text(stringResource(R.string.open_models)) }
+            Button(onClick = onAsk) { Text(stringResource(R.string.open_ask)) }
         }
     }
 }
