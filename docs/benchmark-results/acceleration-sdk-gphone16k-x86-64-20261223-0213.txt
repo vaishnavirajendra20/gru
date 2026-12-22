@@ -1,0 +1,73 @@
+﻿== CPU
+12-23 02:14:04.419  4196  4210 I gru-probe: {"accelerator":"CPU","sdk":37,"device":"Google sdk_gphone16k_x86_64","loadMs":8596,"replies":[{"text":"2 plus 3 is 5.","end":"Completed(reason=END_OF_TEXT)","ttftMs":2119,"totalMs":3797,"outputTokens":9},{"text":"The three states of matter are:\n\n1. **Solid**  \n2. **Liquid**  \n3. **Gas**","end":"Completed(reason=END_OF_TEXT)","ttftMs":2720,"totalMs":7775,"outputTokens":25},{"text":"Photosynthesis is the process by which plants, algae, and some bacteria convert light energy into chemical energy stored in glucose.","end":"Completed(reason=END_OF_TEXT)","ttftMs":1677,"totalMs":6750,"outputTokens":25}],"pssMb":2222,"thermalStatus":0,"batteryMicroAmps":900000}
+-- runtime log
+12-23 02:13:36.077  4159  4159 D nativeloader:   com_android_npumanager: libnpumanager_service_jni.so
+12-23 02:13:37.266  4196  4213 W native  : W0000 00:00:1797972217.266116    4213 litert_lm_loader.cc:577] TFLite model type: tf_lite_vision_encoder not found for backend constraints. Skipping.
+12-23 02:13:37.266  4196  4213 W native  : W0000 00:00:1797972217.266270    4213 litert_lm_loader.cc:577] TFLite model type: tf_lite_audio_encoder_hw not found for backend constraints. Skipping.
+12-23 02:13:37.266  4196  4213 W native  : W0000 00:00:1797972217.266320    4213 litert_lm_loader.cc:595] TFLite model type: tf_lite_vision_encoder not found for prefer activation type. Use system's default backend activation type. System's default activation type for Text decoder is fp16. Vision encoder and audio encoder default is fp32.
+12-23 02:13:37.266  4196  4213 W native  : W0000 00:00:1797972217.266356    4213 litert_lm_loader.cc:595] TFLite model type: tf_lite_audio_encoder_hw not found for prefer activation type. Use system's default backend activation type. System's default activation type for Text decoder is fp16. Vision encoder and audio encoder default is fp32.
+12-23 02:13:37.336  4196  4213 I litert  : [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+12-23 02:13:37.396  4196  4213 I tflite  : Created TensorFlow Lite XNNPACK delegate for CPU.
+12-23 02:13:37.397  4196  4213 I tflite  : XNNPack weight cache: written to '/data/user/0/com.gru.app.ai.litert.test/cache/gru-model.litertlm_1797884517_613722264.xnnpack_cache'.
+12-23 02:13:37.397  4196  4213 I tflite  : XNNPack weight cache build for '/data/user/0/com.gru.app.ai.litert.test/cache/gru-model.litertlm_1797884517_613722264.xnnpack_cache' started.
+12-23 02:13:37.402  4196  4213 I tflite  : Replacing 1242 out of 1306 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 58 partitions for subgraph 0 (decode).
+12-23 02:13:37.421  4196  4213 I tflite  : XNNPack weight cache: written to '/data/user/0/com.gru.app.ai.litert.test/cache/gru-model.litertlm_1797884517_613722264.xnnpack_cache'.
+12-23 02:13:37.436  4196  4196 W DefaultDispatch: type=1400 audit(0.0:18): avc:  denied  { search } for  name="/" dev="cgroup2" ino=1 scontext=u:r:untrusted_app:s0:c237,c256,c512,c768 tcontext=u:object_r:cgroup_v2:s0 tclass=dir permissive=0 app=com.gru.app.ai.litert.test
+12-23 02:13:37.440  4196  4196 W DefaultDispatch: type=1400 audit(0.0:19): avc:  denied  { search } for  name="/" dev="cgroup2" ino=1 scontext=u:r:untrusted_app:s0:c237,c256,c512,c768 tcontext=u:object_r:cgroup_v2:s0 tclass=dir permissive=0 app=com.gru.app.ai.litert.test
+12-23 02:13:37.440  4196  4196 W DefaultDispatch: type=1400 audit(0.0:20): avc:  denied  { search } for  name="/" dev="cgroup" ino=1 scontext=u:r:untrusted_app:s0:c237,c256,c512,c768 tcontext=u:object_r:cgroup:s0 tclass=dir permissive=0 app=com.gru.app.ai.litert.test
+12-23 02:13:37.497  4196  4213 I tflite  : XNNPack weight cache: written to '/data/user/0/com.gru.app.ai.litert.test/cache/gru-model.litertlm_1797884517_613722264.xnnpack_cache'.
+12-23 02:13:37.497  4196  4213 E tflite  : third_party/tensorflow/lite/delegates/xnnpack/mmap_handle.cc:283: remap failed: Bad address
+12-23 02:13:37.596  4196  4213 I tflite  : XNNPack weight cache: written to '/data/user/0/com.gru.app.ai.litert.test/cache/gru-model.litertlm_1797884517_613722264.xnnpack_cache'.
+12-23 02:13:37.597  4196  4213 E tflite  : third_party/tensorflow/lite/delegates/xnnpack/mmap_handle.cc:283: remap failed: Bad address
+12-23 02:13:37.735  4196  4213 I tflite  : XNNPack weight cache: written to '/data/user/0/com.gru.app.ai.litert.test/cache/gru-model.litertlm_1797884517_613722264.xnnpack_cache'.
+12-23 02:13:37.735  4196  4213 E tflite  : third_party/tensorflow/lite/delegates/xnnpack/mmap_handle.cc:283: remap failed: Bad address
+12-23 02:13:37.894  4196  4213 I tflite  : XNNPack weight cache: written to '/data/user/0/com.gru.app.ai.litert.test/cache/gru-model.litertlm_1797884517_613722264.xnnpack_cache'.
+12-23 02:13:37.894  4196  4213 E tflite  : third_party/tensorflow/lite/delegates/xnnpack/mmap_handle.cc:283: remap failed: Bad address
+12-23 02:13:38.046  4196  4213 I tflite  : XNNPack weight cache: written to '/data/user/0/com.gru.app.ai.litert.test/cache/gru-model.litertlm_1797884517_613722264.xnnpack_cache'.
+12-23 02:13:38.046  4196  4213 E tflite  : third_party/tensorflow/lite/delegates/xnnpack/mmap_handle.cc:283: remap failed: Bad address
+12-23 02:13:38.169  4196  4213 I tflite  : XNNPack weight cache: written to '/data/user/0/com.gru.app.ai.litert.test/cache/gru-model.litertlm_1797884517_613722264.xnnpack_cache'.
+== GPU
+12-23 02:14:06.854  4504  4518 I gru-probe: {"accelerator":"GPU","sdk":37,"device":"Google sdk_gphone16k_x86_64","loadMs":1208,"error":"ModelCorrupt"}
+-- runtime log
+12-23 02:14:05.682  4504  4521 W native  : W0000 00:00:1797972245.682689    4521 litert_lm_loader.cc:577] TFLite model type: tf_lite_vision_encoder not found for backend constraints. Skipping.
+12-23 02:14:05.683  4504  4521 W native  : W0000 00:00:1797972245.683047    4521 litert_lm_loader.cc:577] TFLite model type: tf_lite_audio_encoder_hw not found for backend constraints. Skipping.
+12-23 02:14:05.683  4504  4521 W native  : W0000 00:00:1797972245.683261    4521 litert_lm_loader.cc:595] TFLite model type: tf_lite_vision_encoder not found for prefer activation type. Use system's default backend activation type. System's default activation type for Text decoder is fp16. Vision encoder and audio encoder default is fp32.
+12-23 02:14:05.683  4504  4521 W native  : W0000 00:00:1797972245.683370    4521 litert_lm_loader.cc:595] TFLite model type: tf_lite_audio_encoder_hw not found for prefer activation type. Use system's default backend activation type. System's default activation type for Text decoder is fp16. Vision encoder and audio encoder default is fp32.
+12-23 02:14:05.721  4504  4521 I litert  : [gpu_registry.cc:140] Attempting to load GPU accelerator(libLiteRtGpuAccelerator.so).
+12-23 02:14:05.724  4504  4521 I litert  : [gpu_registry.cc:140] Attempting to load GPU accelerator(libLiteRtClGlAccelerator.so).
+12-23 02:14:05.729  4504  4521 I litert  : [gpu_registry.cc:148] Dynamically loaded GPU accelerator(libLiteRtClGlAccelerator.so) registered.
+12-23 02:14:05.729  4504  4521 I litert  : [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+12-23 02:14:05.775  4504  4521 I litert  : [ml_drift_cl_gl_accelerator.cc:119] OpenCL not supported on this platform. Using OpenGL instead.
+12-23 02:14:05.804  4504  4504 W DefaultDispatch: type=1400 audit(0.0:21): avc:  denied  { search } for  name="/" dev="cgroup2" ino=1 scontext=u:r:untrusted_app:s0:c237,c256,c512,c768 tcontext=u:object_r:cgroup_v2:s0 tclass=dir permissive=0 app=com.gru.app.ai.litert.test
+12-23 02:14:05.804  4504  4504 W DefaultDispatch: type=1400 audit(0.0:22): avc:  denied  { search } for  name="/" dev="cgroup2" ino=1 scontext=u:r:untrusted_app:s0:c237,c256,c512,c768 tcontext=u:object_r:cgroup_v2:s0 tclass=dir permissive=0 app=com.gru.app.ai.litert.test
+12-23 02:14:05.804  4504  4504 W DefaultDispatch: type=1400 audit(0.0:23): avc:  denied  { search } for  name="/" dev="cgroup" ino=1 scontext=u:r:untrusted_app:s0:c237,c256,c512,c768 tcontext=u:object_r:cgroup:s0 tclass=dir permissive=0 app=com.gru.app.ai.litert.test
+12-23 02:14:05.903  4504  4521 E native  : E0000 00:00:1797972245.903243    4521 delegate_opengl.cc:440] Failed to get or create delegate OpenGL environment: INTERNAL: [GL_INVALID_ENUM]: An unacceptable value is specified for an enumerated argument.
+12-23 02:14:05.903  4504  4521 E native  : third_party/odml/litert/ml_drift/delegate/delegate_opengl.cc:169
+== NPU
+12-23 02:14:36.657  4563  4588 I gru-probe: {"accelerator":"NPU","sdk":37,"device":"Google sdk_gphone16k_x86_64","loadMs":2628,"replies":[{"text":"2 plus 3 is 5.","end":"Completed(reason=END_OF_TEXT)","ttftMs":3812,"totalMs":5712,"outputTokens":9},{"text":"The three states of matter are:\n\n1. **Solid**  \n2. **Liquid**  \n3. **Gas**","end":"Completed(reason=END_OF_TEXT)","ttftMs":3535,"totalMs":9714,"outputTokens":25},{"text":"Photosynthesis is the process by which plants, algae, and some bacteria convert light energy into chemical energy stored in glucose.","end":"Completed(reason=END_OF_TEXT)","ttftMs":3618,"totalMs":10172,"outputTokens":25}],"pssMb":2639,"thermalStatus":0,"batteryMicroAmps":900000}
+-- runtime log
+12-23 02:14:07.300   546   546 I adbd    : adbd service requested 'shell,v2,raw:am instrument -w -e class com.gru.app.ai.litert.AccelerationProbeTest -e accelerator NPU com.gru.app.ai.litert.test/androidx.test.runner.AndroidJUnitRunner'
+12-23 02:14:07.869  4577  4577 D nativeloader:   com_android_npumanager: libnpumanager_service_jni.so
+12-23 02:14:08.103  4563  4594 W native  : W0000 00:00:1797972248.103670    4594 litert_lm_loader.cc:577] TFLite model type: tf_lite_vision_encoder not found for backend constraints. Skipping.
+12-23 02:14:08.103  4563  4594 W native  : W0000 00:00:1797972248.103799    4594 litert_lm_loader.cc:577] TFLite model type: tf_lite_audio_encoder_hw not found for backend constraints. Skipping.
+12-23 02:14:08.103  4563  4594 W native  : W0000 00:00:1797972248.103860    4594 litert_lm_loader.cc:595] TFLite model type: tf_lite_vision_encoder not found for prefer activation type. Use system's default backend activation type. System's default activation type for Text decoder is fp16. Vision encoder and audio encoder default is fp32.
+12-23 02:14:08.103  4563  4594 W native  : W0000 00:00:1797972248.103955    4594 litert_lm_loader.cc:595] TFLite model type: tf_lite_audio_encoder_hw not found for prefer activation type. Use system's default backend activation type. System's default activation type for Text decoder is fp16. Vision encoder and audio encoder default is fp32.
+12-23 02:14:08.135  4563  4594 I litert  : [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3c59c4e610, name=NpuAccelerator
+12-23 02:14:08.135  4563  4594 I litert  : [npu_registry.cc:30] NPU accelerator registered.
+12-23 02:14:08.135  4563  4594 I litert  : [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+12-23 02:14:08.135  4563  4594 W native  : W0000 00:00:1797972248.135468    4594 llm_litert_compiled_model_executor_factory.cc:338] NPU backend requested, but TF_LITE_AUX is not packaged in the model. Using the generic LiteRT compiler-plugin path.
+12-23 02:14:08.136  4563  4594 I litert  : [compiled_model.cc:1161] NPU JIT compilation caching enabled with cache dir: /data/user/0/com.gru.app.ai.litert.test/cache
+12-23 02:14:08.181  4563  4594 I tflite  : Created TensorFlow Lite XNNPACK delegate for CPU.
+12-23 02:14:08.184  4563  4594 I tflite  : Replacing 1242 out of 1306 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 58 partitions for subgraph 0 (decode).
+12-23 02:14:08.184  4563  4563 W DefaultDispatch: type=1400 audit(0.0:24): avc:  denied  { search } for  name="/" dev="cgroup2" ino=1 scontext=u:r:untrusted_app:s0:c237,c256,c512,c768 tcontext=u:object_r:cgroup_v2:s0 tclass=dir permissive=0 app=com.gru.app.ai.litert.test
+12-23 02:14:08.184  4563  4563 W DefaultDispatch: type=1400 audit(0.0:25): avc:  denied  { search } for  name="/" dev="cgroup2" ino=1 scontext=u:r:untrusted_app:s0:c237,c256,c512,c768 tcontext=u:object_r:cgroup_v2:s0 tclass=dir permissive=0 app=com.gru.app.ai.litert.test
+12-23 02:14:08.184  4563  4563 W DefaultDispatch: type=1400 audit(0.0:26): avc:  denied  { search } for  name="/" dev="cgroup" ino=1 scontext=u:r:untrusted_app:s0:c237,c256,c512,c768 tcontext=u:object_r:cgroup:s0 tclass=dir permissive=0 app=com.gru.app.ai.litert.test
+12-23 02:14:08.914  4563  4594 I tflite  : Replacing 1293 out of 1358 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 57 partitions for subgraph 1 (prefill_128).
+12-23 02:14:10.691  4563  4594 W litert  : [npu_registry.cc:34] NPU accelerator could not be loaded and registered: kLiteRtStatusErrorNotFound.
+12-23 02:14:10.691  4563  4594 I litert  : [gpu_registry.cc:140] Attempting to load GPU accelerator(libLiteRtGpuAccelerator.so).
+12-23 02:14:10.692  4563  4594 I litert  : [gpu_registry.cc:140] Attempting to load GPU accelerator(libLiteRtClGlAccelerator.so).
+12-23 02:14:10.693  4563  4594 I litert  : [gpu_registry.cc:148] Dynamically loaded GPU accelerator(libLiteRtClGlAccelerator.so) registered.
+12-23 02:14:10.693  4563  4594 I litert  : [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+12-23 02:14:10.693  4563  4594 W native  : W0000 00:00:1797972250.693410    4594 litert_lm_loader.cc:577] TFLite model type: tf_lite_vision_encoder not found for backend constraints. Skipping.
+12-23 02:14:10.693  4563  4594 W native  : W0000 00:00:1797972250.693482    4594 litert_lm_loader.cc:577] TFLite model type: tf_lite_audio_encoder_hw not found for backend constraints. Skipping.
+12-23 02:14:10.693  4563  4594 W native  : W0000 00:00:1797972250.693503    4594 litert_lm_loader.cc:595] TFLite model type: tf_lite_vision_encoder not found for prefer activation type. Use system's default backend activation type. System's default activation type for Text decoder is fp16. Vision encoder and audio encoder default is fp32.

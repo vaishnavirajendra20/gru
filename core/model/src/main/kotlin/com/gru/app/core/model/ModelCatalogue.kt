@@ -30,7 +30,8 @@ object ModelCatalogue {
                         licenceId = "apache-2.0",
                         minRamMb = 3500,
                         supportedProviders = setOf("litert"),
-                        accelerators = setOf(Accelerator.CPU),
+                        // GPU is only used where the first load proves it works and is faster (D-026).
+                        accelerators = setOf(Accelerator.CPU, Accelerator.GPU),
                     ),
                 name = "Qwen3 0.6B",
                 fileName = "Qwen3-0.6B.litertlm",

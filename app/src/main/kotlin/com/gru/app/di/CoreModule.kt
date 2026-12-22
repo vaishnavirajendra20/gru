@@ -13,6 +13,7 @@ import com.gru.app.core.common.UuidGenerator
 import com.gru.app.core.device.AndroidDeviceMonitor
 import com.gru.app.core.device.DeviceMonitor
 import com.gru.app.core.model.ModelCatalogue
+import com.gru.app.core.modelmanager.AcceleratedLoader
 import com.gru.app.core.modelmanager.ModelManager
 import com.gru.app.core.modelmanager.ModelServices
 import com.gru.app.core.reliability.PromptRunner
@@ -63,12 +64,12 @@ object CoreModule {
     @Singleton
     fun modelManager(
         store: FileStore,
-        provider: LanguageModelProvider,
+        loader: AcceleratedLoader,
         device: DeviceMonitor,
         dispatchers: DispatcherProvider,
         logger: ContentFreeLogger,
     ): ModelManager {
         val services = ModelServices(dispatchers, SystemClock, logger)
-        return ModelManager(ModelCatalogue.models, store, provider, device, CoroutineScope(SupervisorJob()), services)
+        return ModelManager(ModelCatalogue.models, store, loader, device, CoroutineScope(SupervisorJob()), services)
     }
 }

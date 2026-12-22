@@ -3,7 +3,7 @@
 Live tracker for `AI_BUILD_PLAN.md`. Update after every task. Status codes: TODO | IN_PROGRESS | BLOCKED-HUMAN | BLOCKED-DEP | DONE | DONE-WITH-LIMITS | DONE-DEVICE-PENDING (done on host/emulator; real-device checks queued in `docs/device-queue.md`, decision D-010).
 A part is DONE only when all tasks are done, Accept criteria pass, tests pass and notes are recorded. Do not start a stage until the previous stage gate is PASSED.
 
-**Current position:** Stage 1 gate passed with limits; Stage 2, Part 2.8 next (Parts 1.1 to 2.7 done; Stage 0 gate passed with limits; device checks queued, see `docs/device-queue.md`; no device needed until the final round, D-010).
+**Current position:** Stage 1 gate passed with limits; Stage 2, Part 2.9 next (Parts 1.1 to 2.8 done; Stage 0 gate passed with limits; device checks queued, see `docs/device-queue.md`; no device needed until the final round, D-010).
 
 Totals: 12 stages, 122 parts.
 
@@ -47,7 +47,7 @@ Gate status: NOT PASSED
 | 2.5 | Conversation sessions | DONE-DEVICE-PENDING | Conversations, messages and summaries in Room (schema 2, migration tested); resume, new, list, export and delete; rolling summary with a truncate-with-notice fallback (D-023). `check.ps1` and database tests pass; follow-up, resume, a real summary, export and delete verified on the emulator (EMULATOR-ONLY). No new device check. |
 | 2.6 | Model lifecycle management | DONE-DEVICE-PENDING | `ModelLifecycle` owns the loaded model: states, one request at a time, unload on idle, memory, heat and low battery, lazy reload, unclean-shutdown notice, status on the model screen (D-024). Host tests and `check.ps1` pass; memory pressure, heat, reload, process kill and six load cycles verified on the emulator (EMULATOR-ONLY). Device run queued (Q-022). |
 | 2.7 | Runtime/provider abstraction and reliability-layer foundation | DONE | All provider interfaces with contract suites; second fake provider; schema validator, bounded retries, verification passes, `Verified`, fallbacks, metrics, untrusted-text guard; summaries use it (D-025). llama.cpp deferred by the owner. `check.ps1` passes; contract suite passes with the real model on the emulator (EMULATOR-ONLY). |
-| 2.8 | Test hardware acceleration | TODO | |
+| 2.8 | Test hardware acceleration | DONE-DEVICE-PENDING | Probe tool; automatic choice with CPU fallback, crash protection and caching (D-026); findings in `docs/devices/ACCELERATION.md`. `check.ps1` passes; on the emulator the GPU fails cleanly and the NPU silently runs on the CPU (EMULATOR-ONLY). No real accelerator measured: Q-023. |
 | 2.9 | Model manager | TODO | |
 | 2.10 | Benchmark local inference | TODO | |
 | 2.11 | Slice: minimal import | TODO | |
@@ -244,6 +244,8 @@ Gate status: NOT PASSED
 - T2.6.1-T2.6.5 (2026-12-23): Part 2.6 done on host and emulator. App memory after each of six unloads stayed at about 130-141 MB PSS. Idle and low-battery unload are covered by unit tests only. Found and fixed: a conversation deleted just before the emulator was powered off came back (WAL lazy sync); retested with a rollback journal and it stayed deleted.
 
 - T2.7.1-T2.7.5 (2026-12-23): Part 2.7 done. No feature yet uses document text, citations or Tier A writes, so verification and the guard are tested by unit tests only. `versions.json` systemPrompts 1.2.0; prompt regression datasets NOT run.
+
+- T2.8.1-T2.8.4 (2026-12-23): Part 2.8 built and verified on the emulator only, which has no working GPU or NPU. Power, heat and GPU quality parity are UNVERIFIED.
 
 ## Open human gates
 No gate blocks work. Open, non-blocking:

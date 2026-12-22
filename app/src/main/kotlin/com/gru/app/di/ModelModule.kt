@@ -1,10 +1,12 @@
 package com.gru.app.di
 
 import android.content.Context
+import android.os.Build
 import com.gru.app.ai.litert.LiteRtLanguageModelProvider
 import com.gru.app.core.aiapi.LanguageModelProvider
 import com.gru.app.core.common.DispatcherProvider
 import com.gru.app.core.device.DeviceMonitor
+import com.gru.app.core.modelmanager.AcceleratedLoader
 import com.gru.app.core.modelmanager.FileLoadMarker
 import com.gru.app.core.modelmanager.ModelLifecycle
 import com.gru.app.core.storage.FileStore
@@ -33,6 +35,13 @@ object ModelModule {
         val scope = CoroutineScope(SupervisorJob() + dispatchers.default)
         return ModelLifecycle(runtime, device, scope, FileLoadMarker(store)).also { it.watch() }
     }
+
+    /** What was learnt about accelerators holds until the system or the runtime changes. */
+    @Provides
+    fun acceleratedLoader(
+        provider: LanguageModelProvider,
+        store: FileStore,
+    ): AcceleratedLoader = AcceleratedLoader(provider, store, "${Build.FINGERPRINT} ${LiteRtLanguageModelProvider.RUNTIME}")
 
     @Provides
     fun languageModel(lifecycle: ModelLifecycle): LanguageModelProvider = lifecycle

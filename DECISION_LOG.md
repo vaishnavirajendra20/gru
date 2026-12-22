@@ -228,6 +228,15 @@ Decision:
 Consequences: no release threshold for the metrics exists yet (set with the evaluation harness). The other provider interfaces have no implementation; their contracts may need changes when the first one is written.
 Links: `core/ai-api/`, `core/reliability/`, `docs/architecture/INTERFACES.md`, D-012, D-015.
 
+## D-026 - Choosing the accelerator
+Date: 2026-12-23 | Status: accepted | Part: 2.8
+Decision:
+- `AcceleratedLoader` (`core/modelmanager`) tries CPU and GPU on the first load, keeps the GPU only if it answers correctly and is more than 1.2 times as fast, and remembers the result per system build and runtime version. CPU is always the fallback.
+- An accelerator is recorded before it is tried, so a crash rules it out. NPU is not offered (no vendor libraries).
+- Qwen3 0.6B now lists CPU and GPU; `ai/litert` declares the two optional GPU libraries.
+Consequences: the first load takes longer. A GPU that silently runs on the CPU cannot be detected in the app; the speed margin makes it unlikely to be chosen. A process killed for another reason during a trial also rules that accelerator out until the next update. The 1.2 margin is DRAFT.
+Links: `core/modelmanager/`, `docs/devices/ACCELERATION.md`, D-020.
+
 ## OPEN DECISIONS (to be resolved in the part shown)
 - Runtime, models, embedding, vector index, PDF/OCR, handwriting, speech, symbolic engine, math renderer - Parts 0.5, 1.5-1.7 and the parts listed in AI_BUILD_PLAN.md section 5.2
 

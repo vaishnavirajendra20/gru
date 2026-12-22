@@ -131,7 +131,10 @@ class LiteRtLanguageModelProvider(
         }
     }
 
-    private companion object {
-        const val CHARS_PER_TOKEN = 3
+    companion object {
+        /** Keep in step with the dependency; a change makes the app measure accelerators again. */
+        const val RUNTIME = "litertlm-0.21.0"
+
+        private const val CHARS_PER_TOKEN = 3
     }
 }

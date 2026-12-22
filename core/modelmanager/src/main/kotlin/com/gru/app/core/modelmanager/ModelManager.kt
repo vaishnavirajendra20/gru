@@ -1,7 +1,5 @@
 package com.gru.app.core.modelmanager
 
-import com.gru.app.core.aiapi.LanguageModelProvider
-import com.gru.app.core.common.AppResult
 import com.gru.app.core.common.Clock
 import com.gru.app.core.common.ContentFreeLogger
 import com.gru.app.core.common.DispatcherProvider
@@ -34,7 +32,7 @@ class ModelServices(
 class ModelManager(
     catalogue: List<CatalogueModel>,
     store: FileStore,
-    private val provider: LanguageModelProvider,
+    private val runtime: AcceleratedLoader,
     private val device: DeviceMonitor,
     private val scope: CoroutineScope,
     private val services: ModelServices,
@@ -153,14 +151,14 @@ class ModelManager(
         board.change(id) { it.copy(state = ModelState.Loading) }
         val loadFrom = services.clock.nowMillis()
         val config = LoadConfig(contextLength = minOf(model.asset.contextLength, LOAD_CONTEXT))
-        val error = (provider.load(model.asset, files.file(model), config) as? AppResult.Err)?.error
+        val error = runtime.load(model.asset, files.file(model), config)
         val times = mapOf("check_ms" to loadFrom - checkFrom, "load_ms" to services.clock.nowMillis() - loadFrom)
         services.logger.event("model_load_times", id = id, numbers = times)
         return error
     }
 
     private suspend fun release() {
-        provider.unload()
+        runtime.unload()
         board.markUnloaded()
     }
 

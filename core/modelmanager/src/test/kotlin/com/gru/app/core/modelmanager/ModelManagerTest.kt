@@ -66,7 +66,8 @@ class ModelManagerTest {
     private fun manager(model: CatalogueModel = entry): ModelManager {
         val store = FileStore(folder.root, reserveBytes = 10, freeSpace = { free }).also { it.ensureLayout() }
         val services = ModelServices(inline, { 1L }, ContentFreeLogger {})
-        return ModelManager(listOf(model), store, provider, device, CoroutineScope(Dispatchers.Unconfined), services)
+        val loader = AcceleratedLoader(provider, store, "test")
+        return ModelManager(listOf(model), store, loader, device, CoroutineScope(Dispatchers.Unconfined), services)
     }
 
     private fun ModelManager.status() = models.value.single()
