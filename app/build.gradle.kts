@@ -50,6 +50,8 @@ dependencies {
     implementation(project(":core:device"))
     implementation(project(":core:storage"))
     implementation(project(":core:ingestion"))
+    implementation(project(":core:modelmanager"))
+    implementation(project(":feature:settings"))
     implementation(project(":ai:litert"))
     implementation(project(":ai:ocr"))
     implementation(libs.androidx.work.runtime.ktx)

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="models_title">AI models</string>
+    <string name="models_back">Back</string>
+    <string name="models_intro">The app works offline and downloads nothing. Copy a model file onto this device, then import it here.</string>
+    <string name="models_file">File to import: %1$s (%2$s)</string>
+    <string name="models_source">From %1$s</string>
+    <string name="models_licence">Licence: Apache 2.0</string>
+    <string name="models_read_licence">Read and accept licence</string>
+    <string name="models_licence_accept">Accept</string>
+    <string name="models_licence_close">Close</string>
+    <string name="models_import">Import file</string>
+    <string name="models_cancel">Cancel</string>
+    <string name="models_load">Load</string>
+    <string name="models_unload">Unload</string>
+    <string name="models_remove">Remove</string>
+    <string name="models_state_not_installed">Not installed</string>
+    <string name="models_state_importing">Copying: %1$d%%</string>
+    <string name="models_state_installed">Installed</string>
+    <string name="models_state_checking">Checking the file: %1$d%%</string>
+    <string name="models_state_loading">Getting the tutor ready</string>
+    <string name="models_state_loaded">Loaded and ready</string>
+    <string name="models_error_corrupt">This file is damaged, incomplete or not the expected model. Choose the right file, or remove it and import again.</string>
+    <string name="models_error_unreadable">The file could not be read. Choose it again.</string>
+    <string name="models_error_storage">Not enough free storage. Free some space and try again.</string>
+    <string name="models_error_missing">The model file is gone. Import it again.</string>
+    <string name="models_error_incompatible">This device cannot run this model.</string>
+    <string name="models_error_memory">Not enough free memory to run the model. Close other apps and try again.</string>
+    <string name="models_error_licence">Accept the licence first.</string>
+    <string name="models_error_other">Something went wrong. Try again.</string>
+</resources>

@@ -13,12 +13,17 @@ import com.gru.app.core.common.SystemClock
 import com.gru.app.core.common.UuidGenerator
 import com.gru.app.core.device.AndroidDeviceMonitor
 import com.gru.app.core.device.DeviceMonitor
+import com.gru.app.core.model.ModelCatalogue
+import com.gru.app.core.modelmanager.ModelManager
+import com.gru.app.core.modelmanager.ModelServices
 import com.gru.app.core.storage.FileStore
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.SupervisorJob
 import javax.inject.Singleton
 
 /** The one place where interfaces meet implementations. Feature modules see only the interfaces. */
@@ -56,4 +61,18 @@ object CoreModule {
     fun deviceMonitor(
         @ApplicationContext context: Context,
     ): DeviceMonitor = AndroidDeviceMonitor(context)
+
+    /** Its scope lives as long as the process, so a model copy continues when the student leaves the screen. */
+    @Provides
+    @Singleton
+    fun modelManager(
+        store: FileStore,
+        provider: LanguageModelProvider,
+        device: DeviceMonitor,
+        dispatchers: DispatcherProvider,
+        logger: ContentFreeLogger,
+    ): ModelManager {
+        val services = ModelServices(dispatchers, SystemClock, logger)
+        return ModelManager(ModelCatalogue.models, store, provider, device, CoroutineScope(SupervisorJob()), services)
+    }
 }

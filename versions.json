@@ -1,18 +1,97 @@
 {
-  "$comment": "Version registry (plan section 7.4). Change an entry only with tools/bump_version.ps1; it prints the regression datasets to re-run. Datasets live in datasets/ (see datasets/REGISTRY.md).",
-  "registry": 1,
-  "entries": {
-    "dbSchema":           { "version": "0.0.0", "notes": "Room schema; no database yet (Part 5.x).", "regression": ["migration-tests"] },
-    "parser":             { "version": "0.0.0", "notes": "Document parsers; none yet (Part 3.x).", "regression": ["seed-docs", "seed-retrieval"] },
-    "chunkingConfig":     { "version": "0.0.0", "notes": "Chunk size/overlap config; none yet.", "regression": ["seed-docs", "seed-retrieval"] },
-    "embeddingModel":     { "version": "0.0.0", "notes": "Not chosen; BM25 baseline only.", "regression": ["seed-retrieval"] },
-    "vectorIndex":        { "version": "0.0.0", "notes": "Not chosen.", "regression": ["seed-retrieval"] },
-    "languageModel":      { "version": "0.0.0", "notes": "Not chosen; SPIKE-A candidate Qwen3-0.6B (device-pending).", "regression": ["tutoring-scenarios", "structured-output", "safety", "seed-retrieval"] },
-    "systemPrompts":      { "version": "0.0.0", "notes": "None yet.", "regression": ["tutoring-scenarios", "structured-output", "safety"] },
-    "teachingStrategies": { "version": "1.0.0", "notes": "Draft strategies and explainer rules (Part 1.9), no educator review.", "regression": ["tutoring-scenarios"] },
-    "evaluationDatasets": { "version": "1.0.0", "notes": "Seed datasets v1 (synthetic, UNREVIEWED).", "regression": ["all"] },
-    "verificationEngine": { "version": "0.1.0", "notes": "In-house exact maths engine from SPIKE-D (spike code only).", "regression": ["verified-math"] },
-    "safetyRules":        { "version": "0.0.0", "notes": "None yet.", "regression": ["safety"] },
-    "deviceTierMatrix":   { "version": "0.0.0", "notes": "Not measured; device checks deferred (D-010).", "regression": ["device-queue"] }
-  }
+    "$comment":  "Version registry (plan section 7.4). Change an entry only with tools/bump_version.ps1; it prints the regression datasets to re-run. Datasets live in datasets/ (see datasets/REGISTRY.md).",
+    "registry":  1,
+    "entries":  {
+                    "dbSchema":  {
+                                     "version":  "0.0.0",
+                                     "notes":  "Room schema; no database yet (Part 5.x).",
+                                     "regression":  [
+                                                        "migration-tests"
+                                                    ]
+                                 },
+                    "parser":  {
+                                   "version":  "0.0.0",
+                                   "notes":  "Document parsers; none yet (Part 3.x).",
+                                   "regression":  [
+                                                      "seed-docs",
+                                                      "seed-retrieval"
+                                                  ]
+                               },
+                    "chunkingConfig":  {
+                                           "version":  "0.0.0",
+                                           "notes":  "Chunk size/overlap config; none yet.",
+                                           "regression":  [
+                                                              "seed-docs",
+                                                              "seed-retrieval"
+                                                          ]
+                                       },
+                    "embeddingModel":  {
+                                           "version":  "0.0.0",
+                                           "notes":  "Not chosen; BM25 baseline only.",
+                                           "regression":  [
+                                                              "seed-retrieval"
+                                                          ]
+                                       },
+                    "vectorIndex":  {
+                                        "version":  "0.0.0",
+                                        "notes":  "Not chosen.",
+                                        "regression":  [
+                                                           "seed-retrieval"
+                                                       ]
+                                    },
+                    "languageModel":  {
+                                          "version":  "1.0.0",
+                                          "notes":  "Qwen3 0.6B int8 litertlm, interim catalogue model (D-021).",
+                                          "regression":  [
+                                                             "tutoring-scenarios",
+                                                             "structured-output",
+                                                             "safety",
+                                                             "seed-retrieval"
+                                                         ]
+                                      },
+                    "systemPrompts":  {
+                                          "version":  "0.0.0",
+                                          "notes":  "None yet.",
+                                          "regression":  [
+                                                             "tutoring-scenarios",
+                                                             "structured-output",
+                                                             "safety"
+                                                         ]
+                                      },
+                    "teachingStrategies":  {
+                                               "version":  "1.0.0",
+                                               "notes":  "Draft strategies and explainer rules (Part 1.9), no educator review.",
+                                               "regression":  [
+                                                                  "tutoring-scenarios"
+                                                              ]
+                                           },
+                    "evaluationDatasets":  {
+                                               "version":  "1.0.0",
+                                               "notes":  "Seed datasets v1 (synthetic, UNREVIEWED).",
+                                               "regression":  [
+                                                                  "all"
+                                                              ]
+                                           },
+                    "verificationEngine":  {
+                                               "version":  "0.1.0",
+                                               "notes":  "In-house exact maths engine from SPIKE-D (spike code only).",
+                                               "regression":  [
+                                                                  "verified-math"
+                                                              ]
+                                           },
+                    "safetyRules":  {
+                                        "version":  "0.0.0",
+                                        "notes":  "None yet.",
+                                        "regression":  [
+                                                           "safety"
+                                                       ]
+                                    },
+                    "deviceTierMatrix":  {
+                                             "version":  "0.0.0",
+                                             "notes":  "Not measured; device checks deferred (D-010).",
+                                             "regression":  [
+                                                                "device-queue"
+                                                            ]
+                                         }
+                }
 }

@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -19,7 +20,10 @@ import com.gru.app.R
 import com.gru.app.di.GreetingKey
 
 @Composable
-fun HelloScreen(viewModel: HelloViewModel = hiltViewModel()) {
+fun HelloScreen(
+    onOpenModels: () -> Unit,
+    viewModel: HelloViewModel = hiltViewModel(),
+) {
     val windowClass = currentWindowAdaptiveInfoV2().windowSizeClass
     val windowLabel =
         when {
@@ -48,6 +52,7 @@ fun HelloScreen(viewModel: HelloViewModel = hiltViewModel()) {
             Text(text = stringResource(title), style = MaterialTheme.typography.displayMedium)
             Text(text = stringResource(R.string.hello_subtitle), style = MaterialTheme.typography.bodyLarge)
             Text(text = stringResource(windowLabel), style = MaterialTheme.typography.labelLarge)
+            Button(onClick = onOpenModels) { Text(stringResource(R.string.open_models)) }
         }
     }
 }

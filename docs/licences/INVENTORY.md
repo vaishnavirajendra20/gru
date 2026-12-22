@@ -1,11 +1,11 @@
 # Licence inventory (Part 1.8, T1.8.6)
 
-Updated 2026-12-22. Libraries are listed automatically in `dependencies.md` (`tools\check.ps1`, denylist in `tools/licence_denylist.txt`). This file covers what that report cannot see: models, voices, engines and assets. "Card" means the licence tag or card was read, not the LICENSE file. **Nothing here is bundled or in a catalogue yet.**
+Updated 2026-12-22. Libraries are listed automatically in `dependencies.md` (`tools\check.ps1`, denylist in `tools/licence_denylist.txt`). This file covers what that report cannot see: models, voices, engines and assets. "Card" means the licence tag or card was read, not the LICENSE file. **No model file is bundled; the app's catalogue lists Qwen3 0.6B only (D-021).**
 
 | Component | Status | Licence | Commercial use | Redistribute | Attribution / conditions | Checked |
 |---|---|---|---|---|---|---|
 | Qwen3.5 0.8B, 2B | shortlisted (D-016) | Apache-2.0 | yes | yes | licence copy, notices, state changes | card |
-| Qwen3 0.6B | spike only | Apache-2.0 | yes | yes | same | card |
+| Qwen3 0.6B (`.litertlm` from litert-community) | catalogue, interim (D-021) | Apache-2.0 | yes | yes | licence copy (bundled), copyright Alibaba Cloud, source and conversion shown in the app | card and base-model LICENSE file |
 | Gemma 4 E2B | shortlisted | Apache-2.0 | yes | yes | same; OPEN: whether Google's Prohibited Use Policy applies | card and licence page |
 | all-MiniLM-L6-v2 | pick (D-017) | Apache-2.0 | yes | yes | same | card |
 | ms-marco-MiniLM-L6-v2 | optional reranker | Apache-2.0 | yes | yes | same | card |

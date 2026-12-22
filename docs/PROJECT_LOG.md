@@ -31,3 +31,6 @@ Limits (all logged): seed datasets are synthetic and UNREVIEWED (HG-0-4-1 for re
 ### Stage 1 - 2026-12-22 - PASSED-WITH-LIMITS
 Evidence: deliverables present (PRD, UX spec and prototype with screenshots, device matrix, runtime and model shortlists, data model, teaching draft with research notes, risk register, acceptance list); owner approved the specification; `tools\check.ps1` green (including permission allow-list and teaching schema); seed-retrieval eval passes against baseline.
 Limits: local inference shown on the emulator and models tested on the PC, not on a tablet (D-010); handwriting has no recogniser; model and component picks are provisional; teaching rules unreviewed; datasets synthetic. No database yet, so no migration to test.
+
+### 2026-12-23 - languageModel 1.0.0
+Qwen3 0.6B int8 `.litertlm` entered the in-app catalogue as an interim choice (D-021). Regression datasets for the language model not re-run: no runner for the in-app model yet.

@@ -40,6 +40,7 @@ include(
     ":core:storage",
     ":core:device",
     ":core:ai-api",
+    ":core:modelmanager",
     ":core:reliability",
     ":core:ingestion",
     ":core:retrieval",

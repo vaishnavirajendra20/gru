@@ -1,7 +1,7 @@
 # :feature:settings
 
-**Purpose:** Settings, model manager and memory screens.
+**Purpose:** Settings screens. So far only the model screen (S-17): licence, import from a file, load, unload, remove.
 
-**Public API:** none yet (empty module created in Part 0.2).
+**Public API:** `ModelsScreen`.
 
-**Invariants:** Depends on core modules only.
+**Invariants:** Talks to `:core:modelmanager` only; no runtime types. All text is in resources.

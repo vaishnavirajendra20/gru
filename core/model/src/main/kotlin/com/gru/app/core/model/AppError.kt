@@ -12,6 +12,7 @@ enum class AppError {
     ModelMissing,
     ModelCorrupt,
     ModelIncompatible,
+    LicenceNotAccepted,
     OutOfMemory,
     ThermalLimit,
     Cancelled,

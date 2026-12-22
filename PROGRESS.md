@@ -3,7 +3,7 @@
 Live tracker for `AI_BUILD_PLAN.md`. Update after every task. Status codes: TODO | IN_PROGRESS | BLOCKED-HUMAN | BLOCKED-DEP | DONE | DONE-WITH-LIMITS | DONE-DEVICE-PENDING (done on host/emulator; real-device checks queued in `docs/device-queue.md`, decision D-010).
 A part is DONE only when all tasks are done, Accept criteria pass, tests pass and notes are recorded. Do not start a stage until the previous stage gate is PASSED.
 
-**Current position:** Stage 1 gate passed with limits; Stage 2, Part 2.3 next (Parts 1.1 to 2.2 done; Stage 0 gate passed with limits; device checks queued, see `docs/device-queue.md`; no device needed until the final round, D-010).
+**Current position:** Stage 1 gate passed with limits; Stage 2, Part 2.4 next (Parts 1.1 to 2.3 done; Stage 0 gate passed with limits; device checks queued, see `docs/device-queue.md`; no device needed until the final round, D-010).
 
 Totals: 12 stages, 122 parts.
 
@@ -42,7 +42,7 @@ Gate status: NOT PASSED
 |---|---|---|---|
 | 2.1 | Application architecture | DONE | Domain types, common utilities, language-model interface, atomic file store, device monitor, Hilt wiring. Unit and architecture tests and `check.ps1` pass; on the emulator the smoke test passes and the storage folders are created on first run. |
 | 2.2 | Integrate the primary runtime | DONE-DEVICE-PENDING | LiteRT-LM provider and fake; Qwen3-0.6B answers through the interface on an emulator (EMULATOR-ONLY); unit and instrumented tests pass. D-020. Device run queued (Q-019). |
-| 2.3 | Load a compatible local model | TODO | |
+| 2.3 | Load a compatible local model | DONE-DEVICE-PENDING | Catalogue (Qwen3-0.6B, interim, D-021), licence screen, file import, pre-load checks, load/unload in `core/modelmanager` and the AI models screen. Unit tests and `check.ps1` pass; import, rejection of a truncated file, load, unload and restart run on the emulator (EMULATOR-ONLY). Device run queued (Q-020). |
 | 2.4 | Model input and streaming output | TODO | |
 | 2.5 | Conversation sessions | TODO | |
 | 2.6 | Model lifecycle management | TODO | |
@@ -234,6 +234,8 @@ Gate status: NOT PASSED
 - T1.2.1-T1.2.4 (2026-12-22): UX spec, prototype, usability kit, emulator walkthrough done. Findings: state lost on resize (W-01), medium overlay hid the selection (W-02), inline toolbar shifted text (W-03), compact toolbar cut off (W-04), sheet covered the passage (W-05), cramped tutor header (W-06), header under status bar (W-07); spec updated for each. Prototype builds with `gradlew.bat -p docs\prototypes\reader-tutor assembleDebug` (needs ANDROID_HOME). `ImportRulesTest` now also skips `docs/prototypes/`. Emulator note: at 2560x1600 the emulator froze (System UI not responding); 1280x800 at 160 dpi gives the same dp sizes and works.
 
 - T1.5.1-T1.5.5 (2026-12-22): LiteRT-LM and llama.cpp PoCs built and run on the Pixel 8 emulator, AICore reviewed from documentation only, comparison and D-015 written. EMULATOR-ONLY, one run, answers capped at 32 tokens; battery, thermal and constrained output not measured. Harness cap fixes made after the run have not been run. Accept criterion (inference on a target tablet) is deferred to the Device Validation Round.
+
+- T2.3.1-T2.3.5 (2026-12-23): Part 2.3 done on host and emulator (D-021). Owner chose to keep Qwen3-0.6B for now ("we'll look for betterment later"); candidates to revisit are listed in D-021. Download delivery is not built (D-018). Copy cancel works by design and is untested on the emulator; resume and WorkManager are left to Part 2.9. EMULATOR-ONLY load times: one timed load 15 s (8.7 s checksum, 6.4 s runtime, caches already present); the first load after import took over 3 minutes, cause not established. `versions.json` languageModel 1.0.0: its regression datasets were NOT re-run (no runner runs them against the in-app model yet). Build note: from a tool shell on this machine Gradle needed `-Djdk.net.unixdomain.tmpdir=%USERPROFILE%\.gradle\tmp` to start its daemon.
 
 ## Open human gates
 No gate blocks work. Open, non-blocking:

@@ -30,6 +30,14 @@ data class StoredFile(
     val sha256: String,
 )
 
+/** Lets a caller follow a long write and refuse the result. */
+class WriteCheck(
+    /** Called with the bytes copied so far; may throw to stop the write. */
+    val onProgress: (Long) -> Unit = {},
+    /** A non-null answer discards the new content, so the target keeps what it had. */
+    val reject: (bytes: Long, sha256: String) -> AppError? = { _, _ -> null },
+)
+
 /**
  * App-private files under [root]. A write is atomic: the target holds either the old content or the complete new one.
  * Calls block, so run them on the IO dispatcher. Free space is the plain figure, without the cache Android could
@@ -63,6 +71,7 @@ class FileStore(
         path: String,
         source: InputStream,
         expectedBytes: Long = 0,
+        check: WriteCheck = WriteCheck(),
     ): AppResult<StoredFile> {
         val target = resolve(area, path)
         if (!hasRoomFor(expectedBytes)) return AppResult.Err(AppError.StorageFull)
@@ -70,14 +79,16 @@ class FileStore(
         return try {
             temp.parentFile?.mkdirs()
             val digest = MessageDigest.getInstance(SHA_256)
-            val bytes = copy(source, temp, digest)
+            val bytes = copy(source, temp, digest, check.onProgress)
+            val sha256 = digest.digest().toHex()
+            check.reject(bytes, sha256)?.let { return AppResult.Err(it) }
             Files.move(
                 temp.toPath(),
                 target.toPath(),
                 StandardCopyOption.ATOMIC_MOVE,
                 StandardCopyOption.REPLACE_EXISTING,
             )
-            AppResult.Ok(StoredFile(target, bytes, digest.digest().toHex()))
+            AppResult.Ok(StoredFile(target, bytes, sha256))
         } catch (ignored: IOException) {
             AppResult.Err(if (hasRoomFor(1)) AppError.FileUnreadable else AppError.StorageFull)
         } finally {
@@ -85,14 +96,20 @@ class FileStore(
         }
     }
 
-    fun sha256(file: File): String {
+    fun sha256(
+        file: File,
+        onProgress: (Long) -> Unit = {},
+    ): String {
         val digest = MessageDigest.getInstance(SHA_256)
         file.inputStream().use { input ->
             val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
+            var total = 0L
             while (true) {
                 val read = input.read(buffer)
                 if (read < 0) break
                 digest.update(buffer, 0, read)
+                total += read
+                onProgress(total)
             }
         }
         return digest.digest().toHex()
@@ -112,6 +129,7 @@ class FileStore(
         source: InputStream,
         target: File,
         digest: MessageDigest,
+        onProgress: (Long) -> Unit,
     ): Long {
         var total = 0L
         FileOutputStream(target).use { output ->
@@ -122,6 +140,7 @@ class FileStore(
                 output.write(buffer, 0, read)
                 digest.update(buffer, 0, read)
                 total += read
+                onProgress(total)
             }
             output.fd.sync()
         }

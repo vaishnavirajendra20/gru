@@ -171,6 +171,19 @@ Observed, EMULATOR-ONLY with Qwen3-0.6B: answering, stop, length limit, chat his
 Consequences: verification stays required (maths engine, checks). Entry-tier memory budget is a risk to measure (Q-019). The shortlisted 0.8B/2B models still need `.litertlm` files that work (Part 2.3).
 Links: `ai/litert/`, `docs/runtimes/LITERTLM.md`.
 
+## D-021 - First catalogue model: Qwen3 0.6B for now; how models get onto the device
+Date: 2026-12-23 | Status: accepted, interim (owner, in chat: "currently c, we'll look for betterment later. note it down") | Part: 2.3
+Context: T2.3.1. The D-016 picks have `.litertlm` builds at `litert-community` (read 2026-12-22, Apache-2.0): Qwen3.5 0.8B and 2B. Downloading them was offered; the owner chose to stay with the file already on the PC.
+Decision:
+- The catalogue has one entry, `qwen3-0.6b-int8` (`Qwen3-0.6B.litertlm`, 613,722,264 bytes, SHA-256 matching the repository's, Apache-2.0, LICENSE of `Qwen/Qwen3-0.6B` bundled and shown before import). Loaded with a 2048-token context. `minRamMb` 3500 and the 512 MB free-memory headroom are DRAFT.
+- New module `core/modelmanager` holds validation, import, load and unload. The file picker is the only delivery path (D-018). The copy runs in an app-wide coroutine scope, not WorkManager, and cannot resume; both belong to Part 2.9.
+- Licence acceptance is a marker file beside the model until Part 2.9 adds the database table.
+To revisit (owner: "betterment later"):
+- This model is weak at saying it does not know (abstains 1-2 of 20, host, SHORTLIST.md), so it is not the release pick. D-016 stays the shortlist.
+- Next candidates: `Qwen3.5-0.8B_mixed48_h1024.litertlm` (487 MB, needs LiteRT-LM 0.20 or newer) and `Qwen3.5-2B_int8.litertlm` (2.12 GB). Their model card says a second conversation on one Engine continues from the first one's state; check this against our provider (D-020) before adopting either.
+- The Qwen3-0.6B card says thinking is on unless disabled; check in Part 2.4.
+Links: `core/modelmanager/`, `docs/models/SHORTLIST.md`, D-016, D-020.
+
 ## OPEN DECISIONS (to be resolved in the part shown)
 - Runtime, models, embedding, vector index, PDF/OCR, handwriting, speech, symbolic engine, math renderer - Parts 0.5, 1.5-1.7 and the parts listed in AI_BUILD_PLAN.md section 5.2
 

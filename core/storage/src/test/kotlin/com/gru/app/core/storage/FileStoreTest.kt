@@ -47,6 +47,17 @@ class FileStoreTest {
     }
 
     @Test
+    fun rejectedContentNeverReplacesTheTarget() {
+        val store = store()
+        store.write(StorageArea.MODELS, "m", "good".byteInputStream())
+        val check = WriteCheck(reject = { _, _ -> AppError.ModelCorrupt })
+        val result = store.write(StorageArea.MODELS, "m", "bad".byteInputStream(), check = check)
+        assertEquals(AppResult.Err(AppError.ModelCorrupt), result)
+        assertEquals("good", store.resolve(StorageArea.MODELS, "m").readText())
+        assertEquals(listOf("m"), File(folder.root, "models").list()?.toList())
+    }
+
+    @Test
     fun startUpRemovesTempFilesOfAKilledProcess() {
         val store = store()
         val left = store.resolve(StorageArea.MODELS, "model.bin.tmp-123").apply { writeText("half") }
