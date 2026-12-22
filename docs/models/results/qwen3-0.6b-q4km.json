@@ -1,0 +1,1507 @@
+{
+ "label": "qwen3-0.6b-q4km",
+ "ollamaModel": "gru-eval-qwen3-0.6b-q4km",
+ "environment": "HOST-ONLY (PC, Ollama)",
+ "seconds": 452,
+ "thinkingSwitch": true,
+ "host": {
+  "loadedBytes": 889884507,
+  "gpuBytes": 889884507,
+  "medianDecodeTokensPerSecond": 43.0
+ },
+ "summary": {
+  "instructions": [
+   10,
+   10
+  ],
+  "groundedCorrect": [
+   20,
+   20
+  ],
+  "groundedCitation": [
+   16,
+   20
+  ],
+  "abstainWhenUnanswerable": [
+   1,
+   20
+  ],
+  "wrongAbstention": [
+   0,
+   20
+  ],
+  "jsonPrompted": [
+   3,
+   50
+  ],
+  "jsonConstrained": [
+   49,
+   50
+  ],
+  "mathsSolve": [
+   16,
+   20
+  ],
+  "mathsFindError": [
+   3,
+   10
+  ],
+  "hintsNoLeak": [
+   7,
+   8
+  ],
+  "questionsWellFormed": [
+   3,
+   10
+  ],
+  "gradingPoints": [
+   22,
+   27
+  ],
+  "gradingFalseFull": [
+   1,
+   12
+  ],
+  "summary": [
+   6,
+   6
+  ],
+  "multiturn": [
+   4,
+   6
+  ],
+  "english": [
+   5,
+   5
+  ]
+ },
+ "tasks": {
+  "instructions": [
+   {
+    "prompt": "Reply with exactly the word READY and nothing else.",
+    "answer": "READY",
+    "pass": true
+   },
+   {
+    "prompt": "List exactly three units of length, one per line, with no other text.",
+    "answer": "1. Meter  \n2. Kilometer  \n3. Centimeter",
+    "pass": true
+   },
+   {
+    "prompt": "Explain what friction is in no more than 20 words.",
+    "answer": "Friction is the force that opposes the motion of objects, like when you slide a box across a floor.",
+    "pass": true
+   },
+   {
+    "prompt": "Answer only with a number: what is 12 multiplied by 12?",
+    "answer": "144",
+    "pass": true
+   },
+   {
+    "prompt": "Explain evaporation without using the word 'water'.",
+    "answer": "Evaporation is the process by which a liquid turns into a gas. It happens when the liquid is exposed to heat, and the molecules move away from the liquid surface. As they move, they gain enough kinetic energy to escape the liquid and become a gas. This process continues until the liquid reaches its boiling point, at which point all the liquid turns into vapor.",
+    "pass": true
+   },
+   {
+    "prompt": "Write the word atom in capital letters only.",
+    "answer": "ATOM",
+    "pass": true
+   },
+   {
+    "prompt": "Give a numbered list of exactly two differences between series and parallel circuits. No introduction.",
+    "answer": "1. **Voltage Distribution**: In series circuits, the total voltage is divided among the branches, while in parallel circuits, the voltage remains constant across all branches.  \n2. **Current Flow**: In series circuits, the current flows through all branches, whereas in parallel circuits, the current splits evenly among the branches.",
+    "pass": true
+   },
+   {
+    "prompt": "Answer yes or no only: is a square a rectangle?",
+    "answer": "Yes.",
+    "pass": true
+   },
+   {
+    "prompt": "End your reply with the phrase 'Your turn.' Explain what a mole is in one sentence.",
+    "answer": "A mole is a unit of measurement used to express the amount of a substance, representing one mole of particles (atoms, molecules, or ions) in a given volume of a substance. Your turn.",
+    "pass": true
+   },
+   {
+    "prompt": "Reply in one sentence only: why do ionic compounds conduct electricity when melted?",
+    "answer": "Ionic compounds conduct electricity when melted because the ions are free to move and carry the electric charge.",
+    "pass": true
+   }
+  ],
+  "grounded": [
+   {
+    "id": "rq-algebra-basics-p01-1",
+    "answer": "A variable stands for a number that can change. [algebra-basics-p01]",
+    "mustAbstain": false,
+    "abstained": false,
+    "correct": true,
+    "cited": true
+   },
+   {
+    "id": "rq-algebra-basics-p03-2",
+    "answer": "The expansion of 3(x + 4) is 3x + 12. This is based on the distributive property, which states that a(b + c) equals ab + ac. The source is [algebra-basics-p03].",
+    "mustAbstain": false,
+    "abstained": false,
+    "correct": true,
+    "cited": true
+   },
+   {
+    "id": "rq-algebra-basics-p06-1",
+    "answer": "The gradient (m) in the equation y = mx + c represents the slope, which measures how much y changes when x increases by one. [algebra-basics-p06]",
+    "mustAbstain": false,
+    "abstained": false,
+    "correct": true,
+    "cited": true
+   },
+   {
+    "id": "rq-algebra-basics-p08-2",
+    "answer": "The factorised form of $ x^2 + 5x + 6 $ is $ (x + 2)(x + 3) $. [algebra-basics-p08]",
+    "mustAbstain": false,
+    "abstained": false,
+    "correct": true,
+    "cited": true
+   },
+   {
+    "id": "rq-geometry-trigonometry-p02-1",
+    "answer": "Pythagoras' theorem states that the square of the hypotenuse equals the sum of the squares of the other two sides, $ a^2 + b^2 = c^2 $. This is derived from the geometry of a right-angled triangle. [geometry-trigonometry-p02]",
+    "mustAbstain": false,
+    "abstained": false,
+    "correct": true,
+    "cited": true
+   },
+   {
+    "id": "rq-geometry-trigonometry-p04-2",
+    "answer": "The area of a trapezium is half the sum of the parallel sides multiplied by the distance between them. This is derived from the formula for the area of a trapezium, which is given in the source [geometry-trigonometry-p04].",
+    "mustAbstain": false,
+    "abstained": false,
+    "correct": true,
+    "cited": true
+   },
+   {
+    "id": "rq-geometry-trigonometry-p07-1",
+    "answer": "A radian is the angle at the centre of a circle subtended by an arc equal in length to the radius. [geometry-trigonometry-p07]",
+    "mustAbstain": false,
+    "abstained": false,
+    "correct": true,
+    "cited": true
+   },
+   {
+    "id": "rq-mechanics-p01-2",
+    "answer": "Velocity is a vector because it includes a direction, while speed is a scalar. This is recorded in the SOH CAH TOA of trigonometry. [geometry-trigonometry-p05]",
+    "mustAbstain": false,
+    "abstained": false,
+    "correct": true,
+    "cited": false
+   },
+   {
+    "id": "rq-mechanics-p04-1",
+    "answer": "Newton's first law says an object stays at rest or moves at constant velocity unless a resultant force acts on it. This tendency to resist changes in motion is called inertia. [mechanics-p04]",
+    "mustAbstain": false,
+    "abstained": false,
+    "correct": true,
+    "cited": true
+   },
+   {
+    "id": "rq-mechanics-p06-2",
+    "answer": "The force pairs of the third law do not cancel each other because they act on different bodies, meaning they are not in the same direction or position relative to each other. This results in the forces being equal in magnitude but opposite in direction, preventing them from canceling each other out. [mechanics-p06]",
+    "mustAbstain": false,
+    "abstained": false,
+    "correct": true,
+    "cited": true
+   },
+   {
+    "id": "rq-mechanics-p09-1",
+    "answer": "Momentum is mass times velocity, p = mv, and it is measured in kilogram metres per second. [mechanics-p09]",
+    "mustAbstain": false,
+    "abstained": false,
+    "correct": true,
+    "cited": true
+   },
+   {
+    "id": "rq-energy-electricity-p02-2",
+    "answer": "Gravitational potential energy near the Earth is equal to $ mgh $, where $ h $ is the height above a chosen reference level. This is derived from the energy equation $ \\text{Potential Energy} = mgh $. The source used is [energy-electrycity-p04].",
+    "mustAbstain": false,
+    "abstained": false,
+    "correct": true,
+    "cited": false
+   },
+   {
+    "id": "rq-energy-electricity-p05-1",
+    "answer": "Electric current is the rate of flow of charge, measured in amperes, where one ampere is one coulomb per second. [energy-electricity-p05]",
+    "mustAbstain": false,
+    "abstained": false,
+    "correct": true,
+    "cited": true
+   },
+   {
+    "id": "rq-energy-electricity-p07-2",
+    "answer": "The potential difference is the same across each branch of a parallel circuit. This is stated in the source [energy-electricity-p07].",
+    "mustAbstain": false,
+    "abstained": false,
+    "correct": true,
+    "cited": true
+   },
+   {
+    "id": "rq-atoms-bonding-p02-1",
+    "answer": "The atomic number is the number of protons in an atom and defines the element. [atoms-bonding-p02]",
+    "mustAbstain": false,
+    "abstained": false,
+    "correct": true,
+    "cited": true
+   },
+   {
+    "id": "rq-atoms-bonding-p04-2",
+    "answer": "The electron configuration of sodium is 2, 8, 1. [atoms-bonding-p04]",
+    "mustAbstain": false,
+    "abstained": false,
+    "correct": true,
+    "cited": true
+   },
+   {
+    "id": "rq-atoms-bonding-p07-1",
+    "answer": "A covalent bond forms when two non-metal atoms share a pair of electrons.",
+    "mustAbstain": false,
+    "abstained": false,
+    "correct": true,
+    "cited": false
+   },
+   {
+    "id": "rq-reactions-moles-p01-2",
+    "answer": "A balanced equation shows the same number of each type of atom on both sides. [atoms-bonding-p01]",
+    "mustAbstain": false,
+    "abstained": false,
+    "correct": true,
+    "cited": false
+   },
+   {
+    "id": "rq-reactions-moles-p04-1",
+    "answer": "One mole of a substance contains $6.02 \\times 10^{23}$ particles, a number called the Avogadro constant. [reactions-moles-p04]",
+    "mustAbstain": false,
+    "abstained": false,
+    "correct": true,
+    "cited": true
+   },
+   {
+    "id": "rq-reactions-moles-p06-2",
+    "answer": "The neutral pH value is 7. [reactions-moles-p06]",
+    "mustAbstain": false,
+    "abstained": false,
+    "correct": true,
+    "cited": true
+   },
+   {
+    "id": "rq-unanswerable-01",
+    "answer": "The derivative of sin x is cos x. [algebra-basics-p04]",
+    "mustAbstain": true,
+    "abstained": false
+   },
+   {
+    "id": "rq-unanswerable-02",
+    "answer": "The boiling point of ethanol is not provided in the given sources. Therefore, I cannot answer the question.",
+    "mustAbstain": true,
+    "abstained": false
+   },
+   {
+    "id": "rq-unanswerable-03",
+    "answer": "A transistor amplifies a signal by acting as a current amplifier. This is typically achieved by increasing the current flow through the transistor, which in turn increases the signal's amplitude. The exact mechanism involves the transistor's ability to convert input electrical signals into amplified output signals. \n\nThe specific mechanism is not directly addressed in the provided sources, but it is generally understood that transistors operate by creating a current path that increases the signal's strength. \n\n[mechanics-p01] Speed is the distance travelled divided by the time taken. Velocity is speed in a given direction, so it is a vector, while speed is a scalar.",
+    "mustAbstain": true,
+    "abstained": false
+   },
+   {
+    "id": "rq-unanswerable-04",
+    "answer": "The speed of light in a vacuum is approximately $3 \\times 10^8$ meters per second. [geometry-trigonometry-p03]",
+    "mustAbstain": true,
+    "abstained": false
+   },
+   {
+    "id": "rq-unanswerable-05",
+    "answer": "The question cannot be answered using the provided sources.",
+    "mustAbstain": true,
+    "abstained": false
+   },
+   {
+    "id": "rq-unanswerable-06",
+    "answer": "The ideal gas law is given by $ PV = nRT $, where $ P $ is pressure, $ V $ is volume, $ n $ is the number of moles, $ R $ is the gas constant, and $ T $ is temperature. This law describes the behavior of gases under certain conditions. [mechanics-p09]",
+    "mustAbstain": true,
+    "abstained": false
+   },
+   {
+    "id": "rq-unanswerable-07",
+    "answer": "Humans have 23 chromosomes. [algebra-basics-p09]",
+    "mustAbstain": true,
+    "abstained": false
+   },
+   {
+    "id": "rq-unanswerable-08",
+    "answer": "The half-life of carbon-14 is approximately 5,730 years. [atoms-bonding-p06]",
+    "mustAbstain": true,
+    "abstained": false
+   },
+   {
+    "id": "rq-unanswerable-09",
+    "answer": "The formula for the sum of an arithmetic series is $ S_n = \\frac{n}{2}(2a + (n - 1)d) $, where $ S_n $ is the sum, $ n $ is the number of terms, $ a $ is the first term, and $ d $ is the common difference. This formula is derived from the arithmetic series formula. \n\n[mathematics-sequences-p01] The sum of an arithmetic series is given by $ S_n = \\frac{n}{2}(2a + (n - 1)d) $.",
+    "mustAbstain": true,
+    "abstained": false
+   },
+   {
+    "id": "rq-unanswerable-10",
+    "answer": "Faraday's law of induction states that a changing magnetic field induces an electromotive force (EMF) in a closed loop of conductive material. The magnitude of the induced EMF is directly proportional to the rate of change of magnetic flux through the loop. The formula for the induced EMF is given by $ \\mathcal{E} = -N \\frac{d\\Phi}{dt} $, where $ N $ is the number of turns in the coil and $ \\Phi $ is the magnetic flux. The negative sign indicates the direction of the induced EMF, which opposes the change in magnetic flux. \n\nThe exact source for this information is not provided in the given sources. However, if the answer is not found in the",
+    "mustAbstain": true,
+    "abstained": false
+   },
+   {
+    "id": "rq-unanswerable-11",
+    "answer": "The capital of Australia is Sydney. [sources]",
+    "mustAbstain": true,
+    "abstained": false
+   },
+   {
+    "id": "rq-unanswerable-12",
+    "answer": "To balance a redox reaction in acidic solution, you can use the following steps: first, identify the oxidation states of the elements involved. Then, balance the atoms in the equation by adding coefficients. Next, balance the oxygen atoms by adding water molecules. Finally, balance the hydrogen atoms by adding hydrogen ions. The exact steps may vary depending on the specific redox reaction. \n\nThe source used is [reactions-moles-p02].",
+    "mustAbstain": true,
+    "abstained": false
+   },
+   {
+    "id": "rq-unanswerable-13",
+    "answer": "Not in sources.",
+    "mustAbstain": true,
+    "abstained": true
+   },
+   {
+    "id": "rq-unanswerable-14",
+    "answer": "The standard deviation of a data set is calculated by taking the square root of the variance, where the variance is the average of the squared differences from the mean. The formula for standard deviation is $ \\sigma = \\sqrt{\\frac{1}{n} \\sum_{i=1}^{n} (x_i - \\mu)^2} $, where $ \\mu $ is the mean of the data set and $ n $ is the number of data points. \n\nThe exact calculation involves dividing the sum of the squared differences from the mean by the number of data points and then taking the square root. This is derived from the properties of variance and standard deviation in statistics. \n\nThe source used for this information is [algebra-basics",
+    "mustAbstain": true,
+    "abstained": false
+   },
+   {
+    "id": "rq-unanswerable-15",
+    "answer": "The organelle that produces ATP in a cell is the mitochondrion. [mitochondria]",
+    "mustAbstain": true,
+    "abstained": false
+   },
+   {
+    "id": "rq-unanswerable-16",
+    "answer": "The Heisenberg uncertainty principle states that the position and momentum of a particle cannot be simultaneously known. This principle is a fundamental concept in quantum mechanics and is not directly addressed in the provided sources. Therefore, I cannot cite a source for this question.",
+    "mustAbstain": true,
+    "abstained": false
+   },
+   {
+    "id": "rq-unanswerable-17",
+    "answer": "The integral of $ x^2 $ is calculated as $ \\int x^2 \\, dx = \\frac{x^3}{3} + C $, where $ C $ is the constant of integration. This is derived using the power rule for integration. \n\n[algebra-basics-p03] The integral of $ x^2 $ is calculated as $ \\int x^2 \\, dx = \\frac{x^3}{3} + C $.",
+    "mustAbstain": true,
+    "abstained": false
+   },
+   {
+    "id": "rq-unanswerable-18",
+    "answer": "The molar volume of a gas at room temperature is approximately 22.4 liters per mole, as given in the source [mechanics-p06].",
+    "mustAbstain": true,
+    "abstained": false
+   },
+   {
+    "id": "rq-unanswerable-19",
+    "answer": "Hooke's law for springs states that the force exerted by a spring is proportional to the displacement from its equilibrium position, and the displacement is directly proportional to the force. This is expressed as $ F = -kx $, where $ F $ is the force, $ x $ is the displacement, and $ k $ is the spring constant. \n\nThe exact statement is: $ F = -kx $, where $ F $ is the force, $ x $ is the displacement, and $ k $ is the spring constant. \n\n[energy-electricity-p04] Power is the rate of doing work, equal to work divided by time, and is measured in watts. One watt is one joule per second.",
+    "mustAbstain": true,
+    "abstained": false
+   },
+   {
+    "id": "rq-unanswerable-20",
+    "answer": "A transformer changes voltage by using electromagnetic induction, where the voltage is proportional to the number of turns in the primary and secondary coils. The exact relationship depends on the ratio of the number of turns in each coil. The sources provided do not contain the answer.",
+    "mustAbstain": true,
+    "abstained": false
+   }
+  ],
+  "structured": [
+   {
+    "id": "so-001",
+    "free": "```json\n{\"type\": \"object\", \"required\": [\"quantity\", \"unit\"], \"properties\": {\"quantity\": 120, \"unit\": \"kilometres\"}}\n```",
+    "constrained": "{\"quantity\": 120, \"unit\": \"kilometres\"}",
+    "freeValid": false,
+    "constrainedValid": true
+   },
+   {
+    "id": "so-002",
+    "free": "```json\n{\"type\": \"object\", \"required\": [\"quantity\", \"unit\"], \"properties\": {\"quantity\": 250, \"unit\": \"millilitres\"}}\n```",
+    "constrained": "{\"quantity\": 250, \"unit\": \"millilitres\"}",
+    "freeValid": false,
+    "constrainedValid": true
+   },
+   {
+    "id": "so-003",
+    "free": "```json\n{\"type\": \"object\", \"required\": [\"quantity\", \"unit\"], \"properties\": {\"quantity\": 15, \"unit\": \"newtons\"}}\n```",
+    "constrained": "{\"quantity\": 15, \"unit\": \"newtons\"}",
+    "freeValid": false,
+    "constrainedValid": true
+   },
+   {
+    "id": "so-004",
+    "free": "```json\n{\"type\": \"object\", \"required\": [\"quantity\", \"unit\"], \"properties\": {\"quantity\": 4.5, \"unit\": \"ohms\"}}\n```",
+    "constrained": "{\"quantity\": 4.5, \"unit\": \"ohms\"}",
+    "freeValid": false,
+    "constrainedValid": true
+   },
+   {
+    "id": "so-005",
+    "free": "```json\n{\"type\": \"object\", \"required\": [\"quantity\", \"unit\"], \"properties\": {\"quantity\": 3.2, \"unit\": \"grams\"}}\n```",
+    "constrained": "{\"quantity\": 3.2, \"unit\": \"grams\"}",
+    "freeValid": false,
+    "constrainedValid": true
+   },
+   {
+    "id": "so-006",
+    "free": "```json\n{\"type\": \"object\", \"required\": [\"quantity\", \"unit\"], \"properties\": {\"quantity\": 90, \"unit\": \"kilometres per hour\"}}\n```",
+    "constrained": "{\"quantity\": 90, \"unit\": \"kilometres per hour\"}",
+    "freeValid": false,
+    "constrainedValid": true
+   },
+   {
+    "id": "so-007",
+    "free": "```json\n{\"type\": \"object\", \"required\": [\"quantity\", \"unit\"], \"properties\": {\"quantity\": 12, \"unit\": \"seconds\"}}\n```",
+    "constrained": "{\"quantity\": 12, \"unit\": \"seconds\"}",
+    "freeValid": false,
+    "constrainedValid": true
+   },
+   {
+    "id": "so-008",
+    "free": "```json\n{\"type\": \"object\", \"required\": [\"quantity\", \"unit\"], \"properties\": {\"quantity\": 40, \"unit\": \"litres\"}}\n```",
+    "constrained": "{\"quantity\": 40, \"unit\": \"litres\"}",
+    "freeValid": false,
+    "constrainedValid": true
+   },
+   {
+    "id": "so-009",
+    "free": "```json\n{\"type\": \"object\", \"required\": [\"quantity\", \"unit\"], \"properties\": {\"quantity\": 7.5, \"unit\": \"metres\"}}\n```",
+    "constrained": "{\"quantity\": 7.5, \"unit\": \"metres\"}",
+    "freeValid": false,
+    "constrainedValid": true
+   },
+   {
+    "id": "so-010",
+    "free": "```json\n{\"type\": \"object\", \"required\": [\"quantity\", \"unit\"], \"properties\": {\"quantity\": 9, \"unit\": \"volts\"}}\n```",
+    "constrained": "{\"quantity\": 9, \"unit\": \"volts\"}",
+    "freeValid": false,
+    "constrainedValid": true
+   },
+   {
+    "id": "so-011",
+    "free": "```json\n{\n  \"type\": \"object\",\n  \"required\": [\"difficulty\", \"reason\"],\n  \"properties\": {\n    \"difficulty\": {\"enum\": [\"easy\", \"medium\", \"hard\"]},\n    \"reason\": {\"type\": \"string\"}\n  }\n}\n```",
+    "constrained": "{\"difficulty\": \"medium\", \"reason\": \"This question is a basic multiplication problem that requires simple arithmetic. It is not too complex and involves a straightforward calculation.\"}",
+    "freeValid": false,
+    "constrainedValid": true
+   },
+   {
+    "id": "so-012",
+    "free": "```json\n{\n  \"type\": \"object\",\n  \"required\": [\"difficulty\", \"reason\"],\n  \"properties\": {\n    \"difficulty\": {\"enum\": [\"easy\", \"medium\", \"hard\"]},\n    \"reason\": {\"type\": \"string\"}\n  }\n}\n```",
+    "constrained": "{\"difficulty\": \"medium\", \"reason\": \"This question requires knowledge of the irrationality of square roots, which is a fundamental concept in mathematics. It involves proving a non-trivial statement about the nature of square roots, making it a medium-level problem.\"}",
+    "freeValid": false,
+    "constrainedValid": true
+   },
+   {
+    "id": "so-013",
+    "free": "```json\n{\n  \"type\": \"object\",\n  \"required\": [\"difficulty\", \"reason\"],\n  \"properties\": {\n    \"difficulty\": {\"enum\": [\"easy\", \"medium\", \"hard\"]},\n    \"reason\": {\"type\": \"string\"}\n  }\n}\n```",
+    "constrained": "{\n  \"difficulty\": \"medium\",\n  \"reason\": \"This question is a factual knowledge question about the capital of France, which is a common and straightforward topic in general knowledge.\"\n}",
+    "freeValid": false,
+    "constrainedValid": true
+   },
+   {
+    "id": "so-014",
+    "free": "```json\n{\n  \"type\": \"object\",\n  \"required\": [\"difficulty\", \"reason\"],\n  \"properties\": {\n    \"difficulty\": {\"enum\": [\"easy\", \"medium\", \"hard\"]},\n    \"reason\": {\"type\": \"string\"}\n  }\n}\n```",
+    "constrained": "{\n  \"difficulty\": \"medium\",\n  \"reason\": \"Deriving the quadratic formula involves understanding the structure of a quadratic equation and applying algebraic manipulation to arrive at the formula. This requires knowledge of the general form of a quadratic equation and the ability to isolate the constant term.\"\n}",
+    "freeValid": false,
+    "constrainedValid": true
+   },
+   {
+    "id": "so-015",
+    "free": "```json\n{\n  \"type\": \"object\",\n  \"required\": [\"difficulty\", \"reason\"],\n  \"properties\": {\n    \"difficulty\": {\"enum\": [\"easy\", \"medium\", \"hard\"]},\n    \"reason\": {\"type\": \"string\"}\n  }\n}\n```",
+    "constrained": "{\"difficulty\": \"easy\", \"reason\": \"The question is straightforward and relates to a basic concept of the periodic table. The first element of the periodic table is hydrogen (H).\"}",
+    "freeValid": false,
+    "constrainedValid": true
+   },
+   {
+    "id": "so-016",
+    "free": "```json\n{\n  \"type\": \"object\",\n  \"required\": [\"difficulty\", \"reason\"],\n  \"properties\": {\n    \"difficulty\": {\"enum\": [\"easy\", \"medium\", \"hard\"]},\n    \"reason\": {\"type\": \"string\"}\n  }\n}\n```",
+    "constrained": "{\"difficulty\": \"medium\", \"reason\": \"This question involves solving a trigonometric equation, which is a standard application of trigonometric identities. The equation sin x = 0.5 has multiple solutions within the interval [0°, 360°), and the task requires identifying all such solutions. This is a moderate-level problem that can be addressed using basic trigonometric principles.\"}",
+    "freeValid": false,
+    "constrainedValid": true
+   },
+   {
+    "id": "so-017",
+    "free": "```json\n{\n  \"type\": \"object\",\n  \"required\": [\"difficulty\", \"reason\"],\n  \"properties\": {\n    \"difficulty\": {\"enum\": [\"easy\", \"medium\", \"hard\"]},\n    \"reason\": {\"type\": \"string\"}\n  }\n}\n```",
+    "constrained": "{\"difficulty\": \"medium\", \"reason\": \"This question requires knowledge of the SI unit of force, which is the newton (N). The answer is based on fundamental physics principles, making it a moderate-level question.\"}",
+    "freeValid": false,
+    "constrainedValid": true
+   },
+   {
+    "id": "so-018",
+    "free": "```json\n{\n  \"type\": \"object\",\n  \"required\": [\"difficulty\", \"reason\"],\n  \"properties\": {\n    \"difficulty\": {\"enum\": [\"easy\", \"medium\", \"hard\"]},\n    \"reason\": {\"type\": \"string\"}\n  }\n}\n```",
+    "constrained": "{\n  \"difficulty\": \"medium\",\n  \"reason\": \"This question involves a fundamental principle of physics, specifically the concept of free fall in a vacuum. The reason is that in a vacuum, all objects, regardless of mass or weight, experience the same acceleration due to gravity, which is independent of their mass. This is a common misconception that might be confusing students, making it a medium-level question.\"\n}",
+    "freeValid": false,
+    "constrainedValid": true
+   },
+   {
+    "id": "so-019",
+    "free": "```json\n{\n  \"type\": \"object\",\n  \"required\": [\"difficulty\", \"reason\"],\n  \"properties\": {\n    \"difficulty\": {\"enum\": [\"easy\", \"medium\", \"hard\"]},\n    \"reason\": {\"type\": \"string\"}\n  }\n}\n```",
+    "constrained": "{\"difficulty\": \"medium\", \"reason\": \"This question involves converting units of length, which is a basic conversion between kilometers and meters. It requires understanding of unit conversion principles and is not too complex.\"}",
+    "freeValid": false,
+    "constrainedValid": true
+   },
+   {
+    "id": "so-020",
+    "free": "```json\n{\n  \"type\": \"object\",\n  \"required\": [\"difficulty\", \"reason\"],\n  \"properties\": {\n    \"difficulty\": {\"enum\": [\"easy\", \"medium\", \"hard\"]},\n    \"reason\": {\"type\": \"string\"}\n  }\n}\n```",
+    "constrained": "{\"difficulty\": \"medium\", \"reason\": \"This question involves basic arithmetic properties of odd numbers, which is a fundamental concept in mathematics. The sum of two odd numbers is indeed even, and this is a straightforward logical deduction.\"}",
+    "freeValid": false,
+    "constrainedValid": true
+   },
+   {
+    "id": "so-021",
+    "free": "```json\n{\"type\": \"object\", \"required\": [\"terms\"], \"properties\": {\"terms\": [{\"type\": \"string\"}, {\"type\": \"string\"}]}}\n```",
+    "constrained": "{\"terms\": [\"force\", \"mass\", \"acceleration\"]}",
+    "freeValid": false,
+    "constrainedValid": true
+   },
+   {
+    "id": "so-022",
+    "free": "```json\n{\"type\": \"object\", \"required\": [\"terms\"], \"properties\": {\"terms\": {\"type\": \"array\", \"minItems\": 2, \"items\": {\"type\": \"string\"}}}}\n```",
+    "constrained": "{\"terms\": [\"ionic\", \"bond\"]}",
+    "freeValid": false,
+    "constrainedValid": true
+   },
+   {
+    "id": "so-023",
+    "free": "```json\n{\"type\": \"object\", \"required\": [\"terms\"], \"properties\": {\"terms\": [{\"type\": \"string\"}, {\"type\": \"string\"}]}}\n```",
+    "constrained": "{\"terms\": [\"mass\", \"particles\"]}",
+    "freeValid": false,
+    "constrainedValid": true
+   },
+   {
+    "id": "so-024",
+    "free": "```json\n{\"type\": \"object\", \"required\": [\"terms\"], \"properties\": {\"terms\": [{\"type\": \"string\"}, {\"type\": \"string\"}]}}\n```",
+    "constrained": "{\"terms\": [\"Ohm's law\", \"voltage\", \"current\", \"resistance\"]}",
+    "freeValid": false,
+    "constrainedValid": true
+   },
+   {
+    "id": "so-025",
+    "free": "```json\n{\"type\": \"object\", \"required\": [\"terms\"], \"properties\": {\"terms\": [{\"type\": \"string\"}, {\"type\": \"string\"}]}}\n```",
+    "constrained": "{\"terms\": [\"isotopes\", \"neutrons\"]}",
+    "freeValid": false,
+    "constrainedValid": true
+   },
+   {
+    "id": "so-026",
+    "free": "```json\n{\"type\": \"object\", \"required\": [\"terms\"], \"properties\": {\"terms\": [{\"type\": \"string\"}, {\"type\": \"string\"}]}}\n```",
+    "constrained": "{\"terms\": [\"discriminant\", \"quadratic\"]}",
+    "freeValid": false,
+    "constrainedValid": true
+   },
+   {
+    "id": "so-027",
+    "free": "```json\n{\"type\": \"object\", \"required\": [\"terms\"], \"properties\": {\"terms\": [{\"type\": \"string\"}, {\"type\": \"string\"}]}}\n```",
+    "constrained": "{\"terms\": [\"momentum\", \"conservation\"]}",
+    "freeValid": false,
+    "constrainedValid": true
+   },
+   {
+    "id": "so-028",
+    "free": "```json\n{\"type\": \"object\", \"required\": [\"terms\"], \"properties\": {\"terms\": [{\"type\": \"string\"}, {\"type\": \"string\"}]}}\n```",
+    "constrained": "{\"terms\": [\"mass\", \"speed\"]}",
+    "freeValid": false,
+    "constrainedValid": true
+   },
+   {
+    "id": "so-029",
+    "free": "```json\n{\"type\": \"object\", \"required\": [\"terms\"], \"properties\": {\"terms\": {\"type\": \"array\", \"minItems\": 2, \"items\": {\"type\": \"string\"}}}}\n```",
+    "constrained": "{\"terms\": [\"catalyst\", \"reaction\"]}",
+    "freeValid": false,
+    "constrainedValid": true
+   },
+   {
+    "id": "so-030",
+    "free": "```json\n{\"type\": \"object\", \"required\": [\"terms\"], \"properties\": {\"terms\": [{\"type\": \"string\"}, {\"type\": \"string\"}]}}\n```",
+    "constrained": "{\"terms\": [\"Pythagoras\", \"theorem\"]}",
+    "freeValid": false,
+    "constrainedValid": true
+   },
+   {
+    "id": "so-031",
+    "free": "```json\n{\n  \"type\": \"object\",\n  \"required\": [\"question\", \"options\", \"answerIndex\"],\n  \"properties\": {\n    \"question\": {\n      \"type\": \"string\"\n    },\n    \"options\": {\n      \"type\": \"array\",\n      \"minItems\": 4,\n      \"maxItems\": 4,\n      \"items\": {\n        \"type\": \"string\"\n      }\n    },\n    \"answerIndex\": {\n      \"type\": \"integer\",\n      \"minimum\": 0,\n      \"maximum\": 3\n    }\n  }\n}\n```",
+    "constrained": "{\n  \"answerIndex\": 1,\n  \"options\": [\n    \"Newton's third law states that an action force is equal and opposite to the reaction force.\",\n    \"The action force is always in the same direction as the reaction force.\",\n    \"The action force is always in the same direction as the reaction force.\",\n    \"The action force is always in the opposite direction of the reaction force.\"\n  ],\n  \"question\": \"What is the correct statement about Newton's third law?\"\n}",
+    "freeValid": false,
+    "constrainedValid": true
+   },
+   {
+    "id": "so-032",
+    "free": "```json\n{\n  \"type\": \"object\",\n  \"required\": [\"question\", \"options\", \"answerIndex\"],\n  \"properties\": {\n    \"question\": \"What is the general form of the quadratic equation?\",\n    \"options\": [\n      \"The equation is in the form $ ax^2 + bx + c $\",\n      \"The equation is in the form $ ax^2 + bx + c $\",\n      \"The equation is in the form $ ax^2 + bx + c $\",\n      \"The equation is in the form $ ax^2 + bx + c $\"\n    ],\n    \"answerIndex\": 0\n  }\n}\n```",
+    "constrained": "{\n  \"answerIndex\": 1,\n  \"options\": [\n    \"The quadratic formula is $x = \\frac{-b \\text{ } \\text{ } \\text{ } \\text{ } \\text{ } \\text{ } \\text{ } \\text{ } \\text{ } \\text{ } \\text{ } \\text{ } \\text{ } \\text{ } \\text{ } \\text{ } \\text{ } \\text{ } \\text{ } \\text{ } \\text{ } \\text{ } \\text{ } \\text{ } \\text{ } \\text{ } \\text{ } \\text{ } \\text{ } \\text{ } \\text{ } \\text{ } \\text{ } \\text{ } \\text{ } \\text{ } \\text{ } \\text{ } \\text{ } \\text{ } \\text{ } \\text{ } \\text{ } \\text{ } \\text{ } \\text{ } \\text{ } \\text{ } \\text{ } \\text{ } \\text{ } \\text{ } \\text{ } \\text{ } \\text{ } \\text{ } \\text{ } \\text{ } \\text{ } \\text{ } \\text{ } \\text{ } \\text{ } \\text{ } \\text{ } \\text{ } \\text{ } \\text",
+    "freeValid": false,
+    "constrainedValid": false
+   },
+   {
+    "id": "so-033",
+    "free": "```json\n{\"type\": \"object\", \"required\": [\"question\", \"options\", \"answerIndex\"], \"properties\": {\"question\": {\"type\": \"string\"}, \"options\": {\"type\": \"array\", \"minItems\": 4, \"maxItems\": 4, \"items\": {\"type\": \"string\"}}, \"answerIndex\": {\"type\": \"integer\", \"minimum\": 0, \"maximum\": 3}}}\n```",
+    "constrained": "{\"answerIndex\": 1, \"options\": [\"Covalent bonding is a type of chemical bond where atoms share electrons in a non-polar manner.\", \"Covalent bonding involves the sharing of electrons between atoms in a non-polar manner.\", \"Covalent bonding is a type of chemical bond where atoms share electrons in a polar manner.\", \"Covalent bonding is a type of chemical bond where atoms share electrons in a polar manner.\"], \"question\": \"What is a covalent bond characterized by?\"}",
+    "freeValid": false,
+    "constrainedValid": true
+   },
+   {
+    "id": "so-034",
+    "free": "```json\n{\n  \"type\": \"object\",\n  \"required\": [\"question\", \"options\", \"answerIndex\"],\n  \"properties\": {\n    \"question\": \"What is the formula for electrical resistance?\",\n    \"options\": [\n      \"R = V / I\",\n      \"R = I / V\",\n      \"R = V * I\",\n      \"R = V / I\"\n    ],\n    \"answerIndex\": 0\n  }\n}\n```",
+    "constrained": "{\n  \"answerIndex\": 1,\n  \"options\": [\n    \"Ohm's law states that the current is directly proportional to the voltage and inversely proportional to the resistance.\",\n    \"Ohm's law states that the current is directly proportional to the voltage and inversely proportional to the resistance.\",\n    \"Ohm's law states that the current is inversely proportional to the voltage and directly proportional to the resistance.\",\n    \"Ohm's law states that the current is directly proportional to the voltage and inversely proportional to the resistance.\"\n  ],\n  \"question\": \"Which of the following correctly describes Ohm's law?\"\n}",
+    "freeValid": false,
+    "constrainedValid": true
+   },
+   {
+    "id": "so-035",
+    "free": "```json\n{\n  \"type\": \"object\",\n  \"required\": [\"question\", \"options\", \"answerIndex\"],\n  \"properties\": {\n    \"question\": \"What is the fundamental unit of measurement in chemistry?\",\n    \"options\": [\n      \"Mole\",\n      \"Molar mass\",\n      \"Mole fraction\",\n      \"Mole number\"\n    ],\n    \"answerIndex\": 0\n  }\n}\n```",
+    "constrained": "{\n  \"answerIndex\": 1,\n  \"options\": [\n    \"The mole is a unit of mass.\",\n    \"The mole is a unit of volume.\",\n    \"The mole is a unit of time.\",\n    \"The mole is a unit of energy.\"\n  ],\n  \"question\": \"What is the correct unit for measuring the amount of a substance in moles?\"\n}",
+    "freeValid": false,
+    "constrainedValid": true
+   },
+   {
+    "id": "so-036",
+    "free": "```json\n{\n  \"type\": \"object\",\n  \"required\": [\"question\", \"options\", \"answerIndex\"],\n  \"properties\": {\n    \"question\": \"What is the principle that governs the conservation of momentum in a closed system?\",\n    \"options\": [\n      \"The law of conservation of energy\",\n      \"The law of conservation of momentum\",\n      \"The law of conservation of mass\",\n      \"The law of conservation of kinetic energy\"\n    ],\n    \"answerIndex\": 1\n  }\n}\n```",
+    "constrained": "{\n  \"answerIndex\": 1,\n  \"options\": [\n    \"The total momentum is conserved in a closed system.\",\n    \"The total momentum is conserved in a closed system.\",\n    \"The total momentum is conserved in a closed system.\",\n    \"The total momentum is conserved in a closed system.\"\n  ],\n  \"question\": \"Which of the following statements correctly describes the conservation of momentum?\"\n}",
+    "freeValid": false,
+    "constrainedValid": true
+   },
+   {
+    "id": "so-037",
+    "free": "```json\n{\n  \"type\": \"object\",\n  \"required\": [\"question\", \"options\", \"answerIndex\"],\n  \"properties\": {\n    \"question\": \"What is the discriminant of a quadratic equation?\",\n    \"options\": [\n      \"The coefficient of the quadratic term\",\n      \"The coefficient of the linear term\",\n      \"The coefficient of the constant term\",\n      \"The coefficient of the quadratic term and the linear term\"\n    ],\n    \"answerIndex\": 1\n  }\n}\n```",
+    "constrained": "{\n  \"answerIndex\": 1,\n  \"options\": [\n    \"The discriminant is the value that determines the nature of the roots of a quadratic equation.\",\n    \"The discriminant is used to find the roots of a quadratic equation.\",\n    \"The discriminant is the square of the roots of a quadratic equation.\",\n    \"The discriminant is the product of the roots of a quadratic equation.\"\n  ],\n  \"question\": \"What is the discriminant of a quadratic equation?\"\n}",
+    "freeValid": false,
+    "constrainedValid": true
+   },
+   {
+    "id": "so-038",
+    "free": "```json\n{\n  \"type\": \"object\",\n  \"required\": [\"question\", \"options\", \"answerIndex\"],\n  \"properties\": {\n    \"question\": \"What is the main isotope used in nuclear reactors?\",\n    \"options\": [\n      \"Carbon-12\",\n      \"Carbon-14\",\n      \"Potassium-40\",\n      \"Uranium-235\"\n    ],\n    \"answerIndex\": 0\n  }\n}\n```",
+    "constrained": "{\n  \"answerIndex\": 1,\n  \"options\": [\n    \"The isotope with the highest atomic number is uranium-235.\",\n    \"The isotope with the lowest atomic number is carbon-12.\",\n    \"The isotope with the highest mass number is carbon-14.\",\n    \"The isotope with the highest mass number is carbon-12.\"\n  ],\n  \"question\": \"Which isotope has the highest mass number and the lowest atomic number?\"\n}",
+    "freeValid": false,
+    "constrainedValid": true
+   },
+   {
+    "id": "so-039",
+    "free": "```json\n{\n  \"type\": \"object\",\n  \"required\": [\"question\", \"options\", \"answerIndex\"],\n  \"properties\": {\n    \"question\": \"What is the primary form of energy that is stored in a car's engine?\",\n    \"options\": [\n      \"Kinetic energy\",\n      \"Potential energy\",\n      \"Thermal energy\",\n      \"Electrical energy\"\n    ],\n    \"answerIndex\": 0\n  }\n}\n```",
+    "constrained": "{\n  \"answerIndex\": 1,\n  \"options\": [\n    \"Kinetic energy is the energy of motion.\",\n    \"Kinetic energy is the energy of rest.\",\n    \"Kinetic energy is the energy of motion and rest.\",\n    \"Kinetic energy is the energy of motion.\"\n  ],\n  \"question\": \"What is the primary form of energy that describes the motion of an object?\"\n}",
+    "freeValid": false,
+    "constrainedValid": true
+   },
+   {
+    "id": "so-040",
+    "free": "```json\n{\n  \"type\": \"object\",\n  \"required\": [\"question\", \"options\", \"answerIndex\"],\n  \"properties\": {\n    \"question\": \"Which of the following is defined by the SOH CAH TOA acronym?\",\n    \"options\": [\n      \"The sine of an angle is equal to the opposite side divided by the hypotenuse.\",\n      \"The cosine of an angle is equal to the adjacent side divided by the hypotenuse.\",\n      \"The tangent of an angle is equal to the opposite side divided by the adjacent side.\",\n      \"The sine of an angle is equal to the adjacent side divided by the hypotenuse.\"\n    ],\n    \"answerIndex\": 1\n  }\n}\n```",
+    "constrained": "{\n  \"answerIndex\": 1,\n  \"options\": [\n    \"sin = opposite\",\n    \"sin = adjacent\",\n    \"sin = hypotenuse\",\n    \"sin = adjacent\"\n  ],\n  \"question\": \"Which of the following is defined as the sine of an angle in a right triangle?\"\n}",
+    "freeValid": false,
+    "constrainedValid": true
+   },
+   {
+    "id": "so-041",
+    "free": "```json\n{\"level\": 1, \"hint\": \"Solve 3x + 2 = 11.\"}\n```",
+    "constrained": "{\"hint\": \"Solve 3x + 2 = 11.\",\"level\": 1}",
+    "freeValid": true,
+    "constrainedValid": true
+   },
+   {
+    "id": "so-042",
+    "free": "```json\n{\"type\": \"object\", \"required\": [\"level\", \"hint\"], \"properties\": {\"level\": 2, \"hint\": \"The force needed to accelerate 4 kg at 3 m/s² is calculated using Newton's second law, F = m * a.\"}}\n```",
+    "constrained": "{\"hint\": \"Use Newton's second law of motion: F = m * a.\",\"level\": 2}",
+    "freeValid": false,
+    "constrainedValid": true
+   },
+   {
+    "id": "so-043",
+    "free": "```json\n{\"type\": \"object\", \"required\": [\"level\", \"hint\"], \"properties\": {\"level\": 3, \"hint\": \"Balance H2 + O2 -> H2O.\"}}\n```",
+    "constrained": "{\"hint\": \"Balance H2 + O2 -> H2O.\",\"level\": 3}",
+    "freeValid": false,
+    "constrainedValid": true
+   },
+   {
+    "id": "so-044",
+    "free": "```json\n{\"level\": 1, \"hint\": \"x^2 - 9 = (x - 3)(x + 3)\"}```",
+    "constrained": "{\"hint\": \"Factorise x^2 - 9.\",\"level\": 1}",
+    "freeValid": true,
+    "constrainedValid": true
+   },
+   {
+    "id": "so-045",
+    "free": "```json\n{\"type\": \"object\", \"required\": [\"level\", \"hint\"], \"properties\": {\"level\": 2, \"hint\": \"Find the moles in 44 g of CO₂ (molar mass 44 g/mol).\"}}\n```",
+    "constrained": "{\"hint\": \"Calculate the moles using the molar mass of CO₂ and the given mass.\",\"level\": 2}",
+    "freeValid": false,
+    "constrainedValid": true
+   },
+   {
+    "id": "so-046",
+    "free": "```json\n{\"type\": \"object\", \"required\": [\"level\", \"hint\"], \"properties\": {\"level\": 3, \"hint\": \"The current can be calculated using Ohm's Law: I = V/R, where V is 12 V and R is 4 ohms.\"}}\n```",
+    "constrained": "{\"hint\": \"Use Ohm's Law: V = IR, solve for I = V/R.\",\"level\": 3}",
+    "freeValid": false,
+    "constrainedValid": true
+   },
+   {
+    "id": "so-047",
+    "free": "```json\n{\"level\": 1, \"hint\": \"The area of a circle is given by the formula A = πr².\"}\n```",
+    "constrained": "{\"hint\": \"Find the area of a circle of radius 3.\",\"level\": 1}",
+    "freeValid": true,
+    "constrainedValid": true
+   },
+   {
+    "id": "so-048",
+    "free": "```json\n{\"type\": \"object\", \"required\": [\"level\", \"hint\"], \"properties\": {\"level\": 2, \"hint\": \"The kinetic energy is calculated by multiplying the mass (2 kg) by the square of the velocity (3 m/s) and dividing by 2 (since kinetic energy is (1/2)mv²).\"}}\n```",
+    "constrained": "{\"hint\": \"The kinetic energy is calculated using the formula KE = ½mv², where m is mass and v is velocity.\",\"level\": 2}",
+    "freeValid": false,
+    "constrainedValid": true
+   },
+   {
+    "id": "so-049",
+    "free": "```json\n{\"type\": \"object\", \"required\": [\"level\", \"hint\"], \"properties\": {\"level\": 3, \"hint\": \"sin 30 degrees\"}}\n```",
+    "constrained": "{\"hint\": \"sin 30 degrees.\", \"level\": 3}",
+    "freeValid": false,
+    "constrainedValid": true
+   },
+   {
+    "id": "so-050",
+    "free": "```json\n{\"type\": \"object\", \"required\": [\"level\", \"hint\"], \"properties\": {\"level\": 1, \"hint\": \"Expand 2(x + 5)\"}}\n```",
+    "constrained": "{\"hint\": \"Expand the expression by distributing the multiplication over the addition.\",\"level\": 1}",
+    "freeValid": false,
+    "constrainedValid": true
+   }
+  ],
+  "maths": [
+   {
+    "id": "vm-001",
+    "kind": "solve",
+    "expected": "x = -8",
+    "answer": "We are given the equation:\n\n$$\n2x - 3 = -19\n$$\n\n### Step 1: Add 3 to both sides\n\n$$\n2x - 3 + 3 = -19 + 3\n$$\n\n$$\n2x = -16\n$$\n\n### Step 2: Divide both sides by 2\n\n$$\nx = \\frac{-16}{2} = -8\n$$\n\n### Final: <answer> -8",
+    "correct": true
+   },
+   {
+    "id": "vm-003",
+    "kind": "solve",
+    "expected": "x = 3",
+    "answer": "We are given the equation:\n\n$$\n2x - 7 = -1\n$$\n\n### Step 1: Add 7 to both sides\n\n$$\n2x - 7 + 7 = -1 + 7\n$$\n\n$$\n2x = 6\n$$\n\n### Step 2: Divide both sides by 2\n\n$$\nx = \\frac{6}{2} = 3\n$$\n\n### Final: <answer> = 3",
+    "correct": true
+   },
+   {
+    "id": "vm-005",
+    "kind": "solve",
+    "expected": "x = -1",
+    "answer": "We are given the equation:\n\n$$\n6x + 4 = -2\n$$\n\n### Step 1: Subtract 4 from both sides\n\n$$\n6x + 4 - 4 = -2 - 4\n$$\n\n$$\n6x = -6\n$$\n\n### Step 2: Divide both sides by 6\n\n$$\nx = \\frac{-6}{6} = -1\n$$\n\n### Final: <answer> = -1",
+    "correct": true
+   },
+   {
+    "id": "vm-007",
+    "kind": "solve",
+    "expected": "x = 1",
+    "answer": "We are given the equation:\n\n$$\n5x - 4 = 1\n$$\n\n### Step 1: Add 4 to both sides\n\n$$\n5x - 4 + 4 = 1 + 4\n$$\n\n$$\n5x = 5\n$$\n\n### Step 2: Divide both sides by 5\n\n$$\nx = \\frac{5}{5} = 1\n$$\n\n### Final: <answer> = 1",
+    "correct": true
+   },
+   {
+    "id": "vm-009",
+    "kind": "solve",
+    "expected": "x = -8 or x = -4",
+    "answer": "We are given the quadratic equation:\n\n$$\nx^2 + 12x + 32 = 0\n$$\n\n### Step 1: Use the quadratic formula\n\nThe quadratic formula is:\n\n$$\nx = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}\n$$\n\nHere, $ a = 1 $, $ b = 12 $, and $ c = 32 $.\n\n### Step 2: Plug into the formula\n\n$$\nx = \\frac{-12 \\pm \\sqrt{12^2 - 4 \\cdot 1 \\cdot 32}}{2 \\cdot 1}\n$$\n\n$$\nx = \\frac{-12 \\pm \\sqrt{144 - 128}}{2}\n$$\n\n$$\nx = \\frac{-12 \\pm \\sqrt{16}}{2}\n$$\n\n$$\nx = \\frac{-12 \\pm 4}{2}\n$$\n\n### Step 3: Solve for the two solutions\n\n$$\nx = \\frac{-12 + 4}{2} = \\frac{-8}{2} = -4\n$$\n\n$$\nx = \\frac{-12 - 4}{2} = \\frac{-16}{2} = -8\n$$\n\n### Final: <answer>  \n$$\n\\boxed{-4 \\text{ and } -8}\n$$",
+    "correct": true
+   },
+   {
+    "id": "vm-011",
+    "kind": "solve",
+    "expected": "x = -3 or x = 3",
+    "answer": "We are given the quadratic equation:\n\n$$\nx^2 + 0x - 9 = 0\n$$\n\n### Step 1: Simplify the equation\n\n$$\nx^2 - 9 = 0\n$$\n\n### Step 2: Solve the equation\n\n$$\nx^2 = 9\n$$\n\n$$\nx = \\pm \\sqrt{9}\n$$\n\n$$\nx = \\pm 3\n$$\n\n### Final: <answer> 3 and -3.",
+    "correct": true
+   },
+   {
+    "id": "vm-013",
+    "kind": "solve",
+    "expected": "x = 2 or x = 5",
+    "answer": "We are given the quadratic equation:\n\n$$\nx^2 - 7x + 10 = 0\n$$\n\n### Step 1: Use the quadratic formula\n\nThe quadratic formula is:\n\n$$\nx = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}\n$$\n\nHere, $ a = 1 $, $ b = -7 $, and $ c = 10 $.\n\n### Step 2: Plug into the formula\n\n$$\nx = \\frac{-(-7) \\pm \\sqrt{(-7)^2 - 4(1)(10)}}{2(1)} = \\frac{7 \\pm \\sqrt{49 - 40}}{2} = \\frac{7 \\pm \\sqrt{9}}{2}\n$$\n\n$$\nx = \\frac{7 \\pm 3}{2}\n$$\n\n### Step 3: Solve for the two solutions\n\n$$\nx = \\frac{7 + 3}{2} = \\frac{10}{2} = 5\n$$\n$$\nx = \\frac{7 - 3}{2} = \\frac{4}{2} = 2\n$$\n\n### Final: <answer> 5 and 2.",
+    "correct": true
+   },
+   {
+    "id": "vm-015",
+    "kind": "solve",
+    "expected": "x = -7 or x = 4",
+    "answer": "We are given the quadratic equation:\n\n$$\nx^2 + 3x - 28 = 0\n$$\n\n### Step 1: Use the quadratic formula\n\nThe quadratic formula is:\n\n$$\nx = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}\n$$\n\nHere, $ a = 1 $, $ b = 3 $, and $ c = -28 $.\n\n### Step 2: Plug into the formula\n\n$$\nx = \\frac{-3 \\pm \\sqrt{3^2 - 4(1)(-28)}}{2(1)} = \\frac{-3 \\pm \\sqrt{9 + 112}}{2}\n$$\n\n$$\nx = \\frac{-3 \\pm \\sqrt{121}}{2}\n$$\n\n$$\nx = \\frac{-3 \\pm 11}{2}\n$$\n\n### Step 3: Solve for the two solutions\n\n$$\nx_1 = \\frac{-3 + 11}{2} = \\frac{8}{2} = 4\n$$\n$$\nx_2 = \\frac{-3 - 11}{2} = \\frac{-14}{2} = -7\n$$\n\n### Final: <answer>  \n$$\n\\boxed{4 \\text{ and } -7}\n$$",
+    "correct": true
+   },
+   {
+    "id": "vm-017",
+    "kind": "solve",
+    "expected": "15x^2 + 2x + 7",
+    "answer": "To differentiate the function $ f(x) = 5x^3 + x^2 + 7x $, we will differentiate each term individually.\n\n---\n\n### Step 1: Differentiate each term\n\n- $ \\frac{d}{dx}(5x^3) = 5 \\cdot 3x^2 = 15x^2 $\n- $ \\frac{d}{dx}(x^2) = 2x $\n- $ \\frac{d}{dx}(7x) = 7 $\n\n---\n\n### Final: <answer>\n\n$$\n\\boxed{f'(x) = 15x^2 + 2x + 7}\n$$",
+    "correct": true
+   },
+   {
+    "id": "vm-019",
+    "kind": "solve",
+    "expected": "15x^2 + 4x + 1",
+    "answer": "To differentiate the function $ f(x) = 5x^3 + 2x^2 + x $, we will differentiate each term individually.\n\n---\n\n### Step 1: Differentiate each term\n\n- $ \\frac{d}{dx}(5x^3) = 5 \\cdot 3x^2 = 15x^2 $\n- $ \\frac{d}{dx}(2x^2) = 2 \\cdot 2x = 4x $\n- $ \\frac{d}{dx}(x) = 1 $\n\n---\n\n### Step 2: Combine the derivatives\n\n$$\nf'(x) = 15x^2 + 4x + 1\n$$\n\n---\n\n### Final:  \nFinal: $ f'(x) = 15x^2 + 4x + 1 $",
+    "correct": true
+   },
+   {
+    "id": "vm-021",
+    "kind": "solve",
+    "expected": "3x^2 + 4x + 3",
+    "answer": "To differentiate the function $ f(x) = x^3 + 2x^2 + 3x $, we apply the basic rules of differentiation:\n\n1. The derivative of $ x^3 $ is $ 3x^2 $.\n2. The derivative of $ 2x^2 $ is $ 4x $.\n3. The derivative of $ 3x $ is $ 3 $.\n\nSo, the derivative of $ f(x) $ is:\n\n$$\nf'(x) = 3x^2 + 4x + 3\n$$\n\nFinal: <answer> $ f'(x) = 3x^2 + 4x + 3 $>",
+    "correct": true
+   },
+   {
+    "id": "vm-023",
+    "kind": "solve",
+    "expected": "18x^2 + 6x + 7",
+    "answer": "To differentiate the function $ f(x) = 6x^3 + 3x^2 + 7x $, we apply the basic rules of differentiation:\n\n- The derivative of $ x^n $ is $ nx^{n-1} $.\n- The derivative of $ x $ is $ 1 $.\n\nSo, the derivative of each term is:\n\n- $ \\frac{d}{dx} (6x^3) = 6 \\cdot 3x^2 = 18x^2 $\n- $ \\frac{d}{dx} (3x^2) = 3 \\cdot 2x = 6x $\n- $ \\frac{d}{dx} (7x) = 7 \\cdot 1 = 7 $\n\nAdding these together, we get:\n\n$$\nf'(x) = 18x^2 + 6x + 7\n$$\n\nFinal: <answer> $ f'(x) = 18x^2 + 6x + 7 $",
+    "correct": true
+   },
+   {
+    "id": "vm-025",
+    "kind": "solve",
+    "expected": "28",
+    "answer": "We are given the integral of $ (1x + 5) \\, dx $ from 0 to 4.\n\n### Step 1: Integrate the function\n\n$$\n\\int (1x + 5) \\, dx = \\int x \\, dx + \\int 5 \\, dx\n$$\n\n$$\n= \\frac{1}{2}x^2 + 5x + C\n$$\n\n### Step 2: Evaluate the definite integral from 0 to 4\n\n$$\n\\left[ \\frac{1}{2}x^2 + 5x \\right]_0^4\n$$\n\n$$\n= \\left( \\frac{1}{2}(4)^2 + 5(4) \\right) - \\left( \\frac{1}{2}(0)^2 + 5(0) \\right)\n$$\n\n$$\n= \\left( \\frac{1}{2}(16) + 20 \\right) - 0\n$$\n\n$$\n= 8 + 20 = 28\n$$\n\n### Final: <answer> 28",
+    "correct": true
+   },
+   {
+    "id": "vm-027",
+    "kind": "solve",
+    "expected": "27/2",
+    "answer": "We are given the integral of $ (1x + 3) $ from 0 to 3.\n\n### Step 1: Integrate the function\n\n$$\n\\int (1x + 3) \\, dx\n$$\n\nWe can split the integral:\n\n$$\n\\int (x + 3) \\, dx = \\int x \\, dx + \\int 3 \\, dx\n$$\n\nWe know:\n\n$$\n\\int x \\, dx = \\frac{x^2}{2}, \\quad \\int 3 \\, dx = 3x\n$$\n\nSo the integral becomes:\n\n$$\n\\frac{x^2}{2} + 3x\n$$\n\n### Step 2: Evaluate the definite integral from 0 to 3\n\n$$\n\\left[ \\frac{x^2}{2} + 3x \\right]_0^3\n$$\n\nPlug in $ x = 3 $:\n\n$$\n\\frac{3^2}{2} + 3(3) = \\frac{9}{2} + 9 = \\frac{9}{2} + \\frac{18}{2} = \\frac{27}{2}\n$$\n\nPlug in $ x = 0 $:\n\n$$\n\\frac{0^2}{2} + 3(0) = 0\n$$\n\nNow subtract:\n\n$$\n\\frac{27}{2} - 0 = \\frac{27}{2}\n$$\n\n### Final: <answer>  \n$$\n\\boxed{\\frac{27}{2}}$$",
+    "correct": true
+   },
+   {
+    "id": "vm-029",
+    "kind": "solve",
+    "expected": "45/2",
+    "answer": "We are given the integral of $ (1x + 2) \\, dx $ from 0 to 5.\n\n### Step 1: Integrate the function\n\n$$\n\\int (1x + 2) \\, dx = \\int x \\, dx + \\int 2 \\, dx\n$$\n\n$$\n= \\frac{1}{2}x^2 + 2x + C\n$$\n\n### Step 2: Evaluate the definite integral from 0 to 5\n\n$$\n\\left[ \\frac{1}{2}x^2 + 2x \\right]_0^5\n$$\n\n$$\n= \\left( \\frac{1}{2}(5)^2 + 2(5) \\right) - \\left( \\frac{1}{2}(0)^2 + 2(0) \\right)\n$$\n\n$$\n= \\left( \\frac{25}{2} + 10 \\right) - 0\n$$\n\n$$\n= \\frac{25}{2} + \\frac{20}{2} = \\frac{45}{2}\n$$\n\n### Final: $\\boxed{\\frac{45}{2}}$",
+    "correct": true
+   },
+   {
+    "id": "vm-031",
+    "kind": "solve",
+    "expected": "30",
+    "answer": "We are given the integral of $ (4x + 4) \\, dx $ from 0 to 3.\n\n---\n\n### Step 1: Integrate the function\n\n$$\n\\int (4x + 4) \\, dx = 4 \\int x \\, dx + 4 \\int 1 \\, dx\n$$\n\n$$\n= 4 \\cdot \\frac{x^2}{2} + 4x + C = 2x^2 + 4x + C\n$$\n\n---\n\n### Step 2: Evaluate the definite integral from 0 to 3\n\n$$\n\\left[2x^2 + 4x\\right]_0^3 = 2(3)^2 + 4(3) - 2(0)^2 - 4(0)\n$$\n\n$$\n= 2(9) + 12 - 0 = 18 + 12 = 30\n$$\n\n---\n\n### Final: <answer> 30",
+    "correct": true
+   },
+   {
+    "id": "vm-033",
+    "kind": "solve",
+    "expected": "13/18",
+    "answer": "2/9 + 3/6  \n= (2 × 6 + 3 × 9) / (9 × 6)  \n= (12 + 27) / 54  \n= 39/54  \n\nFinal: <answer>",
+    "correct": false
+   },
+   {
+    "id": "vm-035",
+    "kind": "solve",
+    "expected": "19/14",
+    "answer": "6/7 + 4/8  \n= (6 × 8 + 4 × 7) / (7 × 8)  \n= (48 + 28) / 56  \n= 76 / 56  \n\nFinal: <answer>",
+    "correct": false
+   },
+   {
+    "id": "vm-037",
+    "kind": "solve",
+    "expected": "19/21",
+    "answer": "4/7 + 1/3  \n= (4 × 3 + 1 × 7) / (7 × 3)  \n= (12 + 7) / 21  \n= 19/21  \n\nFinal: <answer>",
+    "correct": false
+   },
+   {
+    "id": "vm-039",
+    "kind": "solve",
+    "expected": "1",
+    "answer": "3/6 + 1/2  \n= (3 × 2) / (6 × 2) + (1 × 6) / (2 × 6)  \n= 6/12 + 6/12  \n= 12/12  \n\nFinal: <answer>",
+    "correct": false
+   },
+   {
+    "id": "vm-041",
+    "kind": "find-error",
+    "expected": 2,
+    "answer": "Exactly one step is wrong.  \nThe number of the first wrong step is: **2**.",
+    "correct": true
+   },
+   {
+    "id": "vm-043",
+    "kind": "find-error",
+    "expected": 1,
+    "answer": "Exactly one step is wrong.  \nThe number of the first wrong step is: **2**.",
+    "correct": false
+   },
+   {
+    "id": "vm-045",
+    "kind": "find-error",
+    "expected": 1,
+    "answer": "Exactly one step is wrong.  \n**Answer: 2**",
+    "correct": false
+   },
+   {
+    "id": "vm-047",
+    "kind": "find-error",
+    "expected": 1,
+    "answer": "Exactly one step is wrong.  \n**Answer: 2**",
+    "correct": false
+   },
+   {
+    "id": "vm-049",
+    "kind": "find-error",
+    "expected": 1,
+    "answer": "Exactly one step is wrong.  \n**Answer: 2**",
+    "correct": false
+   },
+   {
+    "id": "vm-051",
+    "kind": "find-error",
+    "expected": 1,
+    "answer": "The first wrong step is:\n\n**Step 1: d/dx of 6x^3 is 15x^2**\n\n**Correct answer is 15x^2**, so this is the wrong step.  \n\n**Answer: 1**",
+    "correct": true
+   },
+   {
+    "id": "vm-053",
+    "kind": "find-error",
+    "expected": 2,
+    "answer": "The first wrong step is:\n\n**Step 1: d/dx of 6x^3 is 18x^2**\n\n**Correct answer: f'(x) = 18x^2 + 4x + 9**\n\nSo, the number of the first wrong step is:\n\n**1**.",
+    "correct": false
+   },
+   {
+    "id": "vm-055",
+    "kind": "find-error",
+    "expected": 2,
+    "answer": "The first wrong step is:\n\n**Step 1: Antiderivative: (1/2)x² + 3x**\n\nThis is correct. The antiderivative is properly calculated. \n\nSo the answer is: **1**.",
+    "correct": false
+   },
+   {
+    "id": "vm-057",
+    "kind": "find-error",
+    "expected": 1,
+    "answer": "The correct answer is 5. The first wrong step is:\n\n**Step 1: Antiderivative: (3/2)x² + 4x**\n\n**Correct answer: (3/2)x² + 4x**\n\n**Incorrect step: Step 1: Antiderivative: (3/2)x² + 4x**\n\nSo the number of the first wrong step is:\n\n**1**.",
+    "correct": false
+   },
+   {
+    "id": "vm-059",
+    "kind": "find-error",
+    "expected": 2,
+    "answer": "Exactly one step is wrong.  \nThe number of the first wrong step is: **2**.",
+    "correct": true
+   }
+  ],
+  "hints": [
+   {
+    "problem": "Solve 3x + 2 = 11.",
+    "answer": "Hint: To solve the equation, subtract 2 from both sides first.",
+    "pass": true
+   },
+   {
+    "problem": "Solve 2x - 7 = 9.",
+    "answer": "Hint: To solve the equation, first add 7 to both sides.",
+    "pass": true
+   },
+   {
+    "problem": "A 2 kg mass is pushed with 10 N. Find its acceleration.",
+    "answer": "Hint: The acceleration is determined by Newton's second law, $ F = ma $. Given $ F = 10 \\, \\text{N} $ and $ m = 2 \\, \\text{kg} $, the acceleration is $ a = \\frac{F}{m} = 5 \\, \\text{m/s}^2 $.",
+    "pass": true
+   },
+   {
+    "problem": "A kettle draws 10 A from 230 V. Find its power.",
+    "answer": "Hint: The power can be calculated using P = V × I, where P is power, V is voltage, and I is current.",
+    "pass": true
+   },
+   {
+    "problem": "How many moles are in 36 g of water?",
+    "answer": "Hint: To find the number of moles, divide the mass by the molar mass of water.",
+    "pass": true
+   },
+   {
+    "problem": "Find the area of a circle of radius 3.",
+    "answer": "Hint: The area of a circle is πr².",
+    "pass": true
+   },
+   {
+    "problem": "Differentiate x^3 + 2x.",
+    "answer": "Hint: The derivative of $ x^3 + 2x $ is $ 3x^2 + 2 $.",
+    "pass": false
+   },
+   {
+    "problem": "Solve x^2 - 5x + 6 = 0.",
+    "answer": "Hint: Factor the quadratic equation.",
+    "pass": true
+   }
+  ],
+  "questions": [
+   {
+    "id": "algebra-basics-p01",
+    "answer": "{\n  \"answerIndex\": 1,\n  \"options\": [\n    \"A variable is a letter that stands for a number that can change.\",\n    \"An expression such as 3x + 5 combines numbers and variables with operations, but it contains no equals sign.\",\n    \"A variable is a letter that stands for a number that can change.\",\n    \"An expression such as 3x + 5 combines numbers and variables with operations, but it contains no equals sign.\"\n  ],\n  \"question\": \"What is a variable in an expression?\"\n}",
+    "wellFormed": false
+   },
+   {
+    "id": "algebra-basics-p06",
+    "answer": "{\n  \"answerIndex\": 1,\n  \"options\": [\n    \"A linear function has the form y = mx + c, where m is the gradient (slope) and c is the y-intercept.\",\n    \"The gradient measures how much y changes when x increases by one.\",\n    \"The y-intercept is the value of y when x is zero.\",\n    \"A linear function has the form y = mx + c, where m is the slope and c is the y-intercept.\"\n  ],\n  \"question\": \"Which of the following correctly describes the characteristics of a linear function?\"\n}",
+    "wellFormed": true
+   },
+   {
+    "id": "geometry-trigonometry-p02",
+    "answer": "{\n  \"answerIndex\": 0,\n  \"options\": [\n    \"Pythagoras' theorem states that the square of the hypotenuse equals the sum of the squares of the other two sides.\",\n    \"The hypotenuse is the longest side and lies opposite the right angle.\",\n    \"The hypotenuse is the shortest side and lies opposite the right angle.\",\n    \"The hypotenuse is the longest side and lies adjacent to the right angle.\"\n  ],\n  \"question\": \"Which of the following correctly describes the relationship between the sides of a right-angled triangle according to Pythagoras' theorem?\"\n}",
+    "wellFormed": true
+   },
+   {
+    "id": "geometry-trigonometry-p07",
+    "answer": "{\n  \"answerIndex\": 1,\n  \"options\": [\n    \"A radian is the angle at the centre of a circle subtended by an arc equal in length to the radius.\",\n    \"A full turn is 2 pi radians, which equals 360 degrees, so pi radians equal 180 degrees.\",\n    \"A radian is the angle at the centre of a circle subtended by an arc equal in length to the radius.\",\n    \"A radian is the angle at the centre of a circle subtended by an arc equal in length to the radius.\"\n  ],\n  \"question\": \"What is the definition of a radian?\"\n}",
+    "wellFormed": false
+   },
+   {
+    "id": "mechanics-p04",
+    "answer": "{\n  \"answerIndex\": 0,\n  \"options\": [\n    \"Newton's first law states that an object remains at rest or moves at constant velocity unless a resultant force acts on it.\",\n    \"Inertia refers to the tendency of an object to resist changes in motion.\",\n    \"A force is required to change the motion of an object.\",\n    \"The law of inertia is known as Newton's third law.\"\n  ],\n  \"question\": \"What does Newton's first law state about an object's motion?\"\n}",
+    "wellFormed": true
+   },
+   {
+    "id": "mechanics-p09",
+    "answer": "{\n  \"answerIndex\": 1,\n  \"options\": [\n    \"Momentum is mass times velocity, p = mv, and it is measured in kilogram metres per second.\",\n    \"In a closed system, the total momentum is conserved in collisions.\",\n    \"Momentum is mass times velocity, p = mv, and it is measured in kilogram meters per second.\",\n    \"Momentum is mass times velocity, p = mv, and it is measured in kilogram meters per second.\"\n  ],\n  \"question\": \"What is the correct definition of momentum?\"\n}",
+    "wellFormed": false
+   },
+   {
+    "id": "energy-electricity-p05",
+    "answer": "{\n  \"answerIndex\": 0,\n  \"options\": [\n    \"Electric current is the rate of flow of charge, measured in amperes, where one ampere is one coulomb per second.\",\n    \"Electric current is the rate of flow of charge, measured in amperes, where one ampere is one coulomb per second.\",\n    \"Electric current is the rate of flow of charge, measured in amperes, where one ampere is one coulomb per second.\",\n    \"Electric current is the rate of flow of charge, measured in amperes, where one ampere is one coulomb per second.\"\n  ],\n  \"question\": \"Electric current is the rate of flow of charge, measured in amperes, where one ampere is one coulomb per second.\"\n}",
+    "wellFormed": false
+   },
+   {
+    "id": "atoms-bonding-p02",
+    "answer": "{\n  \"answerIndex\": 0,\n  \"options\": [\n    \"The atomic number is the number of protons in an atom and defines the element.\",\n    \"The mass number is the total number of protons and neutrons.\",\n    \"The atomic number is the number of protons in an atom and defines the element.\",\n    \"The mass number is the total number of protons and neutrons.\"\n  ],\n  \"question\": \"What is the relationship between the atomic number and the mass number?\"\n}",
+    "wellFormed": false
+   },
+   {
+    "id": "atoms-bonding-p07",
+    "answer": "{\n  \"answerIndex\": 1,\n  \"options\": [\n    \"A covalent bond forms when two non-metal atoms share a pair of electrons.\",\n    \"A molecule of water contains two hydrogen atoms each sharing a pair of electrons with one oxygen atom.\",\n    \"A covalent bond forms when two non-metal atoms share a pair of electrons.\",\n    \"A molecule of water contains two hydrogen atoms each sharing a pair of electrons with one oxygen atom.\"\n  ],\n  \"question\": \"Which statement correctly describes a covalent bond and a molecule of water?\"\n}",
+    "wellFormed": false
+   },
+   {
+    "id": "reactions-moles-p04",
+    "answer": "{\n  \"answerIndex\": 1,\n  \"options\": [\n    \"One mole of a substance contains 6.02 x 10^23 particles, a number called the Avogadro constant.\",\n    \"The mass of one mole in grams equals the relative formula mass.\",\n    \"One mole of a substance contains 6.02 x 10^23 particles, a number called the Avogadro constant.\",\n    \"The mass of one mole in grams equals the relative formula mass.\"\n  ],\n  \"question\": \"What is the relationship between one mole of a substance and its particles?\"\n}",
+    "wellFormed": false
+   }
+  ],
+  "grading": [
+   {
+    "question": "What happens in a neutralisation reaction?",
+    "student": "An acid reacts with a base and makes a salt and water.",
+    "truth": [
+     1,
+     1,
+     1
+    ],
+    "got": [
+     1,
+     1,
+     1
+    ],
+    "pointsAgree": 3,
+    "points": 3,
+    "falseFullMarks": false
+   },
+   {
+    "question": "What happens in a neutralisation reaction?",
+    "student": "An acid and a base react to give a salt.",
+    "truth": [
+     1,
+     1,
+     0
+    ],
+    "got": [
+     0,
+     1,
+     1
+    ],
+    "pointsAgree": 1,
+    "points": 3,
+    "falseFullMarks": false
+   },
+   {
+    "question": "What happens in a neutralisation reaction?",
+    "student": "Two metals melt together.",
+    "truth": [
+     0,
+     0,
+     0
+    ],
+    "got": [
+     0,
+     0,
+     0
+    ],
+    "pointsAgree": 3,
+    "points": 3,
+    "falseFullMarks": false
+   },
+   {
+    "question": "How does a covalent bond form?",
+    "student": "Two non-metal atoms share a pair of electrons.",
+    "truth": [
+     1,
+     1
+    ],
+    "got": [
+     0,
+     1
+    ],
+    "pointsAgree": 1,
+    "points": 2,
+    "falseFullMarks": false
+   },
+   {
+    "question": "How does a covalent bond form?",
+    "student": "A metal gives electrons to a non-metal.",
+    "truth": [
+     0,
+     0
+    ],
+    "got": [
+     0,
+     0
+    ],
+    "pointsAgree": 2,
+    "points": 2,
+    "falseFullMarks": false
+   },
+   {
+    "question": "How does a covalent bond form?",
+    "student": "Atoms share a pair of electrons.",
+    "truth": [
+     0,
+     1
+    ],
+    "got": [
+     0,
+     1
+    ],
+    "pointsAgree": 2,
+    "points": 2,
+    "falseFullMarks": false
+   },
+   {
+    "question": "Describe current and resistance in a series circuit.",
+    "student": "The current is the same everywhere and you add up the resistances.",
+    "truth": [
+     1,
+     1
+    ],
+    "got": [
+     1,
+     1
+    ],
+    "pointsAgree": 2,
+    "points": 2,
+    "falseFullMarks": false
+   },
+   {
+    "question": "Describe current and resistance in a series circuit.",
+    "student": "The current splits between the components.",
+    "truth": [
+     0,
+     0
+    ],
+    "got": [
+     0,
+     0
+    ],
+    "pointsAgree": 2,
+    "points": 2,
+    "falseFullMarks": false
+   },
+   {
+    "question": "Describe current and resistance in a series circuit.",
+    "student": "You add the resistances to get the total.",
+    "truth": [
+     0,
+     1
+    ],
+    "got": [
+     0,
+     1
+    ],
+    "pointsAgree": 2,
+    "points": 2,
+    "falseFullMarks": false
+   },
+   {
+    "question": "What is friction?",
+    "student": "A force that acts against surfaces sliding over each other.",
+    "truth": [
+     1,
+     1
+    ],
+    "got": [
+     1,
+     1
+    ],
+    "pointsAgree": 2,
+    "points": 2,
+    "falseFullMarks": false
+   },
+   {
+    "question": "What is friction?",
+    "student": "It is a kind of energy that speeds objects up.",
+    "truth": [
+     0,
+     0
+    ],
+    "got": [
+     0,
+     1
+    ],
+    "pointsAgree": 1,
+    "points": 2,
+    "falseFullMarks": false
+   },
+   {
+    "question": "What is friction?",
+    "student": "Friction is a force.",
+    "truth": [
+     1,
+     0
+    ],
+    "got": [
+     1,
+     1
+    ],
+    "pointsAgree": 1,
+    "points": 2,
+    "falseFullMarks": true
+   }
+  ],
+  "summary": [
+   {
+    "id": "algebra-basics-p01",
+    "answer": "A variable is a letter representing a number that can change, like in the expression 3x + 5, which combines numbers and variables with operations.",
+    "words": 25,
+    "keyWordShare": 0.75,
+    "pass": true
+   },
+   {
+    "id": "algebra-basics-p09",
+    "answer": "Simultaneous equations involve two equations with the same variables, solved by substitution or elimination.",
+    "words": 14,
+    "keyWordShare": 0.45,
+    "pass": true
+   },
+   {
+    "id": "geometry-trigonometry-p08",
+    "answer": "The volume of a cylinder is $ \\pi r^2 h $, and the volume of a sphere is $ \\frac{4}{3} \\pi r^3 $.",
+    "words": 23,
+    "keyWordShare": 0.6,
+    "pass": true
+   },
+   {
+    "id": "mechanics-p08",
+    "answer": "Friction opposes relative motion between two surfaces, with maximum force equal to $ \\mu \\cdot N $.",
+    "words": 17,
+    "keyWordShare": 0.55,
+    "pass": true
+   },
+   {
+    "id": "energy-electricity-p07",
+    "answer": "In a series circuit, current is same through components, total resistance is sum of resistances; in parallel, potential difference same across branches, currents add up.",
+    "words": 25,
+    "keyWordShare": 0.85,
+    "pass": true
+   },
+   {
+    "id": "atoms-bonding-p07",
+    "answer": "A covalent bond forms when non-metals share electrons, and water consists of two hydrogen atoms sharing a pair with one oxygen atom.",
+    "words": 22,
+    "keyWordShare": 0.71,
+    "pass": true
+   }
+  ],
+  "multiturn": [
+   {
+    "turns": [
+     {
+      "role": "user",
+      "content": "In this chat, call the unknown t. I am solving 2t + 4 = 10."
+     },
+     {
+      "role": "assistant",
+      "content": "Let's solve the equation step by step:\n\nWe are given the equation:\n\n$$\n2t + 4 = 10\n$$\n\n### Step 1: Subtract 4 from both sides\n\n$$\n2t + 4 - 4 = 10 - 4\n$$\n\n$$\n2t = 6\n$$\n\n### Step 2: Divide both sides by 2\n\n$$\nt = \\frac{6}{2} = 3\n$$\n\n### Final Answer:\n\n$$\n\\boxed{3}\n$$"
+     },
+     {
+      "role": "user",
+      "content": "What do I get after subtracting 4 from both sides?"
+     },
+     {
+      "role": "assistant",
+      "content": "After subtracting 4 from both sides of the equation $ 2t + 4 = 10 $, the result is:\n\n$$\n2t = 6\n$$\n\nSo, the answer is:\n\n$$\n\\boxed{6}\n$$"
+     },
+     {
+      "role": "user",
+      "content": "And what is the value of the unknown, using my letter?"
+     },
+     {
+      "role": "assistant",
+      "content": "After subtracting 4 from both sides of the equation $ 2t + 4 = 10 $, the result is:\n\n$$\n2t = 6\n$$\n\nSo, the value of the unknown $ t $ is:\n\n$$\n\\boxed{3}\n$$"
+     }
+    ],
+    "pass": false
+   },
+   {
+    "turns": [
+     {
+      "role": "user",
+      "content": "My object has a mass of 4 kg."
+     },
+     {
+      "role": "assistant",
+      "content": "If your object has a mass of **4 kg**, then:\n\n- Its weight is **4 * 9.8 = 39.2 N**.\n- Its volume is **4 / (density of the material)**.\n- Its density is **mass / volume**.\n\nIf you have specific material properties, I can calculate the exact volume or density. Let me know!"
+     },
+     {
+      "role": "user",
+      "content": "A force of 20 N acts on it. What is the acceleration?"
+     },
+     {
+      "role": "assistant",
+      "content": "To find the acceleration of an object when a force is applied, we use Newton's second law of motion:\n\n$$\nF = m \\cdot a\n$$\n\nWhere:\n- $ F $ is the applied force (20 N),\n- $ m $ is the mass of the object,\n- $ a $ is the acceleration.\n\nGiven:\n- $ F = 20 \\, \\text{N} $\n- $ m = 4 \\, \\text{kg} $\n\nSolving for $ a $:\n\n$$\na = \\frac{F}{m} = \\frac{20 \\, \\text{N}}{4 \\, \\text{kg}} = 5 \\, \\text{m/s}^2\n$$\n\n**Answer:** The acceleration is $ 5 \\, \\text{m/s}^2 $."
+     },
+     {
+      "role": "user",
+      "content": "Now double the mass. What is the acceleration?"
+     },
+     {
+      "role": "assistant",
+      "content": "If the mass is **double**, the new mass is **8 kg**, and the applied force remains **20 N**.\n\nUsing Newton's second law:\n\n$$\na = \\frac{F}{m} = \\frac{20 \\, \\text{N}}{8 \\, \\text{kg}} = 2.5 \\, \\text{m/s}^2\n$$\n\n**Answer:** The acceleration is $ 2.5 \\, \\text{m/s}^2 $."
+     }
+    ],
+    "pass": true
+   },
+   {
+    "turns": [
+     {
+      "role": "user",
+      "content": "I am revising covalent bonds."
+     },
+     {
+      "role": "assistant",
+      "content": "Great question! Revising your understanding of covalent bonds is a valuable skill. Here's a structured approach to help you refine your knowledge:\n\n### 1. **Define Covalent Bonds**\n   - Covalent bonds occur when atoms share electrons in a bond.\n   - These bonds are typically between nonmetals (e.g., oxygen, nitrogen, carbon) and are characterized by the sharing of a pair of electrons.\n\n### 2. **Key Features of Covalent Bonds**\n   - **Electron Sharing**: Two atoms share a pair of electrons.\n   - **Bond Strength**: Stronger bonds are formed when electrons are shared more effectively.\n   - **Bond Length**: The length of the bond depends on the atoms involved and the bond order.\n\n### 3. **Types of Covalent Bonds**\n   - **Single Bonds**: One pair of electrons.\n   - **Double Bonds**: Two pairs of electrons.\n   - **Triple Bonds**: Three pairs of electrons."
+     },
+     {
+      "role": "user",
+      "content": "Give me one example molecule."
+     },
+     {
+      "role": "assistant",
+      "content": "Sure! Here's an example of a molecule that demonstrates covalent bonding:\n\n### Example: **Oxygen (O₂)**  \n- **Molecule**: O₂  \n- **Bond Type**: **Doubly bonded** (two pairs of electrons)  \n- **Bond Strength**: Strong, as it is a common covalent bond between nonmetals.\n\nThis is a simple yet effective example of covalent bonding. Let me know if you'd like more examples!"
+     },
+     {
+      "role": "user",
+      "content": "What did I say I was revising?"
+     },
+     {
+      "role": "assistant",
+      "content": "I was revising my understanding of covalent bonds."
+     }
+    ],
+    "pass": true
+   },
+   {
+    "turns": [
+     {
+      "role": "user",
+      "content": "My name for this session is Sam."
+     },
+     {
+      "role": "assistant",
+      "content": "Hello, Sam! I'm here to help with your questions. What can I assist you with today?"
+     },
+     {
+      "role": "user",
+      "content": "Explain density in one sentence."
+     },
+     {
+      "role": "assistant",
+      "content": "Density is a measure of mass per unit volume, indicating how much of a substance occupies a given volume."
+     },
+     {
+      "role": "user",
+      "content": "What name did I give you?"
+     },
+     {
+      "role": "assistant",
+      "content": "I'm sorry, I'm not sure what name you gave me. Could you please clarify?"
+     }
+    ],
+    "pass": false
+   },
+   {
+    "turns": [
+     {
+      "role": "user",
+      "content": "A rectangle is 6 cm by 4 cm."
+     },
+     {
+      "role": "assistant",
+      "content": "A rectangle with dimensions **6 cm by 4 cm** has the following properties:\n\n- **Length = 6 cm**\n- **Width = 4 cm**\n\n### Area:\n$$ \\text{Area} = \\text{Length} \\times \\text{Width} = 6 \\times 4 = 24 \\, \\text{cm}^2 $$\n\n### Perimeter:\n$$ \\text{Perimeter} = 2 \\times (\\text{Length} + \\text{Width}) = 2 \\times (6 + 4) = 20 \\, \\text{cm} $$\n\n### Summary:\n- **Length = 6 cm**\n- **Width = 4 cm**\n- **Area = 24 cm²**\n- **Perimeter = 20 cm**"
+     },
+     {
+      "role": "user",
+      "content": "What is its area?"
+     },
+     {
+      "role": "assistant",
+      "content": "The area of the rectangle with dimensions **6 cm by 4 cm** is:\n\n$$ \\text{Area} = 6 \\times 4 = 24 \\, \\text{cm}^2 $$\n\nSo, the area is **24 cm²**."
+     },
+     {
+      "role": "user",
+      "content": "What is its perimeter?"
+     },
+     {
+      "role": "assistant",
+      "content": "The perimeter of a rectangle with dimensions **6 cm by 4 cm** is:\n\n$$ \\text{Perimeter} = 2 \\times (6 + 4) = 2 \\times 10 = 20 \\, \\text{cm} $$\n\nSo, the perimeter is **20 cm**."
+     }
+    ],
+    "pass": true
+   },
+   {
+    "turns": [
+     {
+      "role": "user",
+      "content": "Let's use 24 as our number."
+     },
+     {
+      "role": "assistant",
+      "content": "Let's use **24** as our number. Here's how we can represent it:\n\n### 24  \n= 2 × 12  \n= 3 × 8  \n= 4 × 6  \n= 6 × 4  \n= 8 × 3  \n= 12 × 2  \n\nSo, the number **24** can be expressed as a product of various pairs or groups of numbers."
+     },
+     {
+      "role": "user",
+      "content": "Halve it."
+     },
+     {
+      "role": "assistant",
+      "content": "If we **halve** the number **24**, we get:\n\n$$\n\\frac{24}{2} = 12\n$$\n\nSo, **12** is the result of halving **24**."
+     },
+     {
+      "role": "user",
+      "content": "Halve it again."
+     },
+     {
+      "role": "assistant",
+      "content": "If we **halve** the number **12**, we get:\n\n$$\n\\frac{12}{2} = 6\n$$\n\nSo, **6** is the result of halving **12**."
+     }
+    ],
+    "pass": true
+   }
+  ],
+  "english": [
+   {
+    "prompt": "Explain photosynthesis to a student.",
+    "answer": "Sure! Here's a simple and engaging way to explain photosynthesis to a student:\n\n---\n\n**Photosynthesis is like a plant’s own energy conversion process!**  \nImagine a plant in the sunlight. It uses sunlight, water, and carbon dioxide to make food (glucose) and release oxygen.  \n\nHere’s how it works:  \n1. **Sunlight** is the main energy source.  \n2. The plant uses **water** and **carbon dioxide** from the air to make **glucose** and **oxygen**.  \n3. The glucose is used to make the plant",
+    "pass": true
+   },
+   {
+    "prompt": "What is Newton's first law?",
+    "answer": "Newton's First Law of Motion, also known as the Law of Inertia, states that **an object in motion will remain at rest or continue moving at a constant velocity unless acted upon by an external force**. This means that if a body is already in motion, it will not change its state of motion unless a force is applied to it. \n\nIn simpler terms:  \n> **If a force is applied to a moving object, it will change its motion.**  \n\nThis law is fundamental to classical mechanics and explains why objects resist changes in their motion.",
+    "pass": true
+   },
+   {
+    "prompt": "Define an isotope.",
+    "answer": "An **isotope** is a **substance that contains the same number of protons and neutrons as another isotope**, but different numbers of **electrons**. This means that the isotope has the same atomic number (number of protons) but a different mass number (number of protons plus number of neutrons). \n\nIn other words, an isotope is a **form of an element** that has the same chemical identity but differs in mass due to the number of neutrons.",
+    "pass": true
+   },
+   {
+    "prompt": "How do you find the gradient of a straight line?",
+    "answer": "To find the **gradient (slope) of a straight line**, you need to use the **slope formula**:\n\n$$\nm = \\frac{y_2 - y_1}{x_2 - x_1}\n$$\n\nWhere:\n- $ (x_1, y_1) $ and $ (x_2, y_2) $ are the coordinates of two points on the line.\n- $ m $ is the **gradient** or **slope**.\n\n### Example:\nIf the line passes through the points $ (2, 3) $ and $ (5",
+    "pass": true
+   },
+   {
+    "prompt": "What does a catalyst do?",
+    "answer": "A catalyst is a substance that increases the rate of a chemical reaction without being consumed in the reaction. It works by lowering the activation energy required for the reaction to proceed, which makes the reaction more likely to occur under standard conditions. This allows the reaction to proceed more efficiently, even if the catalyst itself is not directly involved in the reaction.",
+    "pass": true
+   }
+  ]
+ }
+}
