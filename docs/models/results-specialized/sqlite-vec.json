@@ -1,0 +1,18 @@
+{
+ "environment": "HOST-ONLY, sqlite-vec 0.1.9",
+ "dimensions": 384,
+ "rows": [
+  {
+   "vectors": 10000,
+   "p50ms": 5.47,
+   "p95ms": 6.09,
+   "insertSeconds": 0.1
+  },
+  {
+   "vectors": 100000,
+   "p50ms": 53.1,
+   "p95ms": 60.5,
+   "insertSeconds": 1.0
+  }
+ ]
+}

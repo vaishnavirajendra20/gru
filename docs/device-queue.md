@@ -29,6 +29,10 @@ There is no tablet, and the owner does not want to connect devices repeatedly. E
 | Q-012 | 1.4 | Sustained-inference thermal behaviour per tier device: temperature over time, throttling onset, tokens/s drop, over at least 10 minutes | to be written after Part 1.5 (runtime prototype); record with `tools\device_info.ps1` before and after | numbers recorded in `docs/devices/MATRIX.md` | entry, mid, high tablets | PREP (needs Part 1.5) |
 | Q-013 | 1.5 | Common runtime benchmark (load, TTFT, tokens/s, RAM, battery, thermal, cancellation, constrained output) for LiteRT-LM and llama.cpp, on every available device | protocol in `docs/runtimes/COMPARISON.md`, harnesses in `docs/spikes/code/spike-a` and `spike-llamacpp` | numbers in COMPARISON.md; SPIKE-A thresholds applied | entry, mid, high tablets | QUEUED (emulator run done, EMULATOR-ONLY) |
 | Q-014 | 1.6 | Speed, peak RAM, battery drop and thermal state for each shortlisted language model, per device tier | `benchmark/` runner with each model's `.litertlm` build (to be extended in the round) | SPIKE-A thresholds (`docs/spikes/SPIKE-A.md`) | each device; model downloads approved by the owner | PREP |
+| Q-015 | 1.7 | Embedding and reranker latency and peak RAM (all-MiniLM-L6-v2 int8, ms-marco reranker) on ONNX Runtime Android | to be written in Part 2.13 | query embedding 100 ms or less; numbers recorded | any device | PREP |
+| Q-016 | 1.7 | Flat int8 vector search over 10k and 100k vectors | port `docs/spikes/code/vector-bench/FlatScan.java` | p95 200 ms or less at 100k | any device | PREP |
+| Q-017 | 1.7 | OCR on real scans: PaddleOCR models against ML Kit (accuracy, speed) | to be written | character and word error rates recorded | real scans (HG-0-4-1); any device | PREP |
+| Q-018 | 1.7 | Speech: whisper.cpp tiny.en latency and accuracy with real student voices; offline Android voices in airplane mode | to be written | real-time factor under 1.0; numbers recorded | device with microphone | PREP |
 
 Entries for later parts are appended by the agent working on them.
 

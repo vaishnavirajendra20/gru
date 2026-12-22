@@ -1,0 +1,24 @@
+{
+ "environment": "HOST-ONLY, rapidocr-onnxruntime (PaddleOCR models)",
+ "pages": 10,
+ "variants": {
+  "clean 150 dpi": {
+   "charErrorRate": 0.0014,
+   "wordErrorRate": 0.0063,
+   "medianSecondsPerPage": 1.04,
+   "sample": {
+    "expected": "A variable is a letter that stands for a number that can change. An expression such as 3x + 5 combines numbers and variables with operations, but it contains no",
+    "got": "A variable is a letter that stands for a number that can change. An expression such as 3x + 5 combines numbers and variables with operations, but it contains no"
+   }
+  },
+  "degraded 100 dpi": {
+   "charErrorRate": 0.1124,
+   "wordErrorRate": 0.9185,
+   "medianSecondsPerPage": 1.21,
+   "sample": {
+    "expected": "A variable is a letter that stands for a number that can change. An expression such as 3x + 5 combines numbers and variables with operations, but it contains no",
+    "got": "Avarablesalerterthatstands foranumberthatcanchangeAnexpressionsuchas3xtScombimes numbersandvariableswithoperations,butitcontainsnoequalssign"
+   }
+  }
+ }
+}

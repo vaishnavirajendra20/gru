@@ -1,0 +1,62 @@
+{
+ "environment": "HOST-ONLY, CPU, 4 threads, synthetic Windows voices",
+ "clips": 30,
+ "models": {
+  "ggml-tiny.en.bin": {
+   "wordErrorRate": 0.036,
+   "audioSeconds": 90.8,
+   "realTimeFactor": 0.177,
+   "bytes": 77704715,
+   "samples": [
+    {
+     "expected": "What does the distributive property say about a(b + c)?",
+     "got": "What does the distributive properties say about A? BNC."
+    },
+    {
+     "expected": "What is the discriminant of a quadratic?",
+     "got": "What is the discriminate of a quadratic?"
+    },
+    {
+     "expected": "What does Newton's first law say?",
+     "got": "What does Newton's first loss say?"
+    },
+    {
+     "expected": "What is formed in a neutralisation reaction?",
+     "got": "What is formed in a neutralization reaction?"
+    },
+    {
+     "expected": "Who proved Fermat's last theorem?",
+     "got": "Who proved fair moss last theorem?"
+    }
+   ]
+  },
+  "ggml-base.en-q5_1.bin": {
+   "wordErrorRate": 0.0541,
+   "audioSeconds": 90.8,
+   "realTimeFactor": 0.378,
+   "bytes": 59721011,
+   "samples": [
+    {
+     "expected": "What does the distributive property say about a(b + c)?",
+     "got": "What does the distributive property say about A? B and C?"
+    },
+    {
+     "expected": "What is the discriminant of a quadratic?",
+     "got": "What is the discriminate of a quadratic?"
+    },
+    {
+     "expected": "What is a^m times a^n equal to?",
+     "got": "What is am times an equal to?"
+    },
+    {
+     "expected": "How is the relative formula mass of a compound found?",
+     "got": "How is the relative formulomass of a compound found?"
+    },
+    {
+     "expected": "What is formed in a neutralisation reaction?",
+     "got": "What is formed in a neutralization reaction?"
+    }
+   ]
+  }
+ }
+}

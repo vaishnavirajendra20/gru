@@ -1,0 +1,89 @@
+{
+ "environment": "HOST-ONLY, CPU, 4 threads",
+ "passages": 50,
+ "questions": 120,
+ "systems": {
+  "bm25": {
+   "recall@1": 0.92,
+   "recall@5": 1.0,
+   "mrr": 0.96,
+   "abstainBalancedAccuracy": 0.845,
+   "medianQueryMs": 0.21
+  },
+  "all-MiniLM-L6-v2 int8": {
+   "recall@1": 1.0,
+   "recall@5": 1.0,
+   "mrr": 1.0,
+   "abstainBalancedAccuracy": 0.99,
+   "medianQueryMs": 1.18,
+   "modelBytes": 23026053,
+   "dimensions": 384,
+   "msPerPassage": 2.72
+  },
+  "all-MiniLM-L6-v2 int8 + bm25": {
+   "recall@1": 1.0,
+   "recall@5": 1.0,
+   "mrr": 1.0,
+   "abstainBalancedAccuracy": 0.86,
+   "medianQueryMs": 1.45
+  },
+  "all-MiniLM-L6-v2 int8 + bm25 + reranker": {
+   "recall@1": 1.0,
+   "recall@5": 1.0,
+   "mrr": 1.0,
+   "abstainBalancedAccuracy": 0.995,
+   "medianQueryMs": 70.43,
+   "rerankerBytes": 23200716
+  },
+  "bge-small-en-v1.5 fp32": {
+   "recall@1": 0.96,
+   "recall@5": 1.0,
+   "mrr": 0.98,
+   "abstainBalancedAccuracy": 0.965,
+   "medianQueryMs": 4.71,
+   "modelBytes": 133093490,
+   "dimensions": 384,
+   "msPerPassage": 8.3
+  },
+  "bge-small-en-v1.5 fp32 + bm25": {
+   "recall@1": 0.98,
+   "recall@5": 1.0,
+   "mrr": 0.99,
+   "abstainBalancedAccuracy": 0.85,
+   "medianQueryMs": 4.86
+  },
+  "bge-small-en-v1.5 fp32 + bm25 + reranker": {
+   "recall@1": 1.0,
+   "recall@5": 1.0,
+   "mrr": 1.0,
+   "abstainBalancedAccuracy": 0.995,
+   "medianQueryMs": 75.52,
+   "rerankerBytes": 23200716
+  },
+  "e5-small-v2 int8": {
+   "recall@1": 0.98,
+   "recall@5": 1.0,
+   "mrr": 0.987,
+   "abstainBalancedAccuracy": 0.96,
+   "medianQueryMs": 2.61,
+   "modelBytes": 34118638,
+   "dimensions": 384,
+   "msPerPassage": 5.87
+  },
+  "e5-small-v2 int8 + bm25": {
+   "recall@1": 0.98,
+   "recall@5": 1.0,
+   "mrr": 0.99,
+   "abstainBalancedAccuracy": 0.785,
+   "medianQueryMs": 3.01
+  },
+  "e5-small-v2 int8 + bm25 + reranker": {
+   "recall@1": 1.0,
+   "recall@5": 1.0,
+   "mrr": 1.0,
+   "abstainBalancedAccuracy": 0.995,
+   "medianQueryMs": 72.33,
+   "rerankerBytes": 23200716
+  }
+ }
+}

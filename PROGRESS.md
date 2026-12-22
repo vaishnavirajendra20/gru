@@ -3,7 +3,7 @@
 Live tracker for `AI_BUILD_PLAN.md`. Update after every task. Status codes: TODO | IN_PROGRESS | BLOCKED-HUMAN | BLOCKED-DEP | DONE | DONE-WITH-LIMITS | DONE-DEVICE-PENDING (done on host/emulator; real-device checks queued in `docs/device-queue.md`, decision D-010).
 A part is DONE only when all tasks are done, Accept criteria pass, tests pass and notes are recorded. Do not start a stage until the previous stage gate is PASSED.
 
-**Current position:** Stage 1, Part 1.7 next (Parts 1.1 to 1.6 done; Stage 0 gate passed with limits; device checks queued, see `docs/device-queue.md`; no device needed until the final round, D-010).
+**Current position:** Stage 1, Part 1.8 next (Parts 1.1 to 1.7 done; Stage 0 gate passed with limits; device checks queued, see `docs/device-queue.md`; no device needed until the final round, D-010).
 
 Totals: 12 stages, 122 parts.
 
@@ -30,7 +30,7 @@ Gate status: NOT PASSED
 | 1.4 | Define device tiers | DONE-DEVICE-PENDING | D-014; `docs/devices/`; `tools\device_info.ps1`; classifier in `core/device`; no real tablets yet (Q-008, Q-012) |
 | 1.5 | Prototype local AI runtimes | DONE-DEVICE-PENDING | D-015 provisional; `docs/runtimes/`; both runtimes run on the emulator only (one run, 32-token cap); Q-013 queued; HG-1-5-1 approval not recorded |
 | 1.6 | Research candidate language models | DONE-DEVICE-PENDING | D-016 provisional; `docs/models/SHORTLIST.md`. 7 models run on host. Speed, RAM, battery, thermal and `.litertlm` builds queued (Q-014). High-tier candidates (Qwen3.5 4B, Gemma 4 E4B) untested; Gemma use-policy point open. |
-| 1.7 | Research specialized models | TODO | |
+| 1.7 | Research specialized models | DONE-DEVICE-PENDING | D-017 provisional; `docs/models/SPECIALIZED.md`. Host tests of embeddings, reranker, vector search, OCR, speech. Handwriting and TTS untested; no maths handwriting recogniser found; ML Kit metrics question goes to 1.8. Queue Q-015 to Q-018. |
 | 1.8 | Offline, privacy and content-safety requirements | TODO | |
 | 1.9 | Research teaching methods | TODO | |
 | 1.10 | Technical specification | TODO | |

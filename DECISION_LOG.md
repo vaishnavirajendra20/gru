@@ -137,6 +137,14 @@ Decision: Entry Qwen3.5 0.8B, Mid Qwen3.5 2B, High Gemma 4 E2B. LFM2.5 excluded 
 Consequences / follow-ups: the app decides abstention from retrieval too, uses constrained decoding, and verifies maths and generated questions. Gemma Prohibited Use Policy applicability is UNVERIFIED (check before release). `.litertlm` builds and device speed/RAM are untested (Q-014). No `versions.json` entry bumped.
 Links: `docs/models/SHORTLIST.md`, D-014, D-015.
 
+## D-017 - Specialized components (provisional)
+Date: 2026-12-22 | Status: PROVISIONAL (agent) | Part: 1.7
+Context: T1.7.1 to T1.7.8 ask for a shortlist per component, each replaceable behind its provider interface.
+Options considered: see `docs/models/SPECIALIZED.md` (HOST-ONLY measurements and licences).
+Decision: embeddings all-MiniLM-L6-v2 int8; vector search by own flat int8 scan (no sqlite-vec for now); reranker optional and off by default; OCR PaddleOCR models on ONNX Runtime; speech to text whisper.cpp tiny.en; text to speech Android offline voices; maths verification stays D-009. Handwriting: ML Kit Digital Ink only if Part 1.8 accepts its usage metrics.
+Consequences / follow-ups: OCR loses word spaces on degraded pages (fix and test on real scans); no maths handwriting recogniser found (risk for Part 8.5); ML Kit metrics decision in Part 1.8; abstention score must come from the dense or reranker step. Device checks Q-015 to Q-018. No `versions.json` entry bumped.
+Links: `docs/models/SPECIALIZED.md`, D-009, D-016.
+
 ## OPEN DECISIONS (to be resolved in the part shown)
 - Runtime, models, embedding, vector index, PDF/OCR, handwriting, speech, symbolic engine, math renderer - Parts 0.5, 1.5-1.7 and the parts listed in AI_BUILD_PLAN.md section 5.2
 
