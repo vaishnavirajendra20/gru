@@ -8,6 +8,8 @@ import com.gru.app.core.database.ConversationStore
 import com.gru.app.core.memory.ContextBuilder
 import com.gru.app.core.memory.SessionManager
 import com.gru.app.core.reliability.PromptRunner
+import com.gru.app.core.reliability.ReliabilityMetrics
+import com.gru.app.core.reliability.StructuredGenerator
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -25,6 +27,17 @@ object SessionModule {
         @ApplicationContext context: Context,
     ): ConversationStore = ConversationStore.open(context)
 
+    /** One set of counters for the process, so the harness sees every feature. */
+    @Provides
+    @Singleton
+    fun reliabilityMetrics(): ReliabilityMetrics = ReliabilityMetrics()
+
+    @Provides
+    fun structuredGenerator(
+        runner: PromptRunner,
+        metrics: ReliabilityMetrics,
+    ): StructuredGenerator = StructuredGenerator(runner, metrics)
+
     @Provides
     fun sessionManager(
         store: ConversationStore,
@@ -36,8 +49,8 @@ object SessionModule {
     fun contextBuilder(
         store: ConversationStore,
         provider: LanguageModelProvider,
-        runner: PromptRunner,
+        generator: StructuredGenerator,
         clock: Clock,
         ids: IdGenerator,
-    ): ContextBuilder = ContextBuilder(store, provider, runner, clock, ids)
+    ): ContextBuilder = ContextBuilder(store, provider, generator, clock, ids)
 }

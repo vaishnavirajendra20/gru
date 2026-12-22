@@ -6,6 +6,7 @@ import com.gru.app.core.model.ModelCatalogue
 import com.gru.app.core.model.Role
 import com.gru.app.core.reliability.PromptRunner
 import com.gru.app.core.reliability.Prompts
+import com.gru.app.core.reliability.StructuredGenerator
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -19,7 +20,7 @@ class SessionTest {
     private val provider = FakeLanguageModelProvider()
     private var next = 0
     private val sessions = SessionManager(store, { 1L }, { "id${next++}" })
-    private val builder = ContextBuilder(store, provider, PromptRunner(provider), { 1L }, { "id${next++}" })
+    private val builder = ContextBuilder(store, provider, StructuredGenerator(PromptRunner(provider)), { 1L }, { "id${next++}" })
 
     /** The fake counts words, so a window of 800 leaves room for a few 100-word messages. */
     private suspend fun load() {
@@ -70,7 +71,7 @@ class SessionTest {
             assertTrue(context.earlier!!.byModel)
             assertEquals(9, sessions.session(id).messages.size)
             build(id)
-            assertEquals(1, provider.requests.size)
+            assertEquals(1, provider.requests.size) // no new summary the second time
         }
 
     @Test

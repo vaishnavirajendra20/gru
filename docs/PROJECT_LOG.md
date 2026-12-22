@@ -40,3 +40,6 @@ First versioned prompts: `tutor-basic@1`, `json-only@1` (D-022). Prompt regressi
 
 ### 2026-12-23 - dbSchema 2, systemPrompts 1.1.0
 Conversation tables (migration 1 to 2 tested); prompts `summarize-session@1`, `earlier-summary@1` (D-023). Prompt regression datasets not run.
+
+### 2026-12-23 - systemPrompts 1.2.0
+Added `repair-json@1`, `untrusted-rule@1`, `fallback-hint@1`, `fallback-unverified@1`; session summary schema tightened (D-025). Prompt regression datasets not run.

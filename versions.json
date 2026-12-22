@@ -50,8 +50,8 @@
                                                          ]
                                       },
                     "systemPrompts":  {
-                                          "version":  "1.1.0",
-                                          "notes":  "Added summarize-session@1 and earlier-summary@1 (D-023).",
+                                          "version":  "1.2.0",
+                                          "notes":  "Repair, untrusted-rule and fallback prompts (D-025).",
                                           "regression":  [
                                                              "tutoring-scenarios",
                                                              "structured-output",

@@ -43,7 +43,7 @@ class FakeLanguageModelProvider(
     ): AppResult<Unit> {
         failLoad?.let { return AppResult.Err(it) }
         loaded =
-            ProviderCapabilities(config.contextLength, true, false, Accelerator.CPU, asset.languages)
+            ProviderCapabilities(config.contextLength, true, false, Accelerator.CPU, asset.languages, asset.id)
         return AppResult.Ok(Unit)
     }
 

@@ -3,6 +3,7 @@ package com.gru.app.ai.litert
 import android.util.Log
 import androidx.test.platform.app.InstrumentationRegistry
 import com.gru.app.core.aiapi.ModelSession
+import com.gru.app.core.aiapi.languageModelContract
 import com.gru.app.core.common.AndroidDispatchers
 import com.gru.app.core.common.AppResult
 import com.gru.app.core.model.Accelerator
@@ -67,6 +68,14 @@ class LiteRtProviderTest {
         }
 
     @Test
+    fun realModelKeepsTheProviderContract() =
+        runBlocking {
+            assumeTrue("no model pushed", model.canRead())
+            val broken = languageModelContract(provider, asset, model, LoadConfig(Accelerator.CPU, CONTEXT))
+            assertEquals(emptyList<String>(), broken)
+        }
+
+    @Test
     fun realModelAnswersStopsCancelsAndFollowsASchema() =
         runBlocking {
             assumeTrue("no model pushed", model.canRead())
@@ -104,6 +113,13 @@ class LiteRtProviderTest {
                     """"required":["answer"],"additionalProperties":false}"""
             val (json, _) = session.ask(request("What is 2 plus 3? Answer in JSON.", SHORT, schema = schema))
             assertTrue(json, JSONObject(json.trim()).has("answer"))
+
+            // The keywords the conversation summary relies on must be accepted by the runtime.
+            val bounded =
+                """{"type":"object","properties":{"summary":{"type":"string","maxLength":900}},""" +
+                    """"required":["summary"],"additionalProperties":false}"""
+            val (summary, _) = session.ask(request("Summarise in JSON: we talked about cells.", LONG, schema = bounded))
+            assertTrue(summary, JSONObject(summary.trim()).has("summary"))
 
             provider.unload()
             assertEquals(AppResult.Err(AppError.ModelMissing), provider.createSession())

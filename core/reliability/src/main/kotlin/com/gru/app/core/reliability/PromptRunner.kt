@@ -19,6 +19,9 @@ import kotlinx.coroutines.flow.flow
 class PromptRunner(
     private val provider: LanguageModelProvider,
 ) {
+    /** For counting reliability per model; null while nothing is loaded. */
+    fun modelId(): String? = provider.capabilities()?.modelId
+
     fun run(spec: PromptSpec): Flow<GenerationEvent> =
         flow {
             val capabilities = provider.capabilities()

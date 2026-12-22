@@ -10,8 +10,8 @@ import com.gru.app.core.model.Role
 import com.gru.app.core.model.SessionSummary
 import com.gru.app.core.model.StoredMessage
 import com.gru.app.core.reliability.PromptRef
-import com.gru.app.core.reliability.PromptRunner
 import com.gru.app.core.reliability.Prompts
+import com.gru.app.core.reliability.StructuredGenerator
 
 /** What to send the model for the next reply, and the summary that stands in for anything left out. */
 data class SessionContext(
@@ -26,11 +26,11 @@ data class SessionContext(
 class ContextBuilder(
     private val store: ConversationStore,
     private val provider: LanguageModelProvider,
-    runner: PromptRunner,
+    generator: StructuredGenerator,
     private val clock: Clock,
     private val ids: IdGenerator,
 ) {
-    private val rolling = RollingSummary(runner)
+    private val rolling = RollingSummary(generator)
 
     /** The last stored message is the student's turn being answered; it is always included. */
     suspend fun build(

@@ -108,6 +108,7 @@ class LiteRtLanguageModelProvider(
         supportsTools = false,
         accelerator = config.accelerator,
         languages = asset.languages,
+        modelId = asset.id,
     )
 
     private inner class Session : ModelSession {

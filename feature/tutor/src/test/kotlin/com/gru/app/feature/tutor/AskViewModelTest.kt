@@ -12,6 +12,7 @@ import com.gru.app.core.model.Role
 import com.gru.app.core.model.SessionSummary
 import com.gru.app.core.model.StoredMessage
 import com.gru.app.core.reliability.PromptRunner
+import com.gru.app.core.reliability.StructuredGenerator
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -43,7 +44,7 @@ class AskViewModelTest {
 
     private fun viewModel(): AskViewModel {
         val runner = PromptRunner(provider)
-        val context = ContextBuilder(store, provider, runner, { 1L }, { "s${next++}" })
+        val context = ContextBuilder(store, provider, StructuredGenerator(runner), { 1L }, { "s${next++}" })
         return AskViewModel(runner, SessionManager(store, { 1L }, { "id${next++}" }), context)
     }
 

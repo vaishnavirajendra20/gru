@@ -216,6 +216,18 @@ Decision:
 Consequences: values are DRAFT until measured on devices. While critically hot, a new question still loads the model; Parts 2.8 to 2.10 decide whether to refuse. Embedding and speech models do not exist yet; they must share this owner unless measured safe.
 Links: `core/modelmanager/`, D-022, D-023.
 
+## D-025 - Reliability layer; llama.cpp provider deferred
+Date: 2026-12-23 | Status: accepted | Part: 2.7
+Decision:
+- llama.cpp (the D-015 fallback) is NOT built now (owner's choice, 2026-12-23). Swappability is proven by `UnconstrainedFakeProvider` and the shared contract suite. Build it only if tablet results (Q-002, Q-013) show LiteRT-LM is too slow.
+- Structured output goes through `StructuredGenerator`: schema check, rules, at most 2 repair retries, then the caller's fallback. The validator supports a fixed keyword set and refuses any other.
+- Tier A results are stored only as `Verified`, made by passing checks or by the student confirming.
+- Citation and consistency checks are exact-match. The groundedness check is a DRAFT word-overlap heuristic until Part 2.14.
+- Untrusted text is an `UntrustedText`; `PromptGuard` delimits it and removes markup and instruction-like lines. That is risk reduction, not a security boundary.
+- Metrics are in-memory counts per model and prompt version.
+Consequences: no release threshold for the metrics exists yet (set with the evaluation harness). The other provider interfaces have no implementation; their contracts may need changes when the first one is written.
+Links: `core/ai-api/`, `core/reliability/`, `docs/architecture/INTERFACES.md`, D-012, D-015.
+
 ## OPEN DECISIONS (to be resolved in the part shown)
 - Runtime, models, embedding, vector index, PDF/OCR, handwriting, speech, symbolic engine, math renderer - Parts 0.5, 1.5-1.7 and the parts listed in AI_BUILD_PLAN.md section 5.2
 

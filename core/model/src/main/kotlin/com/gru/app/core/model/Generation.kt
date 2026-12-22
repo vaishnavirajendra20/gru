@@ -52,6 +52,7 @@ data class ProviderCapabilities(
     val supportsTools: Boolean,
     val accelerator: Accelerator,
     val languages: Set<String>,
+    val modelId: String = "",
 )
 
 data class LoadConfig(
