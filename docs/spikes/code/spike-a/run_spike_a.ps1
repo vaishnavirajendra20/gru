@@ -4,11 +4,11 @@
 .EXAMPLE
   powershell -File docs\spikes\code\spike-a\run_spike_a.ps1 -Backend cpu -Runs 10
 .NOTES
-  Model: E:\gru-models\Qwen3-0.6B.litertlm (approved in gate HG-0-5-1). The phone must stay unlocked with the screen on.
+  Model: C:\gru-models\Qwen3-0.6B.litertlm (approved in gate HG-0-5-1). The phone must stay unlocked with the screen on.
 #>
 [CmdletBinding()]
 param([ValidateSet('cpu','gpu')][string]$Backend = 'cpu', [int]$Runs = 10, [string]$Serial,
-      [string]$Model = 'E:\gru-models\Qwen3-0.6B.litertlm')
+      [string]$Model = 'C:\gru-models\Qwen3-0.6B.litertlm')
 $ErrorActionPreference = 'Stop'
 $repo = (Resolve-Path (Join-Path $PSScriptRoot '..\..\..\..')).Path
 $adb = Join-Path $env:LOCALAPPDATA 'Android\Sdk\platform-tools\adb.exe'

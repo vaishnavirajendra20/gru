@@ -123,6 +123,12 @@ Context: master 3.6 and 3B.1 say tiers are test categories, never classified by 
 Decision: `core/device` holds a pure-Kotlin `TierClassifier`. RAM only sets a ceiling; idle free RAM, CPU cores, free storage and a benchmark can only lower it; with no benchmark the result is capped at MID and provisional. Benchmark score = reference tokens per second divided by 8 (the Q6 sustained rate). The device record tool is `tools\device_info.ps1` (adb), not an app screen, because no app screen is needed until the Android collector in Part 2.10. All numeric thresholds and every cell of the feature matrix are DRAFT and replaced by measurement (Q-008, Q-012, Part 2.10, device round).
 Consequences: no real devices are in the matrix yet (open gate HG-0-3-1, D-010); the emulator record is EMULATOR-ONLY. Evidence: `docs/devices/` (MATRIX, TIER_CLASSIFIER, FEATURE_MATRIX), 7 unit tests, `tools\check.ps1` green.
 
+## D-015 - Provisional runtimes: LiteRT-LM primary, llama.cpp fallback, AICore optional
+Date: 2026-12-22 | Status: PROVISIONAL (agent; final only after measured results) | Part: 1.5
+Context: T1.5.5 asks for an ADR on primary and fallback runtime. Both runtimes ran on the emulator only (D-010). llama.cpp was many times faster there (7.5 to 16 tokens/s against 0.28 to 0.42); its example library declares minSdk 33.
+Decision: plan on LiteRT-LM as primary (documented stable Kotlin API, Apache-2.0, minSdk 24, 16 KB aligned), llama.cpp as fallback, AICore never primary (device lists, quotas, foreground-only, 18+ terms conflict with the senior-secondary segment). All behind `LanguageModelProvider` (D-012). Emulator speed is not taken as evidence of tablet speed. Confirm or change after Q-001, Q-002 and Q-013.
+Consequences: Part 1.6 can start on LiteRT-LM model formats and should note which candidates also have GGUF builds; the `ai:llamacpp` module stays empty. Evidence: `docs/runtimes/`.
+
 ## OPEN DECISIONS (to be resolved in the part shown)
 - Runtime, models, embedding, vector index, PDF/OCR, handwriting, speech, symbolic engine, math renderer - Parts 0.5, 1.5-1.7 and the parts listed in AI_BUILD_PLAN.md section 5.2
 

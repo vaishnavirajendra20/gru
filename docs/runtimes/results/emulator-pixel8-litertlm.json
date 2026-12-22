@@ -1,0 +1,143 @@
+{
+  "startedAt": "2026-12-22T07:21:25.357882Z",
+  "backendRequested": "cpu",
+  "model": "model.litertlm",
+  "modelBytes": 613722264,
+  "maxNewTokens": 32,
+  "runs": [
+    {
+      "loadMs": 2737.4875,
+      "prompts": [
+        {
+          "id": "grounded:rq-algebra-basics-p02-2",
+          "ttftMs": 9314.1253,
+          "chunks": 23,
+          "chunksPerSecDecode": 0.4201598822941188,
+          "totalMs": 61675.1453,
+          "tokens": 24,
+          "prefillTokens": 104,
+          "tokensPerSecDecodeRuntime": 0.4194700248966121,
+          "tokensPerSecPrefillRuntime": 24.6639863869973,
+          "textHead": "The solution of the equation $2x + 6 = 14$ is $x = 4$."
+        },
+        {
+          "id": "grounded:rq-mechanics-p05-2",
+          "ttftMs": 9386.635,
+          "chunks": 27,
+          "chunksPerSecDecode": 0.2851997912455996,
+          "totalMs": 100550.7971,
+          "tokens": 28,
+          "prefillTokens": 98,
+          "tokensPerSecDecodeRuntime": 0.29062388063422906,
+          "tokensPerSecPrefillRuntime": 23.342692085524476,
+          "textHead": "The acceleration produced by a force of 10 newtons on a 2 kilogram mass is 5 metres per second squared."
+        },
+        {
+          "id": "grounded:rq-atoms-bonding-p06-1",
+          "ttftMs": 10423.4318,
+          "chunks": 27,
+          "chunksPerSecDecode": 0.27716218516662355,
+          "totalMs": 104231.3226,
+          "tokens": 28,
+          "prefillTokens": 79,
+          "tokensPerSecDecodeRuntime": 0.28123345449600423,
+          "tokensPerSecPrefillRuntime": 16.977616731591723,
+          "textHead": "An ionic bond forms when a metal atom transfers electrons to a non-metal atom, producing positive and negative ions that attract each other."
+        },
+        {
+          "id": "grounded:rq-reactions-moles-p05-2",
+          "ttftMs": 14168.2165,
+          "chunks": 16,
+          "chunksPerSecDecode": 0.3952765620849473,
+          "totalMs": 52116.3304,
+          "tokens": 17,
+          "prefillTokens": 91,
+          "tokensPerSecDecodeRuntime": 0.37095347043337185,
+          "tokensPerSecPrefillRuntime": 14.520747515316597,
+          "textHead": "The number of moles in 36 grams of water is 2."
+        },
+        {
+          "id": "grounded:rq-energy-electricity-p08-2",
+          "ttftMs": 9743.644,
+          "chunks": 28,
+          "chunksPerSecDecode": 0.4039764086156139,
+          "totalMs": 76579.23,
+          "tokens": 29,
+          "prefillTokens": 98,
+          "tokensPerSecDecodeRuntime": 0.3993957219851056,
+          "tokensPerSecPrefillRuntime": 24.786630738866954,
+          "textHead": "The power of a kettle drawing 10 amperes from a 230 volt supply is 2300 watts."
+        },
+        {
+          "id": "explain:quadratic-formula",
+          "ttftMs": 9640.6466,
+          "chunks": 32,
+          "chunksPerSecDecode": 0.3839040951099361,
+          "totalMs": 90389.9806,
+          "tokens": 0,
+          "prefillTokens": 25,
+          "tokensPerSecDecodeRuntime": 0,
+          "tokensPerSecPrefillRuntime": 6.4028638934514275,
+          "textHead": "The quadratic formula is a method to solve quadratic equations of the form $ ax^2 + bx + c = 0 $, where $ a $, $"
+        },
+        {
+          "id": "explain:newton-second-law",
+          "ttftMs": 10035.6077,
+          "chunks": 32,
+          "chunksPerSecDecode": 0.36653814270757745,
+          "totalMs": 94610.7075,
+          "tokens": 0,
+          "prefillTokens": 26,
+          "tokensPerSecDecodeRuntime": 0,
+          "tokensPerSecPrefillRuntime": 6.105097133856485,
+          "textHead": "Newton's second law of motion states that the acceleration of an object is directly proportional to the net force acting on it and inversely proportional to its mass. In"
+        },
+        {
+          "id": "explain:covalent-bond",
+          "ttftMs": 17821.6867,
+          "chunks": 32,
+          "chunksPerSecDecode": 0.36715884076342276,
+          "totalMs": 102253.8086,
+          "tokens": 0,
+          "prefillTokens": 29,
+          "tokensPerSecDecodeRuntime": 0,
+          "tokensPerSecPrefillRuntime": 2.3912995222051623,
+          "textHead": "A covalent bond is when two atoms share electrons in a bond. This sharing of electrons helps create a stable chemical bond. For example, in water ("
+        },
+        {
+          "id": "structured:so-001",
+          "ttftMs": 9843.4913,
+          "chunks": 32,
+          "chunksPerSecDecode": 0.3007235140978335,
+          "totalMs": 112928.2138,
+          "tokens": 0,
+          "prefillTokens": 69,
+          "tokensPerSecDecodeRuntime": 0,
+          "tokensPerSecPrefillRuntime": 16.872536059543915,
+          "textHead": "```json\n{\"type\": \"object\", \"required\": [\"quantity\", \"unit\"], \"properties\": {\"quantity\": { \"type\": \"number\" },"
+        },
+        {
+          "id": "structured:so-021",
+          "ttftMs": 12367.4648,
+          "chunks": 32,
+          "chunksPerSecDecode": 0.31855371909267993,
+          "totalMs": 109682.2916,
+          "tokens": 0,
+          "prefillTokens": 71,
+          "tokensPerSecDecodeRuntime": 0,
+          "tokensPerSecPrefillRuntime": 13.870112956051022,
+          "textHead": "```json\n{\"type\": \"object\", \"required\": [\"terms\"], \"properties\": {\"terms\": {\"type\": \"array\", \"minItems\": "
+        }
+      ],
+      "cancellation": {
+        "streamEndedWith": "CancellationException",
+        "cancelLatencyMs": 3368.6882,
+        "chunksReceived": 20,
+        "nextPromptWorksAfterCancel": true
+      },
+      "peakResidentKbAfterRun": 1263632,
+      "runIndex": 1
+    }
+  ],
+  "finishedAt": "2026-12-22T07:46:06.193095Z"
+}

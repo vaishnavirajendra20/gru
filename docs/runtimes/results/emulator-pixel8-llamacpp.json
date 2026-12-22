@@ -1,0 +1,101 @@
+{
+  "startedAt": "2026-12-22T07:19:31.154040Z",
+  "model": "model.gguf",
+  "modelBytes": 639446688,
+  "maxNewTokens": 32,
+  "runs": [
+    {
+      "loadMs": 4909.9417,
+      "prompts": [
+        {
+          "id": "grounded:rq-algebra-basics-p02-2",
+          "ttftMs": 3088.1461,
+          "tokens": 27,
+          "tokensPerSecDecode": 16.077378195154758,
+          "totalMs": 4705.3252,
+          "textHead": "<think>\n\n<\/think>\n\nThe solution of the equation $2x + 6 = 14$ is $x = 4$."
+        },
+        {
+          "id": "grounded:rq-mechanics-p05-2",
+          "ttftMs": 2619.4708,
+          "tokens": 31,
+          "tokensPerSecDecode": 9.54270650623638,
+          "totalMs": 5763.233,
+          "textHead": "<think>\n\n<\/think>\n\nThe acceleration produced by a force of 10 newtons on a 2 kilogram mass is 5 metres per second squared."
+        },
+        {
+          "id": "grounded:rq-atoms-bonding-p06-1",
+          "ttftMs": 2715.1631,
+          "tokens": 31,
+          "tokensPerSecDecode": 14.095675714508626,
+          "totalMs": 4843.4754,
+          "textHead": "<think>\n\n<\/think>\n\nAn ionic bond forms when a metal atom transfers electrons to a non-metal atom, producing positive and negative ions that attract each other."
+        },
+        {
+          "id": "grounded:rq-reactions-moles-p05-2",
+          "ttftMs": 3559.3707,
+          "tokens": 20,
+          "tokensPerSecDecode": 11.304113983545971,
+          "totalMs": 5240.1747,
+          "textHead": "<think>\n\n<\/think>\n\nThe number of moles in 36 grams of water is 2."
+        },
+        {
+          "id": "grounded:rq-energy-electricity-p08-2",
+          "ttftMs": 2405.9237,
+          "tokens": 32,
+          "tokensPerSecDecode": 7.450123585533954,
+          "totalMs": 6566.9285,
+          "textHead": "<think>\n\n<\/think>\n\nThe power of a kettle drawing 10 amperes from a 230 volt supply is 2300 watts."
+        },
+        {
+          "id": "explain:quadratic-formula",
+          "ttftMs": 1349.3728,
+          "tokens": 57,
+          "tokensPerSecDecode": 13.843693281801501,
+          "totalMs": 5394.5361,
+          "textHead": "<think>\n\n<\/think>\n\nThe quadratic formula is a way to solve equations of the form $ ax^2 + bx + c = 0 $, where $ a $, $ b $, and $ c $ are constants, and $ a \\neq 0 $. To find the"
+        },
+        {
+          "id": "explain:newton-second-law",
+          "ttftMs": 17507.7329,
+          "tokens": 58,
+          "tokensPerSecDecode": 8.879444344935814,
+          "totalMs": 23927.0535,
+          "textHead": "<think>\n\n<\/think>\n\nNewton's second law states that the acceleration of an object is directly proportional to the net force acting on it and inversely proportional to its mass. In simpler terms, if you apply more force to an object, it will accelerate more, and if the object is heavier,"
+        },
+        {
+          "id": "explain:covalent-bond",
+          "ttftMs": 453.8468,
+          "tokens": 59,
+          "tokensPerSecDecode": 12.264914627841362,
+          "totalMs": 5182.7831,
+          "textHead": "<think>\n\n<\/think>\n\nA covalent bond is when two atoms share electrons in a bond. This happens when atoms have a similar electron charge, and they share electrons to make the atoms more stable. For example, in a molecule like water, oxygen and hydrogen share electrons to form a bond."
+        },
+        {
+          "id": "structured:so-001",
+          "ttftMs": 1552.7182,
+          "tokens": 42,
+          "tokensPerSecDecode": 27.59326186005505,
+          "totalMs": 3038.5882,
+          "textHead": "<think>\n\n<\/think>\n\n```json\n{\"type\": \"object\", \"required\": [\"quantity\", \"unit\"], \"properties\": {\"quantity\": 120, \"unit\": \"kilometres\"}}\n```"
+        },
+        {
+          "id": "structured:so-021",
+          "ttftMs": 1067.239,
+          "tokens": 49,
+          "tokensPerSecDecode": 28.903777278090345,
+          "totalMs": 2727.9216,
+          "textHead": "<think>\n\n<\/think>\n\n```json\n{\"type\": \"object\", \"required\": [\"terms\"], \"properties\": {\"terms\": {\"type\": \"array\", \"minItems\": 2, \"items\": {\"type\": \"string\"}}}}\n```"
+        }
+      ],
+      "cancellation": {
+        "tokensBeforeCancel": 20,
+        "cancelLatencyMs": 33.7682,
+        "nextPromptWorksAfterCancel": true
+      },
+      "peakResidentKbAfterRun": 1725312,
+      "runIndex": 1
+    }
+  ],
+  "finishedAt": "2026-12-22T07:21:11.997248Z"
+}

@@ -39,6 +39,7 @@ Needed / Why / Steps for the human / Paste back / Result
 | HG-0-3-1 | HG-OWNER | Budget, devices and time availability | nothing now; needed before the Device Validation Round (Part 11.1) |
 | HG-0-5-1 | HG-OWNER | Approve model downloads for SPIKE-A | SPIKE-A, Part 1.5 |
 | HG-0-4-1 | HG-ASSET | Real seed documents with licences | T0.4.4 real documents; Part 0.5 SPIKE-B inputs |
+| HG-1-5-1 | HG-OWNER | Approve downloads (NDK, CMake, llama.cpp, models) for the llama.cpp PoC | nothing now; owner to confirm the approval |
 
 ## Planned gates, Stages 0-1
 

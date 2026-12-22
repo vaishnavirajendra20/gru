@@ -3,7 +3,7 @@
 Live tracker for `AI_BUILD_PLAN.md`. Update after every task. Status codes: TODO | IN_PROGRESS | BLOCKED-HUMAN | BLOCKED-DEP | DONE | DONE-WITH-LIMITS | DONE-DEVICE-PENDING (done on host/emulator; real-device checks queued in `docs/device-queue.md`, decision D-010).
 A part is DONE only when all tasks are done, Accept criteria pass, tests pass and notes are recorded. Do not start a stage until the previous stage gate is PASSED.
 
-**Current position:** Stage 1, Part 1.5 next (Parts 1.1 to 1.4 done; Stage 0 gate passed with limits; device checks queued, see `docs/device-queue.md`; no device needed until the final round, D-010).
+**Current position:** Stage 1, Part 1.6 next (Parts 1.1 to 1.5 done; Stage 0 gate passed with limits; device checks queued, see `docs/device-queue.md`; no device needed until the final round, D-010).
 
 Totals: 12 stages, 122 parts.
 
@@ -28,7 +28,7 @@ Gate status: NOT PASSED
 | 1.2 | Define the tablet experience | DONE-DEVICE-PENDING | `docs/ux/UX_SPEC.md` (navigation, 19 screens, layouts for compact/medium/expanded, touch, stylus, keyboard, accessibility, states), throwaway prototype `docs/prototypes/reader-tutor` (built, run on the emulator at 3 window sizes), usability kit `docs/research/usability-1/`, walkthrough findings W-01..W-10 applied to the spec. All findings EMULATOR-ONLY self-review. Queued: Q-009 student sessions, Q-010 real-tablet and stylus UX checks. |
 | 1.3 | Confirm initial platform | DONE-DEVICE-PENDING | D-012, D-013; `docs/engineering/PLATFORM.md`; minSdk 26 provisional; device checks queued as Q-011 |
 | 1.4 | Define device tiers | DONE-DEVICE-PENDING | D-014; `docs/devices/`; `tools\device_info.ps1`; classifier in `core/device`; no real tablets yet (Q-008, Q-012) |
-| 1.5 | Prototype local AI runtimes | TODO | |
+| 1.5 | Prototype local AI runtimes | DONE-DEVICE-PENDING | D-015 provisional; `docs/runtimes/`; both runtimes run on the emulator only (one run, 32-token cap); Q-013 queued; HG-1-5-1 approval not recorded |
 | 1.6 | Research candidate language models | TODO | |
 | 1.7 | Research specialized models | TODO | |
 | 1.8 | Offline, privacy and content-safety requirements | TODO | |
@@ -233,9 +233,12 @@ Gate status: NOT PASSED
 
 - T1.2.1-T1.2.4 (2026-12-22): UX spec, prototype, usability kit, emulator walkthrough done. Findings: state lost on resize (W-01), medium overlay hid the selection (W-02), inline toolbar shifted text (W-03), compact toolbar cut off (W-04), sheet covered the passage (W-05), cramped tutor header (W-06), header under status bar (W-07); spec updated for each. Prototype builds with `gradlew.bat -p docs\prototypes\reader-tutor assembleDebug` (needs ANDROID_HOME). `ImportRulesTest` now also skips `docs/prototypes/`. Emulator note: at 2560x1600 the emulator froze (System UI not responding); 1280x800 at 160 dpi gives the same dp sizes and works.
 
+- T1.5.1-T1.5.5 (2026-12-22): LiteRT-LM and llama.cpp PoCs built and run on the Pixel 8 emulator, AICore reviewed from documentation only, comparison and D-015 written. EMULATOR-ONLY, one run, answers capped at 32 tokens; battery, thermal and constrained output not measured. Harness cap fixes made after the run have not been run. Accept criterion (inference on a target tablet) is deferred to the Device Validation Round.
+
 ## Open human gates
 No gate blocks work. Open, non-blocking:
 - HG-0-3-1 (HG-OWNER): tablet, stylus and time plans. Only needed before the Device Validation Round (Part 11.1).
 - HG-0-4-1 (HG-ASSET): real seed documents with licences, for SPIKE-B and real-document datasets.
 - HG-0-5-1 (HG-OWNER): option 1 (Qwen3-0.6B) approved and downloaded; option 2 (Gemma 4 E2B, 2482 MB) only needed for the round.
+- HG-1-5-1 (HG-OWNER): downloads for the llama.cpp PoC are on this machine; owner to confirm the approval.
 Device and tester checks are in `docs/device-queue.md`, not in gates.
