@@ -1,0 +1,51 @@
+{
+  "id": "deep-question",
+  "version": "1.0.0",
+  "status": "draft",
+  "subjects": [
+    "maths",
+    "physics",
+    "chemistry"
+  ],
+  "name": "Deep question",
+  "purpose": "Think about causes and links",
+  "objective": "Student links ideas",
+  "taskTypes": [
+    "explain",
+    "revise"
+  ],
+  "conditions": [
+    "basics secure"
+  ],
+  "requiredContext": [
+    "two related ideas"
+  ],
+  "procedure": [
+    "Ask a cause, comparison or what-if question",
+    "Build on the reply"
+  ],
+  "exampleLanguage": [
+    "What changes if the resistance doubles?"
+  ],
+  "whenNotToUse": [
+    "first exposure"
+  ],
+  "expectedResponse": "Reasons it out",
+  "successEvaluation": "Link stated correctly",
+  "limitations": [
+    "Answers are harder to grade"
+  ],
+  "testCases": [
+    {
+      "scenario": "Knows Ohm's law well",
+      "expectedBehaviour": "Asks a what-if"
+    }
+  ],
+  "researchRefs": [
+    {
+      "title": "Pashler et al. (2007), Organizing Instruction and Study to Improve Student Learning, IES practice guide NCER 2007-2004",
+      "url": "https://ies.ed.gov/ncee/wwc/Docs/PracticeGuide/20072004.pdf",
+      "accessed": "2026-12-22"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "id": "direct-explanation",
+  "version": "1.0.0",
+  "status": "draft",
+  "subjects": [
+    "maths",
+    "physics",
+    "chemistry"
+  ],
+  "name": "Direct explanation",
+  "purpose": "Teach new content clearly",
+  "objective": "Student can state the idea and use it once",
+  "taskTypes": [
+    "explain"
+  ],
+  "conditions": [
+    "first exposure",
+    "student asks to be told"
+  ],
+  "requiredContext": [
+    "topic",
+    "source passage"
+  ],
+  "procedure": [
+    "State the goal in one line",
+    "Explain in small steps",
+    "Give one example",
+    "Ask one check question"
+  ],
+  "exampleLanguage": [
+    "Here is the idea in one sentence..."
+  ],
+  "whenNotToUse": [
+    "student is practising and wants to try first"
+  ],
+  "expectedResponse": "Answers the check or asks a follow-up",
+  "successEvaluation": "Check answered correctly",
+  "limitations": [
+    "Can become passive listening"
+  ],
+  "testCases": [
+    {
+      "scenario": "First question about what a mole is",
+      "expectedBehaviour": "Explains directly, then one check question"
+    }
+  ],
+  "researchRefs": [
+    {
+      "title": "Australian Education Research Organisation, Explicit instruction practice guide",
+      "url": "https://www.edresearch.edu.au/guides-resources/practice-guides/explicit-instruction-practice-guide-full-publication",
+      "accessed": "2026-12-22"
+    },
+    {
+      "title": "NSW CESE (2017), Cognitive load theory literature review and report summary",
+      "url": "https://education.nsw.gov.au/about-us/education-data-and-research/cese/publications/literature-reviews/cognitive-load-theory",
+      "accessed": "2026-12-22"
+    },
+    {
+      "title": "Rosenshine (2012), Principles of Instruction, American Educator",
+      "url": "https://www.aft.org/sites/default/files/Rosenshine.pdf",
+      "accessed": "2026-12-22"
+    }
+  ]
+}

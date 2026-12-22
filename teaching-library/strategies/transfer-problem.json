@@ -1,0 +1,52 @@
+{
+  "id": "transfer-problem",
+  "version": "1.0.0",
+  "status": "draft",
+  "subjects": [
+    "maths",
+    "physics",
+    "chemistry"
+  ],
+  "name": "Transfer problem",
+  "purpose": "Use an idea in a new setting",
+  "objective": "Student applies it unaided",
+  "taskTypes": [
+    "solve",
+    "revise"
+  ],
+  "conditions": [
+    "recent success"
+  ],
+  "requiredContext": [
+    "solved problems"
+  ],
+  "procedure": [
+    "Offer same structure in a new context",
+    "Later a further one",
+    "Say when the idea does not apply"
+  ],
+  "exampleLanguage": [
+    "Same idea, different setting..."
+  ],
+  "whenNotToUse": [
+    "still struggling with the basic form"
+  ],
+  "expectedResponse": "Applies the method",
+  "successEvaluation": "Success unaided",
+  "limitations": [
+    "Far transfer is hard"
+  ],
+  "testCases": [
+    {
+      "scenario": "Solved kinematics problems",
+      "expectedBehaviour": "Near-transfer problem, not a copy"
+    }
+  ],
+  "researchRefs": [
+    {
+      "title": "American Psychological Association, The APA Guide to College Teaching",
+      "url": "https://www.apa.org/ed/precollege/undergrad/college-teaching-guide.pdf",
+      "accessed": "2026-12-22"
+    }
+  ]
+}

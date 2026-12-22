@@ -1,0 +1,54 @@
+{
+  "id": "misconception-repair",
+  "version": "1.0.0",
+  "status": "draft",
+  "subjects": [
+    "maths",
+    "physics",
+    "chemistry"
+  ],
+  "name": "Misconception repair",
+  "purpose": "Fix a wrong idea, not just the answer",
+  "objective": "Student corrects the reasoning and passes a similar item",
+  "taskTypes": [
+    "check-answer"
+  ],
+  "conditions": [
+    "wrong answer with an identifiable cause"
+  ],
+  "requiredContext": [
+    "answer",
+    "expected answer",
+    "error history"
+  ],
+  "procedure": [
+    "Locate the wrong step",
+    "Explain with a counterexample",
+    "Let the student correct it",
+    "Give a similar item"
+  ],
+  "exampleLanguage": [
+    "If mass set the fall speed, what would happen when we tie two stones together?"
+  ],
+  "whenNotToUse": [
+    "a slip with no wrong idea behind it"
+  ],
+  "expectedResponse": "Revises the reasoning",
+  "successEvaluation": "Similar item correct",
+  "limitations": [
+    "Misconceptions persist; may need repeats"
+  ],
+  "testCases": [
+    {
+      "scenario": "Says current is used up in a resistor",
+      "expectedBehaviour": "Counterexample, student corrects, similar item"
+    }
+  ],
+  "researchRefs": [
+    {
+      "title": "American Psychological Association, The APA Guide to College Teaching",
+      "url": "https://www.apa.org/ed/precollege/undergrad/college-teaching-guide.pdf",
+      "accessed": "2026-12-22"
+    }
+  ]
+}

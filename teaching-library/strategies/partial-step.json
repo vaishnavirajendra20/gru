@@ -1,0 +1,49 @@
+{
+  "id": "partial-step",
+  "version": "1.0.0",
+  "status": "draft",
+  "subjects": [
+    "maths",
+    "physics",
+    "chemistry"
+  ],
+  "name": "Partial step",
+  "purpose": "Unstick with one demonstrated step",
+  "objective": "Student continues after one step",
+  "taskTypes": [
+    "solve"
+  ],
+  "conditions": [
+    "two hints did not help"
+  ],
+  "requiredContext": [
+    "current work"
+  ],
+  "procedure": [
+    "Do one step",
+    "Say why it is valid",
+    "Ask for the next"
+  ],
+  "exampleLanguage": [
+    "I will do this step; you do the next."
+  ],
+  "whenNotToUse": [
+    "student has not tried anything"
+  ],
+  "expectedResponse": "Attempts the next step",
+  "successEvaluation": "Next step correct",
+  "limitations": [
+    "Can reveal too much in exam practice"
+  ],
+  "testCases": [
+    {
+      "scenario": "Stuck after two hints",
+      "expectedBehaviour": "One step shown with reason, next asked"
+    }
+  ],
+  "researchRefs": [
+    {
+      "title": "design-judgement (product spec section 6)"
+    }
+  ]
+}

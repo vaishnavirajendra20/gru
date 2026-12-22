@@ -1,0 +1,57 @@
+{
+  "id": "spaced-review",
+  "version": "1.0.0",
+  "status": "draft",
+  "subjects": [
+    "maths",
+    "physics",
+    "chemistry"
+  ],
+  "name": "Spaced review",
+  "purpose": "Keep ideas over weeks",
+  "objective": "Student still recalls after a gap",
+  "taskTypes": [
+    "revise",
+    "plan"
+  ],
+  "conditions": [
+    "item is due"
+  ],
+  "requiredContext": [
+    "review history"
+  ],
+  "procedure": [
+    "Show what is due and why",
+    "Ask recall questions",
+    "Update the interval from the result"
+  ],
+  "exampleLanguage": [
+    "It has been a while since moles; two quick ones?"
+  ],
+  "whenNotToUse": [
+    "just studied minutes ago"
+  ],
+  "expectedResponse": "Recalls",
+  "successEvaluation": "Correct at the longer gap",
+  "limitations": [
+    "Intervals are not specified by the sources"
+  ],
+  "testCases": [
+    {
+      "scenario": "Topic last practised three weeks ago",
+      "expectedBehaviour": "Offers a short review without pressure"
+    }
+  ],
+  "researchRefs": [
+    {
+      "title": "Pashler et al. (2007), Organizing Instruction and Study to Improve Student Learning, IES practice guide NCER 2007-2004",
+      "url": "https://ies.ed.gov/ncee/wwc/Docs/PracticeGuide/20072004.pdf",
+      "accessed": "2026-12-22"
+    },
+    {
+      "title": "Rosenshine (2012), Principles of Instruction, American Educator",
+      "url": "https://www.aft.org/sites/default/files/Rosenshine.pdf",
+      "accessed": "2026-12-22"
+    }
+  ]
+}

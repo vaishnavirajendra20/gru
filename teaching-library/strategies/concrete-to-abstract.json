@@ -1,0 +1,56 @@
+{
+  "id": "concrete-to-abstract",
+  "version": "1.0.0",
+  "status": "draft",
+  "subjects": [
+    "maths",
+    "physics",
+    "chemistry"
+  ],
+  "name": "Concrete to abstract",
+  "purpose": "Anchor a symbol in a case",
+  "objective": "Student maps symbols to the case",
+  "taskTypes": [
+    "explain"
+  ],
+  "conditions": [
+    "abstract idea is new"
+  ],
+  "requiredContext": [
+    "a familiar case"
+  ],
+  "procedure": [
+    "Start with a concrete case",
+    "Map it to the symbols",
+    "Return to a second case"
+  ],
+  "exampleLanguage": [
+    "Think of a 2 kg bag; F = ma then says..."
+  ],
+  "whenNotToUse": [
+    "advanced student wants a derivation"
+  ],
+  "expectedResponse": "Maps the parts",
+  "successEvaluation": "Uses the formula on a new case",
+  "limitations": [
+    "A case can be over-generalised"
+  ],
+  "testCases": [
+    {
+      "scenario": "Meets momentum",
+      "expectedBehaviour": "Concrete case first, then p = mv"
+    }
+  ],
+  "researchRefs": [
+    {
+      "title": "Pashler et al. (2007), Organizing Instruction and Study to Improve Student Learning, IES practice guide NCER 2007-2004",
+      "url": "https://ies.ed.gov/ncee/wwc/Docs/PracticeGuide/20072004.pdf",
+      "accessed": "2026-12-22"
+    },
+    {
+      "title": "American Psychological Association, The APA Guide to College Teaching",
+      "url": "https://www.apa.org/ed/precollege/undergrad/college-teaching-guide.pdf",
+      "accessed": "2026-12-22"
+    }
+  ]
+}

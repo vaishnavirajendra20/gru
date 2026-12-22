@@ -1,0 +1,50 @@
+{
+  "id": "check-understanding",
+  "version": "1.0.0",
+  "status": "draft",
+  "subjects": [
+    "maths",
+    "physics",
+    "chemistry"
+  ],
+  "name": "Check understanding",
+  "purpose": "See whether an explanation landed",
+  "objective": "Student restates or applies",
+  "taskTypes": [
+    "explain"
+  ],
+  "conditions": [
+    "after an explanation"
+  ],
+  "requiredContext": [
+    "what was explained"
+  ],
+  "procedure": [
+    "Ask to restate or apply",
+    "Respond to the reply"
+  ],
+  "exampleLanguage": [
+    "In your own words, why...?"
+  ],
+  "whenNotToUse": [
+    "Quick Answer mode"
+  ],
+  "expectedResponse": "Restates or applies",
+  "successEvaluation": "Reply shows the idea",
+  "limitations": [
+    "\"Do you understand?\" is not a check and is not used"
+  ],
+  "testCases": [
+    {
+      "scenario": "After explaining diffusion",
+      "expectedBehaviour": "Asks to apply it, not \"got it?\""
+    }
+  ],
+  "researchRefs": [
+    {
+      "title": "Rosenshine (2012), Principles of Instruction, American Educator",
+      "url": "https://www.aft.org/sites/default/files/Rosenshine.pdf",
+      "accessed": "2026-12-22"
+    }
+  ]
+}

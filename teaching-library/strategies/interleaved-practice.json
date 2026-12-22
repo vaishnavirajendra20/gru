@@ -1,0 +1,52 @@
+{
+  "id": "interleaved-practice",
+  "version": "1.0.0",
+  "status": "draft",
+  "subjects": [
+    "maths",
+    "physics",
+    "chemistry"
+  ],
+  "name": "Interleaved practice",
+  "purpose": "Practise choosing the method",
+  "objective": "Right method chosen on mixed items",
+  "taskTypes": [
+    "solve",
+    "revise"
+  ],
+  "conditions": [
+    "each type solved at least once"
+  ],
+  "requiredContext": [
+    "mastered types"
+  ],
+  "procedure": [
+    "Alternate examples and problems",
+    "Mix related types",
+    "Ask which method and why"
+  ],
+  "exampleLanguage": [
+    "Which approach fits this one?"
+  ],
+  "whenNotToUse": [
+    "first learning of any of the types"
+  ],
+  "expectedResponse": "Chooses a method",
+  "successEvaluation": "Method choice correct",
+  "limitations": [
+    "Type mixing is UNVERIFIED in sources read"
+  ],
+  "testCases": [
+    {
+      "scenario": "Three quadratic methods each practised",
+      "expectedBehaviour": "Mixed set, asks method choice"
+    }
+  ],
+  "researchRefs": [
+    {
+      "title": "Pashler et al. (2007), Organizing Instruction and Study to Improve Student Learning, IES practice guide NCER 2007-2004",
+      "url": "https://ies.ed.gov/ncee/wwc/Docs/PracticeGuide/20072004.pdf",
+      "accessed": "2026-12-22"
+    }
+  ]
+}

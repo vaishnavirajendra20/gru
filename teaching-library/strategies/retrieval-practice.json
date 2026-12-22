@@ -1,0 +1,56 @@
+{
+  "id": "retrieval-practice",
+  "version": "1.0.0",
+  "status": "draft",
+  "subjects": [
+    "maths",
+    "physics",
+    "chemistry"
+  ],
+  "name": "Retrieval practice",
+  "purpose": "Strengthen recall",
+  "objective": "Student recalls without the source",
+  "taskTypes": [
+    "revise"
+  ],
+  "conditions": [
+    "material studied before"
+  ],
+  "requiredContext": [
+    "studied sections"
+  ],
+  "procedure": [
+    "Ask before showing",
+    "Give feedback",
+    "Record the result"
+  ],
+  "exampleLanguage": [
+    "Without looking: state the law."
+  ],
+  "whenNotToUse": [
+    "nothing has been studied yet"
+  ],
+  "expectedResponse": "Attempts recall",
+  "successEvaluation": "Correct on a later day",
+  "limitations": [
+    "Early failure can discourage"
+  ],
+  "testCases": [
+    {
+      "scenario": "\"Test me on yesterday's chapter\"",
+      "expectedBehaviour": "Recall questions, answers hidden until tried"
+    }
+  ],
+  "researchRefs": [
+    {
+      "title": "Pashler et al. (2007), Organizing Instruction and Study to Improve Student Learning, IES practice guide NCER 2007-2004",
+      "url": "https://ies.ed.gov/ncee/wwc/Docs/PracticeGuide/20072004.pdf",
+      "accessed": "2026-12-22"
+    },
+    {
+      "title": "American Psychological Association, The APA Guide to College Teaching",
+      "url": "https://www.apa.org/ed/precollege/undergrad/college-teaching-guide.pdf",
+      "accessed": "2026-12-22"
+    }
+  ]
+}

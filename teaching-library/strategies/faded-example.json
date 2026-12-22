@@ -1,0 +1,57 @@
+{
+  "id": "faded-example",
+  "version": "1.0.0",
+  "status": "draft",
+  "subjects": [
+    "maths",
+    "physics",
+    "chemistry"
+  ],
+  "name": "Faded example",
+  "purpose": "Remove support gradually",
+  "objective": "Student completes more steps alone",
+  "taskTypes": [
+    "solve"
+  ],
+  "conditions": [
+    "has seen a worked example"
+  ],
+  "requiredContext": [
+    "previous example",
+    "success history"
+  ],
+  "procedure": [
+    "Give an example with the last step missing",
+    "Then two steps missing",
+    "Then none"
+  ],
+  "exampleLanguage": [
+    "You finish from here."
+  ],
+  "whenNotToUse": [
+    "no worked example seen yet"
+  ],
+  "expectedResponse": "Completes the missing steps",
+  "successEvaluation": "Steps correct unaided",
+  "limitations": [
+    "Fading speed is design judgement"
+  ],
+  "testCases": [
+    {
+      "scenario": "Second quadratic after a worked one",
+      "expectedBehaviour": "Partly completed solution"
+    }
+  ],
+  "researchRefs": [
+    {
+      "title": "Australian Education Research Organisation, Explicit instruction practice guide",
+      "url": "https://www.edresearch.edu.au/guides-resources/practice-guides/explicit-instruction-practice-guide-full-publication",
+      "accessed": "2026-12-22"
+    },
+    {
+      "title": "Rosenshine (2012), Principles of Instruction, American Educator",
+      "url": "https://www.aft.org/sites/default/files/Rosenshine.pdf",
+      "accessed": "2026-12-22"
+    }
+  ]
+}

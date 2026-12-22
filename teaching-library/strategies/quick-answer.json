@@ -1,0 +1,51 @@
+{
+  "id": "quick-answer",
+  "version": "1.0.0",
+  "status": "draft",
+  "subjects": [
+    "maths",
+    "physics",
+    "chemistry"
+  ],
+  "name": "Quick answer",
+  "purpose": "Answer a simple doubt",
+  "objective": "Student gets the fact and can ask for more",
+  "taskTypes": [
+    "explain"
+  ],
+  "conditions": [
+    "Quick Answer mode",
+    "simple factual question"
+  ],
+  "requiredContext": [
+    "question",
+    "source passage"
+  ],
+  "procedure": [
+    "Answer in one or two sentences",
+    "Cite the source",
+    "Offer to expand"
+  ],
+  "exampleLanguage": [
+    "Yes: ... (p. 4). Want the reason?"
+  ],
+  "whenNotToUse": [
+    "problem solving in Practice or Exam mode"
+  ],
+  "expectedResponse": "Accepts or asks for more",
+  "successEvaluation": "Correct and cited",
+  "limitations": [
+    "No learning evidence is created"
+  ],
+  "testCases": [
+    {
+      "scenario": "\"What is the unit of charge?\"",
+      "expectedBehaviour": "Short cited answer, no interrogation"
+    }
+  ],
+  "researchRefs": [
+    {
+      "title": "design-judgement (product spec section 6)"
+    }
+  ]
+}

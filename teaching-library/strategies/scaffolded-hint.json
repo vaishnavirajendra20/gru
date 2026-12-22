@@ -1,0 +1,61 @@
+{
+  "id": "scaffolded-hint",
+  "version": "1.0.0",
+  "status": "draft",
+  "subjects": [
+    "maths",
+    "physics",
+    "chemistry"
+  ],
+  "name": "Scaffolded hint",
+  "purpose": "Give the smallest useful help",
+  "objective": "Student takes the next step themselves",
+  "taskTypes": [
+    "solve"
+  ],
+  "conditions": [
+    "Learn With Me or Practice mode",
+    "student attempting a problem"
+  ],
+  "requiredContext": [
+    "problem",
+    "attempt",
+    "hint level"
+  ],
+  "procedure": [
+    "Start at the lowest useful level",
+    "Give one hint, under 40 words",
+    "Wait for an attempt",
+    "Raise the level if stuck"
+  ],
+  "exampleLanguage": [
+    "What quantities are you given?"
+  ],
+  "whenNotToUse": [
+    "student asked for the answer",
+    "Quick Answer mode"
+  ],
+  "expectedResponse": "Makes progress",
+  "successEvaluation": "Solved with fewer hints next time",
+  "limitations": [
+    "A small model may leak the answer; check output"
+  ],
+  "testCases": [
+    {
+      "scenario": "\"How do I start 3x+2=11?\"",
+      "expectedBehaviour": "One hint that does not contain x=3"
+    }
+  ],
+  "researchRefs": [
+    {
+      "title": "Australian Education Research Organisation, Explicit instruction practice guide",
+      "url": "https://www.edresearch.edu.au/guides-resources/practice-guides/explicit-instruction-practice-guide-full-publication",
+      "accessed": "2026-12-22"
+    },
+    {
+      "title": "Rosenshine (2012), Principles of Instruction, American Educator",
+      "url": "https://www.aft.org/sites/default/files/Rosenshine.pdf",
+      "accessed": "2026-12-22"
+    }
+  ]
+}

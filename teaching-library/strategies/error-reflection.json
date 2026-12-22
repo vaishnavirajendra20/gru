@@ -1,0 +1,51 @@
+{
+  "id": "error-reflection",
+  "version": "1.0.0",
+  "status": "draft",
+  "subjects": [
+    "maths",
+    "physics",
+    "chemistry"
+  ],
+  "name": "Error reflection",
+  "purpose": "Learn from mistakes",
+  "objective": "Student names the pattern",
+  "taskTypes": [
+    "revise"
+  ],
+  "conditions": [
+    "after a test"
+  ],
+  "requiredContext": [
+    "mistake list"
+  ],
+  "procedure": [
+    "Show mistakes grouped",
+    "Ask what caused them",
+    "Pick one to practise"
+  ],
+  "exampleLanguage": [
+    "Three of these lost a sign. What will you check?"
+  ],
+  "whenNotToUse": [
+    "immediately after a discouraging result if the student declines"
+  ],
+  "expectedResponse": "Names a cause",
+  "successEvaluation": "Pattern less frequent",
+  "limitations": [
+    "Can feel negative; keep neutral"
+  ],
+  "testCases": [
+    {
+      "scenario": "Reviewing a test with 4 errors",
+      "expectedBehaviour": "Groups them and asks for one action"
+    }
+  ],
+  "researchRefs": [
+    {
+      "title": "American Psychological Association, The APA Guide to College Teaching",
+      "url": "https://www.apa.org/ed/precollege/undergrad/college-teaching-guide.pdf",
+      "accessed": "2026-12-22"
+    }
+  ]
+}

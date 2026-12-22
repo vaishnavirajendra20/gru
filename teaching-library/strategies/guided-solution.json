@@ -1,0 +1,50 @@
+{
+  "id": "guided-solution",
+  "version": "1.0.0",
+  "status": "draft",
+  "subjects": [
+    "maths",
+    "physics",
+    "chemistry"
+  ],
+  "name": "Guided solution",
+  "purpose": "Work through in stages with the student",
+  "objective": "Student predicts key steps",
+  "taskTypes": [
+    "solve"
+  ],
+  "conditions": [
+    "hint level 5"
+  ],
+  "requiredContext": [
+    "current work",
+    "error history"
+  ],
+  "procedure": [
+    "Split into stages",
+    "Ask the student to predict each key step",
+    "Confirm and continue"
+  ],
+  "exampleLanguage": [
+    "What should happen to both sides now?"
+  ],
+  "whenNotToUse": [
+    "student asked for the full solution"
+  ],
+  "expectedResponse": "Predicts steps",
+  "successEvaluation": "Majority of predictions right",
+  "limitations": [
+    "Slow"
+  ],
+  "testCases": [
+    {
+      "scenario": "Repeatedly stuck on a mechanics problem",
+      "expectedBehaviour": "Stage by stage with predictions"
+    }
+  ],
+  "researchRefs": [
+    {
+      "title": "design-judgement (product spec section 6)"
+    }
+  ]
+}

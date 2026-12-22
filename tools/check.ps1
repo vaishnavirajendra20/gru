@@ -39,6 +39,8 @@ Invoke-Step 'Build, ktlint, detekt, lint, unit tests, architecture tests' {
 
 Invoke-Step 'Permission allow-list (fully offline, D-018)' { python (Join-Path $repoRoot 'tools\check_permissions.py') }
 
+Invoke-Step 'Teaching library schema' { python (Join-Path $repoRoot 'tools\check_teaching.py') }
+
 if (-not $SkipLicences) {
     Invoke-Step 'Licence report' { python (Join-Path $repoRoot 'tools\gen_licence_report.py') }
 }

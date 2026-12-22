@@ -1,0 +1,62 @@
+{
+  "id": "visual-with-words",
+  "version": "1.0.0",
+  "status": "draft",
+  "subjects": [
+    "maths",
+    "physics",
+    "chemistry"
+  ],
+  "name": "Visual with words",
+  "purpose": "Pair a diagram with its explanation",
+  "objective": "Student reads the diagram",
+  "taskTypes": [
+    "explain"
+  ],
+  "conditions": [
+    "process or relationship",
+    "student asks for a graph"
+  ],
+  "requiredContext": [
+    "source content"
+  ],
+  "procedure": [
+    "Draw a small editable diagram",
+    "Label it in place",
+    "Explain alongside"
+  ],
+  "exampleLanguage": [
+    "Here is the flow; the arrow means..."
+  ],
+  "whenNotToUse": [
+    "the diagram would add nothing"
+  ],
+  "expectedResponse": "Refers to the diagram",
+  "successEvaluation": "Explains it back",
+  "limitations": [
+    "Generated diagrams need checking against the source"
+  ],
+  "testCases": [
+    {
+      "scenario": "Water cycle question",
+      "expectedBehaviour": "Labelled diagram with short text"
+    }
+  ],
+  "researchRefs": [
+    {
+      "title": "Pashler et al. (2007), Organizing Instruction and Study to Improve Student Learning, IES practice guide NCER 2007-2004",
+      "url": "https://ies.ed.gov/ncee/wwc/Docs/PracticeGuide/20072004.pdf",
+      "accessed": "2026-12-22"
+    },
+    {
+      "title": "Australian Education Research Organisation, Explicit instruction practice guide",
+      "url": "https://www.edresearch.edu.au/guides-resources/practice-guides/explicit-instruction-practice-guide-full-publication",
+      "accessed": "2026-12-22"
+    },
+    {
+      "title": "NSW CESE (2017), Cognitive load theory literature review and report summary",
+      "url": "https://education.nsw.gov.au/about-us/education-data-and-research/cese/publications/literature-reviews/cognitive-load-theory",
+      "accessed": "2026-12-22"
+    }
+  ]
+}

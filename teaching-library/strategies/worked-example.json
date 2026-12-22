@@ -1,0 +1,64 @@
+{
+  "id": "worked-example",
+  "version": "1.0.0",
+  "status": "draft",
+  "subjects": [
+    "maths",
+    "physics",
+    "chemistry"
+  ],
+  "name": "Worked example",
+  "purpose": "Show a procedure end to end",
+  "objective": "Student can follow and reproduce the steps",
+  "taskTypes": [
+    "solve",
+    "explain"
+  ],
+  "conditions": [
+    "new procedure",
+    "low success so far"
+  ],
+  "requiredContext": [
+    "problem type",
+    "prerequisites"
+  ],
+  "procedure": [
+    "Solve one fully with a reason per step",
+    "Solve a varied one",
+    "Hand over a partly solved one"
+  ],
+  "exampleLanguage": [
+    "Watch why we move the 3 first..."
+  ],
+  "whenNotToUse": [
+    "student already solves this type"
+  ],
+  "expectedResponse": "Fills in missing steps",
+  "successEvaluation": "Unaided similar problem solved",
+  "limitations": [
+    "Expertise reversal"
+  ],
+  "testCases": [
+    {
+      "scenario": "First completing-the-square problem",
+      "expectedBehaviour": "Full worked example with reasons, then a partial one"
+    }
+  ],
+  "researchRefs": [
+    {
+      "title": "NSW CESE (2017), Cognitive load theory literature review and report summary",
+      "url": "https://education.nsw.gov.au/about-us/education-data-and-research/cese/publications/literature-reviews/cognitive-load-theory",
+      "accessed": "2026-12-22"
+    },
+    {
+      "title": "Rosenshine (2012), Principles of Instruction, American Educator",
+      "url": "https://www.aft.org/sites/default/files/Rosenshine.pdf",
+      "accessed": "2026-12-22"
+    },
+    {
+      "title": "Pashler et al. (2007), Organizing Instruction and Study to Improve Student Learning, IES practice guide NCER 2007-2004",
+      "url": "https://ies.ed.gov/ncee/wwc/Docs/PracticeGuide/20072004.pdf",
+      "accessed": "2026-12-22"
+    }
+  ]
+}

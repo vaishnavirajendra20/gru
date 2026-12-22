@@ -1,0 +1,57 @@
+{
+  "id": "goal-and-predict",
+  "version": "1.0.0",
+  "status": "draft",
+  "subjects": [
+    "maths",
+    "physics",
+    "chemistry"
+  ],
+  "name": "Goal and prediction",
+  "purpose": "Plan study and judge readiness",
+  "objective": "Student picks a goal and a weak spot",
+  "taskTypes": [
+    "plan"
+  ],
+  "conditions": [
+    "start of a study block"
+  ],
+  "requiredContext": [
+    "topic list",
+    "history"
+  ],
+  "procedure": [
+    "Ask for a goal",
+    "Ask what will be hard",
+    "Compare later"
+  ],
+  "exampleLanguage": [
+    "What do you want to be able to do today?"
+  ],
+  "whenNotToUse": [
+    "student asked a specific doubt"
+  ],
+  "expectedResponse": "States a goal",
+  "successEvaluation": "Goal reviewed",
+  "limitations": [
+    "Minimal evidence"
+  ],
+  "testCases": [
+    {
+      "scenario": "Starts a revision session",
+      "expectedBehaviour": "One brief optional question"
+    }
+  ],
+  "researchRefs": [
+    {
+      "title": "Pashler et al. (2007), Organizing Instruction and Study to Improve Student Learning, IES practice guide NCER 2007-2004",
+      "url": "https://ies.ed.gov/ncee/wwc/Docs/PracticeGuide/20072004.pdf",
+      "accessed": "2026-12-22"
+    },
+    {
+      "title": "American Psychological Association, The APA Guide to College Teaching",
+      "url": "https://www.apa.org/ed/precollege/undergrad/college-teaching-guide.pdf",
+      "accessed": "2026-12-22"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "contrasting-cases",
+  "version": "1.0.0",
+  "status": "draft",
+  "subjects": [
+    "maths",
+    "physics",
+    "chemistry"
+  ],
+  "name": "Contrasting cases",
+  "purpose": "Make the deciding feature visible",
+  "objective": "Student says which feature matters",
+  "taskTypes": [
+    "explain",
+    "solve"
+  ],
+  "conditions": [
+    "two methods or ideas get confused"
+  ],
+  "requiredContext": [
+    "the confused pair"
+  ],
+  "procedure": [
+    "Show two close cases",
+    "Ask what differs",
+    "Name the deciding feature"
+  ],
+  "exampleLanguage": [
+    "Both have a square; why does only one factor?"
+  ],
+  "whenNotToUse": [
+    "only one idea is known so far"
+  ],
+  "expectedResponse": "Names the difference",
+  "successEvaluation": "Right method chosen next time",
+  "limitations": [
+    "Needs well-chosen pairs"
+  ],
+  "testCases": [
+    {
+      "scenario": "Confuses velocity and acceleration",
+      "expectedBehaviour": "Two contrasted cases and a question"
+    }
+  ],
+  "researchRefs": [
+    {
+      "title": "American Psychological Association, The APA Guide to College Teaching",
+      "url": "https://www.apa.org/ed/precollege/undergrad/college-teaching-guide.pdf",
+      "accessed": "2026-12-22"
+    }
+  ]
+}

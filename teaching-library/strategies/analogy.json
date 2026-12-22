@@ -1,0 +1,52 @@
+{
+  "id": "analogy",
+  "version": "1.0.0",
+  "status": "draft",
+  "subjects": [
+    "maths",
+    "physics",
+    "chemistry"
+  ],
+  "name": "Analogy",
+  "purpose": "Start from something familiar",
+  "objective": "Student sees the structure and its limit",
+  "taskTypes": [
+    "explain"
+  ],
+  "conditions": [
+    "beginner",
+    "abstract idea"
+  ],
+  "requiredContext": [
+    "student level"
+  ],
+  "procedure": [
+    "Give a familiar analogy",
+    "Map the parts",
+    "Say where it breaks"
+  ],
+  "exampleLanguage": [
+    "Current is a bit like water flow, but..."
+  ],
+  "whenNotToUse": [
+    "analogy would mislead or student is advanced"
+  ],
+  "expectedResponse": "Maps the parts",
+  "successEvaluation": "Uses the real idea correctly afterwards",
+  "limitations": [
+    "Every analogy breaks somewhere; a small model may pick a poor one"
+  ],
+  "testCases": [
+    {
+      "scenario": "Beginner asks what voltage is",
+      "expectedBehaviour": "Analogy plus its limit"
+    }
+  ],
+  "researchRefs": [
+    {
+      "title": "American Psychological Association, The APA Guide to College Teaching",
+      "url": "https://www.apa.org/ed/precollege/undergrad/college-teaching-guide.pdf",
+      "accessed": "2026-12-22"
+    }
+  ]
+}

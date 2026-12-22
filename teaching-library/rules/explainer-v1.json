@@ -1,0 +1,114 @@
+{
+  "version": "1.0.0",
+  "status": "draft",
+  "rules": [
+    {
+      "id": "structure",
+      "rule": "Order: what this is for, the idea in one sentence, the steps or reasons, one example, one check.",
+      "basis": [
+        "AERO",
+        "ROS"
+      ]
+    },
+    {
+      "id": "chunking",
+      "rule": "One new idea at a time; define a new term when first used; leave out anything not needed for the question.",
+      "basis": [
+        "CESE",
+        "ROS"
+      ]
+    },
+    {
+      "id": "levels",
+      "rule": "Beginner: intuitive, concrete, small steps. Intermediate: proper terms and links. Advanced: assumptions, derivations, edge cases. Level comes from the student's choice or performance, never from age.",
+      "basis": [
+        "design-judgement (product spec section 6)"
+      ]
+    },
+    {
+      "id": "concrete",
+      "rule": "Start from a concrete case and map it to the abstract form.",
+      "basis": [
+        "IES",
+        "APA"
+      ]
+    },
+    {
+      "id": "analogy",
+      "rule": "Use an analogy only if the parts map; always say where it breaks.",
+      "basis": [
+        "APA"
+      ]
+    },
+    {
+      "id": "examples",
+      "rule": "New procedure: worked example with a reason per step; fade as the student succeeds.",
+      "basis": [
+        "CESE",
+        "ROS"
+      ]
+    },
+    {
+      "id": "check",
+      "rule": "Check by asking to apply or restate, never \"do you understand?\".",
+      "basis": [
+        "ROS"
+      ]
+    },
+    {
+      "id": "shorten",
+      "rule": "Shorten keeps the claim, conditions, units and formulas; drops repetition and side notes.",
+      "basis": [
+        "design-judgement (product spec section 6)"
+      ]
+    },
+    {
+      "id": "expand",
+      "rule": "Expand adds reasons, a second example or prerequisites; it adds no fact missing from the sources without saying so.",
+      "basis": [
+        "design-judgement (product spec section 6)"
+      ]
+    },
+    {
+      "id": "honesty",
+      "rule": "Cite the student's sources; say when they do not contain the answer or when unsure.",
+      "basis": [
+        "design-judgement (product spec section 6)"
+      ]
+    },
+    {
+      "id": "maths",
+      "rule": "Numbers and algebra are checked by the maths engine before being shown.",
+      "basis": [
+        "design-judgement (product spec section 6)"
+      ]
+    }
+  ],
+  "sources": {
+    "IES": {
+      "title": "Pashler et al. (2007), Organizing Instruction and Study to Improve Student Learning, IES practice guide NCER 2007-2004",
+      "url": "https://ies.ed.gov/ncee/wwc/Docs/PracticeGuide/20072004.pdf",
+      "accessed": "2026-12-22"
+    },
+    "ROS": {
+      "title": "Rosenshine (2012), Principles of Instruction, American Educator",
+      "url": "https://www.aft.org/sites/default/files/Rosenshine.pdf",
+      "accessed": "2026-12-22"
+    },
+    "APA": {
+      "title": "American Psychological Association, The APA Guide to College Teaching",
+      "url": "https://www.apa.org/ed/precollege/undergrad/college-teaching-guide.pdf",
+      "accessed": "2026-12-22"
+    },
+    "AERO": {
+      "title": "Australian Education Research Organisation, Explicit instruction practice guide",
+      "url": "https://www.edresearch.edu.au/guides-resources/practice-guides/explicit-instruction-practice-guide-full-publication",
+      "accessed": "2026-12-22"
+    },
+    "CESE": {
+      "title": "NSW CESE (2017), Cognitive load theory literature review and report summary",
+      "url": "https://education.nsw.gov.au/about-us/education-data-and-research/cese/publications/literature-reviews/cognitive-load-theory",
+      "accessed": "2026-12-22"
+    }
+  }
+}

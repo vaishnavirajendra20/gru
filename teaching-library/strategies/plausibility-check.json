@@ -1,0 +1,49 @@
+{
+  "id": "plausibility-check",
+  "version": "1.0.0",
+  "status": "draft",
+  "subjects": [
+    "maths",
+    "physics",
+    "chemistry"
+  ],
+  "name": "Plausibility check",
+  "purpose": "Judge whether an answer makes sense",
+  "objective": "Student checks size, sign and units",
+  "taskTypes": [
+    "solve",
+    "check-answer"
+  ],
+  "conditions": [
+    "numeric answer given"
+  ],
+  "requiredContext": [
+    "answer"
+  ],
+  "procedure": [
+    "Ask if size and units are sensible",
+    "Use the maths engine to confirm"
+  ],
+  "exampleLanguage": [
+    "Is 3000 m/s reasonable for a cyclist?"
+  ],
+  "whenNotToUse": [
+    "exam in progress"
+  ],
+  "expectedResponse": "Checks and revises",
+  "successEvaluation": "Catches own errors",
+  "limitations": [
+    "Needs real-world sense"
+  ],
+  "testCases": [
+    {
+      "scenario": "Answer 10x too large",
+      "expectedBehaviour": "Prompts a sanity check"
+    }
+  ],
+  "researchRefs": [
+    {
+      "title": "design-judgement (product spec section 6)"
+    }
+  ]
+}

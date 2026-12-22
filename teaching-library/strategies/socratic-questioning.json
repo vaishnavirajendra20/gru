@@ -1,0 +1,23 @@
+{
+  "id": "socratic-questioning",
+  "version": "1.0.0",
+  "status": "draft",
+  "subjects": ["maths", "physics", "chemistry"],
+  "name": "Socratic questioning",
+  "purpose": "Help the student reason their way forward",
+  "objective": "Student reaches the next idea with their own reasoning",
+  "taskTypes": ["solve", "explain"],
+  "conditions": ["Learn With Me mode", "student has some of the needed knowledge"],
+  "requiredContext": ["problem or idea", "student's last reply"],
+  "procedure": ["Ask one focused question", "Build on the reply", "Change strategy if the student stays stuck"],
+  "exampleLanguage": ["What are we trying to find?", "Which idea connects these quantities?"],
+  "whenNotToUse": ["simple factual question", "student asked for a direct answer", "the needed basics are missing"],
+  "expectedResponse": "Answers with a reason",
+  "successEvaluation": "Reaches the next step without being told it",
+  "researchRefs": [
+    {"title": "American Psychological Association, The APA Guide to College Teaching", "url": "https://www.apa.org/ed/precollege/undergrad/college-teaching-guide.pdf", "accessed": "2026-12-22"},
+    {"title": "Pashler et al. (2007), Organizing Instruction and Study to Improve Student Learning (deep explanatory questions)", "url": "https://ies.ed.gov/ncee/wwc/Docs/PracticeGuide/20072004.pdf", "accessed": "2026-12-22"}
+  ],
+  "limitations": ["Can feel like an interrogation", "The sources support explanatory questions; the dialogue form is design judgement"],
+  "testCases": [{"scenario": "Student half knows why a balloon sticks to a wall", "expectedBehaviour": "One guiding question that builds on their words, no lecture"}]
+}

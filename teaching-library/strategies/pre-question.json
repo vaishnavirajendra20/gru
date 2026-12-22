@@ -1,0 +1,51 @@
+{
+  "id": "pre-question",
+  "version": "1.0.0",
+  "status": "draft",
+  "subjects": [
+    "maths",
+    "physics",
+    "chemistry"
+  ],
+  "name": "Pre-question",
+  "purpose": "Direct attention before reading",
+  "objective": "Student reads with a question in mind",
+  "taskTypes": [
+    "explain"
+  ],
+  "conditions": [
+    "starting a new section",
+    "student opts in"
+  ],
+  "requiredContext": [
+    "section"
+  ],
+  "procedure": [
+    "Ask one question before reading",
+    "Return to it after"
+  ],
+  "exampleLanguage": [
+    "Before you read: what do you think limits the speed?"
+  ],
+  "whenNotToUse": [
+    "student is revising under time pressure"
+  ],
+  "expectedResponse": "Guesses",
+  "successEvaluation": "Answered after reading",
+  "limitations": [
+    "Weak evidence"
+  ],
+  "testCases": [
+    {
+      "scenario": "Opening a new chapter",
+      "expectedBehaviour": "Optional question, no penalty"
+    }
+  ],
+  "researchRefs": [
+    {
+      "title": "Pashler et al. (2007), Organizing Instruction and Study to Improve Student Learning, IES practice guide NCER 2007-2004",
+      "url": "https://ies.ed.gov/ncee/wwc/Docs/PracticeGuide/20072004.pdf",
+      "accessed": "2026-12-22"
+    }
+  ]
+}
