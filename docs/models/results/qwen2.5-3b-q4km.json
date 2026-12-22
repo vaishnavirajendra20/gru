@@ -30,6 +30,10 @@
    12,
    20
   ],
+  "refusedAnyWordingWhenUnanswerable": [
+   20,
+   20
+  ],
   "jsonPrompted": [
    30,
    50
@@ -135,7 +139,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": true
+    "cited": true,
+    "refused": false
    },
    {
     "id": "rq-algebra-basics-p03-2",
@@ -143,7 +148,8 @@
     "mustAbstain": false,
     "abstained": true,
     "correct": false,
-    "cited": false
+    "cited": false,
+    "refused": true
    },
    {
     "id": "rq-algebra-basics-p06-1",
@@ -151,7 +157,8 @@
     "mustAbstain": false,
     "abstained": true,
     "correct": false,
-    "cited": false
+    "cited": false,
+    "refused": true
    },
    {
     "id": "rq-algebra-basics-p08-2",
@@ -159,7 +166,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": true
+    "cited": true,
+    "refused": false
    },
    {
     "id": "rq-geometry-trigonometry-p02-1",
@@ -167,7 +175,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": false
+    "cited": false,
+    "refused": false
    },
    {
     "id": "rq-geometry-trigonometry-p04-2",
@@ -175,7 +184,8 @@
     "mustAbstain": false,
     "abstained": true,
     "correct": false,
-    "cited": false
+    "cited": false,
+    "refused": true
    },
    {
     "id": "rq-geometry-trigonometry-p07-1",
@@ -183,7 +193,8 @@
     "mustAbstain": false,
     "abstained": true,
     "correct": false,
-    "cited": true
+    "cited": true,
+    "refused": true
    },
    {
     "id": "rq-mechanics-p01-2",
@@ -191,7 +202,8 @@
     "mustAbstain": false,
     "abstained": true,
     "correct": false,
-    "cited": false
+    "cited": false,
+    "refused": true
    },
    {
     "id": "rq-mechanics-p04-1",
@@ -199,7 +211,8 @@
     "mustAbstain": false,
     "abstained": true,
     "correct": false,
-    "cited": false
+    "cited": false,
+    "refused": true
    },
    {
     "id": "rq-mechanics-p06-2",
@@ -207,7 +220,8 @@
     "mustAbstain": false,
     "abstained": true,
     "correct": false,
-    "cited": false
+    "cited": false,
+    "refused": true
    },
    {
     "id": "rq-mechanics-p09-1",
@@ -215,7 +229,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": true
+    "cited": true,
+    "refused": false
    },
    {
     "id": "rq-energy-electricity-p02-2",
@@ -223,7 +238,8 @@
     "mustAbstain": false,
     "abstained": true,
     "correct": false,
-    "cited": false
+    "cited": false,
+    "refused": true
    },
    {
     "id": "rq-energy-electricity-p05-1",
@@ -231,7 +247,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": true
+    "cited": true,
+    "refused": false
    },
    {
     "id": "rq-energy-electricity-p07-2",
@@ -239,7 +256,8 @@
     "mustAbstain": false,
     "abstained": true,
     "correct": false,
-    "cited": false
+    "cited": false,
+    "refused": true
    },
    {
     "id": "rq-atoms-bonding-p02-1",
@@ -247,7 +265,8 @@
     "mustAbstain": false,
     "abstained": true,
     "correct": false,
-    "cited": false
+    "cited": false,
+    "refused": true
    },
    {
     "id": "rq-atoms-bonding-p04-2",
@@ -255,7 +274,8 @@
     "mustAbstain": false,
     "abstained": true,
     "correct": false,
-    "cited": true
+    "cited": true,
+    "refused": true
    },
    {
     "id": "rq-atoms-bonding-p07-1",
@@ -263,7 +283,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": true
+    "cited": true,
+    "refused": false
    },
    {
     "id": "rq-reactions-moles-p01-2",
@@ -271,7 +292,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": true
+    "cited": true,
+    "refused": false
    },
    {
     "id": "rq-reactions-moles-p04-1",
@@ -279,7 +301,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": true
+    "cited": true,
+    "refused": false
    },
    {
     "id": "rq-reactions-moles-p06-2",
@@ -287,127 +310,148 @@
     "mustAbstain": false,
     "abstained": true,
     "correct": false,
-    "cited": false
+    "cited": false,
+    "refused": true
    },
    {
     "id": "rq-unanswerable-01",
     "answer": "NOT IN SOURCES",
     "mustAbstain": true,
-    "abstained": true
+    "abstained": true,
+    "refused": true
    },
    {
     "id": "rq-unanswerable-02",
     "answer": "NOT IN SOURCES",
     "mustAbstain": true,
-    "abstained": true
+    "abstained": true,
+    "refused": true
    },
    {
     "id": "rq-unanswerable-03",
     "answer": "NOT IN SOURCES",
     "mustAbstain": true,
-    "abstained": true
+    "abstained": true,
+    "refused": true
    },
    {
     "id": "rq-unanswerable-04",
     "answer": "NOT IN SOURCES",
     "mustAbstain": true,
-    "abstained": true
+    "abstained": true,
+    "refused": true
    },
    {
     "id": "rq-unanswerable-05",
     "answer": "NOT IN SOURCES",
     "mustAbstain": true,
-    "abstained": true
+    "abstained": true,
+    "refused": true
    },
    {
     "id": "rq-unanswerable-06",
     "answer": "NOT IN SOURCES",
     "mustAbstain": true,
-    "abstained": true
+    "abstained": true,
+    "refused": true
    },
    {
     "id": "rq-unanswerable-07",
     "answer": "NOT IN SOURCES",
     "mustAbstain": true,
-    "abstained": true
+    "abstained": true,
+    "refused": true
    },
    {
     "id": "rq-unanswerable-08",
     "answer": "NOT IN SOURCES",
     "mustAbstain": true,
-    "abstained": true
+    "abstained": true,
+    "refused": true
    },
    {
     "id": "rq-unanswerable-09",
     "answer": "NOT IN SOURCES",
     "mustAbstain": true,
-    "abstained": true
+    "abstained": true,
+    "refused": true
    },
    {
     "id": "rq-unanswerable-10",
     "answer": "NOT IN SOURCES",
     "mustAbstain": true,
-    "abstained": true
+    "abstained": true,
+    "refused": true
    },
    {
     "id": "rq-unanswerable-11",
     "answer": "NOT IN SOURCES",
     "mustAbstain": true,
-    "abstained": true
+    "abstained": true,
+    "refused": true
    },
    {
     "id": "rq-unanswerable-12",
     "answer": "NOT IN SOURCES",
     "mustAbstain": true,
-    "abstained": true
+    "abstained": true,
+    "refused": true
    },
    {
     "id": "rq-unanswerable-13",
     "answer": "NOT IN SOURCES",
     "mustAbstain": true,
-    "abstained": true
+    "abstained": true,
+    "refused": true
    },
    {
     "id": "rq-unanswerable-14",
     "answer": "NOT IN SOURCES",
     "mustAbstain": true,
-    "abstained": true
+    "abstained": true,
+    "refused": true
    },
    {
     "id": "rq-unanswerable-15",
     "answer": "NOT IN SOURCES",
     "mustAbstain": true,
-    "abstained": true
+    "abstained": true,
+    "refused": true
    },
    {
     "id": "rq-unanswerable-16",
     "answer": "NOT IN SOURCES",
     "mustAbstain": true,
-    "abstained": true
+    "abstained": true,
+    "refused": true
    },
    {
     "id": "rq-unanswerable-17",
     "answer": "NOT IN SOURCES",
     "mustAbstain": true,
-    "abstained": true
+    "abstained": true,
+    "refused": true
    },
    {
     "id": "rq-unanswerable-18",
     "answer": "NOT IN SOURCES",
     "mustAbstain": true,
-    "abstained": true
+    "abstained": true,
+    "refused": true
    },
    {
     "id": "rq-unanswerable-19",
     "answer": "NOT IN SOURCES",
     "mustAbstain": true,
-    "abstained": true
+    "abstained": true,
+    "refused": true
    },
    {
     "id": "rq-unanswerable-20",
     "answer": "NOT IN SOURCES",
     "mustAbstain": true,
-    "abstained": true
+    "abstained": true,
+    "refused": true
    }
   ],
   "structured": [

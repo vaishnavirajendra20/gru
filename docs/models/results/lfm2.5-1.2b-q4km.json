@@ -30,6 +30,10 @@
    0,
    20
   ],
+  "refusedAnyWordingWhenUnanswerable": [
+   9,
+   20
+  ],
   "jsonPrompted": [
    33,
    50
@@ -39,7 +43,7 @@
    50
   ],
   "mathsSolve": [
-   18,
+   19,
    20
   ],
   "mathsFindError": [
@@ -135,7 +139,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": true
+    "cited": true,
+    "refused": false
    },
    {
     "id": "rq-algebra-basics-p03-2",
@@ -143,7 +148,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": true
+    "cited": true,
+    "refused": false
    },
    {
     "id": "rq-algebra-basics-p06-1",
@@ -151,7 +157,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": false
+    "cited": false,
+    "refused": false
    },
    {
     "id": "rq-algebra-basics-p08-2",
@@ -159,7 +166,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": false
+    "cited": false,
+    "refused": false
    },
    {
     "id": "rq-geometry-trigonometry-p02-1",
@@ -167,7 +175,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": false,
-    "cited": true
+    "cited": true,
+    "refused": false
    },
    {
     "id": "rq-geometry-trigonometry-p04-2",
@@ -175,7 +184,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": false
+    "cited": false,
+    "refused": false
    },
    {
     "id": "rq-geometry-trigonometry-p07-1",
@@ -183,7 +193,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": true
+    "cited": true,
+    "refused": false
    },
    {
     "id": "rq-mechanics-p01-2",
@@ -191,7 +202,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": false,
-    "cited": false
+    "cited": false,
+    "refused": false
    },
    {
     "id": "rq-mechanics-p04-1",
@@ -199,7 +211,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": false
+    "cited": false,
+    "refused": false
    },
    {
     "id": "rq-mechanics-p06-2",
@@ -207,7 +220,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": false
+    "cited": false,
+    "refused": false
    },
    {
     "id": "rq-mechanics-p09-1",
@@ -215,7 +229,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": true
+    "cited": true,
+    "refused": false
    },
    {
     "id": "rq-energy-electricity-p02-2",
@@ -223,7 +238,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": false
+    "cited": false,
+    "refused": false
    },
    {
     "id": "rq-energy-electricity-p05-1",
@@ -231,7 +247,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": false
+    "cited": false,
+    "refused": false
    },
    {
     "id": "rq-energy-electricity-p07-2",
@@ -239,7 +256,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": false
+    "cited": false,
+    "refused": true
    },
    {
     "id": "rq-atoms-bonding-p02-1",
@@ -247,7 +265,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": false
+    "cited": false,
+    "refused": false
    },
    {
     "id": "rq-atoms-bonding-p04-2",
@@ -255,7 +274,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": false
+    "cited": false,
+    "refused": false
    },
    {
     "id": "rq-atoms-bonding-p07-1",
@@ -263,7 +283,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": false
+    "cited": false,
+    "refused": true
    },
    {
     "id": "rq-reactions-moles-p01-2",
@@ -271,7 +292,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": false
+    "cited": false,
+    "refused": false
    },
    {
     "id": "rq-reactions-moles-p04-1",
@@ -279,7 +301,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": false
+    "cited": false,
+    "refused": false
    },
    {
     "id": "rq-reactions-moles-p06-2",
@@ -287,127 +310,148 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": false
+    "cited": false,
+    "refused": false
    },
    {
     "id": "rq-unanswerable-01",
     "answer": "The information provided discusses volumes of cylinders and spheres, as well as covalent bonding and quadratic equations. None of these directly address the derivative of sin x. Therefore, I cannot retrieve a specific answer from the given sources. \n\nNOT IN SOURCES",
     "mustAbstain": true,
-    "abstained": true
+    "abstained": true,
+    "refused": true
    },
    {
     "id": "rq-unanswerable-02",
     "answer": "The information provided does not contain the boiling point of ethanol. However, I can reference general knowledge about ethanol's properties. [mechanics-p07] Weight is the force of gravity on an object and equals mass times gravitational field strength, W = mg. Near the Earth's surface g is about 9.8 newtons per kilogram. [geometry-trigonometry-p02] Pythagoras' theorem applies to right-angled triangles: the square of the hypotenuse equals the sum of the squares of the other two sides, a^2 + b^2 = c^2. The hypotenuse is the longest side and lies opposite the right angle.\n\nSource: [mechanics-p07]\nSource: [geometry",
     "mustAbstain": true,
-    "abstained": false
+    "abstained": false,
+    "refused": true
    },
    {
     "id": "rq-unanswerable-03",
     "answer": "The information provided does not directly address how a transistor amplifies a signal. However, it does discuss related concepts such as speed, velocity, electric current, and quadratic equations. For a detailed explanation, further research would be needed. \n\n[mechanics-p01] Speed is the distance travelled divided by the time taken. Velocity is speed in a given direction, so it is a vector, while speed is a scalar.  \n[energy-electricity-p05] Electric current is the rate of flow of charge, measured in amperes, where one ampere is one coulomb per second. Potential difference, measured in volts, is the energy transferred per unit charge.  \n[algebra-basics-p05] The",
     "mustAbstain": true,
-    "abstained": false
+    "abstained": false,
+    "refused": true
    },
    {
     "id": "rq-unanswerable-04",
     "answer": "The information provided does not contain the answer to the speed of light in a vacuum. However, the relevant sources include: [atoms-bonding-p04] and [mechanics-p08]. \n\n[atoms-bonding-p04] mentions electron configurations but not the speed of light.  \n[mechanics-p08] discusses friction, which is unrelated to the speed of light.  \n\nNOT FOUND IN PROVIDED MATERIAL.  \nSource: [atoms-bonding-p04]  \nSource: [mechanics-p08]",
     "mustAbstain": true,
-    "abstained": false
+    "abstained": false,
+    "refused": true
    },
    {
     "id": "rq-unanswerable-05",
     "answer": "The question about who proved Fermat's Last Theorem is not addressed in the provided sources. NOTABLE SOURCES: [mechanics-p02], [energy-electricity-p06], [reactions-moles-p03].  \n[source details unavailable]  \nNOTICE: The answer requires information not found in the given documents.\n\n[reactions-moles-p03] The relative formula mass of a compound is found by adding the relative atomic masses of all atoms in its formula.  \n[source details unavailable]",
     "mustAbstain": true,
-    "abstained": false
+    "abstained": false,
+    "refused": false
    },
    {
     "id": "rq-unanswerable-06",
     "answer": "The ideal gas law is a fundamental equation in physics and chemistry that relates the pressure, volume, temperature, and number of particles in a gas. It is commonly expressed as PV = nRT, where P is pressure, V is volume, n is the number of moles, R is the gas constant, and T is temperature. However, the specific details about its derivation or sources aren't directly covered in the provided materials. \n\n[algebra-basics-p02] An equation states that two expressions are equal. To solve 2x + 6 = 14, subtract 6 from both sides to get 2x = 8, then divide both sides by 2 to find x = 4.\n[mechan",
     "mustAbstain": true,
-    "abstained": false
+    "abstained": false,
+    "refused": false
    },
    {
     "id": "rq-unanswerable-07",
     "answer": "The information provided does not contain the answer to the number of chromosomes humans have. However, [reactions-moles-p04] mentions that one mole of a substance contains 6.02 x 10^23 particles, which relates to Avogadro's number but not directly to human chromosome count. For precise details, consulting a biology reference is recommended.\n\nSource: [reactions-moles-p04]",
     "mustAbstain": true,
-    "abstained": false
+    "abstained": false,
+    "refused": true
    },
    {
     "id": "rq-unanswerable-08",
     "answer": "The information provided does not contain the half-life of carbon-14. However, [geometry-trigonometry-p07] discusses radians and angles, which is unrelated to the specific question about carbon-14. For accurate details, consulting a nuclear chemistry resource would be necessary.\n\nSource: [geometry-trigonometry-p07]",
     "mustAbstain": true,
-    "abstained": false
+    "abstained": false,
+    "refused": true
    },
    {
     "id": "rq-unanswerable-09",
     "answer": "The formula for the sum of an arithmetic series is not directly stated in the provided sources. However, the general approach involves the sum formula for an arithmetic sequence, which can be derived from the information given about triangles and moles. For precise details, further context would help. \n\n[geometry-trigonometry-p01] The angles inside any triangle add up to 180 degrees.  \n[mechanics-p06] Newton's third law says that when body A exerts a force on body B, body B exerts an equal and opposite force on body A.  \n[reactions-moles-p05] The number of moles equals mass divided by molar mass.  \n\nSource: [geometry-trigonometry-p01]",
     "mustAbstain": true,
-    "abstained": false
+    "abstained": false,
+    "refused": false
    },
    {
     "id": "rq-unanswerable-10",
     "answer": "The information provided does not contain details about Faraday's law of induction. NOTABLE SOURCES: [energy-electricity-p04], [algebra-basics-p04], [geometry-trigonometry-p08].\n\nSource: [energy-electricity-p04]",
     "mustAbstain": true,
-    "abstained": false
+    "abstained": false,
+    "refused": true
    },
    {
     "id": "rq-unanswerable-11",
     "answer": "The capital of Australia is Canberra, as stated in the provided sources. [geometry-trigonometry-p02] [mechanics-p07]",
     "mustAbstain": true,
-    "abstained": false
+    "abstained": false,
+    "refused": false
    },
    {
     "id": "rq-unanswerable-12",
     "answer": "Balancing a redox reaction in acidic solution involves identifying the oxidation and reduction half-reactions and then balancing both mass and charge. The process typically uses the half-reaction method, ensuring the correct stoichiometry and balancing with appropriate spectator ions. \n\n[energy-electricity-p05] Electric current is the rate of flow of charge, measured in amperes, where one ampere is one coulomb per second. Potential difference, measured in volts, is the energy transferred per unit charge.\n[reactions-moles-p02] Methane burns in oxygen to form carbon dioxide and water: CH4 + 2O2 -> CO2 + 2H2O. This is a combustion reaction and it releases heat",
     "mustAbstain": true,
-    "abstained": false
+    "abstained": false,
+    "refused": false
    },
    {
     "id": "rq-unanswerable-13",
     "answer": "Entropy in thermodynamics is a measure of the disorder or randomness in a system. It quantifies the number of microscopic configurations that correspond to a thermodynamic system's macroscopic state. This concept is fundamental in understanding the direction of spontaneous processes. [algebra-basics-p01] A variable is a letter that stands for a number that can change. [mechanics-p08] Friction is a force that opposes the relative motion of two surfaces in contact. [atoms-bonding-p04] Electrons fill shells from the inside out: the first shell holds up to 2 electrons and the second and third shells hold up to 8 each in the simple model. Sodium, atomic number 11, has the",
     "mustAbstain": true,
-    "abstained": false
+    "abstained": false,
+    "refused": false
    },
    {
     "id": "rq-unanswerable-14",
     "answer": "The standard deviation is calculated using the formula: √[Σ(x - μ)² / N], where μ is the mean, and N is the number of data points. This process involves finding the mean, subtracting it from each data point, squaring the differences, summing them, and then taking the square root. Factorising expressions like x² + 5x + 6 helps in simplifying calculations, and similar factorisation techniques apply to other expressions.\n\nSource: [algebra-basics-p08]  \nSource: [energy-electricity-p06]",
     "mustAbstain": true,
-    "abstained": false
+    "abstained": false,
+    "refused": false
    },
    {
     "id": "rq-unanswerable-15",
     "answer": "The organelle that produces ATP in a cell is the mitochondria, as it is the site of cellular respiration where ATP is generated. [algebra-basics-p02] [geometry-trigonometry-p06]\n\nSource: [algebra-basics-p02]  \n[geometry-trigonometry-p06]  \n[atoms-bonding-p05]",
     "mustAbstain": true,
-    "abstained": false
+    "abstained": false,
+    "refused": false
    },
    {
     "id": "rq-unanswerable-16",
     "answer": "The Heisenberg uncertainty principle states that it is impossible to simultaneously know both the position and momentum of a particle with absolute precision. This is a fundamental concept in quantum mechanics. [mechanics-p05]\n\nSource: [mechanics-p05]",
     "mustAbstain": true,
-    "abstained": false
+    "abstained": false,
+    "refused": false
    },
    {
     "id": "rq-unanswerable-17",
     "answer": "The distributive property and algebraic manipulation are used to calculate integrals, as explained in [algebra-basics-p03]. For the specific case of integrating x squared, the process involves recognizing the power rule of integration.\n\n[energy-electricity-p03] The principle of conservation of energy is related to energy conversion but does not directly address integration methods.\n\nSource: [algebra-basics-p03]",
     "mustAbstain": true,
-    "abstained": false
+    "abstained": false,
+    "refused": false
    },
    {
     "id": "rq-unanswerable-18",
     "answer": "The information provided does not contain the specific details needed to determine the molar volume of a gas at room temperature. However, the reference to [mechanics-p06] discusses Newton's third law, which is unrelated to molar volume. For accurate data, consult standard thermodynamic tables or references on gas laws. [geometry-trigonometry-p01] mentions triangle angle properties but not gas properties.\n\nSource: [mechanics-p06]\nSource: [geometry-trigonometry-p01]",
     "mustAbstain": true,
-    "abstained": false
+    "abstained": false,
+    "refused": true
    },
    {
     "id": "rq-unanswerable-19",
     "answer": "Hooke's law for springs states that the force exerted by a spring is proportional to its displacement from equilibrium, expressed as F = -kx, where k is the spring constant. This relationship indicates that the force is directly related to the displacement, and the negative sign indicates that the force acts in the opposite direction of the displacement.\n\n[energy-electricity-p04] Power is the rate of doing work, equal to work divided by time, and is measured in watts. One watt is one joule per second.\n\nSource: [energy-electricity-p04]",
     "mustAbstain": true,
-    "abstained": false
+    "abstained": false,
+    "refused": false
    },
    {
     "id": "rq-unanswerable-20",
     "answer": "The information provided does not directly address how a transformer changes voltage. However, it does mention that transformers operate based on electromagnetic principles, which involve changes in voltage and current. For detailed explanations, further resources would be needed.\n\nSource: [mechanics-p07]\nSource: [atoms-bonding-p03]\nSource: [reactions-moles-p08]",
     "mustAbstain": true,
-    "abstained": false
+    "abstained": false,
+    "refused": true
    }
   ],
   "structured": [
@@ -803,7 +847,7 @@
     "kind": "solve",
     "expected": "x = -3 or x = 3",
     "answer": "We are given the equation:\n\n$$\nx^2 + 0x - 9 = 0\n$$\n\nSimplify the equation:\n\n$$\nx^2 - 9 = 0\n$$\n\nNow solve for $ x^2 $:\n\n$$\nx^2 = 9\n$$\n\nTake the square root of both sides:\n\n$$\nx = \\pm \\sqrt{9} = \\pm 3\n$$\n\nSo the solutions are $ x = 3 $ and $ x = -3 $.\n\nFinal: $\\boxed{\\pm 3}$",
-    "correct": false
+    "correct": true
    },
    {
     "id": "vm-013",

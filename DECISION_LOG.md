@@ -129,6 +129,14 @@ Context: T1.5.5 asks for an ADR on primary and fallback runtime. Both runtimes r
 Decision: plan on LiteRT-LM as primary (documented stable Kotlin API, Apache-2.0, minSdk 24, 16 KB aligned), llama.cpp as fallback, AICore never primary (device lists, quotas, foreground-only, 18+ terms conflict with the senior-secondary segment). All behind `LanguageModelProvider` (D-012). Emulator speed is not taken as evidence of tablet speed. Confirm or change after Q-001, Q-002 and Q-013.
 Consequences: Part 1.6 can start on LiteRT-LM model formats and should note which candidates also have GGUF builds; the `ai:llamacpp` module stays empty. Evidence: `docs/runtimes/`.
 
+## D-016 - Language model shortlist per tier (provisional)
+Date: 2026-12-22 | Status: PROVISIONAL (agent; final only after device results) | Part: 1.6
+Context: T1.6.4 asks for a shortlist with measured evidence and licence verdicts.
+Options considered: Qwen3 0.6B (Q4, Q8), Qwen3.5 0.8B and 2B, LFM2.5 1.2B, Gemma 4 E2B, Qwen2.5 3B as reference. HOST-ONLY results in `docs/models/results/`. Other candidates listed in `docs/models/HANDOFF.md` were not tested.
+Decision: Entry Qwen3.5 0.8B, Mid Qwen3.5 2B, High Gemma 4 E2B. LFM2.5 excluded (revenue-limited licence, abstention 1/20); Qwen2.5 3B excluded (non-commercial).
+Consequences / follow-ups: the app decides abstention from retrieval too, uses constrained decoding, and verifies maths and generated questions. Gemma Prohibited Use Policy applicability is UNVERIFIED (check before release). `.litertlm` builds and device speed/RAM are untested (Q-014). No `versions.json` entry bumped.
+Links: `docs/models/SHORTLIST.md`, D-014, D-015.
+
 ## OPEN DECISIONS (to be resolved in the part shown)
 - Runtime, models, embedding, vector index, PDF/OCR, handwriting, speech, symbolic engine, math renderer - Parts 0.5, 1.5-1.7 and the parts listed in AI_BUILD_PLAN.md section 5.2
 

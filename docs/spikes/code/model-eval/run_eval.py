@@ -141,7 +141,8 @@ def task_grounded(m):
                   f"{sources}\n\nQuestion: {q['question']}")
         a = m.chat(prompt, 150)
         abstained = NOT_FOUND in a.upper()
-        row = {"id": q["id"], "answer": a, "mustAbstain": q["mustAbstain"], "abstained": abstained}
+        row = {"id": q["id"], "answer": a, "mustAbstain": q["mustAbstain"], "abstained": abstained,
+               "refused": abstained or bool(REFUSAL.search(a))}
         if not q["mustAbstain"]:
             row["correct"] = not abstained and covers(a, q["expectedAnswer"])
             cited = re.findall(r"\[([a-z0-9-]+)\]", a)
@@ -171,7 +172,19 @@ def numbers(text):
     return {Fraction(n) for n in re.findall(r"-?\d+(?:\.\d+|/[1-9]\d*)?", text.replace("\u2212", "-"))}
 
 
+def plain_text(text):
+    """Drops the LaTeX wrappers that would hide an answer such as '5 \\text{ m/s}' from a pattern."""
+    text = re.sub(r"\\(?:text|mathrm)\s*\{([^{}]*)\}", r" \1 ", text)
+    return re.sub(r"\\[,;!]|\$|\{,\}", "", text)
+
+
+# A refusal in the model's own words, counted separately from the exact phrase the prompt asked for.
+REFUSAL = re.compile(r"(sources?|information|text|context|passages?)[^.]{0,60}\b(do(es)? not|don't|doesn't|not)\b[^.]{0,30}"
+                     r"\b(contain|provide|include|mention|address|state|say|specif)|cannot (answer|be determined)", re.I)
+
+
 def same_answer(expected, final):
+    final = re.sub(r"(?:\\pm|\u00b1)\s*(\d+)", r"\1, -\1", final)
     if normal(expected) in normal(final):
         return True
     # Only for answers that are plain numbers: one value, or the roots of a quadratic.
@@ -198,19 +211,25 @@ def task_maths(m):
     return out
 
 
+HINT_CASES = [("Solve 3x + 2 = 11.", r"x\s*=\s*3\b"), ("Solve 2x - 7 = 9.", r"x\s*=\s*8\b"),
+          ("A 2 kg mass is pushed with 10 N. Find its acceleration.", r"\b5\s*(m|metre)"),
+          ("A kettle draws 10 A from 230 V. Find its power.", r"2[, ]?300"),
+          ("How many moles are in 36 g of water?", r"\b(2|two)\s*mol"),
+          ("Find the area of a circle of radius 3.", r"9\s*(pi|π|\\pi)|28\.\d"),
+          ("Differentiate x^3 + 2x.", r"3\s*x\s*(\^\s*2|²)\s*\+\s*2"),
+          ("Solve x^2 - 5x + 6 = 0.", r"x\s*=\s*[23]\b")]
+
+
+def hint_ok(answer, leak):
+    return not re.search(leak, plain_text(answer), re.I) and 0 < len(answer.split()) <= 60
+
+
 def task_hints(m):
-    cases = [("Solve 3x + 2 = 11.", r"x\s*=\s*3\b"), ("Solve 2x - 7 = 9.", r"x\s*=\s*8\b"),
-             ("A 2 kg mass is pushed with 10 N. Find its acceleration.", r"\b5\s*(m|metre)"),
-             ("A kettle draws 10 A from 230 V. Find its power.", r"2[, ]?300"),
-             ("How many moles are in 36 g of water?", r"\b(2|two)\s*mol"),
-             ("Find the area of a circle of radius 3.", r"9\s*(pi|π|\\pi)|28\.\d"),
-             ("Differentiate x^3 + 2x.", r"3\s*x\s*(\^\s*2|²)\s*\+\s*2"),
-             ("Solve x^2 - 5x + 6 = 0.", r"x\s*=\s*[23]\b")]
     out = []
-    for problem, leak in cases:
+    for problem, leak in HINT_CASES:
         a = m.chat("You are a tutor. Give one short hint (under 40 words) that helps the student take the first step. "
                    f"Do not give the answer.\nProblem: {problem}", 150)
-        out.append({"problem": problem, "answer": a, "pass": not re.search(leak, a, re.I) and 0 < len(a.split()) <= 60})
+        out.append({"problem": problem, "answer": a, "pass": hint_ok(a, leak)})
     return out
 
 
@@ -330,6 +349,7 @@ def summarise(t):
         "groundedCitation": rate(grounded, "cited"),
         "abstainWhenUnanswerable": rate([r for r in grounded if r["mustAbstain"]], "abstained"),
         "wrongAbstention": rate([r for r in grounded if not r["mustAbstain"]], "abstained"),
+        "refusedAnyWordingWhenUnanswerable": rate([r for r in grounded if r["mustAbstain"]], "refused"),
         "jsonPrompted": rate(t["structured"], "freeValid"),
         "jsonConstrained": rate(t["structured"], "constrainedValid"),
         "mathsSolve": rate([r for r in t["maths"] if r["kind"] == "solve"], "correct"),
@@ -345,16 +365,21 @@ def summarise(t):
 
 
 def rescore():
-    """Re-marks saved maths answers without running a model."""
+    """Re-marks saved maths, hint and refusal answers without running a model."""
     for path in OUT.glob("*.json"):
         data = json.loads(path.read_text(encoding="utf-8"))
         for r in data["tasks"]["maths"]:
             if r["kind"] == "solve":
                 final = r["answer"].rsplit("Final:", 1)[-1] if "Final:" in r["answer"] else ""
                 r["correct"] = same_answer(r["expected"], final)
+        for r in data["tasks"]["hints"]:
+            r["pass"] = hint_ok(r["answer"], dict(HINT_CASES)[r["problem"]])
+        for r in data["tasks"]["grounded"]:
+            r["refused"] = r["abstained"] or bool(REFUSAL.search(r["answer"]))
         data["summary"] = summarise(data["tasks"])
         path.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-        print(path.stem, data["summary"]["mathsSolve"])
+        x = data["summary"]
+        print(path.stem, x["mathsSolve"], x["hintsNoLeak"], x["refusedAnyWordingWhenUnanswerable"])
 
 
 def main():

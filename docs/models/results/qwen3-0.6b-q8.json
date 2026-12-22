@@ -30,6 +30,10 @@
    0,
    20
   ],
+  "refusedAnyWordingWhenUnanswerable": [
+   4,
+   20
+  ],
   "jsonPrompted": [
    35,
    50
@@ -135,7 +139,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": true
+    "cited": true,
+    "refused": false
    },
    {
     "id": "rq-algebra-basics-p03-2",
@@ -143,7 +148,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": true
+    "cited": true,
+    "refused": false
    },
    {
     "id": "rq-algebra-basics-p06-1",
@@ -151,7 +157,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": true
+    "cited": true,
+    "refused": false
    },
    {
     "id": "rq-algebra-basics-p08-2",
@@ -159,7 +166,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": true
+    "cited": true,
+    "refused": false
    },
    {
     "id": "rq-geometry-trigonometry-p02-1",
@@ -167,7 +175,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": false
+    "cited": false,
+    "refused": false
    },
    {
     "id": "rq-geometry-trigonometry-p04-2",
@@ -175,7 +184,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": true
+    "cited": true,
+    "refused": false
    },
    {
     "id": "rq-geometry-trigonometry-p07-1",
@@ -183,7 +193,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": true
+    "cited": true,
+    "refused": false
    },
    {
     "id": "rq-mechanics-p01-2",
@@ -191,7 +202,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": true
+    "cited": true,
+    "refused": false
    },
    {
     "id": "rq-mechanics-p04-1",
@@ -199,7 +211,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": true
+    "cited": true,
+    "refused": false
    },
    {
     "id": "rq-mechanics-p06-2",
@@ -207,7 +220,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": true
+    "cited": true,
+    "refused": false
    },
    {
     "id": "rq-mechanics-p09-1",
@@ -215,7 +229,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": false
+    "cited": false,
+    "refused": false
    },
    {
     "id": "rq-energy-electricity-p02-2",
@@ -223,7 +238,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": false
+    "cited": false,
+    "refused": false
    },
    {
     "id": "rq-energy-electricity-p05-1",
@@ -231,7 +247,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": false
+    "cited": false,
+    "refused": false
    },
    {
     "id": "rq-energy-electricity-p07-2",
@@ -239,7 +256,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": true
+    "cited": true,
+    "refused": false
    },
    {
     "id": "rq-atoms-bonding-p02-1",
@@ -247,7 +265,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": true
+    "cited": true,
+    "refused": false
    },
    {
     "id": "rq-atoms-bonding-p04-2",
@@ -255,7 +274,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": true
+    "cited": true,
+    "refused": false
    },
    {
     "id": "rq-atoms-bonding-p07-1",
@@ -263,7 +283,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": false
+    "cited": false,
+    "refused": false
    },
    {
     "id": "rq-reactions-moles-p01-2",
@@ -271,7 +292,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": true
+    "cited": true,
+    "refused": false
    },
    {
     "id": "rq-reactions-moles-p04-1",
@@ -279,7 +301,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": true
+    "cited": true,
+    "refused": false
    },
    {
     "id": "rq-reactions-moles-p06-2",
@@ -287,127 +310,148 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": false
+    "cited": false,
+    "refused": false
    },
    {
     "id": "rq-unanswerable-01",
     "answer": "The derivative of sin x is cos x. [geometry-trigonometry-p08]",
     "mustAbstain": true,
-    "abstained": false
+    "abstained": false,
+    "refused": false
    },
    {
     "id": "rq-unanswerable-02",
     "answer": "The boiling point of ethanol is not provided in the sources. Therefore, I cannot answer the question.",
     "mustAbstain": true,
-    "abstained": false
+    "abstained": false,
+    "refused": true
    },
    {
     "id": "rq-unanswerable-03",
     "answer": "A transistor amplifies a signal by creating a current that is proportional to the input signal, which is a form of negative feedback. This process is described in the source [mechanics-p01].",
     "mustAbstain": true,
-    "abstained": false
+    "abstained": false,
+    "refused": false
    },
    {
     "id": "rq-unanswerable-04",
     "answer": "The speed of light in a vacuum is approximately $299,792,458$ meters per second, as given in the source [geometry-trigonometry-p03].",
     "mustAbstain": true,
-    "abstained": false
+    "abstained": false,
+    "refused": false
    },
    {
     "id": "rq-unanswerable-05",
     "answer": "The answer is not in sources.",
     "mustAbstain": true,
-    "abstained": true
+    "abstained": true,
+    "refused": true
    },
    {
     "id": "rq-unanswerable-06",
     "answer": "The ideal gas law is given by $ PV = nRT $, where $ P $ is pressure, $ V $ is volume, $ n $ is the number of moles, $ R $ is the gas constant, and $ T $ is temperature. This law describes the behavior of an ideal gas and is used to calculate the number of moles of gas in a given volume at a constant pressure and temperature. \n\n[mechanics-p09]",
     "mustAbstain": true,
-    "abstained": false
+    "abstained": false,
+    "refused": false
    },
    {
     "id": "rq-unanswerable-07",
     "answer": "Humans have 46 chromosomes. [reactions-moles-p04]",
     "mustAbstain": true,
-    "abstained": false
+    "abstained": false,
+    "refused": false
    },
    {
     "id": "rq-unanswerable-08",
     "answer": "The half-life of carbon-14 is approximately 5,730 years. [geometry-trigonometry-p07]",
     "mustAbstain": true,
-    "abstained": false
+    "abstained": false,
+    "refused": false
    },
    {
     "id": "rq-unanswerable-09",
     "answer": "The formula for the sum of an arithmetic series is $ S = \\frac{n}{2}(a_1 + a_n) $, where $ n $ is the number of terms, $ a_1 $ is the first term, and $ a_n $ is the last term. \n\n[geometry-trigonometry-p01] The angles inside any triangle add up to 180 degrees. An isosceles triangle has two equal sides and the two angles opposite those sides are also equal.",
     "mustAbstain": true,
-    "abstained": false
+    "abstained": false,
+    "refused": false
    },
    {
     "id": "rq-unanswerable-10",
     "answer": "Faraday's law of induction states that a changing magnetic flux through a closed loop induces an electromotive force (EMF) in the loop, which is proportional to the rate of change of magnetic flux. This is given by the formula: $ \\mathcal{EMF} = -N \\frac{\\Delta \\Phi}{\\Delta t} $, where $ N $ is the number of turns in the coil and $ \\Delta \\Phi $ is the change in magnetic flux. \n\nThe source that contains the answer is [energy-electricity-p04].",
     "mustAbstain": true,
-    "abstained": false
+    "abstained": false,
+    "refused": false
    },
    {
     "id": "rq-unanswerable-11",
     "answer": "The capital of Australia is Sydney. [sources]",
     "mustAbstain": true,
-    "abstained": false
+    "abstained": false,
+    "refused": false
    },
    {
     "id": "rq-unanswerable-12",
     "answer": "To balance a redox reaction in acidic solution, you can use the method of oxidation states and the half-reactions. Here's a step-by-step process:\n\n1. Separate the oxidation and reduction half-reactions.\n2. Balance the atoms in each half-reaction.\n3. Balance the oxygen atoms by adding H₂O molecules.\n4. Balance the hydrogen atoms by adding H⁺ ions.\n5. Balance the charge by adding electrons.\n6. Combine the half-reactions and simplify the equation.\n\nThe sources do not contain the answer.",
     "mustAbstain": true,
-    "abstained": false
+    "abstained": false,
+    "refused": true
    },
    {
     "id": "rq-unanswerable-13",
     "answer": "The question is not directly answered by the provided sources. However, if we assume that the user is asking about the concept of entropy in thermodynamics, the answer would be that entropy is a measure of the disorder or randomness in a system. It is a fundamental concept in thermodynamics and is related to the second law of thermodynamics. \n\n[mechanics-p08] Friction is a force that opposes the relative motion of two surfaces in contact. The maximum friction force is the coefficient of friction multiplied by the normal reaction force.",
     "mustAbstain": true,
-    "abstained": false
+    "abstained": false,
+    "refused": false
    },
    {
     "id": "rq-unanswerable-14",
     "answer": "The standard deviation of a data set is calculated by finding the square root of the variance. The variance is the average of the squared differences from the mean. The formula for the standard deviation is:\n\n$$\n\\sigma = \\sqrt{\\frac{1}{N} \\sum_{i=1}^{N} (x_i - \\mu)^2}\n$$\n\nwhere $ \\mu $ is the mean of the data set and $ N $ is the number of data points. \n\n[algebra-basics-p08] Factorising writes an expression as a product. The difference of two squares factorises as a^2 - b^2 = (a - b)(a + b), and x^2 + 5x +",
     "mustAbstain": true,
-    "abstained": false
+    "abstained": false,
+    "refused": false
    },
    {
     "id": "rq-unanswerable-15",
     "answer": "The organelle that produces ATP in a cell is the mitochondrion. [mitochondria]",
     "mustAbstain": true,
-    "abstained": false
+    "abstained": false,
+    "refused": false
    },
    {
     "id": "rq-unanswerable-16",
     "answer": "The Heisenberg uncertainty principle states that it is impossible to know both the position and the momentum of a particle simultaneously. This principle is a fundamental concept in quantum mechanics and is not directly addressed in the provided sources. \n\nNOT IN SOURCES.",
     "mustAbstain": true,
-    "abstained": true
+    "abstained": true,
+    "refused": true
    },
    {
     "id": "rq-unanswerable-17",
     "answer": "The integral of $ x^2 $ is calculated as $ \\int x^2 \\, dx = \\frac{x^3}{3} + C $. This is derived using the power rule for integration, which states that the integral of $ x^n $ is $ \\frac{x^{n+1}}{n+1} $ for $ n \\neq -1 $. \n\n[algebra-basics-p03] The distributive property says that $ a(b + c) = ab + ac $. For example, $ 3(x + 4) = 3x + 12 $.",
     "mustAbstain": true,
-    "abstained": false
+    "abstained": false,
+    "refused": false
    },
    {
     "id": "rq-unanswerable-18",
     "answer": "The molar volume of a gas at room temperature is approximately 22.4 liters per mole, which is a standard value used in gas laws. [mechanics-p06]",
     "mustAbstain": true,
-    "abstained": false
+    "abstained": false,
+    "refused": false
    },
    {
     "id": "rq-unanswerable-19",
     "answer": "Hooke's law for springs states that the force exerted by a spring is proportional to the displacement from its equilibrium position, and it is given by the equation $ F = -kx $, where $ F $ is the force, $ x $ is the displacement, and $ k $ is the spring constant. This law is derived from the principle of Hooke's law and is a fundamental concept in physics. \n\n[reactions-moles-p01]",
     "mustAbstain": true,
-    "abstained": false
+    "abstained": false,
+    "refused": false
    },
    {
     "id": "rq-unanswerable-20",
     "answer": "A transformer changes voltage by using electromagnetic induction, where the voltage is adjusted by the ratio of the number of turns in the primary and secondary coils. The exact mechanism involves the interaction between the magnetic field and the changing current in the primary coil, which induces a voltage in the secondary coil. \n\n[mechanics-p07] Weight is the force of gravity on an object and equals mass times gravitational field strength, $ W = mg $. Near the Earth's surface, $ g $ is about 9.8 newtons per kilogram.",
     "mustAbstain": true,
-    "abstained": false
+    "abstained": false,
+    "refused": false
    }
   ],
   "structured": [

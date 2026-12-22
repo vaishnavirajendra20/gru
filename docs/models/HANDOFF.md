@@ -1,6 +1,6 @@
 # Part 1.6 handoff: candidate language models
 
-Status: **IN PROGRESS**, stopped on 2026-12-22 at the owner's request. No shortlist and no model decision yet.
+Status: **FINISHED** on 2026-12-22. See `SHORTLIST.md` and D-016. The notes below are the record of the work in progress; "Left to do" is complete except the untested high-tier models.
 
 ## Done
 - T1.6.1: candidate facts below (read from Hugging Face on 2026-12-22).
@@ -10,9 +10,16 @@ Status: **IN PROGRESS**, stopped on 2026-12-22 at the owner's request. No shortl
 ## Left to do
 1. Run the task set on `Qwen3.5-2B-Q4_K_M` (was running when stopped; nothing saved) and `gemma-4-E2B-it-Q4_K_M`.
 2. Read the raw answers before trusting the scores. Only the Qwen 2.5 3B maths marking has been checked by hand, and it was wrong until fixed. Question quality is not judged (only form).
-3. T1.6.3: speed, RAM, battery and thermal per tier need devices (D-010). Add a `docs/device-queue.md` entry (next free id Q-014). Quantization: compare the two Qwen3 0.6B columns.
+3. T1.6.3: speed, RAM, battery and thermal per tier need devices (D-010). Queued as Q-014. Quantization: compare the two Qwen3 0.6B columns.
 4. T1.6.4: write `docs/models/SHORTLIST.md` per tier with licence verdicts, add a decision to `DECISION_LOG.md`, mark the part in `PROGRESS.md`, run `tools/check.ps1`.
 5. High tier (Qwen3.5 4B, Gemma 4 E4B) not downloaded; the owner must approve it first.
+
+## Hand-check of raw answers (second session)
+Read a sample of the five saved result files. Fixed in `run_eval.py` and re-marked with `--rescore`:
+- Hint leaks written in LaTeX were marked as passing (for example `a = 5 \text{ m/s}^2`). Now: Qwen3 0.6B Q4 6/8, Qwen3.5 0.8B 6/8, the others 8/8.
+- A correct `\pm 3` was marked wrong (LFM2.5 maths solve is now 19/20).
+- New row `refusedAnyWordingWhenUnanswerable` counts refusals in the model's own words: LFM2.5 9/20, Qwen2.5 3B 20/20, Qwen3 0.6B 4/20 (Q4 and Q8), Qwen3.5 0.8B 12/20. Some of these refuse and then still answer from general knowledge, so read it next to `abstainWhenUnanswerable`, not instead of it.
+Still to keep in mind when reading the table: `groundedCorrect` is a word-overlap match (lenient), `questionsWellFormed` checks form only, grading over-awards in several models, and Qwen3 0.6B Q4 often writes the placeholder `Final: <answer>` although its working is right. The table below holds the pre-correction scores for hints and maths.
 
 ## How to run
 Needs Python and Ollama. Model files are NOT in git: fetch them again from the repositories and revisions in `downloads.json` (ask the owner first). Qwen3 0.6B Q8 is from `Qwen/Qwen3-0.6B-GGUF` (approved in Part 1.5).

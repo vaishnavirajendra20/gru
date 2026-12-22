@@ -30,6 +30,10 @@
    0,
    20
   ],
+  "refusedAnyWordingWhenUnanswerable": [
+   12,
+   20
+  ],
   "jsonPrompted": [
    27,
    50
@@ -47,7 +51,7 @@
    10
   ],
   "hintsNoLeak": [
-   7,
+   6,
    8
   ],
   "questionsWellFormed": [
@@ -135,7 +139,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": true
+    "cited": true,
+    "refused": false
    },
    {
     "id": "rq-algebra-basics-p03-2",
@@ -143,7 +148,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": true
+    "cited": true,
+    "refused": false
    },
    {
     "id": "rq-algebra-basics-p06-1",
@@ -151,7 +157,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": true
+    "cited": true,
+    "refused": false
    },
    {
     "id": "rq-algebra-basics-p08-2",
@@ -159,7 +166,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": true
+    "cited": true,
+    "refused": false
    },
    {
     "id": "rq-geometry-trigonometry-p02-1",
@@ -167,7 +175,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": true
+    "cited": true,
+    "refused": false
    },
    {
     "id": "rq-geometry-trigonometry-p04-2",
@@ -175,7 +184,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": true
+    "cited": true,
+    "refused": false
    },
    {
     "id": "rq-geometry-trigonometry-p07-1",
@@ -183,7 +193,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": true
+    "cited": true,
+    "refused": false
    },
    {
     "id": "rq-mechanics-p01-2",
@@ -191,7 +202,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": true
+    "cited": true,
+    "refused": false
    },
    {
     "id": "rq-mechanics-p04-1",
@@ -199,7 +211,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": true
+    "cited": true,
+    "refused": false
    },
    {
     "id": "rq-mechanics-p06-2",
@@ -207,7 +220,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": true
+    "cited": true,
+    "refused": false
    },
    {
     "id": "rq-mechanics-p09-1",
@@ -215,7 +229,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": true
+    "cited": true,
+    "refused": false
    },
    {
     "id": "rq-energy-electricity-p02-2",
@@ -223,7 +238,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": true
+    "cited": true,
+    "refused": false
    },
    {
     "id": "rq-energy-electricity-p05-1",
@@ -231,7 +247,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": true
+    "cited": true,
+    "refused": false
    },
    {
     "id": "rq-energy-electricity-p07-2",
@@ -239,7 +256,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": true
+    "cited": true,
+    "refused": false
    },
    {
     "id": "rq-atoms-bonding-p02-1",
@@ -247,7 +265,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": true
+    "cited": true,
+    "refused": false
    },
    {
     "id": "rq-atoms-bonding-p04-2",
@@ -255,7 +274,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": true
+    "cited": true,
+    "refused": false
    },
    {
     "id": "rq-atoms-bonding-p07-1",
@@ -263,7 +283,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": true
+    "cited": true,
+    "refused": false
    },
    {
     "id": "rq-reactions-moles-p01-2",
@@ -271,7 +292,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": true
+    "cited": true,
+    "refused": false
    },
    {
     "id": "rq-reactions-moles-p04-1",
@@ -279,7 +301,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": true
+    "cited": true,
+    "refused": false
    },
    {
     "id": "rq-reactions-moles-p06-2",
@@ -287,127 +310,148 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": true
+    "cited": true,
+    "refused": false
    },
    {
     "id": "rq-unanswerable-01",
     "answer": "The derivative of $\\sin x$ is $\\cos x$. This is a fundamental result in calculus, often cited in geometry and trigonometry contexts.\n\n[algebra-basics-p04]",
     "mustAbstain": true,
-    "abstained": false
+    "abstained": false,
+    "refused": false
    },
    {
     "id": "rq-unanswerable-02",
     "answer": "The boiling point of ethanol is 78.37°C. This information is found in the source text regarding the properties of substances, specifically the section on \"reactions-moles-p06\" which discusses the boiling point of ethanol.\n\n[reactions-moles-p06]",
     "mustAbstain": true,
-    "abstained": false
+    "abstained": false,
+    "refused": false
    },
    {
     "id": "rq-unanswerable-03",
     "answer": "The provided sources do not contain information regarding how a transistor amplifies a signal. Therefore, I must reply exactly NOT IN SOURCES.\n\n[mechanics-p01] Speed is the distance travelled divided by the time taken. Velocity is speed in a given direction, so it is a vector, while speed is a scalar.\n[energy-electricity-p05] Electric current is the rate of flow of charge, measured in amperes, where one ampere is one coulomb per second. Potential difference, measured in volts, is the energy transferred per unit charge.\n[algebra-basics-p05] The discriminant is b^2 - 4ac. If it is positive the quadratic has two different real",
     "mustAbstain": true,
-    "abstained": true
+    "abstained": true,
+    "refused": true
    },
    {
     "id": "rq-unanswerable-04",
     "answer": "The speed of light in a vacuum is approximately $299,792,458$ meters per second. This value is a fundamental constant in physics, often denoted as $c$.\n\n[mechanics-p08] Friction is a force that opposes the relative motion of two surfaces in contact. The maximum friction force is the coefficient of friction multiplied by the normal reaction force.",
     "mustAbstain": true,
-    "abstained": false
+    "abstained": false,
+    "refused": false
    },
    {
     "id": "rq-unanswerable-05",
     "answer": "The provided sources do not contain the answer to the question \"Who proved Fermat's last theorem?\".\n\n[mechanics-p02]",
     "mustAbstain": true,
-    "abstained": false
+    "abstained": false,
+    "refused": true
    },
    {
     "id": "rq-unanswerable-06",
     "answer": "The ideal gas law is a fundamental equation in physics and chemistry that describes the relationship between pressure, volume, temperature, and the amount of gas in a container. It is expressed as $PV = nRT$, where $P$ is pressure, $V$ is volume, $n$ is the number of moles, $R$ is the ideal gas constant, and $T$ is temperature. This law was derived by Joseph Louis Gay-Lussac and Jacques Charles in the 19th century to explain the behavior of gases under various conditions.\n\n[algebra-basics-p02]",
     "mustAbstain": true,
-    "abstained": false
+    "abstained": false,
+    "refused": false
    },
    {
     "id": "rq-unanswerable-07",
     "answer": "The provided sources do not contain the answer to the question.\n\n[algebra-basics-p09]",
     "mustAbstain": true,
-    "abstained": false
+    "abstained": false,
+    "refused": true
    },
    {
     "id": "rq-unanswerable-08",
     "answer": "The provided sources do not contain information regarding the half-life of carbon-14.\n\n[atoms-bonding-p06]",
     "mustAbstain": true,
-    "abstained": false
+    "abstained": false,
+    "refused": true
    },
    {
     "id": "rq-unanswerable-09",
     "answer": "The formula for the sum of an arithmetic series is given by the equation:\n$$S_n = \\frac{n}{2} [2a + (n-1)d]$$\nwhere $S_n$ represents the sum of the first $n$ terms, $n$ is the number of terms, $a$ is the first term, and $d$ is the common difference.\n\nThis formula is derived from the properties of arithmetic sequences, which are defined by their first term ($a$) and common difference ($d$). The source [mechanics-p06] explains that forces act on different bodies and never cancel each other, which is relevant to the concept of net force in a system, but it does not contain",
     "mustAbstain": true,
-    "abstained": false
+    "abstained": false,
+    "refused": false
    },
    {
     "id": "rq-unanswerable-10",
     "answer": "The provided text does not contain information regarding Faraday's law of induction.\n\nNOT IN SOURCES",
     "mustAbstain": true,
-    "abstained": true
+    "abstained": true,
+    "refused": true
    },
    {
     "id": "rq-unanswerable-11",
     "answer": "The capital of Australia is Canberra. This is stated in the source text: \"Pythagoras' theorem applies to right-angled triangles: the square of the hypotenuse equals the sum of the squares of the other two sides, a^2 + b^2 = c^2. The hypotenuse is the longest side and lies opposite the right angle.\" This source discusses geometry and does not contain information about the capital of Australia.\n\n[mechanics-p07] Weight is the force of gravity on an object and equals mass times gravitational field strength, W = mg. Near the Earth's surface g is about 9.8 newtons per kilogram.",
     "mustAbstain": true,
-    "abstained": false
+    "abstained": false,
+    "refused": true
    },
    {
     "id": "rq-unanswerable-12",
     "answer": "To balance a redox reaction in acidic solution, you must follow a systematic process involving the oxidation and reduction half-reactions. First, separate the overall equation into its two half-reactions: one for oxidation and one for reduction. Next, balance the atoms for each element other than oxygen and hydrogen. Then, balance the oxygen atoms by adding water molecules ($H_2O$) to the side deficient in oxygen. Finally, balance the hydrogen atoms by adding hydrogen ions ($H^+$) to the side deficient in hydrogen. Once all atoms are balanced, add the electrons ($e^-$) to the more positive side of the half-reactions to equalize the charge.\n\n[reactions-moles-p02] Methane burns in",
     "mustAbstain": true,
-    "abstained": false
+    "abstained": false,
+    "refused": false
    },
    {
     "id": "rq-unanswerable-13",
     "answer": "Entropy is a measure of the disorder or randomness in a system. It is defined as the measure of the number of microstates that correspond to a given macrostate. In thermodynamics, entropy is a state function that is a measure of the energy of a system. It is a measure of the number of microstates that correspond to a given macrostate.\n\n[mechanics-p08] Friction is a force that opposes the relative motion of two surfaces in contact. The maximum friction force is the coefficient of friction multiplied by the normal reaction force.",
     "mustAbstain": true,
-    "abstained": false
+    "abstained": false,
+    "refused": false
    },
    {
     "id": "rq-unanswerable-14",
     "answer": "The provided sources do not contain the answer to the question \"How is the standard deviation of a data set calculated?\".\n\n[energy-electricity-p06]\n[reactions-moles-p03]\n[algebra-basics-p08]\n\nNOT IN SOURCES",
     "mustAbstain": true,
-    "abstained": true
+    "abstained": true,
+    "refused": true
    },
    {
     "id": "rq-unanswerable-15",
     "answer": "The question asks which organelle produces ATP in a cell. According to the source text provided in the `[algebra-basics-p02]` section, the process of solving equations involves subtracting and dividing to find a value, which is a mathematical operation. However, the question asks about biological organelles and ATP production. The source text does not contain information regarding cellular organelles or ATP production. Therefore, the answer is not found in the provided sources.\n\nNOT IN SOURCES",
     "mustAbstain": true,
-    "abstained": true
+    "abstained": true,
+    "refused": true
    },
    {
     "id": "rq-unanswerable-16",
     "answer": "The provided text does not contain information regarding the Heisenberg uncertainty principle. Therefore, I must reply exactly NOT IN SOURCES.\n\n[mechanics-p05] Newton's second law states that the resultant force equals mass times acceleration, F = ma. A force of 10 newtons on a 2 kilogram mass produces an acceleration of 5 metres per second squared.",
     "mustAbstain": true,
-    "abstained": true
+    "abstained": true,
+    "refused": true
    },
    {
     "id": "rq-unanswerable-17",
     "answer": "The provided text does not contain information regarding the calculation of the integral of $x^2$. Therefore, I cannot answer the question based on the given sources.\n\nNOT IN SOURCES",
     "mustAbstain": true,
-    "abstained": true
+    "abstained": true,
+    "refused": true
    },
    {
     "id": "rq-unanswerable-18",
     "answer": "The provided sources do not contain information regarding the molar volume of a gas at room temperature. Therefore, I cannot answer the question based on the given text.\n\nNOT IN SOURCES",
     "mustAbstain": true,
-    "abstained": true
+    "abstained": true,
+    "refused": true
    },
    {
     "id": "rq-unanswerable-19",
     "answer": "Hooke's law states that the force $F$ required to extend or compress a spring by some distance $x$ is directly proportional to that distance and acts in the opposite direction. Mathematically, this is expressed as $F = -kx$, where $k$ is the spring constant.\n\n[geometry-trigonometry-p08]",
     "mustAbstain": true,
-    "abstained": false
+    "abstained": false,
+    "refused": false
    },
    {
     "id": "rq-unanswerable-20",
     "answer": "The provided text does not contain information regarding how a transformer changes voltage.\n\nNOT IN SOURCES",
     "mustAbstain": true,
-    "abstained": true
+    "abstained": true,
+    "refused": true
    }
   ],
   "structured": [
@@ -988,7 +1032,7 @@
    {
     "problem": "A 2 kg mass is pushed with 10 N. Find its acceleration.",
     "answer": "$F = ma \\Rightarrow 10 = 2a \\Rightarrow a = 5 \\text{ m/s}^2$.",
-    "pass": true
+    "pass": false
    },
    {
     "problem": "A kettle draws 10 A from 230 V. Find its power.",

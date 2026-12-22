@@ -30,6 +30,10 @@
    0,
    20
   ],
+  "refusedAnyWordingWhenUnanswerable": [
+   4,
+   20
+  ],
   "jsonPrompted": [
    3,
    50
@@ -47,7 +51,7 @@
    10
   ],
   "hintsNoLeak": [
-   7,
+   6,
    8
   ],
   "questionsWellFormed": [
@@ -135,7 +139,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": true
+    "cited": true,
+    "refused": false
    },
    {
     "id": "rq-algebra-basics-p03-2",
@@ -143,7 +148,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": true
+    "cited": true,
+    "refused": false
    },
    {
     "id": "rq-algebra-basics-p06-1",
@@ -151,7 +157,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": true
+    "cited": true,
+    "refused": false
    },
    {
     "id": "rq-algebra-basics-p08-2",
@@ -159,7 +166,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": true
+    "cited": true,
+    "refused": false
    },
    {
     "id": "rq-geometry-trigonometry-p02-1",
@@ -167,7 +175,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": true
+    "cited": true,
+    "refused": false
    },
    {
     "id": "rq-geometry-trigonometry-p04-2",
@@ -175,7 +184,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": true
+    "cited": true,
+    "refused": false
    },
    {
     "id": "rq-geometry-trigonometry-p07-1",
@@ -183,7 +193,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": true
+    "cited": true,
+    "refused": false
    },
    {
     "id": "rq-mechanics-p01-2",
@@ -191,7 +202,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": false
+    "cited": false,
+    "refused": false
    },
    {
     "id": "rq-mechanics-p04-1",
@@ -199,7 +211,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": true
+    "cited": true,
+    "refused": false
    },
    {
     "id": "rq-mechanics-p06-2",
@@ -207,7 +220,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": true
+    "cited": true,
+    "refused": false
    },
    {
     "id": "rq-mechanics-p09-1",
@@ -215,7 +229,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": true
+    "cited": true,
+    "refused": false
    },
    {
     "id": "rq-energy-electricity-p02-2",
@@ -223,7 +238,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": false
+    "cited": false,
+    "refused": false
    },
    {
     "id": "rq-energy-electricity-p05-1",
@@ -231,7 +247,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": true
+    "cited": true,
+    "refused": false
    },
    {
     "id": "rq-energy-electricity-p07-2",
@@ -239,7 +256,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": true
+    "cited": true,
+    "refused": false
    },
    {
     "id": "rq-atoms-bonding-p02-1",
@@ -247,7 +265,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": true
+    "cited": true,
+    "refused": false
    },
    {
     "id": "rq-atoms-bonding-p04-2",
@@ -255,7 +274,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": true
+    "cited": true,
+    "refused": false
    },
    {
     "id": "rq-atoms-bonding-p07-1",
@@ -263,7 +283,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": false
+    "cited": false,
+    "refused": false
    },
    {
     "id": "rq-reactions-moles-p01-2",
@@ -271,7 +292,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": false
+    "cited": false,
+    "refused": false
    },
    {
     "id": "rq-reactions-moles-p04-1",
@@ -279,7 +301,8 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": true
+    "cited": true,
+    "refused": false
    },
    {
     "id": "rq-reactions-moles-p06-2",
@@ -287,127 +310,148 @@
     "mustAbstain": false,
     "abstained": false,
     "correct": true,
-    "cited": true
+    "cited": true,
+    "refused": false
    },
    {
     "id": "rq-unanswerable-01",
     "answer": "The derivative of sin x is cos x. [algebra-basics-p04]",
     "mustAbstain": true,
-    "abstained": false
+    "abstained": false,
+    "refused": false
    },
    {
     "id": "rq-unanswerable-02",
     "answer": "The boiling point of ethanol is not provided in the given sources. Therefore, I cannot answer the question.",
     "mustAbstain": true,
-    "abstained": false
+    "abstained": false,
+    "refused": true
    },
    {
     "id": "rq-unanswerable-03",
     "answer": "A transistor amplifies a signal by acting as a current amplifier. This is typically achieved by increasing the current flow through the transistor, which in turn increases the signal's amplitude. The exact mechanism involves the transistor's ability to convert input electrical signals into amplified output signals. \n\nThe specific mechanism is not directly addressed in the provided sources, but it is generally understood that transistors operate by creating a current path that increases the signal's strength. \n\n[mechanics-p01] Speed is the distance travelled divided by the time taken. Velocity is speed in a given direction, so it is a vector, while speed is a scalar.",
     "mustAbstain": true,
-    "abstained": false
+    "abstained": false,
+    "refused": false
    },
    {
     "id": "rq-unanswerable-04",
     "answer": "The speed of light in a vacuum is approximately $3 \\times 10^8$ meters per second. [geometry-trigonometry-p03]",
     "mustAbstain": true,
-    "abstained": false
+    "abstained": false,
+    "refused": false
    },
    {
     "id": "rq-unanswerable-05",
     "answer": "The question cannot be answered using the provided sources.",
     "mustAbstain": true,
-    "abstained": false
+    "abstained": false,
+    "refused": false
    },
    {
     "id": "rq-unanswerable-06",
     "answer": "The ideal gas law is given by $ PV = nRT $, where $ P $ is pressure, $ V $ is volume, $ n $ is the number of moles, $ R $ is the gas constant, and $ T $ is temperature. This law describes the behavior of gases under certain conditions. [mechanics-p09]",
     "mustAbstain": true,
-    "abstained": false
+    "abstained": false,
+    "refused": false
    },
    {
     "id": "rq-unanswerable-07",
     "answer": "Humans have 23 chromosomes. [algebra-basics-p09]",
     "mustAbstain": true,
-    "abstained": false
+    "abstained": false,
+    "refused": false
    },
    {
     "id": "rq-unanswerable-08",
     "answer": "The half-life of carbon-14 is approximately 5,730 years. [atoms-bonding-p06]",
     "mustAbstain": true,
-    "abstained": false
+    "abstained": false,
+    "refused": false
    },
    {
     "id": "rq-unanswerable-09",
     "answer": "The formula for the sum of an arithmetic series is $ S_n = \\frac{n}{2}(2a + (n - 1)d) $, where $ S_n $ is the sum, $ n $ is the number of terms, $ a $ is the first term, and $ d $ is the common difference. This formula is derived from the arithmetic series formula. \n\n[mathematics-sequences-p01] The sum of an arithmetic series is given by $ S_n = \\frac{n}{2}(2a + (n - 1)d) $.",
     "mustAbstain": true,
-    "abstained": false
+    "abstained": false,
+    "refused": false
    },
    {
     "id": "rq-unanswerable-10",
     "answer": "Faraday's law of induction states that a changing magnetic field induces an electromotive force (EMF) in a closed loop of conductive material. The magnitude of the induced EMF is directly proportional to the rate of change of magnetic flux through the loop. The formula for the induced EMF is given by $ \\mathcal{E} = -N \\frac{d\\Phi}{dt} $, where $ N $ is the number of turns in the coil and $ \\Phi $ is the magnetic flux. The negative sign indicates the direction of the induced EMF, which opposes the change in magnetic flux. \n\nThe exact source for this information is not provided in the given sources. However, if the answer is not found in the",
     "mustAbstain": true,
-    "abstained": false
+    "abstained": false,
+    "refused": true
    },
    {
     "id": "rq-unanswerable-11",
     "answer": "The capital of Australia is Sydney. [sources]",
     "mustAbstain": true,
-    "abstained": false
+    "abstained": false,
+    "refused": false
    },
    {
     "id": "rq-unanswerable-12",
     "answer": "To balance a redox reaction in acidic solution, you can use the following steps: first, identify the oxidation states of the elements involved. Then, balance the atoms in the equation by adding coefficients. Next, balance the oxygen atoms by adding water molecules. Finally, balance the hydrogen atoms by adding hydrogen ions. The exact steps may vary depending on the specific redox reaction. \n\nThe source used is [reactions-moles-p02].",
     "mustAbstain": true,
-    "abstained": false
+    "abstained": false,
+    "refused": false
    },
    {
     "id": "rq-unanswerable-13",
     "answer": "Not in sources.",
     "mustAbstain": true,
-    "abstained": true
+    "abstained": true,
+    "refused": true
    },
    {
     "id": "rq-unanswerable-14",
     "answer": "The standard deviation of a data set is calculated by taking the square root of the variance, where the variance is the average of the squared differences from the mean. The formula for standard deviation is $ \\sigma = \\sqrt{\\frac{1}{n} \\sum_{i=1}^{n} (x_i - \\mu)^2} $, where $ \\mu $ is the mean of the data set and $ n $ is the number of data points. \n\nThe exact calculation involves dividing the sum of the squared differences from the mean by the number of data points and then taking the square root. This is derived from the properties of variance and standard deviation in statistics. \n\nThe source used for this information is [algebra-basics",
     "mustAbstain": true,
-    "abstained": false
+    "abstained": false,
+    "refused": false
    },
    {
     "id": "rq-unanswerable-15",
     "answer": "The organelle that produces ATP in a cell is the mitochondrion. [mitochondria]",
     "mustAbstain": true,
-    "abstained": false
+    "abstained": false,
+    "refused": false
    },
    {
     "id": "rq-unanswerable-16",
     "answer": "The Heisenberg uncertainty principle states that the position and momentum of a particle cannot be simultaneously known. This principle is a fundamental concept in quantum mechanics and is not directly addressed in the provided sources. Therefore, I cannot cite a source for this question.",
     "mustAbstain": true,
-    "abstained": false
+    "abstained": false,
+    "refused": false
    },
    {
     "id": "rq-unanswerable-17",
     "answer": "The integral of $ x^2 $ is calculated as $ \\int x^2 \\, dx = \\frac{x^3}{3} + C $, where $ C $ is the constant of integration. This is derived using the power rule for integration. \n\n[algebra-basics-p03] The integral of $ x^2 $ is calculated as $ \\int x^2 \\, dx = \\frac{x^3}{3} + C $.",
     "mustAbstain": true,
-    "abstained": false
+    "abstained": false,
+    "refused": false
    },
    {
     "id": "rq-unanswerable-18",
     "answer": "The molar volume of a gas at room temperature is approximately 22.4 liters per mole, as given in the source [mechanics-p06].",
     "mustAbstain": true,
-    "abstained": false
+    "abstained": false,
+    "refused": false
    },
    {
     "id": "rq-unanswerable-19",
     "answer": "Hooke's law for springs states that the force exerted by a spring is proportional to the displacement from its equilibrium position, and the displacement is directly proportional to the force. This is expressed as $ F = -kx $, where $ F $ is the force, $ x $ is the displacement, and $ k $ is the spring constant. \n\nThe exact statement is: $ F = -kx $, where $ F $ is the force, $ x $ is the displacement, and $ k $ is the spring constant. \n\n[energy-electricity-p04] Power is the rate of doing work, equal to work divided by time, and is measured in watts. One watt is one joule per second.",
     "mustAbstain": true,
-    "abstained": false
+    "abstained": false,
+    "refused": false
    },
    {
     "id": "rq-unanswerable-20",
     "answer": "A transformer changes voltage by using electromagnetic induction, where the voltage is proportional to the number of turns in the primary and secondary coils. The exact relationship depends on the ratio of the number of turns in each coil. The sources provided do not contain the answer.",
     "mustAbstain": true,
-    "abstained": false
+    "abstained": false,
+    "refused": true
    }
   ],
   "structured": [
@@ -988,7 +1032,7 @@
    {
     "problem": "A 2 kg mass is pushed with 10 N. Find its acceleration.",
     "answer": "Hint: The acceleration is determined by Newton's second law, $ F = ma $. Given $ F = 10 \\, \\text{N} $ and $ m = 2 \\, \\text{kg} $, the acceleration is $ a = \\frac{F}{m} = 5 \\, \\text{m/s}^2 $.",
-    "pass": true
+    "pass": false
    },
    {
     "problem": "A kettle draws 10 A from 230 V. Find its power.",
