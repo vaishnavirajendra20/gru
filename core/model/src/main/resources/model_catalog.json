@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "catalogVersion": "1.0.0",
+  "models": [
+    {
+      "id": "qwen3-0.6b-int8",
+      "name": "Qwen3 0.6B",
+      "family": "qwen3",
+      "quantization": "dynamic-int8",
+      "source": "huggingface.co/litert-community/Qwen3-0.6B, converted from Qwen/Qwen3-0.6B (Alibaba Cloud)",
+      "licenceId": "apache-2.0",
+      "contextLength": 4096,
+      "languages": ["en"],
+      "minRamMb": 3500,
+      "providers": ["litert"],
+      "accelerators": ["CPU", "GPU"],
+      "releases": [
+        {
+          "version": "8d42ab5f",
+          "fileName": "Qwen3-0.6B.litertlm",
+          "sizeBytes": 613722264,
+          "sha256": "c5f39b4191926786c3e6668b62af4d6eb15248dfc7a5348252a9b406f33f2108"
+        }
+      ]
+    }
+  ]
+}

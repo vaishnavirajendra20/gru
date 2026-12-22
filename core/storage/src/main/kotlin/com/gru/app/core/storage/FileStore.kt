@@ -36,6 +36,11 @@ class WriteCheck(
     val onProgress: (Long) -> Unit = {},
     /** A non-null answer discards the new content, so the target keeps what it had. */
     val reject: (bytes: Long, sha256: String) -> AppError? = { _, _ -> null },
+    /**
+     * For long copies: an interrupted write leaves `<path>.part`, and the next one skips what is already there. The
+     * result must then be checked by [reject], as the old part may have come from a different source.
+     */
+    val resume: Boolean = false,
 )
 
 /**
@@ -74,14 +79,18 @@ class FileStore(
         check: WriteCheck = WriteCheck(),
     ): AppResult<StoredFile> {
         val target = resolve(area, path)
-        if (!hasRoomFor(expectedBytes)) return AppResult.Err(AppError.StorageFull)
-        val temp = File(target.parentFile, target.name + TEMP_MARK + UUID.randomUUID())
+        val suffix = if (check.resume) PART_SUFFIX else TEMP_MARK + UUID.randomUUID()
+        val temp = File(target.parentFile, target.name + suffix)
+        if (!hasRoomFor(expectedBytes - temp.length())) return AppResult.Err(AppError.StorageFull)
         return try {
             temp.parentFile?.mkdirs()
             val digest = MessageDigest.getInstance(SHA_256)
             val bytes = copy(source, temp, digest, check.onProgress)
             val sha256 = digest.digest().toHex()
-            check.reject(bytes, sha256)?.let { return AppResult.Err(it) }
+            check.reject(bytes, sha256)?.let {
+                temp.delete()
+                return AppResult.Err(it)
+            }
             Files.move(
                 temp.toPath(),
                 target.toPath(),
@@ -92,7 +101,7 @@ class FileStore(
         } catch (ignored: IOException) {
             AppResult.Err(if (hasRoomFor(1)) AppError.FileUnreadable else AppError.StorageFull)
         } finally {
-            temp.delete()
+            if (!check.resume) temp.delete()
         }
     }
 
@@ -131,8 +140,8 @@ class FileStore(
         digest: MessageDigest,
         onProgress: (Long) -> Unit,
     ): Long {
-        var total = 0L
-        FileOutputStream(target).use { output ->
+        var total = alreadyCopied(source, target, digest)
+        FileOutputStream(target, total > 0).use { output ->
             val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
             while (true) {
                 val read = source.read(buffer)
@@ -147,11 +156,41 @@ class FileStore(
         return total
     }
 
+    /** Takes what a part file holds into the digest and moves [source] past it. */
+    private fun alreadyCopied(
+        source: InputStream,
+        part: File,
+        digest: MessageDigest,
+    ): Long {
+        if (!part.isFile) return 0
+        var total = 0L
+        val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
+        part.inputStream().use { old ->
+            while (true) {
+                val read = old.read(buffer)
+                if (read < 0) break
+                digest.update(buffer, 0, read)
+                total += read
+            }
+        }
+        var left = total
+        while (left > 0) {
+            val read = source.read(buffer, 0, minOf(left, buffer.size.toLong()).toInt())
+            if (read < 0) {
+                part.delete()
+                throw IOException("source is shorter than the part already copied")
+            }
+            left -= read
+        }
+        return total
+    }
+
     private fun ByteArray.toHex(): String = joinToString("") { "%02x".format(it) }
 
     private companion object {
         const val SHA_256 = "SHA-256"
         const val TEMP_MARK = ".tmp-"
+        const val PART_SUFFIX = ".part"
         const val DEFAULT_RESERVE_BYTES = 200L * 1024 * 1024
     }
 }

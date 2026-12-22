@@ -32,7 +32,8 @@ class AcceleratedLoader(
         file: File,
         config: LoadConfig,
     ): AppError? {
-        var record = records.read(asset.id, environment)
+        // A new version of a model is measured afresh.
+        var record = records.read(asset.id, "$environment ${asset.version}")
         val others = asset.accelerators - Accelerator.CPU - record.failed
         val chosen = record.chosen
         if (chosen != null && (chosen == Accelerator.CPU || chosen in others)) {

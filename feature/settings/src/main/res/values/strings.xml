@@ -35,4 +35,18 @@
     <string name="models_state_paused_heat">Put aside because the device is very hot. It loads again on your next question.</string>
     <string name="models_memory">Runs on %1$s, uses about %2$d MB (estimate)</string>
     <string name="models_interrupted">The app closed while this model was loaded. Load it again.</string>
+    <string name="models_device">This device: %1$d MB memory, %2$d MB free now, %3$d MB storage free</string>
+    <string name="models_recommended">Recommended for this device</string>
+    <string name="models_version">Version %1$s</string>
+    <string name="models_fit_good">Works on this device</string>
+    <string name="models_fit_low">There may not be enough free memory right now. Closing other apps helps.</string>
+    <string name="models_fit_small">This model wants more memory than this device has.</string>
+    <string name="models_fit_unsupported">This device cannot run this model.</string>
+    <string name="models_update">Version %1$s is available. Copy the new file here and import it; the current one is kept.</string>
+    <string name="models_import_update">Import update</string>
+    <string name="models_switch">Use version %1$s</string>
+    <string name="models_remove_other">Delete version %1$s</string>
+    <string name="models_load_anyway">Load anyway</string>
+    <string name="models_load_warning">The app may be closed by the system if memory runs out. Saved conversations are not affected.</string>
+    <string name="models_view_licence">View licence</string>
 </resources>

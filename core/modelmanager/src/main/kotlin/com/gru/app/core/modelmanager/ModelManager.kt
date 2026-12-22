@@ -6,7 +6,6 @@ import com.gru.app.core.common.DispatcherProvider
 import com.gru.app.core.device.DeviceMonitor
 import com.gru.app.core.model.AppError
 import com.gru.app.core.model.CatalogueModel
-import com.gru.app.core.model.LoadConfig
 import com.gru.app.core.storage.FileStore
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -39,21 +38,26 @@ class ModelManager(
 ) {
     private val lock = Mutex()
     private val files = ModelFiles(store)
+    private val versions = InstalledVersions(store, files)
     private val board = ModelBoard(catalogue, services.logger)
+    private val loading = ModelLoading(files, board, runtime, device, services)
     private var importJob: Job? = null
 
     val models: StateFlow<List<ModelStatus>> = board.models
 
-    /** Reads what is on disk. The checksum is left to [load], which needs it anyway. */
+    /** Reads what is on disk and how each model suits the device. The checksum is left to [load]. */
     fun refresh(): Job =
         action {
+            val profile = device.profile()
+            val fits = models.value.associate { it.model.asset.id to fitOf(it.model.asset, profile) }
+            val best =
+                models.value
+                    .filter { fits[it.model.asset.id] == Fit.GOOD || fits[it.model.asset.id] == Fit.LOW_MEMORY_NOW }
+                    .maxByOrNull { it.model.asset.sizeBytes }
             models.value.forEach { status ->
-                val onDisk = if (files.file(status.model).isFile) ModelState.Installed else ModelState.NotInstalled
-                board.change(status.model.asset.id) {
-                    it.copy(
-                        state = if (it.state == ModelState.Loaded) it.state else onDisk,
-                        licenceAccepted = files.isAccepted(it.model),
-                    )
+                val id = status.model.asset.id
+                board.change(id) {
+                    versions.describe(it).copy(fit = fits.getValue(id), recommended = id == best?.model?.asset?.id)
                 }
             }
         }
@@ -86,11 +90,16 @@ class ModelManager(
         importJob?.cancel()
     }
 
-    fun load(id: String): Job =
+    /** [anyway] overrides a memory warning, never an unsupported device. */
+    fun load(
+        id: String,
+        anyway: Boolean = false,
+    ): Job =
         action {
-            val model = board.status(id).model
+            val model = board.status(id).active
             board.change(id) { it.copy(error = null) }
-            val error = bringUp(model)
+            // A model already in memory must go first, or its memory counts against the next one.
+            val error = files.quickError(model) ?: loading.release().let { loading.bringUp(model, anyway) }
             if (error == null) {
                 board.change(id) { it.copy(state = ModelState.Loaded) }
                 services.logger.event("model_loaded", id = id)
@@ -101,14 +110,32 @@ class ModelManager(
             }
         }
 
-    fun unload(): Job = action { release() }
+    fun unload(): Job = action { loading.release() }
 
     fun remove(id: String): Job =
         action {
             val status = board.status(id)
-            if (status.state == ModelState.Loaded) release()
-            files.delete(status.model)
-            board.change(id) { it.copy(state = ModelState.NotInstalled, error = null) }
+            if (status.state == ModelState.Loaded) loading.release()
+            files.delete(status.active)
+            versions.prefer(status.model, null)
+            board.change(id) { versions.describe(it.copy(state = ModelState.Installed, error = null)) }
+        }
+
+    /** Deletes the version that is not in use. */
+    fun removeOther(id: String): Job =
+        action {
+            board.status(id).other?.let(files::delete)
+            board.change(id) { versions.describe(it) }
+        }
+
+    /** Switches to the other installed version, for example back from a bad update. */
+    fun switchVersion(id: String): Job =
+        action {
+            val status = board.status(id)
+            val other = status.other ?: return@action
+            if (status.state == ModelState.Loaded) loading.release()
+            versions.prefer(status.model, other.asset.version)
+            board.change(id) { versions.describe(it.copy(error = null)) }
         }
 
     private suspend fun copyIn(
@@ -128,44 +155,16 @@ class ModelManager(
                 }
             if (error == null) {
                 after = ModelState.Installed
+                versions.prefer(before.model, null)
                 services.logger.event("model_imported", id = id)
             } else {
                 board.fail(id, error)
             }
         } finally {
             // Also reached when the copy is cancelled.
-            board.change(id) { it.copy(state = after) }
+            board.change(id) { versions.describe(it.copy(state = after)) }
         }
     }
 
-    /** Everything that must hold before the runtime may see the file, cheapest first (plan T2.3.3), then the load. */
-    private suspend fun bringUp(model: CatalogueModel): AppError? {
-        val id = model.asset.id
-        files.quickError(model)?.let { return it }
-        // A model already in memory must go first, or its memory counts against the next one.
-        release()
-        compatibilityError(model.asset, device.profile())?.let { return it }
-        board.change(id) { it.copy(state = ModelState.Checking(0)) }
-        val checkFrom = services.clock.nowMillis()
-        files.checksumError(model, board.progress(id) { ModelState.Checking(it) })?.let { return it }
-        board.change(id) { it.copy(state = ModelState.Loading) }
-        val loadFrom = services.clock.nowMillis()
-        val config = LoadConfig(contextLength = minOf(model.asset.contextLength, LOAD_CONTEXT))
-        val error = runtime.load(model.asset, files.file(model), config)
-        val times = mapOf("check_ms" to loadFrom - checkFrom, "load_ms" to services.clock.nowMillis() - loadFrom)
-        services.logger.event("model_load_times", id = id, numbers = times)
-        return error
-    }
-
-    private suspend fun release() {
-        runtime.unload()
-        board.markUnloaded()
-    }
-
     private fun action(block: suspend () -> Unit): Job = scope.launch(services.dispatchers.io) { lock.withLock { block() } }
-
-    private companion object {
-        /** Entry devices cannot afford the model's whole window (D-021). */
-        const val LOAD_CONTEXT = 2048
-    }
 }

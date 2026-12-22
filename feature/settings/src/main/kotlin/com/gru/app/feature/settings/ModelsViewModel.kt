@@ -3,6 +3,7 @@ package com.gru.app.feature.settings
 import android.content.Context
 import android.net.Uri
 import androidx.lifecycle.ViewModel
+import com.gru.app.core.device.DeviceMonitor
 import com.gru.app.core.modelmanager.ModelLifecycle
 import com.gru.app.core.modelmanager.ModelManager
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -16,8 +17,12 @@ class ModelsViewModel
         @ApplicationContext private val context: Context,
         private val manager: ModelManager,
         lifecycle: ModelLifecycle,
+        monitor: DeviceMonitor,
     ) : ViewModel() {
         val models = manager.models
+
+        /** Read when the screen opens. */
+        val device = monitor.profile()
 
         /** What is in memory right now, which can differ from "loaded" while the model is paused. */
         val memory = lifecycle.status
@@ -41,8 +46,19 @@ class ModelsViewModel
 
         fun cancelImport() = manager.cancelImport()
 
-        fun load(id: String) {
-            manager.load(id)
+        fun load(
+            id: String,
+            anyway: Boolean = false,
+        ) {
+            manager.load(id, anyway)
+        }
+
+        fun switchVersion(id: String) {
+            manager.switchVersion(id)
+        }
+
+        fun removeOther(id: String) {
+            manager.removeOther(id)
         }
 
         fun unload() {

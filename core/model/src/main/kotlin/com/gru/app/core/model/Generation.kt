@@ -59,4 +59,6 @@ data class LoadConfig(
     val accelerator: Accelerator = Accelerator.CPU,
     val contextLength: Int,
     val threads: Int? = null,
+    /** The student chose to load despite a memory warning. */
+    val overrideChecks: Boolean = false,
 )

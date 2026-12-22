@@ -28,4 +28,11 @@ data class ModelStatus(
     val state: ModelState = ModelState.NotInstalled,
     val licenceAccepted: Boolean = false,
     val error: AppError? = null,
+    /** The version that [state] is about and that Load would use; [model] is the newest one. */
+    val active: CatalogueModel = model,
+    /** Another installed version to switch to, which is how a bad update is rolled back. */
+    val other: CatalogueModel? = null,
+    val updateAvailable: Boolean = false,
+    val fit: Fit = Fit.GOOD,
+    val recommended: Boolean = false,
 )

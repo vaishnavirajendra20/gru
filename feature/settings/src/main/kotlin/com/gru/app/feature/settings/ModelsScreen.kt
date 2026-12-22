@@ -36,6 +36,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.gru.app.core.model.AppError
+import com.gru.app.core.modelmanager.Fit
 import com.gru.app.core.modelmanager.LifecycleState
 import com.gru.app.core.modelmanager.LifecycleStatus
 import com.gru.app.core.modelmanager.ModelState
@@ -58,6 +59,11 @@ fun ModelsScreen(
             TextButton(onClick = onBack) { Text(stringResource(R.string.models_back)) }
             Text(stringResource(R.string.models_title), style = MaterialTheme.typography.headlineMedium)
             Text(stringResource(R.string.models_intro))
+            val device = viewModel.device
+            Text(
+                stringResource(R.string.models_device, device.totalRamMb, device.availableRamMb, device.freeStorageMb),
+                style = MaterialTheme.typography.bodySmall,
+            )
             models.forEach { ModelCard(it, memory, viewModel) }
         }
     }
@@ -70,7 +76,8 @@ private fun ModelCard(
     viewModel: ModelsViewModel,
 ) {
     val id = status.model.asset.id
-    val total = status.model.asset.sizeBytes
+    // While copying, progress is measured against the newest file, which is the one being imported.
+    val total = if (status.state is ModelState.Importing) status.model.asset.sizeBytes else status.active.asset.sizeBytes
     var showLicence by rememberSaveable(id) { mutableStateOf(false) }
     val picker =
         rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
@@ -79,8 +86,14 @@ private fun ModelCard(
     Card(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(status.model.name, style = MaterialTheme.typography.titleLarge)
+            if (status.recommended) {
+                Text(stringResource(R.string.models_recommended), style = MaterialTheme.typography.labelMedium)
+            }
             val size = Formatter.formatShortFileSize(LocalContext.current, total)
             Text(stringResource(R.string.models_file, status.model.fileName, size))
+            Text(stringResource(R.string.models_version, status.active.asset.version))
+            Text(stringResource(fitText(status.fit)), style = MaterialTheme.typography.bodySmall)
+            if (status.updateAvailable) Text(stringResource(R.string.models_update, status.model.asset.version))
             Text(stringResource(R.string.models_source, status.model.source), style = MaterialTheme.typography.bodySmall)
             Text(stringResource(R.string.models_licence), style = MaterialTheme.typography.bodySmall)
             // While loaded, what matters is whether it is actually in memory.
@@ -95,6 +108,12 @@ private fun ModelCard(
                 } else {
                     Actions(status, viewModel) { picker.launch(arrayOf("*/*")) }
                 }
+            }
+            if (status.licenceAccepted) {
+                TextButton(onClick = { showLicence = true }) { Text(stringResource(R.string.models_view_licence)) }
+            }
+            if (status.state == ModelState.Installed) {
+                VersionActions(status, viewModel) { picker.launch(arrayOf("*/*")) }
             }
         }
     }
@@ -180,7 +199,7 @@ private fun Actions(
         }
 
         ModelState.Installed -> {
-            Button(onClick = { viewModel.load(id) }) { Text(stringResource(R.string.models_load)) }
+            LoadButton(status.fit) { viewModel.load(id, it) }
             OutlinedButton(onClick = { viewModel.remove(id) }) { Text(stringResource(R.string.models_remove)) }
         }
 
@@ -191,6 +210,76 @@ private fun Actions(
         is ModelState.Checking, ModelState.Loading -> {}
     }
 }
+
+/** A memory warning can be overridden after saying yes; an unsupported device cannot. */
+@Composable
+private fun LoadButton(
+    fit: Fit,
+    onLoad: (anyway: Boolean) -> Unit,
+) {
+    var asking by rememberSaveable { mutableStateOf(false) }
+    when (fit) {
+        Fit.GOOD -> {
+            Button(onClick = { onLoad(false) }) { Text(stringResource(R.string.models_load)) }
+        }
+
+        Fit.UNSUPPORTED -> {}
+
+        else -> {
+            OutlinedButton(onClick = { asking = true }) { Text(stringResource(R.string.models_load_anyway)) }
+        }
+    }
+    if (asking) {
+        AlertDialog(
+            onDismissRequest = { asking = false },
+            title = { Text(stringResource(R.string.models_load_anyway)) },
+            text = { Text(stringResource(R.string.models_load_warning)) },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        asking = false
+                        onLoad(true)
+                    },
+                ) { Text(stringResource(R.string.models_load_anyway)) }
+            },
+            dismissButton = {
+                TextButton(onClick = { asking = false }) { Text(stringResource(R.string.models_licence_close)) }
+            },
+        )
+    }
+}
+
+/** Updating, rolling back and clearing the version that is not in use. */
+@Composable
+private fun VersionActions(
+    status: ModelStatus,
+    viewModel: ModelsViewModel,
+    onImport: () -> Unit,
+) {
+    val id = status.model.asset.id
+    if (status.updateAvailable) {
+        Button(onClick = onImport) { Text(stringResource(R.string.models_import_update)) }
+    }
+    status.other?.let { other ->
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            OutlinedButton(onClick = { viewModel.switchVersion(id) }) {
+                Text(stringResource(R.string.models_switch, other.asset.version))
+            }
+            TextButton(onClick = { viewModel.removeOther(id) }) {
+                Text(stringResource(R.string.models_remove_other, other.asset.version))
+            }
+        }
+    }
+}
+
+@StringRes
+private fun fitText(fit: Fit): Int =
+    when (fit) {
+        Fit.GOOD -> R.string.models_fit_good
+        Fit.LOW_MEMORY_NOW -> R.string.models_fit_low
+        Fit.TOO_LITTLE_MEMORY -> R.string.models_fit_small
+        Fit.UNSUPPORTED -> R.string.models_fit_unsupported
+    }
 
 @Composable
 private fun LicenceDialog(

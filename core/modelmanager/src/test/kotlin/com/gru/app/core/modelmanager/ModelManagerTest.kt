@@ -72,7 +72,7 @@ class ModelManagerTest {
 
     private fun ModelManager.status() = models.value.single()
 
-    private val installed get() = File(folder.root, "${StorageArea.MODELS.folder}/$id/${entry.fileName}")
+    private val installed get() = File(folder.root, "${StorageArea.MODELS.folder}/$id/${entry.asset.version}/${entry.fileName}")
 
     private fun ready() =
         manager().also {

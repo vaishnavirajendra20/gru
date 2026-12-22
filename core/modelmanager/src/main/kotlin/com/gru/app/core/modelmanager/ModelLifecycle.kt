@@ -128,7 +128,7 @@ class ModelLifecycle(
             idleTimer?.cancel()
             if (mutable.value.state != LifecycleState.READY) {
                 val error =
-                    compatibilityError(target.asset, device.profile())
+                    compatibilityError(target.asset, device.profile(), target.config.overrideChecks)
                         ?: (bringUp(target) as? AppResult.Err)?.error
                 if (error != null) {
                     mutable.update { it.copy(state = LifecycleState.FAILED, error = error) }

@@ -9,8 +9,11 @@ import com.gru.app.core.storage.WriteCheck
 import java.io.File
 import java.io.IOException
 import java.io.InputStream
+import java.util.concurrent.CancellationException
 
 private class TooLarge : RuntimeException()
+
+private const val PART = ".part"
 
 /** What is on disk for each model: the file itself and the record of the accepted licence. */
 internal class ModelFiles(
@@ -34,13 +37,26 @@ internal class ModelFiles(
 
     fun delete(model: CatalogueModel) {
         store.delete(StorageArea.MODELS, path(model))
+        store.delete(StorageArea.MODELS, path(model) + PART)
     }
 
     /**
-     * Copies what [open] gives into place. The file appears only if size and checksum match the catalogue.
-     * [onProgress] may throw a cancellation, which stops the copy.
+     * Copies what [open] gives into place. The file appears only if size and checksum match the catalogue. An
+     * interrupted copy carries on where it stopped; a cancelled one is thrown away. [onProgress] may throw a
+     * cancellation, which stops the copy.
      */
     fun copy(
+        model: CatalogueModel,
+        open: () -> InputStream?,
+        onProgress: (Long) -> Unit,
+    ): AppError? {
+        val resumed = store.resolve(StorageArea.MODELS, path(model) + PART).isFile
+        val error = copyOnce(model, open, onProgress)
+        // The old part may have come from another file, so a resumed copy that does not match starts over once.
+        return if (resumed && error == AppError.ModelCorrupt) copyOnce(model, open, onProgress) else error
+    }
+
+    private fun copyOnce(
         model: CatalogueModel,
         open: () -> InputStream?,
         onProgress: (Long) -> Unit,
@@ -55,6 +71,7 @@ internal class ModelFiles(
                 reject = { bytes, sha256 ->
                     AppError.ModelCorrupt.takeIf { bytes != asset.sizeBytes || sha256 != asset.sha256 }
                 },
+                resume = true,
             )
         return try {
             when (val source = open()) {
@@ -70,7 +87,11 @@ internal class ModelFiles(
                 }
             }
         } catch (ignored: TooLarge) {
+            store.delete(StorageArea.MODELS, path(model) + PART)
             AppError.ModelCorrupt
+        } catch (cancelled: CancellationException) {
+            store.delete(StorageArea.MODELS, path(model) + PART)
+            throw cancelled
         } catch (ignored: IOException) {
             AppError.FileUnreadable
         } catch (ignored: SecurityException) {
@@ -100,8 +121,8 @@ internal class ModelFiles(
             AppError.FileUnreadable
         }
 
-    private fun path(model: CatalogueModel) = "${model.asset.id}/${model.fileName}"
+    private fun path(model: CatalogueModel) = "${model.asset.id}/${model.asset.version}/${model.fileName}"
 
-    /** A marker file until Part 2.9 adds the model table to the database. */
+    /** A marker file: what is installed is read from disk, so there is no second record to disagree (D-027). */
     private fun acceptancePath(model: CatalogueModel) = "${model.asset.id}/licence-accepted"
 }
