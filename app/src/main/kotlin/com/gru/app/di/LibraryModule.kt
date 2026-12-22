@@ -9,6 +9,7 @@ import com.gru.app.core.database.DocumentStore
 import com.gru.app.core.ingestion.DocumentImporter
 import com.gru.app.core.ingestion.ImportServices
 import com.gru.app.core.ingestion.PdfBoxTextExtractor
+import com.gru.app.core.retrieval.KeywordRetriever
 import com.gru.app.core.storage.FileStore
 import dagger.Module
 import dagger.Provides
@@ -24,8 +25,18 @@ import javax.inject.Singleton
 object LibraryModule {
     @Provides
     @Singleton
+    fun documentStore(
+        @ApplicationContext context: Context,
+    ): DocumentStore = DocumentStore.open(context)
+
+    @Provides
+    fun keywordRetriever(store: DocumentStore): KeywordRetriever = KeywordRetriever(store)
+
+    @Provides
+    @Singleton
     fun documentImporter(
         @ApplicationContext context: Context,
+        store: DocumentStore,
         files: FileStore,
         dispatchers: DispatcherProvider,
         clock: Clock,
@@ -33,7 +44,7 @@ object LibraryModule {
         logger: ContentFreeLogger,
     ): DocumentImporter =
         DocumentImporter(
-            DocumentStore.open(context),
+            store,
             files,
             PdfBoxTextExtractor(context),
             CoroutineScope(SupervisorJob() + dispatchers.default),

@@ -53,3 +53,5 @@ Indexes: (documentVersionId, order), sectionId, contentHash. Full-text table (FT
 Room `exportSchema` on; every schema change has a written migration and a test from each earlier version; no destructive fallback. Indexes and vectors are derived and rebuildable; originals and student work are not. Bump `dbSchema` in `versions.json`.
 
 Built in schema 3 (Part 2.11): a minimal `document` (with `state` and `error`) and `document_page` keyed by document and number. Part 3.1 adds versions with a migration.
+
+Schema 4 (Part 2.12): a minimal `document_chunk` (document, page, position, heading, text) and the FTS5 table `chunk_index`, filled by triggers. Sections and the other columns above come with Part 3.4.

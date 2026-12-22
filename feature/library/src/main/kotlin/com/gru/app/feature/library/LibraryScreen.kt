@@ -17,6 +17,8 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedCard
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -27,6 +29,10 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -34,6 +40,9 @@ import com.gru.app.core.ingestion.ImportStatus
 import com.gru.app.core.model.AppError
 import com.gru.app.core.model.Document
 import com.gru.app.core.model.DocumentState
+import com.gru.app.core.model.MATCH_END
+import com.gru.app.core.model.MATCH_START
+import com.gru.app.core.model.SearchHit
 
 /** Minimal library of plan Part 2.11: import a PDF, see its state, retry or remove it. */
 @Composable
@@ -43,6 +52,7 @@ fun LibraryScreen(
 ) {
     val documents by viewModel.documents.collectAsStateWithLifecycle()
     val status by viewModel.status.collectAsStateWithLifecycle()
+    val search by viewModel.search.collectAsStateWithLifecycle()
     val untitled = stringResource(R.string.library_untitled)
     val picker =
         rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
@@ -62,15 +72,62 @@ fun LibraryScreen(
                         enabled = !status.copying && status.working == null,
                     ) { Text(stringResource(R.string.library_import)) }
                     Notice(status)
-                    if (documents.isEmpty()) Text(stringResource(R.string.library_empty))
+                    if (documents.isEmpty()) {
+                        Text(stringResource(R.string.library_empty))
+                    } else {
+                        SearchBox(search, viewModel::search)
+                    }
                 }
             }
+            items(search.hits) { HitCard(it) }
             items(documents, key = { it.id }) { document ->
                 DocumentCard(document, status, { viewModel.retry(document.id) }) { viewModel.remove(document.id) }
             }
         }
     }
 }
+
+@Composable
+private fun SearchBox(
+    search: SearchState,
+    onSearch: (String) -> Unit,
+) {
+    OutlinedTextField(
+        value = search.query,
+        onValueChange = onSearch,
+        label = { Text(stringResource(R.string.library_search)) },
+        singleLine = true,
+        modifier = Modifier.fillMaxWidth(),
+    )
+    if (search.query.isNotBlank() && search.hits.isEmpty()) Text(stringResource(R.string.library_no_hits))
+}
+
+@Composable
+private fun HitCard(hit: SearchHit) {
+    OutlinedCard(modifier = Modifier.fillMaxWidth()) {
+        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(
+                stringResource(R.string.library_hit_place, hit.documentTitle, hit.chunk.page),
+                style = MaterialTheme.typography.labelLarge,
+            )
+            hit.chunk.heading?.let { Text(it, style = MaterialTheme.typography.titleSmall) }
+            Text(marked(hit.snippet))
+        }
+    }
+}
+
+/** Bolds the words between the match markers and drops the markers. */
+private fun marked(snippet: String): AnnotatedString =
+    buildAnnotatedString {
+        for (c in snippet) {
+            when (c) {
+                MATCH_START -> pushStyle(SpanStyle(fontWeight = FontWeight.Bold))
+                MATCH_END -> pop()
+                '\n' -> append(' ')
+                else -> append(c)
+            }
+        }
+    }
 
 @Composable
 private fun Notice(status: ImportStatus) {

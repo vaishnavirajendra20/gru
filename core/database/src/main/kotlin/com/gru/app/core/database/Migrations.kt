@@ -47,3 +47,19 @@ internal val MIGRATION_2_3 =
     object : Migration(2, 3) {
         override fun migrate(connection: SQLiteConnection) = TO_VERSION_3.forEach(connection::execSQL)
     }
+
+/** Chunks and their full-text index (Part 2.12). Older imports are chunked when the library is next opened. */
+private val TO_VERSION_4 =
+    listOf(
+        "CREATE TABLE IF NOT EXISTS `document_chunk` (`documentId` TEXT NOT NULL, `page` INTEGER NOT NULL, " +
+            "`position` INTEGER NOT NULL, `heading` TEXT, `text` TEXT NOT NULL, " +
+            "`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, FOREIGN KEY(`documentId`) REFERENCES " +
+            "`document`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "CREATE UNIQUE INDEX IF NOT EXISTS `index_document_chunk_documentId_position` " +
+            "ON `document_chunk` (`documentId`, `position`)",
+    ) + CHUNK_INDEX_SQL
+
+internal val MIGRATION_3_4 =
+    object : Migration(3, 4) {
+        override fun migrate(connection: SQLiteConnection) = TO_VERSION_4.forEach(connection::execSQL)
+    }

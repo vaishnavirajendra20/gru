@@ -2,6 +2,6 @@
 
 **Purpose:** Keyword and vector search, hybrid fusion, filters, reranking, context assembly and citations.
 
-**Public API:** none yet (empty module created in Part 0.2).
+**Public API:** `KeywordRetriever` (FTS5 search over imported chunks, ranked, with snippets). Vectors come in Part 2.13.
 
 **Invariants:** Citations are valid only for chunks that were in the supplied context.

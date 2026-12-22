@@ -66,12 +66,19 @@ class DocumentImporter(
     val documents: StateFlow<List<Document>> = list.asStateFlow()
     val status: StateFlow<ImportStatus> = state.asStateFlow()
 
-    /** Also turns an import that a killed process left behind into a failure that can be retried. */
+    /**
+     * Also turns an import that a killed process left behind into a failure that can be retried, and chunks
+     * documents imported before search existed.
+     */
     fun refresh(): Job =
         action {
             store.documents().filter { it.state == DocumentState.IMPORTING }.forEach {
                 store.update(it.copy(state = DocumentState.FAILED, error = AppError.Cancelled))
             }
+            store
+                .documents()
+                .filter { it.state == DocumentState.READY && it.textPages > 0 && store.chunkCount(it.id) == 0 }
+                .forEach { index(it.id) }
         }
 
     fun import(
@@ -181,7 +188,7 @@ class DocumentImporter(
                 state.value = ImportStatus(working = document.id, page = number, total = total)
             }
         // Half a document would answer questions as if it were whole, so a failure keeps no pages.
-        if (error != null) store.clearPages(document.id)
+        if (error == null) index(document.id) else store.clearPages(document.id)
         store.update(
             document.copy(
                 state = if (error == null) DocumentState.READY else DocumentState.FAILED,
@@ -193,6 +200,8 @@ class DocumentImporter(
         state.value = ImportStatus()
         services.logger.event("import_done", id = document.id, numbers = mapOf("pages" to pages.toLong()), error = error)
     }
+
+    private suspend fun index(id: String) = store.replaceChunks(id, Chunker.chunk(store.pages(id)))
 
     private suspend fun publish() {
         list.value = store.documents()

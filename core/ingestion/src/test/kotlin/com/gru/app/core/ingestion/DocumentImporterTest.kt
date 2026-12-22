@@ -5,8 +5,10 @@ import com.gru.app.core.common.DispatcherProvider
 import com.gru.app.core.database.DocumentStore
 import com.gru.app.core.model.AppError
 import com.gru.app.core.model.Document
+import com.gru.app.core.model.DocumentChunk
 import com.gru.app.core.model.DocumentPage
 import com.gru.app.core.model.DocumentState
+import com.gru.app.core.model.SearchHit
 import com.gru.app.core.storage.FileStore
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -59,6 +61,7 @@ class DocumentImporterTest {
         assertEquals(2 to 1, document.pageCount to document.textPages)
         assertEquals("%PDF-1.7 body", File(folder.root, "documents/d1/original.pdf").readText())
         assertEquals(listOf("first page", ""), runBlocking { store.pages("d1").map { it.text } })
+        assertEquals(listOf(1), store.chunks.getValue("d1").map { it.page })
     }
 
     @Test
@@ -137,6 +140,8 @@ class DocumentImporterTest {
         }
 
     private class MemoryStore : DocumentStore {
+        val chunks = mutableMapOf<String, List<DocumentChunk>>()
+
         private val documents = mutableMapOf<String, Document>()
         private val pages = mutableListOf<DocumentPage>()
 
@@ -158,7 +163,23 @@ class DocumentImporterTest {
             pages.removeAll { it.documentId == documentId }
         }
 
+        override suspend fun replaceChunks(
+            documentId: String,
+            chunks: List<DocumentChunk>,
+        ) {
+            this.chunks[documentId] = chunks
+        }
+
+        override suspend fun chunkCount(documentId: String) = chunks[documentId]?.size ?: 0
+
+        override suspend fun search(
+            match: String,
+            documentId: String?,
+            limit: Int,
+        ) = emptyList<SearchHit>()
+
         override suspend fun delete(documentId: String) {
+            chunks.remove(documentId)
             documents.remove(documentId)
             clearPages(documentId)
         }

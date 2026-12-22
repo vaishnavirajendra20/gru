@@ -5,10 +5,24 @@ import android.content.Context
 import android.net.Uri
 import android.provider.OpenableColumns
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import com.gru.app.core.ingestion.DocumentImporter
+import com.gru.app.core.model.SearchHit
+import com.gru.app.core.retrieval.KeywordRetriever
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
 import javax.inject.Inject
+
+/** What is in the search box and what it found. */
+data class SearchState(
+    val query: String = "",
+    val hits: List<SearchHit> = emptyList(),
+)
 
 @HiltViewModel
 class LibraryViewModel
@@ -16,9 +30,23 @@ class LibraryViewModel
     constructor(
         @ApplicationContext private val context: Context,
         private val importer: DocumentImporter,
+        private val retriever: KeywordRetriever,
     ) : ViewModel() {
         val documents = importer.documents
         val status = importer.status
+
+        private val searched = MutableStateFlow(SearchState())
+        val search: StateFlow<SearchState> = searched.asStateFlow()
+        private var searching: Job? = null
+
+        fun search(query: String) {
+            searching?.cancel()
+            searched.value = searched.value.copy(query = query)
+            searching =
+                viewModelScope.launch {
+                    searched.value = SearchState(query, retriever.search(query))
+                }
+        }
 
         init {
             importer.refresh()
@@ -38,7 +66,11 @@ class LibraryViewModel
         }
 
         fun remove(id: String) {
-            importer.remove(id)
+            val removing = importer.remove(id)
+            viewModelScope.launch {
+                removing.join()
+                search(searched.value.query)
+            }
         }
 
         private fun nameOf(

@@ -3,8 +3,8 @@
     "registry":  1,
     "entries":  {
                     "dbSchema":  {
-                                     "version":  "3.0.0",
-                                     "notes":  "Document and page tables (D-029).",
+                                     "version":  "4.0.0",
+                                     "notes":  "Chunks and FTS5 index (D-030).",
                                      "regression":  [
                                                         "migration-tests"
                                                     ]
@@ -18,8 +18,8 @@
                                                   ]
                                },
                     "chunkingConfig":  {
-                                           "version":  "0.0.0",
-                                           "notes":  "Chunk size/overlap config; none yet.",
+                                           "version":  "1.0.0",
+                                           "notes":  "Page and heading chunks up to 1200 characters, no overlap (D-030).",
                                            "regression":  [
                                                               "seed-docs",
                                                               "seed-retrieval"

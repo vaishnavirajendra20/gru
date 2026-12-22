@@ -6,6 +6,7 @@ plugins {
 
 dependencies {
     implementation(project(":core:ingestion"))
+    implementation(project(":core:retrieval"))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.hilt.navigation.compose)
     implementation(libs.androidx.lifecycle.runtime.compose)

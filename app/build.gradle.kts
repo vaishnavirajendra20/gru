@@ -50,6 +50,7 @@ dependencies {
     implementation(project(":core:device"))
     implementation(project(":core:storage"))
     implementation(project(":core:ingestion"))
+    implementation(project(":core:retrieval"))
     implementation(project(":feature:library"))
     implementation(project(":core:modelmanager"))
     implementation(project(":core:reliability"))

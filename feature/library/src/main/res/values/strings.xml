@@ -22,4 +22,7 @@
     <string name="library_error_unreadable">The file could not be opened.</string>
     <string name="library_error_interrupted">Reading was interrupted. Try again.</string>
     <string name="library_error_other">Something went wrong. Try again.</string>
+    <string name="library_search">Search your files</string>
+    <string name="library_no_hits">Nothing found.</string>
+    <string name="library_hit_place">%1$s, page %2$d</string>
 </resources>

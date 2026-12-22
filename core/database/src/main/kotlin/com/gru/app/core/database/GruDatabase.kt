@@ -4,7 +4,9 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.sqlite.SQLiteConnection
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
+import androidx.sqlite.execSQL
 import kotlinx.coroutines.Dispatchers
 import java.io.File
 
@@ -16,14 +18,17 @@ import java.io.File
         SummaryEntity::class,
         DocumentEntity::class,
         DocumentPageEntity::class,
+        ChunkEntity::class,
     ],
-    version = 3,
+    version = 4,
     exportSchema = true,
 )
 internal abstract class GruDatabase : RoomDatabase() {
     abstract fun conversations(): ConversationDao
 
     abstract fun documents(): DocumentDao
+
+    abstract fun chunks(): ChunkDao
 
     companion object {
         /** Inside the app-private `database` folder of `core/storage`. */
@@ -46,8 +51,15 @@ internal abstract class GruDatabase : RoomDatabase() {
                 // Not WAL: there Room syncs lazily, and a power cut could bring deleted conversations back.
                 .setJournalMode(JournalMode.TRUNCATE)
                 .setQueryCoroutineContext(Dispatchers.IO)
-                .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
+                .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)
+                .addCallback(createChunkIndex)
                 .build()
         }
     }
 }
+
+/** A new database gets the search index here; an existing one gets it from [MIGRATION_3_4]. */
+private val createChunkIndex =
+    object : RoomDatabase.Callback() {
+        override fun onCreate(connection: SQLiteConnection) = CHUNK_INDEX_SQL.forEach(connection::execSQL)
+    }

@@ -7,7 +7,9 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.gru.app.core.model.Conversation
 import com.gru.app.core.model.Document
+import com.gru.app.core.model.DocumentChunk
 import com.gru.app.core.model.DocumentPage
+import com.gru.app.core.model.DocumentState
 import com.gru.app.core.model.Role
 import com.gru.app.core.model.SessionSummary
 import kotlinx.coroutines.runBlocking
@@ -39,7 +41,7 @@ class ConversationDatabaseTest {
             close()
         }
         // Validates the result against the exported schema.
-        helper.runMigrationsAndValidate(3, listOf(MIGRATION_1_2, MIGRATION_2_3)).close()
+        helper.runMigrationsAndValidate(4, listOf(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)).close()
     }
 
     @Test
@@ -58,10 +60,47 @@ class ConversationDatabaseTest {
     }
 
     @Test
+    fun migratesFromVersion3AndTheNewIndexWorks() {
+        helper.createDatabase(3).close()
+        helper.runMigrationsAndValidate(4, listOf(MIGRATION_3_4)).apply {
+            execSQL(
+                "INSERT INTO document (id, title, sha256, sizeBytes, createdAt, updatedAt, state, pageCount, textPages) " +
+                    "VALUES ('d', 't', 'h', 1, 1, 1, 'READY', 1, 1)",
+            )
+            execSQL("INSERT INTO document_chunk (documentId, page, position, text) VALUES ('d', 1, 0, 'net force')")
+            prepare("SELECT COUNT(*) FROM chunk_index WHERE chunk_index MATCH 'forces'").use {
+                it.step()
+                assertEquals(1L, it.getLong(0))
+            }
+            close()
+        }
+    }
+
+    @Test
+    fun removingADocumentRemovesItFromSearch() =
+        runBlocking {
+            val database = GruDatabase.open(instrumentation.targetContext, file)
+            val store = RoomDocumentStore(database.documents(), database.chunks())
+            val document = Document("d", "Cells", "hash", 10, 1, DocumentState.READY)
+            store.insert(document)
+            store.replaceChunks("d", listOf(DocumentChunk("d", 1, 0, null, "A cell is a unit of life.")))
+            assertEquals(1, store.search("cell", null, 5).size)
+            store.delete("d")
+            // A row left in the index would be joined to nothing, so look at the index itself.
+            database.close()
+            val connection = BundledSQLiteDriver().open(file.path)
+            connection.prepare("SELECT COUNT(*) FROM chunk_index WHERE chunk_index MATCH 'cell'").use {
+                it.step()
+                assertEquals(0L, it.getLong(0))
+            }
+            connection.close()
+        }
+
+    @Test
     fun removingADocumentRemovesItsPages() =
         runBlocking {
             val database = GruDatabase.open(instrumentation.targetContext, file)
-            val store = RoomDocumentStore(database.documents())
+            val store = RoomDocumentStore(database.documents(), database.chunks())
             store.insert(Document("d", "Cells", "hash", 10, 1))
             store.addPage(DocumentPage("d", 1, "text"))
             store.delete("d")

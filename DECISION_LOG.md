@@ -263,6 +263,14 @@ Decision: `com.tom-roush:pdfbox-android` 2.0.27.0 (Apache-2.0, pure Java), behin
 Consequences: the app package grows (fonts and BouncyCastle for protected files). BouncyCastle contains permissive TLS trust managers that lint rejects; `lint.xml` exempts that library only from the check, and without the INTERNET permission the code cannot be used on a connection. Reading order, tables, equations and scans are untested; SPIKE-B may replace the library.
 Links: `core/ingestion/`, `docs/spikes/SPIKE-B.md`.
 
+## D-030 - Keyword search for the first slice: FTS5 over page-and-heading chunks
+Date: 2026-12-23 | Status: accepted | Part: 2.12
+Context: Part 2.12 needs chunks with page numbers and ranked keyword search. Room cannot declare FTS5 tables, and the platform SQLite lacks FTS5 on the emulator image.
+Decision: chunks of up to 1200 characters, never crossing a page, no overlap, headings guessed from the line alone. An external-content FTS5 table (`porter unicode61 remove_diacritics 2`) in the bundled SQLite, kept in step by triggers. Typed words are alternatives ranked by bm25 (headings count double); quoted text is a phrase; English question words are ignored. No fallback engine is needed because SQLite ships inside the app.
+Result (EMULATOR-ONLY, `KeywordSearchTest`): on `seed-retrieval` v1 with one passage per page, the right page came first for 93 of 100 answerable questions and in the top three for 100. This is optimistic: 50 short synthetic passages and questions written from them.
+Consequences: stemming is English only; symbols and notation (x2 against x²) are not folded. Part 3.4 replaces the chunker with layout-aware chunking.
+Links: `core/retrieval/`, `core/ingestion/.../Chunker.kt`.
+
 ## OPEN DECISIONS (to be resolved in the part shown)
 - Runtime, models, embedding, vector index, PDF/OCR, handwriting, speech, symbolic engine, math renderer - Parts 0.5, 1.5-1.7 and the parts listed in AI_BUILD_PLAN.md section 5.2
 
