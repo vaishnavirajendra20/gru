@@ -11,6 +11,10 @@ android {
 }
 
 dependencies {
+    androidTestImplementation(project(":ai:litert"))
+    androidTestImplementation(project(":core:ai-api"))
+    androidTestImplementation(project(":core:common"))
+    androidTestImplementation(project(":core:model"))
     androidTestImplementation(libs.androidx.test.ext.junit)
     androidTestImplementation(libs.androidx.test.runner)
 }

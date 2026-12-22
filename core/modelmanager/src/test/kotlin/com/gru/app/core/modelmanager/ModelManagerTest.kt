@@ -191,6 +191,18 @@ class ModelManagerTest {
         }
 
     @Test
+    fun lowStorageBlocksAnImport() =
+        runBlocking {
+            val manager = manager()
+            manager.acceptLicence(id).join()
+            free = 0
+            manager.import(id) { content.inputStream() }.join()
+            assertEquals(AppError.StorageFull, manager.status().error)
+            assertEquals(ModelState.NotInstalled, manager.status().state)
+            assertFalse(installed.exists())
+        }
+
+    @Test
     fun aRuntimeFailureIsShownAndCanBeRetried() =
         runBlocking {
             val manager = ready()

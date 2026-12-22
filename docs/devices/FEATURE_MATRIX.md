@@ -16,3 +16,5 @@ Values: Full, Reduced, Off. **Every cell is DRAFT** until measured in Part 2.10 
 Rules that do not depend on the tier: document reading, notes, search by keyword, and everything that needs no model stay on at every tier, and every Off cell shows its reason and what the student can still do. Hot devices (thermal status severe) lower one level at run time regardless of tier.
 
 Measurement plan: per cell, run the Suite C performance cases (latency, RAM, thermal) on each tier device; a cell becomes Full only if it meets the Q6 to Q8 targets, Reduced if it meets a relaxed target agreed by the owner, otherwise Off. Until then nothing in the app may promise a feature on a tier.
+
+Part 2.10 (2026-12-23): the harness exists and ran on the emulator only, so no cell has changed. See `docs/eval-results/stage2-benchmark/REPORT.md` and Q-024.

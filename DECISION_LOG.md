@@ -237,6 +237,25 @@ Decision:
 Consequences: the first load takes longer. A GPU that silently runs on the CPU cannot be detected in the app; the speed margin makes it unlikely to be chosen. A process killed for another reason during a trial also rules that accelerator out until the next update. The 1.2 margin is DRAFT.
 Links: `core/modelmanager/`, `docs/devices/ACCELERATION.md`, D-020.
 
+## D-027 - Model manager: bundled catalogue, file import only, versions on disk
+Date: 2026-12-23 | Status: accepted | Part: 2.9
+Context: T2.9.1 to T2.9.6. D-018 forbids network access, so T2.9.2 (download service) is replaced by import from a file; Wi-Fi-only and network resume do not apply.
+Decision:
+- The catalogue is `model_catalog.json` inside the app, covered by the app's signature. A file is accepted only if size and SHA-256 match a listed version. This settles the plan's catalogue-hosting gate: nothing is hosted.
+- Files live at `models/<id>/<version>/`. What is installed is read from disk; licence acceptance and the chosen version are small marker files, not database tables.
+- An import cut off by an error or a killed process resumes when the same file is picked again; a cancelled one is discarded. It runs in an app-wide scope, not WorkManager.
+- A new version is installed beside the old one, which stays until removed, so the student can switch back.
+Consequences: a new model or version needs an app update. Removing and rolling back act on installed versions only.
+Links: `core/modelmanager/`, `core/model/src/main/resources/model_catalog.json`, D-021.
+
+## D-028 - Benchmark harness; provisional default model and context
+Date: 2026-12-23 | Status: accepted, provisional | Part: 2.10
+Context: T2.10.4. No tablet (D-010) and only one model in the app's format (D-021).
+Decision: Qwen3 0.6B with a 2048-token context stays the default on every tier. The feature matrix stays DRAFT and `deviceTierMatrix` stays 0.0.0.
+Evidence (EMULATOR-ONLY): 2048 and 4096 gave the same rough scores and speed, so there is no reason yet to spend memory on the longer one. Peak resident memory was 1.9 to 2.4 GB, the higher figure on the first load after install, which puts 4 GB devices at risk. It said "I do not know" for 6 of 8 unanswerable questions, below the 0.90 target (Q3), so abstention must come from retrieval.
+Consequences: run the harness on each tier device (Q-024) and then fix matrix cells and defaults.
+Links: `docs/eval-results/stage2-benchmark/REPORT.md`, `benchmark/`.
+
 ## OPEN DECISIONS (to be resolved in the part shown)
 - Runtime, models, embedding, vector index, PDF/OCR, handwriting, speech, symbolic engine, math renderer - Parts 0.5, 1.5-1.7 and the parts listed in AI_BUILD_PLAN.md section 5.2
 
