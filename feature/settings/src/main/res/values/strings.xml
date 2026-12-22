@@ -28,4 +28,11 @@
     <string name="models_error_memory">Not enough free memory to run the model. Close other apps and try again.</string>
     <string name="models_error_licence">Accept the licence first.</string>
     <string name="models_error_other">Something went wrong. Try again.</string>
+    <string name="models_state_busy">Answering</string>
+    <string name="models_state_reload_failed">Could not load it again. Ask again, or unload and load it.</string>
+    <string name="models_state_paused_idle">Put aside to save power. It loads again on your next question.</string>
+    <string name="models_state_paused_memory">Put aside to free memory. It loads again on your next question.</string>
+    <string name="models_state_paused_heat">Put aside because the device is very hot. It loads again on your next question.</string>
+    <string name="models_memory">Runs on %1$s, uses about %2$d MB (estimate)</string>
+    <string name="models_interrupted">The app closed while this model was loaded. Load it again.</string>
 </resources>

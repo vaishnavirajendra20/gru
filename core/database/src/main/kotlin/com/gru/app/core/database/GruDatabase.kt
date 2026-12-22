@@ -25,6 +25,8 @@ internal abstract class GruDatabase : RoomDatabase() {
             return Room
                 .databaseBuilder(context, GruDatabase::class.java, file.absolutePath)
                 .setDriver(BundledSQLiteDriver())
+                // Not WAL: there Room syncs lazily, and a power cut could bring deleted conversations back.
+                .setJournalMode(JournalMode.TRUNCATE)
                 .setQueryCoroutineContext(Dispatchers.IO)
                 .addMigrations(MIGRATION_1_2)
                 .build()

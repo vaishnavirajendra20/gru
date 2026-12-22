@@ -36,8 +36,11 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.gru.app.core.model.AppError
+import com.gru.app.core.modelmanager.LifecycleState
+import com.gru.app.core.modelmanager.LifecycleStatus
 import com.gru.app.core.modelmanager.ModelState
 import com.gru.app.core.modelmanager.ModelStatus
+import com.gru.app.core.modelmanager.UnloadReason
 
 /** Model screen (S-17), the first slice of the model manager of Part 2.9. */
 @Composable
@@ -46,6 +49,7 @@ fun ModelsScreen(
     viewModel: ModelsViewModel = hiltViewModel(),
 ) {
     val models by viewModel.models.collectAsStateWithLifecycle()
+    val memory by viewModel.memory.collectAsStateWithLifecycle()
     Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         Column(
             modifier = Modifier.safeDrawingPadding().verticalScroll(rememberScrollState()).padding(24.dp),
@@ -54,7 +58,7 @@ fun ModelsScreen(
             TextButton(onClick = onBack) { Text(stringResource(R.string.models_back)) }
             Text(stringResource(R.string.models_title), style = MaterialTheme.typography.headlineMedium)
             Text(stringResource(R.string.models_intro))
-            models.forEach { ModelCard(it, viewModel) }
+            models.forEach { ModelCard(it, memory, viewModel) }
         }
     }
 }
@@ -62,6 +66,7 @@ fun ModelsScreen(
 @Composable
 private fun ModelCard(
     status: ModelStatus,
+    memory: LifecycleStatus,
     viewModel: ModelsViewModel,
 ) {
     val id = status.model.asset.id
@@ -78,7 +83,11 @@ private fun ModelCard(
             Text(stringResource(R.string.models_file, status.model.fileName, size))
             Text(stringResource(R.string.models_source, status.model.source), style = MaterialTheme.typography.bodySmall)
             Text(stringResource(R.string.models_licence), style = MaterialTheme.typography.bodySmall)
-            StateLine(status.state, total)
+            // While loaded, what matters is whether it is actually in memory.
+            if (status.state == ModelState.Loaded) MemoryLines(memory) else StateLine(status.state, total)
+            if (memory.interrupted == id && status.state == ModelState.Installed) {
+                Text(stringResource(R.string.models_interrupted))
+            }
             status.error?.let { Text(stringResource(messageFor(it)), color = MaterialTheme.colorScheme.error) }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (!status.licenceAccepted) {
@@ -130,6 +139,27 @@ private fun StateLine(
         }
 
         else -> {}
+    }
+}
+
+@Composable
+private fun MemoryLines(memory: LifecycleStatus) {
+    val paused = memory.paused
+    val text =
+        when {
+            memory.state == LifecycleState.BUSY -> R.string.models_state_busy
+            memory.state == LifecycleState.LOADING -> R.string.models_state_loading
+            memory.state == LifecycleState.FAILED -> R.string.models_state_reload_failed
+            paused == UnloadReason.IDLE -> R.string.models_state_paused_idle
+            paused == UnloadReason.MEMORY -> R.string.models_state_paused_memory
+            paused == UnloadReason.HEAT -> R.string.models_state_paused_heat
+            else -> R.string.models_state_loaded
+        }
+    Text(stringResource(text), style = MaterialTheme.typography.labelLarge)
+    val accelerator = memory.accelerator
+    val ram = memory.estimatedRamMb
+    if (accelerator != null && ram != null && paused == null) {
+        Text(stringResource(R.string.models_memory, accelerator.name, ram), style = MaterialTheme.typography.bodySmall)
     }
 }
 

@@ -2,7 +2,6 @@ package com.gru.app.di
 
 import android.content.Context
 import android.util.Log
-import com.gru.app.ai.litert.LiteRtLanguageModelProvider
 import com.gru.app.core.aiapi.LanguageModelProvider
 import com.gru.app.core.common.AndroidDispatchers
 import com.gru.app.core.common.Clock
@@ -49,13 +48,6 @@ object CoreModule {
     fun fileStore(
         @ApplicationContext context: Context,
     ): FileStore = FileStore(context.filesDir)
-
-    @Provides
-    @Singleton
-    fun languageModel(
-        @ApplicationContext context: Context,
-        dispatchers: DispatcherProvider,
-    ): LanguageModelProvider = LiteRtLanguageModelProvider(context.cacheDir, dispatchers)
 
     @Provides
     @Singleton

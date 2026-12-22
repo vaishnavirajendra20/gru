@@ -205,6 +205,17 @@ Decision:
 Consequences: when one fold holds more text than fits the summariser's input, its oldest part is not summarised. Schema validation here is a plain parse; Part 2.7 replaces it.
 Links: `core/memory/`, `core/database/`, D-022.
 
+## D-024 - Model lifecycle
+Date: 2026-12-23 | Status: accepted | Part: 2.6
+Decision:
+- `ModelLifecycle` (`core/modelmanager`) wraps the runtime and is the only `LanguageModelProvider` the app sees: one language model, one request at a time.
+- It unloads after 5 minutes idle (30 s when the battery is at 15% or less or power saving is on), on memory pressure and on critical heat; a reply in progress finishes first. The next request loads again after a free-memory check (the checksum is not repeated).
+- A marker file records that a model was in memory; if it survives a restart the model screen asks for a reload. No automatic reload, so a model that crashes on load cannot loop.
+- Backgrounding during a reply keeps the D-022 policy (cancel, keep the partial text).
+- The database uses a rollback journal with full sync, not WAL, so a power cut cannot undo a delete (amends D-023).
+Consequences: values are DRAFT until measured on devices. While critically hot, a new question still loads the model; Parts 2.8 to 2.10 decide whether to refuse. Embedding and speech models do not exist yet; they must share this owner unless measured safe.
+Links: `core/modelmanager/`, D-022, D-023.
+
 ## OPEN DECISIONS (to be resolved in the part shown)
 - Runtime, models, embedding, vector index, PDF/OCR, handwriting, speech, symbolic engine, math renderer - Parts 0.5, 1.5-1.7 and the parts listed in AI_BUILD_PLAN.md section 5.2
 

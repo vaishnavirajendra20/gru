@@ -3,6 +3,7 @@ package com.gru.app.feature.settings
 import android.content.Context
 import android.net.Uri
 import androidx.lifecycle.ViewModel
+import com.gru.app.core.modelmanager.ModelLifecycle
 import com.gru.app.core.modelmanager.ModelManager
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -14,8 +15,12 @@ class ModelsViewModel
     constructor(
         @ApplicationContext private val context: Context,
         private val manager: ModelManager,
+        lifecycle: ModelLifecycle,
     ) : ViewModel() {
         val models = manager.models
+
+        /** What is in memory right now, which can differ from "loaded" while the model is paused. */
+        val memory = lifecycle.status
 
         init {
             manager.refresh()
