@@ -163,6 +163,14 @@ Decision: the specification is `docs/TECH_SPEC.md`; its section "Changes to late
 Consequences: the plan text is read together with that section; the master plan is unchanged.
 Links: `docs/TECH_SPEC.md`, `docs/RISKS.md`.
 
+## D-020 - LiteRT-LM 0.21.0 provider: what it can and cannot do
+Date: 2026-12-22 | Status: accepted | Part: 2.2
+Context: T2.2.1. Read the current Kotlin docs (developers.google.com/edge/litert-lm/android and the repository's `docs/api/kotlin/getting_started.md`, 2026-12-22) and the classes of the 0.21.0 AAR. The docs omit several things the library has.
+Decision: `ai/litert` uses one fresh `Conversation` per request and `sendMessageStream`; `.litertlm` files only; CPU by default; `ResponseFormat.json` for output schemas; stop sequences cut by us; cancel with `cancelProcess()`; benchmark flag on (needed for token counts); no tokenizer call exists, so `countTokens` estimates.
+Observed, EMULATOR-ONLY with Qwen3-0.6B: answering, stop, length limit, chat history, cancel then reuse, and schema-shaped JSON work. The JSON answer to "2 plus 3" was `{"answer":2}`: the constraint fixes the shape, not the truth. On a 4 GB emulator the test process (about 1.15 GB resident) was killed by low memory; with 8 GB it passed.
+Consequences: verification stays required (maths engine, checks). Entry-tier memory budget is a risk to measure (Q-019). The shortlisted 0.8B/2B models still need `.litertlm` files that work (Part 2.3).
+Links: `ai/litert/`, `docs/runtimes/LITERTLM.md`.
+
 ## OPEN DECISIONS (to be resolved in the part shown)
 - Runtime, models, embedding, vector index, PDF/OCR, handwriting, speech, symbolic engine, math renderer - Parts 0.5, 1.5-1.7 and the parts listed in AI_BUILD_PLAN.md section 5.2
 

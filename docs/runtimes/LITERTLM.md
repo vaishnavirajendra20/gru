@@ -27,6 +27,7 @@ CPU, GPU, NPU on Android (`Backend.CPU()`, `Backend.GPU()`, `Backend.NPU(nativeL
 - 16 KB page alignment of the arm64 and x86_64 libraries verified (Part 1.3).
 - Multimodal and tool use only for models that support them. Empty input throws.
 - Cancellation: documented only for `Session` (`cancelProcess()`, session must not be reused after). For `Conversation` it is not stated on the pages read, but `cancelProcess()` exists and worked on the emulator (3.4 s to stop, next request fine). Recheck on a device (Q-002).
+- Update 2026-12-22 (Part 2.2, D-020): the 0.21.0 AAR has `ResponseFormat.json`, which worked on the emulator.
 - Structured output: no JSON-schema mode is described. Reliability must be measured with the two structured prompts, and the app must validate and retry (Q4 target).
 - Stability: Kotlin API labelled Stable by the vendor; MTP behind an experimental opt-in. Licence of the library: not stated on the pages; Apache-2.0 per the licence report (see `docs/licences/dependencies.md`).
 

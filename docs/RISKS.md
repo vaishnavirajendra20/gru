@@ -15,7 +15,7 @@ Owner: "agent" builds mitigations; "owner" decides or supplies. Review at every 
 | 9 | Index or migration failure | M | originals authoritative, rebuildable indexes, migration tests | agent | 11.8 |
 | 10 | Scope too large (about 420 estimated sessions) | H | strict order, core loop first, defer extras | owner | every gate |
 | 11 | Wrong numbers presented as right | H | maths engine, verified labels (engine exists only as spike code) | agent | 6.10 |
-| 12 | Unreliable structured output (3 to 42 of 50 unconstrained) | M | constrained decoding, validation, retries; confirm LiteRT-LM supports it | agent | 2.7 |
+| 12 | Unreliable structured output (3 to 42 of 50 unconstrained) | M | LiteRT-LM `ResponseFormat` constrains the shape (seen on emulator); content can still be wrong; validate and retry | agent | 2.7 |
 | 13 | Core loop not good enough, found late | M | vertical slice in Stage 2 | agent | 2.16 |
 | 14 | No real learning gain | M | tester round, delayed checks | owner | 5.10, 11.10 |
 | 15 | Licence or copyright problem (Gemma policy point open) | L | inventory, check before catalogue | agent | 11.7 |
@@ -24,5 +24,5 @@ Owner: "agent" builds mitigations; "owner" decides or supplies. Review at every 
 | 18 | Overpromising on weak devices | M | feature matrix, visible reduced features | agent | 11.9 |
 | 19 | Poor-scan OCR loses word spaces | H | deskew, upscale, word splitting; real-scan test | agent, owner (files) | 3.2 |
 | 20 | Fully offline: user must copy large model files (0.5 to 3 GB) | M | clear import screen, checksum, help text | agent | 2.3, 2.9 |
-| 21 | Model formats: tests used GGUF, runtime uses `.litertlm`; constrained output and quality untested there | H | verify early in Part 2.2/2.3; llama.cpp fallback | agent | 2.3 |
+| 21 | Model formats: tests used GGUF, runtime uses `.litertlm` | H | runtime and constrained output shown with Qwen3-0.6B only; get the shortlisted models as `.litertlm` and re-measure quality | agent | 2.3 |
 | 22 | Datasets synthetic, unreviewed | M | real documents (HG-0-4-1), teacher review | owner | 3.10 |

@@ -28,6 +28,7 @@ interface LanguageModelProvider {
 
     fun createSession(): AppResult<ModelSession>
 
+    /** May be an estimate that errs high, when the runtime has no tokenizer call. */
     suspend fun countTokens(text: String): AppResult<Int>
 }
 

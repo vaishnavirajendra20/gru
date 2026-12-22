@@ -33,6 +33,7 @@ There is no tablet, and the owner does not want to connect devices repeatedly. E
 | Q-016 | 1.7 | Flat int8 vector search over 10k and 100k vectors | port `docs/spikes/code/vector-bench/FlatScan.java` | p95 200 ms or less at 100k | any device | PREP |
 | Q-017 | 1.7 | OCR on real scans with PaddleOCR models (accuracy, speed) | to be written | character and word error rates recorded | real scans (HG-0-4-1); any device | PREP |
 | Q-018 | 1.7 | Speech: whisper.cpp tiny.en latency and accuracy with real student voices; offline Android voices in airplane mode | to be written | real-time factor under 1.0; numbers recorded | device with microphone | PREP |
+| Q-019 | 2.2 | `LiteRtProviderTest` on a real device: answer, stop, length limit, cancel, JSON schema; peak memory and speed (on a 4 GB emulator Android killed the process at about 1.15 GB) | push the model, `gradlew :ai:litert:connectedDebugAndroidTest` | all tests pass; memory and tokens/s recorded | phone or tablet | PREP |
 
 Entries for later parts are appended by the agent working on them.
 
