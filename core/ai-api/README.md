@@ -2,6 +2,6 @@
 
 **Purpose:** Provider interfaces: language model, embedding, reranking, OCR, handwriting, math, speech, optional cloud.
 
-**Public API:** none yet (empty module created in Part 0.2).
+**Public API:** `LanguageModelProvider`, `ModelSession`. Other providers are added with the parts that implement them.
 
 **Invariants:** No runtime- or vendor-specific type may cross this API.

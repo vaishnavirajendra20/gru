@@ -8,7 +8,7 @@ import androidx.room.PrimaryKey
 import androidx.room.Query
 import androidx.room.RoomDatabase
 
-/** Skeleton entity that proves Room, KSP and the bundled SQLite driver work together (Part 1.3). Replaced in Part 2.1. */
+/** Proves Room, KSP and the bundled SQLite driver work (Part 1.3). Replaced by real tables (Parts 2.5, 2.9, 3.1). */
 @Entity(tableName = "probe")
 data class ProbeEntity(
     @PrimaryKey val id: Long,

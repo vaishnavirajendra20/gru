@@ -46,6 +46,8 @@ dependencies {
     implementation(project(":core:common"))
     implementation(project(":core:model"))
     implementation(project(":core:database"))
+    implementation(project(":core:device"))
+    implementation(project(":core:storage"))
     implementation(project(":core:ingestion"))
     implementation(project(":ai:litert"))
     implementation(project(":ai:ocr"))

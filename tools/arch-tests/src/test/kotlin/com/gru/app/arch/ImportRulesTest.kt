@@ -70,6 +70,17 @@ class ImportRulesTest {
     }
 
     @Test
+    fun uiCodeHasNoModelSpecificImports() {
+        val bad =
+            productFiles
+                .filter { f ->
+                    val path = f.path.replace('\\', '/')
+                    path.contains("/feature/") || path.contains("/app/src/main/kotlin/com/gru/app/ui/")
+                }.filter { f -> importsOf(f).any { it.startsWith("com.gru.app.ai.") } }
+        assertTrue("UI code must use interfaces, not ai/* classes: ${bad.map { it.path }}", bad.isEmpty())
+    }
+
+    @Test
     fun coreModulesDoNotUseCompose() {
         val bad =
             productFiles

@@ -1,4 +1,4 @@
-package com.gru.app.core.device
+package com.gru.app.core.model
 
 /** Test and planning category of a device. Not a promise of support (master plan 3.6). */
 enum class DeviceTier { UNSUPPORTED, ENTRY, MID, HIGH }
@@ -16,11 +16,4 @@ data class DeviceProfile(
     val sdkInt: Int,
     val thermalStatusSupported: Boolean,
     val benchmarkScore: Double?,
-)
-
-/** Result of classification, with the reasons so the UI can explain a reduced or disabled feature. */
-data class TierResult(
-    val tier: DeviceTier,
-    val provisional: Boolean,
-    val reasons: List<String>,
 )

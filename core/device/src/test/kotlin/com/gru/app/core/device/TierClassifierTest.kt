@@ -1,5 +1,7 @@
 package com.gru.app.core.device
 
+import com.gru.app.core.model.DeviceProfile
+import com.gru.app.core.model.DeviceTier
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

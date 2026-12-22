@@ -1,5 +1,8 @@
 package com.gru.app.core.device
 
+import com.gru.app.core.model.DeviceProfile
+import com.gru.app.core.model.DeviceTier
+
 /**
  * Thresholds for [TierClassifier]. Every value is DRAFT: it is a starting point to be replaced by measurement
  * (Part 1.5 runtimes, Part 2.10 tier measurement, device round Part 11.1). Do not treat them as support claims.

@@ -3,7 +3,7 @@
 Live tracker for `AI_BUILD_PLAN.md`. Update after every task. Status codes: TODO | IN_PROGRESS | BLOCKED-HUMAN | BLOCKED-DEP | DONE | DONE-WITH-LIMITS | DONE-DEVICE-PENDING (done on host/emulator; real-device checks queued in `docs/device-queue.md`, decision D-010).
 A part is DONE only when all tasks are done, Accept criteria pass, tests pass and notes are recorded. Do not start a stage until the previous stage gate is PASSED.
 
-**Current position:** Stage 1 gate passed with limits; Stage 2, Part 2.1 next (Parts 1.1 to 1.10 done; Stage 0 gate passed with limits; device checks queued, see `docs/device-queue.md`; no device needed until the final round, D-010).
+**Current position:** Stage 1 gate passed with limits; Stage 2, Part 2.2 next (Parts 1.1 to 2.1 done; Stage 0 gate passed with limits; device checks queued, see `docs/device-queue.md`; no device needed until the final round, D-010).
 
 Totals: 12 stages, 122 parts.
 
@@ -40,7 +40,7 @@ Gate status: NOT PASSED
 
 | Part | Title | Status | Notes / blockers / human gates |
 |---|---|---|---|
-| 2.1 | Application architecture | TODO | |
+| 2.1 | Application architecture | DONE | Domain types, common utilities, language-model interface, atomic file store, device monitor, Hilt wiring. Unit and architecture tests and `check.ps1` pass; on the emulator the smoke test passes and the storage folders are created on first run. |
 | 2.2 | Integrate the primary runtime | TODO | |
 | 2.3 | Load a compatible local model | TODO | |
 | 2.4 | Model input and streaming output | TODO | |
