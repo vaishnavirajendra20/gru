@@ -1,5 +1,8 @@
 package com.gru.app.core.model
 
+/** LANGUAGE models answer and are loaded by the student; SEARCH models only turn text into vectors. */
+enum class ModelPurpose { LANGUAGE, SEARCH }
+
 /** Where inference runs. */
 enum class Accelerator { CPU, GPU, NPU }
 
@@ -17,4 +20,5 @@ data class ModelAsset(
     val minRamMb: Int,
     val supportedProviders: Set<String>,
     val accelerators: Set<Accelerator>,
+    val purpose: ModelPurpose = ModelPurpose.LANGUAGE,
 )

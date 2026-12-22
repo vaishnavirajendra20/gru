@@ -6,6 +6,7 @@ import com.gru.app.core.common.DispatcherProvider
 import com.gru.app.core.device.DeviceMonitor
 import com.gru.app.core.model.AppError
 import com.gru.app.core.model.CatalogueModel
+import com.gru.app.core.model.ModelPurpose
 import com.gru.app.core.storage.FileStore
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -15,6 +16,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import java.io.File
 import java.io.InputStream
 
 /** Small services the manager needs, grouped to keep its constructor readable. */
@@ -28,6 +30,7 @@ class ModelServices(
  * Takes a catalogue model from a file the student picked to a loaded runtime (plan Part 2.3). Actions run one at a
  * time in [scope], which outlives any screen, so leaving a screen does not stop a copy.
  */
+@Suppress("TooManyFunctions") // one function per thing the model screen can ask for
 class ModelManager(
     catalogue: List<CatalogueModel>,
     store: FileStore,
@@ -52,6 +55,7 @@ class ModelManager(
             val fits = models.value.associate { it.model.asset.id to fitOf(it.model.asset, profile) }
             val best =
                 models.value
+                    .filter { it.model.asset.purpose == ModelPurpose.LANGUAGE }
                     .filter { fits[it.model.asset.id] == Fit.GOOD || fits[it.model.asset.id] == Fit.LOW_MEMORY_NOW }
                     .maxByOrNull { it.model.asset.sizeBytes }
             models.value.forEach { status ->
@@ -97,6 +101,8 @@ class ModelManager(
     ): Job =
         action {
             val model = board.status(id).active
+            // A search model is never loaded into the language runtime.
+            if (model.asset.purpose != ModelPurpose.LANGUAGE) return@action
             board.change(id) { it.copy(error = null) }
             // A model already in memory must go first, or its memory counts against the next one.
             val error = files.quickError(model) ?: loading.release().let { loading.bringUp(model, anyway) }
@@ -109,6 +115,12 @@ class ModelManager(
                 board.fail(id, error)
             }
         }
+
+    /** The file of the version in use, or null when the model is not installed. Reads the disk each time. */
+    fun installedFile(id: String): File? {
+        val model = versions.describe(board.status(id)).active
+        return files.file(model).takeIf { files.quickError(model) == null }
+    }
 
     fun unload(): Job = action { loading.release() }
 

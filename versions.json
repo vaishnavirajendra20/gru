@@ -3,8 +3,8 @@
     "registry":  1,
     "entries":  {
                     "dbSchema":  {
-                                     "version":  "4.0.0",
-                                     "notes":  "Chunks and FTS5 index (D-030).",
+                                     "version":  "5.0.0",
+                                     "notes":  "Chunk vectors (D-031).",
                                      "regression":  [
                                                         "migration-tests"
                                                     ]
@@ -18,23 +18,23 @@
                                                   ]
                                },
                     "chunkingConfig":  {
-                                           "version":  "1.0.0",
-                                           "notes":  "Page and heading chunks up to 1200 characters, no overlap (D-030).",
+                                           "version":  "2.0.0",
+                                           "notes":  "Chunks up to 500 characters (D-031).",
                                            "regression":  [
                                                               "seed-docs",
                                                               "seed-retrieval"
                                                           ]
                                        },
                     "embeddingModel":  {
-                                           "version":  "0.0.0",
-                                           "notes":  "Not chosen; BM25 baseline only.",
+                                           "version":  "1.0.0",
+                                           "notes":  "all-MiniLM-L6-v2 int8 ONNX, imported by the student (D-031).",
                                            "regression":  [
                                                               "seed-retrieval"
                                                           ]
                                        },
                     "vectorIndex":  {
-                                        "version":  "0.0.0",
-                                        "notes":  "Not chosen.",
+                                        "version":  "1.0.0",
+                                        "notes":  "Flat scan over int8 vectors (D-031).",
                                         "regression":  [
                                                            "seed-retrieval"
                                                        ]

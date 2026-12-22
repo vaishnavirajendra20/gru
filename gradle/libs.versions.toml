@@ -28,6 +28,7 @@ hiltWork = "1.4.0"
 litertlm = "0.21.0"
 coroutines = "1.11.0"
 pdfboxAndroid = "2.0.27.0"
+onnxruntime = "1.32.0"
 
 [libraries]
 # Gradle plugins used by build-logic convention plugins
@@ -72,6 +73,9 @@ kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-t
 
 # PDF text (Part 2.11, D-029)
 pdfbox-android = { module = "com.tom-roush:pdfbox-android", version.ref = "pdfboxAndroid" }
+
+# Search vectors (Part 2.13, D-031)
+onnxruntime-android = { module = "com.microsoft.onnxruntime:onnxruntime-android", version.ref = "onnxruntime" }
 
 # DI
 hilt-android = { module = "com.google.dagger:hilt-android", version.ref = "hilt" }

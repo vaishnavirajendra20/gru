@@ -41,6 +41,7 @@ There is no tablet, and the owner does not want to connect devices repeatedly. E
 | Q-024 | 2.10 | Model benchmark on each tier device, unplugged, with the 20-minute continuous run; then fix the feature matrix, default model and context | `tools\pull_benchmarks.ps1 -Run -Model <file> -SoakMinutes 20`, then `python tools/bench_report.py` | report has REAL-DEVICE rows; Q6 targets judged | tablets of each tier (phone for a first look) | PREP |
 | Q-025 | 2.11 | Import real school PDFs on a device: time per page, memory on a large book, protected and scanned files | My files screen | page text readable; no crash; times recorded | real PDFs (HG-0-4-1); any device | PREP |
 | Q-026 | 2.12 | Keyword search on a real textbook, on the oldest and newest Android available | search box in My files | known topics found on the right page; headings sensible; results appear without visible delay | real PDFs; any device | PREP |
+| Q-027 | 2.13 | Search by meaning on a device: time to prepare a whole textbook, search delay, memory with the model open next to the language model | My files with the search model imported | times and memory recorded; differently worded questions find the page | real PDFs; any device | PREP |
 
 Entries for later parts are appended by the agent working on them.
 

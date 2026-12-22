@@ -271,6 +271,14 @@ Result (EMULATOR-ONLY, `KeywordSearchTest`): on `seed-retrieval` v1 with one pas
 Consequences: stemming is English only; symbols and notation (x2 against x²) are not folded. Part 3.4 replaces the chunker with layout-aware chunking.
 Links: `core/retrieval/`, `core/ingestion/.../Chunker.kt`.
 
+## D-031 - Search by meaning: MiniLM on ONNX Runtime, imported as a file, hybrid with keywords
+Date: 2026-12-23 | Status: accepted, DRAFT values | Part: 2.13
+Context: Part 2.13 needs the shortlisted embedding model (D-017) behind `EmbeddingProvider`, stored vectors and a chosen retrieval path.
+Decision: `com.microsoft.onnxruntime:onnxruntime-android` 1.32.0 (MIT). The model is a second catalogue entry (purpose SEARCH), imported through "AI models" like the language model (D-018); only its vocabulary ships in the app. Vectors are int8 blobs with a flat scan (`VectorIndex`). Search merges keyword and vector ranks; without the model, or for a quoted phrase, it is keyword only. Chunks cut to 500 characters (was 1200, D-030). Meaning-only matches need similarity 0.25.
+Result: `docs/eval-results/stage2-retrieval/REPORT.md`.
+Consequences: the app package grows (ONNX Runtime native code for each processor type). The model holds its own memory and is released when the library screen is left; it is not yet under the lifecycle owner of D-026 (about 67 MB measured on the emulator). Mixed-topic chunks can miss a differently worded question; layout-aware chunking (Part 3.4) and the reranker are the follow-ups.
+Links: `ai/embedding/`, `core/retrieval/`.
+
 ## OPEN DECISIONS (to be resolved in the part shown)
 - Runtime, models, embedding, vector index, PDF/OCR, handwriting, speech, symbolic engine, math renderer - Parts 0.5, 1.5-1.7 and the parts listed in AI_BUILD_PLAN.md section 5.2
 

@@ -9,7 +9,7 @@ import com.gru.app.core.model.ModelAsset
 /** Free memory wanted beyond the size of the model file. DRAFT until measured on devices (D-010). */
 internal const val RAM_HEADROOM_MB = 512
 
-private const val PROVIDER = "litert"
+private val RUNTIMES = setOf("litert", "onnx")
 private const val BYTES_PER_MB = 1024L * 1024
 
 /** How a model suits a device. The memory cases are warnings the student may override; the last is not. */
@@ -20,7 +20,7 @@ fun fitOf(
     profile: DeviceProfile,
 ): Fit =
     when {
-        PROVIDER !in asset.supportedProviders -> Fit.UNSUPPORTED
+        asset.supportedProviders.none { it in RUNTIMES } -> Fit.UNSUPPORTED
         TierClassifier().classify(profile).tier == DeviceTier.UNSUPPORTED -> Fit.UNSUPPORTED
         profile.totalRamMb < asset.minRamMb -> Fit.TOO_LITTLE_MEMORY
         profile.availableRamMb < asset.sizeBytes / BYTES_PER_MB + RAM_HEADROOM_MB -> Fit.LOW_MEMORY_NOW

@@ -41,7 +41,7 @@ class ConversationDatabaseTest {
             close()
         }
         // Validates the result against the exported schema.
-        helper.runMigrationsAndValidate(4, listOf(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)).close()
+        helper.runMigrationsAndValidate(5, listOf(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5)).close()
     }
 
     @Test
@@ -94,6 +94,32 @@ class ConversationDatabaseTest {
                 assertEquals(0L, it.getLong(0))
             }
             connection.close()
+        }
+
+    @Test
+    fun migratesFromVersion4() {
+        helper.createDatabase(4).close()
+        helper.runMigrationsAndValidate(5, listOf(MIGRATION_4_5)).close()
+    }
+
+    @Test
+    fun vectorsGoWithTheirChunks() =
+        runBlocking {
+            val database = GruDatabase.open(instrumentation.targetContext, file)
+            val documents = RoomDocumentStore(database.documents(), database.chunks())
+            val vectors = RoomVectorStore(database.embeddings())
+            documents.insert(Document("d", "Cells", "hash", 10, 1, DocumentState.READY))
+            documents.replaceChunks("d", listOf(DocumentChunk("d", 1, 0, null, "A cell.")))
+            val chunk = vectors.pending("m", 5).single()
+            vectors.save(chunk.id, "m", byteArrayOf(1))
+            assertEquals(0, vectors.pendingCount("m"))
+            assertEquals("Cells", vectors.chunks(listOf(chunk.id)).single().documentTitle)
+            documents.delete("d")
+            assertEquals(0, vectors.vectors("m", null).size)
+            // A vector that arrives after its chunk has gone is dropped, not an error.
+            vectors.save(chunk.id, "m", byteArrayOf(1))
+            assertEquals(0, vectors.vectors("m", null).size)
+            database.close()
         }
 
     @Test

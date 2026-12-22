@@ -55,3 +55,5 @@ Room `exportSchema` on; every schema change has a written migration and a test f
 Built in schema 3 (Part 2.11): a minimal `document` (with `state` and `error`) and `document_page` keyed by document and number. Part 3.1 adds versions with a migration.
 
 Schema 4 (Part 2.12): a minimal `document_chunk` (document, page, position, heading, text) and the FTS5 table `chunk_index`, filled by triggers. Sections and the other columns above come with Part 3.4.
+
+Schema 5 (Part 2.13): `chunk_embedding` (chunk, model and version, int8 vector), removed with its chunk. The upgrade drops existing chunks so they are cut again at 500 characters.

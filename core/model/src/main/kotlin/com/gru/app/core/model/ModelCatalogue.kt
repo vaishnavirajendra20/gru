@@ -79,6 +79,7 @@ object ModelCatalogue {
                 minRamMb = model.getValue("minRamMb").jsonPrimitive.int,
                 supportedProviders = texts("providers"),
                 accelerators = texts("accelerators").map(Accelerator::valueOf).toSet(),
+                purpose = model["purpose"]?.let { ModelPurpose.valueOf(it.jsonPrimitive.content) } ?: ModelPurpose.LANGUAGE,
             )
         return CatalogueModel(asset, model.text("name"), safe(release.text("fileName")), model.text("source"))
     }

@@ -43,6 +43,7 @@ import com.gru.app.core.model.DocumentState
 import com.gru.app.core.model.MATCH_END
 import com.gru.app.core.model.MATCH_START
 import com.gru.app.core.model.SearchHit
+import com.gru.app.core.retrieval.IndexStatus
 
 /** Minimal library of plan Part 2.11: import a PDF, see its state, retry or remove it. */
 @Composable
@@ -53,6 +54,7 @@ fun LibraryScreen(
     val documents by viewModel.documents.collectAsStateWithLifecycle()
     val status by viewModel.status.collectAsStateWithLifecycle()
     val search by viewModel.search.collectAsStateWithLifecycle()
+    val index by viewModel.index.collectAsStateWithLifecycle()
     val untitled = stringResource(R.string.library_untitled)
     val picker =
         rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
@@ -76,6 +78,7 @@ fun LibraryScreen(
                         Text(stringResource(R.string.library_empty))
                     } else {
                         SearchBox(search, viewModel::search)
+                        IndexNotice(index)
                     }
                 }
             }
@@ -100,6 +103,29 @@ private fun SearchBox(
         modifier = Modifier.fillMaxWidth(),
     )
     if (search.query.isNotBlank() && search.hits.isEmpty()) Text(stringResource(R.string.library_no_hits))
+}
+
+@Composable
+private fun IndexNotice(index: IndexStatus) {
+    val text =
+        when (index) {
+            is IndexStatus.Working -> {
+                stringResource(R.string.library_index_working, index.done, index.total)
+            }
+
+            is IndexStatus.Unavailable -> {
+                if (index.reason == AppError.ModelMissing) {
+                    stringResource(R.string.library_index_missing)
+                } else {
+                    stringResource(R.string.library_index_failed)
+                }
+            }
+
+            IndexStatus.Ready, IndexStatus.Unknown -> {
+                return
+            }
+        }
+    Text(text, style = MaterialTheme.typography.bodySmall)
 }
 
 @Composable

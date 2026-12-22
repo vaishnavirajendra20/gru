@@ -21,6 +21,9 @@ interface EmbeddingProvider {
         texts: List<String>,
         kind: EmbedKind,
     ): AppResult<List<FloatArray>>
+
+    /** Frees the model's memory; the next [embed] loads it again. */
+    suspend fun release() {}
 }
 
 interface RerankingProvider {

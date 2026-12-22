@@ -1,15 +1,25 @@
 package com.gru.app.di
 
 import android.content.Context
+import com.gru.app.ai.embedding.OnnxEmbeddingProvider
+import com.gru.app.core.aiapi.EmbeddingProvider
 import com.gru.app.core.common.Clock
 import com.gru.app.core.common.ContentFreeLogger
 import com.gru.app.core.common.DispatcherProvider
 import com.gru.app.core.common.IdGenerator
 import com.gru.app.core.database.DocumentStore
+import com.gru.app.core.database.VectorStore
 import com.gru.app.core.ingestion.DocumentImporter
 import com.gru.app.core.ingestion.ImportServices
 import com.gru.app.core.ingestion.PdfBoxTextExtractor
+import com.gru.app.core.model.ModelCatalogue
+import com.gru.app.core.model.ModelPurpose
+import com.gru.app.core.modelmanager.ModelManager
+import com.gru.app.core.retrieval.EmbeddingIndexer
+import com.gru.app.core.retrieval.FlatVectorIndex
+import com.gru.app.core.retrieval.HybridRetriever
 import com.gru.app.core.retrieval.KeywordRetriever
+import com.gru.app.core.retrieval.vectorKey
 import com.gru.app.core.storage.FileStore
 import dagger.Module
 import dagger.Provides
@@ -30,7 +40,35 @@ object LibraryModule {
     ): DocumentStore = DocumentStore.open(context)
 
     @Provides
-    fun keywordRetriever(store: DocumentStore): KeywordRetriever = KeywordRetriever(store)
+    @Singleton
+    fun vectorStore(
+        @ApplicationContext context: Context,
+    ): VectorStore = VectorStore.open(context)
+
+    @Provides
+    @Singleton
+    fun embeddingProvider(
+        @ApplicationContext context: Context,
+        manager: ModelManager,
+    ): EmbeddingProvider {
+        val asset = ModelCatalogue.models.first { it.asset.purpose == ModelPurpose.SEARCH }.asset
+        return OnnxEmbeddingProvider(context, asset) { manager.installedFile(asset.id) }
+    }
+
+    @Provides
+    @Singleton
+    fun embeddingIndexer(
+        store: VectorStore,
+        provider: EmbeddingProvider,
+        dispatchers: DispatcherProvider,
+    ): EmbeddingIndexer = EmbeddingIndexer(store, provider, CoroutineScope(SupervisorJob() + dispatchers.default))
+
+    @Provides
+    fun hybridRetriever(
+        documents: DocumentStore,
+        vectors: VectorStore,
+        provider: EmbeddingProvider,
+    ): HybridRetriever = HybridRetriever(KeywordRetriever(documents), provider, FlatVectorIndex(vectors, provider.vectorKey), vectors)
 
     @Provides
     @Singleton

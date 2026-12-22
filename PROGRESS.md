@@ -3,7 +3,7 @@
 Live tracker for `AI_BUILD_PLAN.md`. Update after every task. Status codes: TODO | IN_PROGRESS | BLOCKED-HUMAN | BLOCKED-DEP | DONE | DONE-WITH-LIMITS | DONE-DEVICE-PENDING (done on host/emulator; real-device checks queued in `docs/device-queue.md`, decision D-010).
 A part is DONE only when all tasks are done, Accept criteria pass, tests pass and notes are recorded. Do not start a stage until the previous stage gate is PASSED.
 
-**Current position:** Stage 1 gate passed with limits; Stage 2, Part 2.13 next (Parts 1.1 to 2.12 done; Stage 0 gate passed with limits; device checks queued, see `docs/device-queue.md`; no device needed until the final round, D-010).
+**Current position:** Stage 1 gate passed with limits; Stage 2, Part 2.14 next (Parts 1.1 to 2.13 done; Stage 0 gate passed with limits; device checks queued, see `docs/device-queue.md`; no device needed until the final round, D-010).
 
 Totals: 12 stages, 122 parts.
 
@@ -52,7 +52,7 @@ Gate status: NOT PASSED
 | 2.10 | Benchmark local inference | DONE-DEVICE-PENDING | Model benchmark, report script and `docs/eval-results/stage2-benchmark/REPORT.md` (D-028). Run on the emulator only (EMULATOR-ONLY, one model): no matrix cell is measured yet, so that acceptance line waits for Q-024. |
 | 2.11 | Slice: minimal import | DONE-WITH-LIMITS | "My files" screen: PDF import, unchanged copy with SHA-256, page text in Room (schema 3), duplicate, damaged and retry states (D-029). Tests and `check.ps1` pass; import run on the emulator with a generated 2-page PDF. No real school PDF tried (Q-025). |
 | 2.12 | Slice: minimal chunking and keyword retrieval | DONE-WITH-LIMITS | Page and heading chunks, FTS5 index (schema 4), `KeywordRetriever`, search box in "My files" (D-030). Seed set on the emulator: right page first 93/100, top three 100/100. Upgrade from schema 3 tried: the earlier import became searchable. No real textbook tried (Q-026). |
-| 2.13 | Slice: minimal vector retrieval | TODO | |
+| 2.13 | Slice: minimal vector retrieval | DONE-DEVICE-PENDING | MiniLM imported through "AI models", vectors in Room (schema 5), flat scan, hybrid search in "My files" (D-031). Seed set on the emulator, right page first: keyword 93, vector 100, hybrid 98 of 100 (short passages; report in `docs/eval-results/stage2-retrieval/`). Differently worded questions can still miss in mixed-topic chunks. Device timing and memory: Q-027. |
 | 2.14 | Slice: grounded answer with citations and abstention | TODO | |
 | 2.15 | Slice: minimal tablet interface | TODO | |
 | 2.16 | Slice evaluation and learning | TODO | |

@@ -36,6 +36,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.gru.app.core.model.AppError
+import com.gru.app.core.model.ModelPurpose
 import com.gru.app.core.modelmanager.Fit
 import com.gru.app.core.modelmanager.LifecycleState
 import com.gru.app.core.modelmanager.LifecycleStatus
@@ -93,6 +94,7 @@ private fun ModelCard(
             Text(stringResource(R.string.models_file, status.model.fileName, size))
             Text(stringResource(R.string.models_version, status.active.asset.version))
             Text(stringResource(fitText(status.fit)), style = MaterialTheme.typography.bodySmall)
+            if (status.model.asset.purpose == ModelPurpose.SEARCH) Text(stringResource(R.string.models_search_use))
             if (status.updateAvailable) Text(stringResource(R.string.models_update, status.model.asset.version))
             Text(stringResource(R.string.models_source, status.model.source), style = MaterialTheme.typography.bodySmall)
             Text(stringResource(R.string.models_licence), style = MaterialTheme.typography.bodySmall)
@@ -199,7 +201,8 @@ private fun Actions(
         }
 
         ModelState.Installed -> {
-            LoadButton(status.fit) { viewModel.load(id, it) }
+            // A search model is used when needed; there is nothing to load.
+            if (status.model.asset.purpose == ModelPurpose.LANGUAGE) LoadButton(status.fit) { viewModel.load(id, it) }
             OutlinedButton(onClick = { viewModel.remove(id) }) { Text(stringResource(R.string.models_remove)) }
         }
 

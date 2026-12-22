@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "catalogVersion": "1.0.0",
+  "catalogVersion": "1.1.0",
   "models": [
     {
       "id": "qwen3-0.6b-int8",
@@ -20,6 +20,28 @@
           "fileName": "Qwen3-0.6B.litertlm",
           "sizeBytes": 613722264,
           "sha256": "c5f39b4191926786c3e6668b62af4d6eb15248dfc7a5348252a9b406f33f2108"
+        }
+      ]
+    },
+    {
+      "id": "all-minilm-l6-v2-int8",
+      "name": "MiniLM search model",
+      "family": "minilm",
+      "quantization": "int8",
+      "source": "huggingface.co/sentence-transformers/all-MiniLM-L6-v2 (onnx/model_qint8_avx512.onnx)",
+      "licenceId": "apache-2.0",
+      "purpose": "SEARCH",
+      "contextLength": 512,
+      "languages": ["en"],
+      "minRamMb": 2000,
+      "providers": ["onnx"],
+      "accelerators": ["CPU"],
+      "releases": [
+        {
+          "version": "1.0",
+          "fileName": "model_qint8_avx512.onnx",
+          "sizeBytes": 23026053,
+          "sha256": "4278337fd0ff3c68bfb6291042cad8ab363e1d9fbc43dcb499fe91c871902474"
         }
       ]
     }

@@ -32,7 +32,7 @@ class ChunkerTest {
         val text = "This sentence is repeated to make a long page. ".repeat(80)
         val chunks = chunk(text)
         assertTrue(chunks.size > 1)
-        assertTrue(chunks.all { it.text.length <= 1201 && it.text.endsWith(".") })
+        assertTrue(chunks.all { it.text.length <= 501 && it.text.endsWith(".") })
     }
 
     @Test

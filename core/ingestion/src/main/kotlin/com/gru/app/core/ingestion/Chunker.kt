@@ -3,7 +3,8 @@ package com.gru.app.core.ingestion
 import com.gru.app.core.model.DocumentChunk
 import com.gru.app.core.model.DocumentPage
 
-private const val MAX_CHARS = 1200
+// Longer chunks mix topics, and their vectors stop resembling a short question about any one of them (D-031).
+private const val MAX_CHARS = 500
 private const val MAX_HEADING = 70
 private const val MAX_HEADING_WORDS = 9
 private const val MIN_CAPITALS = 4

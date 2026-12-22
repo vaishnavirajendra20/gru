@@ -63,3 +63,16 @@ internal val MIGRATION_3_4 =
     object : Migration(3, 4) {
         override fun migrate(connection: SQLiteConnection) = TO_VERSION_4.forEach(connection::execSQL)
     }
+
+/** Chunk vectors (Part 2.13). Chunks are dropped so the library cuts them again at the smaller size. */
+internal val MIGRATION_4_5 =
+    object : Migration(4, 5) {
+        override fun migrate(connection: SQLiteConnection) {
+            connection.execSQL("DELETE FROM document_chunk")
+            connection.execSQL(
+                "CREATE TABLE IF NOT EXISTS `chunk_embedding` (`chunkId` INTEGER NOT NULL, `model` TEXT NOT NULL, " +
+                    "`vector` BLOB NOT NULL, PRIMARY KEY(`chunkId`, `model`), FOREIGN KEY(`chunkId`) REFERENCES " +
+                    "`document_chunk`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+            )
+        }
+    }

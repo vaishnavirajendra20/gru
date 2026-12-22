@@ -14,8 +14,11 @@ android {
 }
 
 dependencies {
+    api(project(":core:ai-api"))
+    api(project(":core:common"))
     api(project(":core:database"))
     api(project(":core:model"))
+    api(libs.kotlinx.coroutines.core)
 
     testImplementation(libs.kotlinx.coroutines.test)
     androidTestImplementation(libs.androidx.test.ext.junit)

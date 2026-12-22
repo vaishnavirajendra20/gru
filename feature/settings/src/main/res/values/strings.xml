@@ -14,6 +14,7 @@
     <string name="models_load">Load</string>
     <string name="models_unload">Unload</string>
     <string name="models_remove">Remove</string>
+    <string name="models_search_use">Lets My files search by meaning. Once imported there is nothing else to do.</string>
     <string name="models_state_not_installed">Not installed</string>
     <string name="models_state_importing">Copying: %1$d%%</string>
     <string name="models_state_installed">Installed</string>

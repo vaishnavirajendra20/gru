@@ -1,0 +1,84 @@
+package com.gru.app.core.database
+
+import androidx.room.Dao
+import androidx.room.Entity
+import androidx.room.ForeignKey
+import androidx.room.Query
+
+/** One vector of a chunk for one model; rebuildable from the chunk text. */
+@Entity(
+    tableName = "chunk_embedding",
+    primaryKeys = ["chunkId", "model"],
+    foreignKeys = [ForeignKey(ChunkEntity::class, ["id"], ["chunkId"], onDelete = ForeignKey.CASCADE)],
+)
+internal class EmbeddingEntity(
+    val chunkId: Long,
+    val model: String,
+    val vector: ByteArray,
+)
+
+internal class PendingRow(
+    val id: Long,
+    val heading: String?,
+    val text: String,
+)
+
+internal class VectorRow(
+    val id: Long,
+    val vector: ByteArray,
+)
+
+internal class ChunkRow(
+    val id: Long,
+    val title: String,
+    val documentId: String,
+    val page: Int,
+    val position: Int,
+    val heading: String?,
+    val text: String,
+)
+
+private const val PENDING =
+    "FROM document_chunk c JOIN document d ON d.id = c.documentId " +
+        "LEFT JOIN chunk_embedding e ON e.chunkId = c.id AND e.model = :model " +
+        "WHERE d.state = 'READY' AND e.chunkId IS NULL"
+
+@Dao
+internal interface EmbeddingDao {
+    @Query("SELECT c.id AS id, c.heading AS heading, c.text AS text $PENDING ORDER BY c.documentId, c.position LIMIT :limit")
+    suspend fun pending(
+        model: String,
+        limit: Int,
+    ): List<PendingRow>
+
+    @Query("SELECT COUNT(*) $PENDING")
+    suspend fun pendingCount(model: String): Int
+
+    /** Writes nothing when the chunk was removed while its vector was being computed. */
+    @Query(
+        "INSERT OR REPLACE INTO chunk_embedding (chunkId, model, vector) " +
+            "SELECT :chunkId, :model, :vector WHERE EXISTS (SELECT 1 FROM document_chunk WHERE id = :chunkId)",
+    )
+    suspend fun save(
+        chunkId: Long,
+        model: String,
+        vector: ByteArray,
+    )
+
+    @Query(
+        "SELECT e.chunkId AS id, e.vector AS vector FROM chunk_embedding e " +
+            "JOIN document_chunk c ON c.id = e.chunkId JOIN document d ON d.id = c.documentId " +
+            "WHERE e.model = :model AND d.state = 'READY' AND (:documentId IS NULL OR c.documentId = :documentId)",
+    )
+    suspend fun vectors(
+        model: String,
+        documentId: String?,
+    ): List<VectorRow>
+
+    @Query(
+        "SELECT c.id AS id, d.title AS title, c.documentId AS documentId, c.page AS page, c.position AS position, " +
+            "c.heading AS heading, c.text AS text FROM document_chunk c " +
+            "JOIN document d ON d.id = c.documentId WHERE c.id IN (:ids)",
+    )
+    suspend fun chunks(ids: List<Long>): List<ChunkRow>
+}
