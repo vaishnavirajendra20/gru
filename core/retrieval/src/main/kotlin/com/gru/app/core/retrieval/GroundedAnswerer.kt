@@ -2,6 +2,7 @@ package com.gru.app.core.retrieval
 
 import com.gru.app.core.model.AppError
 import com.gru.app.core.model.ChatMessage
+import com.gru.app.core.model.RetrievalScope
 import com.gru.app.core.model.Role
 import com.gru.app.core.model.SearchHit
 import com.gru.app.core.model.UntrustedText
@@ -29,7 +30,6 @@ import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 
-private const val PASSAGES = 4
 private const val MAX_ANSWER_TOKENS = 384
 
 // An answer with no word this long, for example "x = 4", gives the word-overlap check nothing to compare.
@@ -79,6 +79,15 @@ sealed interface GroundedResult {
     data class Failed(
         val error: AppError,
     ) : GroundedResult
+
+    /** Counted from the library, not asked of the model. */
+    data class Counted(
+        val what: Counting,
+        val number: Int,
+    ) : GroundedResult
+
+    /** The question is about the student's own work, which is not recorded yet. */
+    data object NoHistory : GroundedResult
 }
 
 private val ANSWER_START = Regex(""""answer"\s*:\s*"""")
@@ -102,7 +111,7 @@ internal fun draftAnswer(reply: String): String {
 
 /** Answers a question from the student's files only, with checked citations (plan Part 2.14). */
 class GroundedAnswerer(
-    private val search: suspend (query: String, documentId: String?) -> List<SearchHit>,
+    private val retrieve: suspend (question: String, scope: RetrievalScope) -> Retrieval,
     private val generator: StructuredGenerator,
     private val modelId: () -> String?,
     private val metrics: ReliabilityMetrics,
@@ -112,12 +121,15 @@ class GroundedAnswerer(
         documentId: String? = null,
         onDraft: (String) -> Unit = {},
     ): GroundedResult {
-        val hits = search(question, documentId).take(PASSAGES)
+        val found = retrieve(question, RetrievalScope.of(documentId))
+        if (found.route == Route.HISTORY) return GroundedResult.NoHistory
+        found.counting?.let { return GroundedResult.Counted(it, found.count) }
+        val hits = found.hits
         // Nothing close enough: the model is not asked, so it cannot fill the gap from memory.
         if (hits.isEmpty()) return GroundedResult.NotInFiles(byModel = false, passages = hits)
         val sources = hits.mapIndexed { i, hit -> "C${i + 1}" to hit }.toMap()
         val reply =
-            generator.generate(specFor(question, sources), onReply = { onDraft(draftAnswer(it)) }) { problems(it, sources) }
+            generator.generate(specFor(found.ask ?: question, sources), onReply = { onDraft(draftAnswer(it)) }) { problems(it, sources) }
         return when (reply) {
             is Structured.Ok -> {
                 checked(reply.value, sources)

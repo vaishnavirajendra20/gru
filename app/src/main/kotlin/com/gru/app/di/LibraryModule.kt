@@ -47,6 +47,7 @@ import com.gru.app.core.retrieval.GroundedAnswerer
 import com.gru.app.core.retrieval.HybridRetriever
 import com.gru.app.core.retrieval.IndexKeeper
 import com.gru.app.core.retrieval.KeywordRetriever
+import com.gru.app.core.retrieval.RoutedRetriever
 import com.gru.app.core.retrieval.vectorKey
 import com.gru.app.core.storage.FileStore
 import dagger.Module
@@ -134,6 +135,13 @@ object LibraryModule {
     ): IndexKeeper = IndexKeeper(IndexStore.open(context), indexer)
 
     @Provides
+    fun routedRetriever(
+        hybrid: HybridRetriever,
+        documents: DocumentStore,
+        context: ChunkContext,
+    ): RoutedRetriever = RoutedRetriever(hybrid, KeywordRetriever(documents), context, documents)
+
+    @Provides
     fun hybridRetriever(
         documents: DocumentStore,
         vectors: VectorStore,
@@ -142,13 +150,13 @@ object LibraryModule {
 
     @Provides
     fun groundedAnswerer(
-        retriever: HybridRetriever,
+        router: RoutedRetriever,
         generator: StructuredGenerator,
         lifecycle: ModelLifecycle,
         metrics: ReliabilityMetrics,
     ): GroundedAnswerer =
         GroundedAnswerer(
-            { query, document -> retriever.search(query, document) },
+            router::retrieve,
             generator,
             { lifecycle.capabilities()?.modelId },
             metrics,

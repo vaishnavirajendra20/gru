@@ -22,6 +22,15 @@
     <string name="chat_from_file">From your file</string>
     <string name="chat_citation">%1$s · %2$s</string>
     <string name="chat_not_found">This file does not contain that.</string>
+    <string name="chat_no_history">Your mistakes, tests and revision are not recorded yet, so this cannot be answered.</string>
+    <plurals name="chat_pages">
+        <item quantity="one">This file has %1$d page.</item>
+        <item quantity="other">This file has %1$d pages.</item>
+    </plurals>
+    <plurals name="chat_files">
+        <item quantity="one">Your library has %1$d file.</item>
+        <item quantity="other">Your library has %1$d files.</item>
+    </plurals>
     <string name="chat_unverified">The reply could not be checked against your file, so it is not shown.</string>
     <string name="chat_closest">Closest pages to read:</string>
     <string name="chat_index_paused">Preparing search is paused to save battery or let the device cool (%1$d/%2$d). Until it finishes, search mostly matches words.</string>

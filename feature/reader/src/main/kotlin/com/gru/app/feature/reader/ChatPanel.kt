@@ -27,6 +27,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
@@ -35,6 +36,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.gru.app.core.model.AppError
 import com.gru.app.core.model.SearchHit
+import com.gru.app.core.retrieval.Counting
 import com.gru.app.core.retrieval.GroundedResult
 import com.gru.app.core.retrieval.IndexStatus
 
@@ -171,6 +173,15 @@ private fun Result(
 
         is GroundedResult.Failed -> {
             Text(stringResource(messageFor(result.error)), color = MaterialTheme.colorScheme.error)
+        }
+
+        is GroundedResult.Counted -> {
+            val text = if (result.what == Counting.PAGES) R.plurals.chat_pages else R.plurals.chat_files
+            Text(pluralStringResource(text, result.number, result.number))
+        }
+
+        GroundedResult.NoHistory -> {
+            Text(stringResource(R.string.chat_no_history))
         }
     }
 }

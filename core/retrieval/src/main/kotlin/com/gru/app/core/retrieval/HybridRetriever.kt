@@ -6,6 +6,8 @@ import com.gru.app.core.common.AppResult
 import com.gru.app.core.database.VectorStore
 import com.gru.app.core.model.SearchFilter
 import com.gru.app.core.model.SearchHit
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
 
 private const val DEFAULT_LIMIT = 8
 private const val CANDIDATES = 20
@@ -32,12 +34,13 @@ class HybridRetriever(
         documentId: String? = null,
         limit: Int = DEFAULT_LIMIT,
         filter: SearchFilter = SearchFilter(),
-    ): List<SearchHit> {
-        val within = filter.within(documentId)
-        val words = keyword.search(query, limit = CANDIDATES, filter = within)
-        val meaning = if (query.isBlank() || '"' in query) emptyList() else similar(query, limit = CANDIDATES, filter = within)
-        return fuse(words, meaning).take(limit)
-    }
+    ): List<SearchHit> =
+        coroutineScope {
+            val within = filter.within(documentId)
+            val words = async { keyword.search(query, limit = CANDIDATES, filter = within) }
+            val meaning = if (query.isBlank() || '"' in query) emptyList() else similar(query, limit = CANDIDATES, filter = within)
+            fuse(words.await(), meaning).take(limit)
+        }
 
     /** Vector results only, closest first; empty without the model. The score is the cosine similarity. */
     suspend fun similar(

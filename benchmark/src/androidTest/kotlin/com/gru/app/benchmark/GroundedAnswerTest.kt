@@ -7,6 +7,7 @@ import com.gru.app.ai.embedding.OnnxEmbeddingProvider
 import com.gru.app.ai.litert.LiteRtLanguageModelProvider
 import com.gru.app.core.common.AndroidDispatchers
 import com.gru.app.core.common.AppResult
+import com.gru.app.core.database.ChunkContext
 import com.gru.app.core.database.DocumentStore
 import com.gru.app.core.database.VectorStore
 import com.gru.app.core.model.Document
@@ -24,6 +25,7 @@ import com.gru.app.core.retrieval.GroundedAnswerer
 import com.gru.app.core.retrieval.GroundedResult
 import com.gru.app.core.retrieval.HybridRetriever
 import com.gru.app.core.retrieval.KeywordRetriever
+import com.gru.app.core.retrieval.RoutedRetriever
 import com.gru.app.core.retrieval.vectorKey
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -84,7 +86,7 @@ class GroundedAnswerTest {
             val metrics = ReliabilityMetrics()
             val answerer =
                 GroundedAnswerer(
-                    { query, document -> retriever.search(query, document) },
+                    RoutedRetriever(retriever, KeywordRetriever(documents), ChunkContext.open(context), documents)::retrieve,
                     StructuredGenerator(PromptRunner(provider), metrics),
                     { provider.capabilities()?.modelId },
                     metrics,
@@ -127,7 +129,7 @@ class GroundedAnswerTest {
                         line.put("error", result.error.name)
                     }
 
-                    is GroundedResult.Unverified -> {}
+                    is GroundedResult.Unverified, is GroundedResult.Counted, GroundedResult.NoHistory -> {}
                 }
                 println("$TAG $line")
             }
@@ -155,6 +157,45 @@ class GroundedAnswerTest {
                 println("$TAG metrics prompt=${key.prompt} schemaValid=${value.schemaValidRate} retry=${value.retryRate}")
             }
             println("$TAG done peakPssKb=${Debug.getPss()}")
+            documents.documents().filter { it.id.startsWith(PREFIX) }.forEach { documents.delete(it.id) }
+            provider.unload()
+            embedder.release()
+        }
+
+    /** T3.7, D-035: questions about a page or the whole open file, which the slice refused. */
+    @Test
+    fun answerQuestionsAboutAPageAndTheFile() =
+        runBlocking {
+            val model = File("/data/local/tmp/gru-model.litertlm")
+            assumeTrue("model not pushed", model.canRead())
+            val context = instrumentation.targetContext
+            val documents = DocumentStore.open(context)
+            val vectors = VectorStore.open(context)
+            val provider = LiteRtLanguageModelProvider(context.cacheDir, AndroidDispatchers())
+            val language = ModelCatalogue.models.map { it.asset }.first { it.purpose == ModelPurpose.LANGUAGE }
+            check(provider.load(language, model, LoadConfig(contextLength = 2048)) is AppResult.Ok)
+            load(documents)
+            val search = ModelCatalogue.models.map { it.asset }.first { it.purpose == ModelPurpose.SEARCH }
+            val embedder = OnnxEmbeddingProvider(context, search) { File("/data/local/tmp/gru-embed.onnx") }
+            val keyword = KeywordRetriever(documents)
+            val hybrid = HybridRetriever(keyword, embedder, FlatVectorIndex(vectors, { embedder.vectorKey }), vectors)
+            val router = RoutedRetriever(hybrid, keyword, ChunkContext.open(context), documents)
+            val metrics = ReliabilityMetrics()
+            val answerer =
+                GroundedAnswerer(
+                    router::retrieve,
+                    StructuredGenerator(PromptRunner(provider), metrics),
+                    { provider.capabilities()?.modelId },
+                    metrics,
+                )
+            val questions = listOf("What is on page 2?", "Explain page 5", "Summarise this document", "What is this document about?")
+            for (document in listOf("mechanics", "atoms-bonding", "algebra-basics")) {
+                for (question in questions) {
+                    val result = answerer.answer(question, PREFIX + document)
+                    val text = (result as? GroundedResult.Answered)?.text?.replace('\n', ' ').orEmpty()
+                    println("$TAG structure $document | $question | ${result.javaClass.simpleName} | $text")
+                }
+            }
             documents.documents().filter { it.id.startsWith(PREFIX) }.forEach { documents.delete(it.id) }
             provider.unload()
             embedder.release()

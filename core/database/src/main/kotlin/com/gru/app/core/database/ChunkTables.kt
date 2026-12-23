@@ -137,6 +137,22 @@ internal interface ChunkDao {
     suspend fun chunkCount(documentId: String): Int
 
     /** bm25 is lower for better matches; a heading word counts double. Char 2 and 3 are MATCH_START and MATCH_END. */
+    @Query(
+        "SELECT d.title AS title, c.* FROM document_chunk c JOIN document d ON d.id = c.documentId " +
+            "WHERE $SEARCHABLE ORDER BY c.documentId, c.position LIMIT :limit",
+    )
+    @Suppress("LongParameterList") // Room cannot bind the fields of one object
+    suspend fun passages(
+        anyDocument: Boolean,
+        documents: List<String>,
+        anyType: Boolean,
+        types: List<String>,
+        firstPage: Int,
+        lastPage: Int,
+        chapter: String?,
+        limit: Int,
+    ): List<ChunkRow>
+
     @SkipQueryVerification // Room does not know the FTS5 table
     @Query(
         "SELECT d.title AS title, c.*, " +

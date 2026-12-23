@@ -65,3 +65,6 @@ Embedding scheduling, vector set metadata and rebuild (D-040). Measurements in `
 
 ### 2026-12-23 - dbSchema 10.0.0, vectorIndex 2.0.0
 Index filtering, paging, checks and repair (D-041). Migration and index tests pass; seed-retrieval passes against baseline, results unchanged.
+
+### 2026-12-23 - Part 3.7 retrieval routing
+Questions are routed by rules (D-042); new dataset seed-routes v1. Emulator only; reranker off.

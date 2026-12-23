@@ -1,0 +1,20 @@
+{
+  "name": "seed-routes",
+  "version": 1,
+  "description": "55 questions labelled with the route they should take, with the answering passages of seed-docs v1 for the search routes.",
+  "language": "en",
+  "licence": "CC0-1.0 (written for this project; no third-party material)",
+  "taskType": "routing",
+  "schemaVersion": 1,
+  "author": "agent:hand-written",
+  "synthetic": true,
+  "reviewStatus": "UNREVIEWED",
+  "files": [
+    {
+      "path": "questions.jsonl",
+      "sha256": "27eb1906a06cb4391c1ebe971d50910b32f7849fc7b93048f6694c5324e77fa6"
+    }
+  ],
+  "checksum": "bc612bef4bbcce93017430b264c4593512adbbfb58b4119e5114be1818c56b64",
+  "corpus": "seed-docs/v1"
+}

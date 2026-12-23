@@ -18,6 +18,7 @@ object RecordSchemas {
     val required: Map<String, List<String>> =
         mapOf(
             "retrieval" to listOf("question", "expectedPassageIds", "mustAbstain"),
+            "routing" to listOf("question", "route", "expectedPassageIds"),
             "grounded-answer" to listOf("question", "expectedFacts", "mustAbstain"),
             "strategy-selection" to listOf("scenario", "expectedStrategy", "acceptableAlternatives"),
             "hint-ladder" to listOf("scenario", "expectedLevel", "expectedBehaviour"),

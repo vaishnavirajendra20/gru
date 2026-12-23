@@ -1,0 +1,55 @@
+{"id": "rt-01", "question": "What does v = u + at link?", "route": "EXACT", "expectedPassageIds": ["mechanics-p03"], "author": "agent:hand-written"}
+{"id": "rt-02", "question": "When do we use F = ma?", "route": "EXACT", "expectedPassageIds": ["mechanics-p05"], "author": "agent:hand-written"}
+{"id": "rt-03", "question": "What is V = IR?", "route": "EXACT", "expectedPassageIds": ["energy-electricity-p06"], "author": "agent:hand-written"}
+{"id": "rt-04", "question": "Explain P = VI", "route": "EXACT", "expectedPassageIds": ["energy-electricity-p08"], "author": "agent:hand-written"}
+{"id": "rt-05", "question": "What is b^2 - 4ac for?", "route": "EXACT", "expectedPassageIds": ["algebra-basics-p05"], "author": "agent:hand-written"}
+{"id": "rt-06", "question": "Where does W = mg come in?", "route": "EXACT", "expectedPassageIds": ["mechanics-p07"], "author": "agent:hand-written"}
+{"id": "rt-07", "question": "Tell me about \"quadratic formula\"", "route": "EXACT", "expectedPassageIds": ["algebra-basics-p04"], "author": "agent:hand-written"}
+{"id": "rt-08", "question": "Find \"resist changes\"", "route": "EXACT", "expectedPassageIds": ["mechanics-p04"], "author": "agent:hand-written"}
+{"id": "rt-09", "question": "Define momentum", "route": "DEFINITION", "expectedPassageIds": ["mechanics-p09"], "author": "agent:hand-written"}
+{"id": "rt-10", "question": "What is the definition of acceleration?", "route": "DEFINITION", "expectedPassageIds": ["mechanics-p02"], "author": "agent:hand-written"}
+{"id": "rt-11", "question": "Where is isotopes defined?", "route": "DEFINITION", "expectedPassageIds": ["atoms-bonding-p03"], "author": "agent:hand-written"}
+{"id": "rt-12", "question": "Define power", "route": "DEFINITION", "expectedPassageIds": ["energy-electricity-p04"], "author": "agent:hand-written"}
+{"id": "rt-13", "question": "Where is the atomic number introduced?", "route": "DEFINITION", "expectedPassageIds": ["atoms-bonding-p02"], "author": "agent:hand-written"}
+{"id": "rt-14", "question": "Define a mole", "route": "DEFINITION", "expectedPassageIds": ["reactions-moles-p04"], "author": "agent:hand-written"}
+{"id": "rt-15", "question": "definition of friction", "route": "DEFINITION", "expectedPassageIds": ["mechanics-p08"], "author": "agent:hand-written"}
+{"id": "rt-16", "question": "Which page defines radian?", "route": "DEFINITION", "expectedPassageIds": ["geometry-trigonometry-p07"], "author": "agent:hand-written"}
+{"id": "rt-17", "question": "What is the difference between speed and acceleration?", "route": "COMPARISON", "expectedPassageIds": ["mechanics-p01", "mechanics-p02"], "author": "agent:hand-written"}
+{"id": "rt-18", "question": "Compare ionic bonds and covalent bonds", "route": "COMPARISON", "expectedPassageIds": ["atoms-bonding-p06", "atoms-bonding-p07"], "author": "agent:hand-written"}
+{"id": "rt-19", "question": "Compare kinetic energy with momentum", "route": "COMPARISON", "expectedPassageIds": ["energy-electricity-p02", "mechanics-p09"], "author": "agent:hand-written"}
+{"id": "rt-20", "question": "What is the difference between weight and friction?", "route": "COMPARISON", "expectedPassageIds": ["mechanics-p07", "mechanics-p08"], "author": "agent:hand-written"}
+{"id": "rt-21", "question": "How is Newton's first law different from Newton's third law?", "route": "COMPARISON", "expectedPassageIds": ["mechanics-p04", "mechanics-p06"], "author": "agent:hand-written"}
+{"id": "rt-22", "question": "series circuits versus covalent bonds", "route": "COMPARISON", "expectedPassageIds": ["energy-electricity-p07", "atoms-bonding-p07"], "author": "agent:hand-written"}
+{"id": "rt-23", "question": "Compare isotopes and ions", "route": "COMPARISON", "expectedPassageIds": ["atoms-bonding-p03", "atoms-bonding-p06"], "author": "agent:hand-written"}
+{"id": "rt-24", "question": "What is the difference between an acid and a metallic bond?", "route": "COMPARISON", "expectedPassageIds": ["reactions-moles-p06", "atoms-bonding-p08"], "author": "agent:hand-written"}
+{"id": "rt-25", "question": "What is power and how is an ionic bond formed?", "route": "MULTI_PART", "expectedPassageIds": ["energy-electricity-p04", "atoms-bonding-p06"], "author": "agent:hand-written"}
+{"id": "rt-26", "question": "What is a mole? What is a radian?", "route": "MULTI_PART", "expectedPassageIds": ["reactions-moles-p04", "geometry-trigonometry-p07"], "author": "agent:hand-written"}
+{"id": "rt-27", "question": "How do you find the area of a circle and what is the discriminant?", "route": "MULTI_PART", "expectedPassageIds": ["geometry-trigonometry-p03", "algebra-basics-p05"], "author": "agent:hand-written"}
+{"id": "rt-28", "question": "What are isotopes, and why do reactions go faster?", "route": "MULTI_PART", "expectedPassageIds": ["atoms-bonding-p03", "reactions-moles-p08"], "author": "agent:hand-written"}
+{"id": "rt-29", "question": "What is work done and what is the pH scale?", "route": "MULTI_PART", "expectedPassageIds": ["energy-electricity-p01", "reactions-moles-p06"], "author": "agent:hand-written"}
+{"id": "rt-30", "question": "What is friction? How do electrons fill shells?", "route": "MULTI_PART", "expectedPassageIds": ["mechanics-p08", "atoms-bonding-p04"], "author": "agent:hand-written"}
+{"id": "rt-31", "question": "Why does a moving object keep going if nothing pushes it?", "route": "CONCEPT", "expectedPassageIds": ["mechanics-p04"], "author": "agent:hand-written"}
+{"id": "rt-32", "question": "Explain how energy changes when something falls", "route": "CONCEPT", "expectedPassageIds": ["energy-electricity-p03"], "author": "agent:hand-written"}
+{"id": "rt-33", "question": "Why do metals conduct electricity?", "route": "CONCEPT", "expectedPassageIds": ["atoms-bonding-p08"], "author": "agent:hand-written"}
+{"id": "rt-34", "question": "How can two unknowns be found from two equations?", "route": "CONCEPT", "expectedPassageIds": ["algebra-basics-p09"], "author": "agent:hand-written"}
+{"id": "rt-35", "question": "What makes a reaction speed up?", "route": "CONCEPT", "expectedPassageIds": ["reactions-moles-p08"], "author": "agent:hand-written"}
+{"id": "rt-36", "question": "How do I find momentum", "route": "CONCEPT", "expectedPassageIds": [], "author": "agent:hand-written"}
+{"id": "rt-37", "question": "How many electrons does the first shell hold?", "route": "CONCEPT", "expectedPassageIds": [], "author": "agent:hand-written"}
+{"id": "rt-38", "question": "How many degrees are there in a full turn?", "route": "CONCEPT", "expectedPassageIds": [], "author": "agent:hand-written"}
+{"id": "rt-39", "question": "What did Newton say about forces on two bodies?", "route": "CONCEPT", "expectedPassageIds": [], "author": "agent:hand-written"}
+{"id": "rt-40", "question": "What is on page 2?", "route": "PAGE", "expectedPassageIds": [], "author": "agent:hand-written"}
+{"id": "rt-41", "question": "Summarise page 5", "route": "PAGE", "expectedPassageIds": [], "author": "agent:hand-written"}
+{"id": "rt-42", "question": "Explain page 3 to me", "route": "PAGE", "expectedPassageIds": [], "author": "agent:hand-written"}
+{"id": "rt-43", "question": "page 7", "route": "PAGE", "expectedPassageIds": [], "author": "agent:hand-written"}
+{"id": "rt-44", "question": "What is this document about?", "route": "OVERVIEW", "expectedPassageIds": [], "author": "agent:hand-written"}
+{"id": "rt-45", "question": "Summarise this document", "route": "OVERVIEW", "expectedPassageIds": [], "author": "agent:hand-written"}
+{"id": "rt-46", "question": "What are the main topics?", "route": "OVERVIEW", "expectedPassageIds": [], "author": "agent:hand-written"}
+{"id": "rt-47", "question": "Give me an overview of this chapter", "route": "OVERVIEW", "expectedPassageIds": [], "author": "agent:hand-written"}
+{"id": "rt-48", "question": "What's this file about?", "route": "OVERVIEW", "expectedPassageIds": [], "author": "agent:hand-written"}
+{"id": "rt-49", "question": "How many documents do I have?", "route": "COUNT", "expectedPassageIds": [], "author": "agent:hand-written"}
+{"id": "rt-50", "question": "How many pages does this file have?", "route": "COUNT", "expectedPassageIds": [], "author": "agent:hand-written"}
+{"id": "rt-51", "question": "How many pages are there in this book?", "route": "COUNT", "expectedPassageIds": [], "author": "agent:hand-written"}
+{"id": "rt-52", "question": "What did I get wrong last time?", "route": "HISTORY", "expectedPassageIds": [], "author": "agent:hand-written"}
+{"id": "rt-53", "question": "What should I revise?", "route": "HISTORY", "expectedPassageIds": [], "author": "agent:hand-written"}
+{"id": "rt-54", "question": "How many tests have I completed?", "route": "HISTORY", "expectedPassageIds": [], "author": "agent:hand-written"}
+{"id": "rt-55", "question": "Show my mistakes", "route": "HISTORY", "expectedPassageIds": [], "author": "agent:hand-written"}

@@ -395,6 +395,24 @@ Decision:
 Consequences: db schema 10 (drops stored vectors once; they are remade), vector index 2.0.0. Filters have no screen yet (Parts 3.7, 4.2). The start-up check reads the whole index; its cost on a large library is not measured. Damage to the database file itself is not covered.
 Links: `core/database/`, `core/retrieval/`.
 
+## D-042 - Retrieval: questions routed by rules; reranker off
+Date: 2026-12-23 | Status: accepted, DRAFT | Part: 3.7
+Context: the plan asks for a query router, hybrid retrieval, rewriting and reranking only where measured to help, and a retrieval scope. D-035 asks that page and "this document" questions use the document's structure.
+Decision:
+- `QueryRouter` sorts a question by fixed rules; no model is asked. `RoutedRetriever` then reads the page, the start of each section, a count, or searches. Keyword and vector search run in parallel and are merged by rank as before.
+- Comparisons are searched side by side. Multi-part questions are searched once: splitting them showed no gain.
+- Page and whole-document questions are reworded for the model. Without this it answered none of 12; with it 7 of 12.
+- Questions about the student's mistakes, tests or revision are told that these are not recorded yet (Stages 5, 10).
+- `RetrievalScope` is the whole library or a set of documents; with several, one document takes at most 2 places before the others. Folders are sets of documents (Part 4.2).
+- Reranker stays off: on the seed set dense search alone already had recall@1 1.00, and a reranker added about 70 ms on the host (`docs/models/SPECIALIZED.md`).
+Measured (emulator, EMULATOR-ONLY, passages of seed-docs; share of answering passages among 4; keyword / vector / hybrid / routed):
+- comparison (8): 0.88 / 0.88 / 0.94 / 1.00; multi-part (6): 1.00 / 0.92 / 1.00 / 1.00; exact (8), definition (8), concept (5): 1.00 for all four.
+- ms per question, hybrid / routed: comparison 41 / 76; others 22 to 32 / 31 to 43.
+- On the 100-question gold set hybrid (recall@1 0.98) does not beat vector search (1.00): the questions are short rewordings of 50 passages, which dense search handles alone. Hybrid is kept: it found more than vector search on comparisons and multi-part questions.
+- Routing: all 55 labelled questions of `seed-routes/v1` take their route. The same agent wrote the rules and the questions, so this is not evidence about students' phrasing.
+Consequences: the sets are small, synthetic and easy. A summary rests on 8 short passages, so it covers only part of a long file. Page questions worded "Explain page 5" were all withheld (3 of 3).
+Links: `core/retrieval/`, `datasets/seed-routes/`.
+
 ## OPEN DECISIONS (to be resolved in the part shown)
 - Runtime, models, embedding, vector index, PDF/OCR, handwriting, speech, symbolic engine, math renderer - Parts 0.5, 1.5-1.7 and the parts listed in AI_BUILD_PLAN.md section 5.2
 

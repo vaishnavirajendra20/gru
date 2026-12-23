@@ -18,6 +18,8 @@ class GroundedAnswererTest {
     private val provider = FakeLanguageModelProvider()
     private val prompts = mutableListOf<String>()
 
+    private var found: Retrieval? = null
+
     private fun hit(text: String) = SearchHit("Cells", DocumentChunk("d", 3, 0, null, text), "", 1.0)
 
     private fun ask(
@@ -31,7 +33,9 @@ class GroundedAnswererTest {
                 listOf(reply)
             }
             val generator = StructuredGenerator(PromptRunner(provider))
-            GroundedAnswerer({ _, _ -> hits }, generator, { "fake" }, ReliabilityMetrics()).answer("What releases energy?")
+            GroundedAnswerer({ _, _ -> found ?: Retrieval(Route.CONCEPT, hits) }, generator, {
+                "fake"
+            }, ReliabilityMetrics()).answer("What releases energy?")
         }
 
     private fun reply(
@@ -69,6 +73,15 @@ class GroundedAnswererTest {
     fun aShortAnswerFromMemoryIsWithheld() {
         val result = ask(reply("The derivative of sin x is cos x.", """[{"citationId":"C1"}]"""))
         assertTrue(result is GroundedResult.Unverified)
+    }
+
+    @Test
+    fun countsAndHistoryNeverReachTheModel() {
+        found = Retrieval(Route.COUNT, counting = Counting.PAGES, count = 3)
+        assertEquals(GroundedResult.Counted(Counting.PAGES, 3), ask("unused"))
+        found = Retrieval(Route.HISTORY)
+        assertEquals(GroundedResult.NoHistory, ask("unused"))
+        assertEquals(0, prompts.size)
     }
 
     @Test

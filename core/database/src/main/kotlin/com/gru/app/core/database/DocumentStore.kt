@@ -50,6 +50,12 @@ interface ChunkContext {
         sectionId: Int,
     ): List<DocumentChunk>
 
+    /** The searchable chunks inside [filter] in reading order, for questions about a page or a whole document. */
+    suspend fun passages(
+        filter: SearchFilter,
+        limit: Int,
+    ): List<SearchHit>
+
     companion object {
         fun open(context: Context): ChunkContext = RoomChunkContext(GruDatabase.shared(context).chunks())
     }
@@ -58,6 +64,22 @@ interface ChunkContext {
 internal class RoomChunkContext(
     private val dao: ChunkDao,
 ) : ChunkContext {
+    override suspend fun passages(
+        filter: SearchFilter,
+        limit: Int,
+    ): List<SearchHit> =
+        dao
+            .passages(
+                filter.documents == null,
+                filter.documents.orEmpty().toList(),
+                filter.types == null,
+                filter.types.orEmpty().map { it.name },
+                filter.pages?.first ?: 0,
+                filter.pages?.last ?: Int.MAX_VALUE,
+                filter.chapter,
+                limit,
+            ).map { SearchHit(it.title, it.chunk.toModel(), it.chunk.text, 0.0) }
+
     override suspend fun neighbours(
         documentId: String,
         position: Int,
