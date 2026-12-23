@@ -11,7 +11,6 @@ import kotlinx.coroutines.CancellationException
 import java.io.File
 import java.io.IOException
 
-private const val MAX_PAGES = 2000
 private const val MAIN_MEMORY_BYTES = 32L * 1024 * 1024
 
 class PdfBoxTextExtractor(
@@ -24,10 +23,11 @@ class PdfBoxTextExtractor(
     @Suppress("TooGenericExceptionCaught") // a damaged file makes the parser throw all kinds of runtime errors
     override suspend fun extract(
         file: File,
+        fromPage: Int,
         onPage: suspend (number: Int, total: Int, text: String) -> Unit,
     ): AppError? =
         try {
-            PDDocument.load(file, MemoryUsageSetting.setupMixed(MAIN_MEMORY_BYTES)).use { read(it, onPage) }
+            PDDocument.load(file, MemoryUsageSetting.setupMixed(MAIN_MEMORY_BYTES)).use { read(it, fromPage, onPage) }
         } catch (ignored: InvalidPasswordException) {
             AppError.FileProtected
         } catch (cancelled: CancellationException) {
@@ -42,13 +42,14 @@ class PdfBoxTextExtractor(
 
     private suspend fun read(
         document: PDDocument,
+        fromPage: Int,
         onPage: suspend (Int, Int, String) -> Unit,
     ): AppError? {
         val total = document.numberOfPages
         if (total == 0) return AppError.ParseFailed
         if (total > MAX_PAGES) return AppError.FileTooLarge
         val stripper = PDFTextStripper()
-        for (number in 1..total) {
+        for (number in fromPage..total) {
             stripper.startPage = number
             stripper.endPage = number
             onPage(number, total, stripper.getText(document).trim())

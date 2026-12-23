@@ -10,6 +10,8 @@ import com.gru.app.core.model.Document
 import com.gru.app.core.model.DocumentChunk
 import com.gru.app.core.model.DocumentPage
 import com.gru.app.core.model.DocumentState
+import com.gru.app.core.model.ImportJob
+import com.gru.app.core.model.ImportStage
 import com.gru.app.core.model.Role
 import com.gru.app.core.model.SessionSummary
 import kotlinx.coroutines.runBlocking
@@ -101,6 +103,58 @@ class ConversationDatabaseTest {
         helper.createDatabase(4).close()
         helper.runMigrationsAndValidate(5, listOf(MIGRATION_4_5)).close()
     }
+
+    @Test
+    fun migratesFromVersion5KeepingDocumentsAsVersionOne() {
+        helper.createDatabase(5).apply {
+            execSQL(
+                "INSERT INTO document (id, title, sha256, sizeBytes, createdAt, updatedAt, state, pageCount, textPages) " +
+                    "VALUES ('d', 't', 'h', 7, 1, 1, 'READY', 1, 1)",
+            )
+            execSQL("INSERT INTO document_page (documentId, number, text) VALUES ('d', 1, 'net force')")
+            close()
+        }
+        helper.runMigrationsAndValidate(6, listOf(MIGRATION_5_6)).apply {
+            prepare(
+                "SELECT d.type, d.version, p.text, v.sha256 FROM document d JOIN document_page p ON p.documentId = d.id " +
+                    "AND p.version = 1 JOIN document_version v ON v.documentId = d.id AND v.number = 1",
+            ).use {
+                assertEquals(true, it.step())
+                assertEquals(listOf("PDF", "1", "net force", "h"), (0..3).map(it::getText))
+            }
+            close()
+        }
+    }
+
+    @Test
+    fun unchangedChunksKeepTheirVectorsAndJobsSurvive() =
+        runBlocking {
+            val database = GruDatabase.open(instrumentation.targetContext, file)
+            val documents = RoomDocumentStore(database.documents(), database.chunks())
+            val imports = RoomImportStore(database.imports())
+            val vectors = RoomVectorStore(database.embeddings())
+            documents.insert(Document("d", "Cells", "hash", 10, 1, DocumentState.READY))
+            documents.replaceChunks(
+                "d",
+                listOf(DocumentChunk("d", 1, 0, null, "Kept."), DocumentChunk("d", 2, 1, null, "Old.")),
+            )
+            vectors.pending("m", 5).forEach { vectors.save(it.id, "m", byteArrayOf(1)) }
+            documents.replaceChunks(
+                "d",
+                listOf(DocumentChunk("d", 1, 0, null, "New."), DocumentChunk("d", 1, 1, null, "Kept.")),
+            )
+            assertEquals(1, vectors.pendingCount("m"))
+            assertEquals(1, vectors.vectors("m", null).size)
+            assertEquals(1, documents.search("kept", null, 5).size)
+            assertEquals(0, documents.search("old", null, 5).size)
+
+            val job = ImportJob("d", 2, "a.pdf", listOf("content://a", "content://b"), ImportStage.PARSE, page = 3)
+            imports.saveJob(job)
+            assertEquals(listOf(job), imports.jobs())
+            documents.delete("d")
+            assertEquals(emptyList<ImportJob>(), imports.jobs())
+            database.close()
+        }
 
     @Test
     fun vectorsGoWithTheirChunks() =

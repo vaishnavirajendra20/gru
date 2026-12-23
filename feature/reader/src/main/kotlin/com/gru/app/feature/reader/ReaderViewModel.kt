@@ -8,7 +8,8 @@ import com.gru.app.core.ingestion.DocumentImporter
 import com.gru.app.core.ingestion.PageBox
 import com.gru.app.core.ingestion.PdfPages
 import com.gru.app.core.ingestion.PdfPassageLocator
-import com.gru.app.core.ingestion.originalPdf
+import com.gru.app.core.ingestion.readerPdf
+import com.gru.app.core.model.Document
 import com.gru.app.core.model.ModelPurpose
 import com.gru.app.core.model.SearchHit
 import com.gru.app.core.modelmanager.LifecycleState
@@ -67,6 +68,7 @@ class ReaderViewModel
     ) : ViewModel() {
         private val documentId: String = checkNotNull(saved[DOCUMENT_ID])
         private var pages: PdfPages? = null
+        private var document: Document? = null
 
         private val opened = MutableStateFlow(OpenFile())
         val file: StateFlow<OpenFile> = opened.asStateFlow()
@@ -104,13 +106,10 @@ class ReaderViewModel
             viewModelScope.launch {
                 // The list is empty until the importer has read it once.
                 importer.refresh().join()
-                val title =
-                    importer.documents.value
-                        .firstOrNull { it.id == documentId }
-                        ?.title
-                        .orEmpty()
-                pages = withContext(Dispatchers.IO) { PdfPages.open(files.originalPdf(documentId)) }
-                opened.value = OpenFile(title, pages?.count ?: 0, opening = false)
+                val found = importer.documents.value.firstOrNull { it.id == documentId }
+                document = found
+                pages = withContext(Dispatchers.IO) { found?.let { PdfPages.open(files.readerPdf(it)) } }
+                opened.value = OpenFile(found?.title.orEmpty(), pages?.count ?: 0, opening = false)
             }
         }
 
@@ -128,7 +127,7 @@ class ReaderViewModel
                 viewModelScope.launch {
                     val boxes =
                         withContext(Dispatchers.IO) {
-                            PdfPassageLocator.locate(files.originalPdf(documentId), page, hit.chunk.text)
+                            document?.let { PdfPassageLocator.locate(files.readerPdf(it), page, hit.chunk.text) }.orEmpty()
                         }
                     marked.value = Mark(page, boxes, searching = false, request = request)
                 }

@@ -1,10 +1,12 @@
 package com.gru.app.core.database
 
+import androidx.room.ColumnInfo
 import androidx.room.Dao
 import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.Index
 import androidx.room.Insert
+import androidx.room.OnConflictStrategy
 import androidx.room.PrimaryKey
 import androidx.room.Query
 import androidx.room.Update
@@ -21,17 +23,56 @@ internal data class DocumentEntity(
     val pageCount: Int,
     val textPages: Int,
     val error: String?,
+    @ColumnInfo(defaultValue = "PDF") val type: String,
+    @ColumnInfo(defaultValue = "1") val version: Int,
 )
 
 @Entity(
     tableName = "document_page",
-    primaryKeys = ["documentId", "number"],
+    primaryKeys = ["documentId", "version", "number"],
     foreignKeys = [ForeignKey(DocumentEntity::class, ["id"], ["documentId"], onDelete = ForeignKey.CASCADE)],
 )
 internal data class DocumentPageEntity(
     val documentId: String,
+    val version: Int,
     val number: Int,
     val text: String,
+)
+
+@Entity(
+    tableName = "document_version",
+    primaryKeys = ["documentId", "number"],
+    foreignKeys = [ForeignKey(DocumentEntity::class, ["id"], ["documentId"], onDelete = ForeignKey.CASCADE)],
+)
+internal data class DocumentVersionEntity(
+    val documentId: String,
+    val number: Int,
+    val sha256: String,
+    val sizeBytes: Long,
+    val parserVersion: String,
+    val chunkerVersion: String,
+    val pageCount: Int,
+    val createdAt: Long,
+)
+
+@Entity(
+    tableName = "index_job",
+    foreignKeys = [ForeignKey(DocumentEntity::class, ["id"], ["documentId"], onDelete = ForeignKey.CASCADE)],
+)
+internal data class IndexJobEntity(
+    @PrimaryKey val documentId: String,
+    val version: Int,
+    val name: String,
+    /** One URI per line. */
+    val sources: String,
+    val stage: String,
+    val type: String,
+    val page: Int,
+    val total: Int,
+    val attempt: Int,
+    val sha256: String,
+    val sizeBytes: Long,
+    val error: String?,
 )
 
 @Dao
@@ -48,12 +89,40 @@ internal interface DocumentDao {
     @Query("DELETE FROM document WHERE id = :id")
     suspend fun delete(id: String)
 
-    @Insert
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insert(page: DocumentPageEntity)
 
-    @Query("SELECT * FROM document_page WHERE documentId = :documentId ORDER BY number")
-    suspend fun pages(documentId: String): List<DocumentPageEntity>
+    /** A null [version] means the current one. */
+    @Query(
+        "SELECT * FROM document_page WHERE documentId = :documentId AND version = " +
+            "COALESCE(:version, (SELECT version FROM document WHERE id = :documentId)) ORDER BY number",
+    )
+    suspend fun pages(
+        documentId: String,
+        version: Int?,
+    ): List<DocumentPageEntity>
 
-    @Query("DELETE FROM document_page WHERE documentId = :documentId")
-    suspend fun deletePages(documentId: String)
+    @Query("DELETE FROM document_page WHERE documentId = :documentId AND (:version IS NULL OR version = :version)")
+    suspend fun deletePages(
+        documentId: String,
+        version: Int?,
+    )
+}
+
+@Dao
+internal interface ImportDao {
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun save(job: IndexJobEntity)
+
+    @Query("SELECT * FROM index_job")
+    suspend fun jobs(): List<IndexJobEntity>
+
+    @Query("DELETE FROM index_job WHERE documentId = :documentId")
+    suspend fun deleteJob(documentId: String)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun add(version: DocumentVersionEntity)
+
+    @Query("SELECT * FROM document_version WHERE documentId = :documentId ORDER BY number")
+    suspend fun versions(documentId: String): List<DocumentVersionEntity>
 }

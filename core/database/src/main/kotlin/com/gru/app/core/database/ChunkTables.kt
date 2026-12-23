@@ -25,6 +25,9 @@ internal data class ChunkEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
 )
 
+/** Android's SQLite binds at most 999 values in one statement on old versions. */
+private const val MAX_BOUND = 900
+
 internal data class SearchRow(
     val title: String,
     val documentId: String,
@@ -56,16 +59,44 @@ internal interface ChunkDao {
     @Insert
     suspend fun insertChunks(chunks: List<ChunkEntity>)
 
-    @Query("DELETE FROM document_chunk WHERE documentId = :documentId")
-    suspend fun deleteChunks(documentId: String)
+    @Query("SELECT * FROM document_chunk WHERE documentId = :documentId ORDER BY position")
+    suspend fun chunks(documentId: String): List<ChunkEntity>
 
+    @Query("DELETE FROM document_chunk WHERE id IN (:ids)")
+    suspend fun deleteChunks(ids: List<Long>)
+
+    /** Moves every chunk out of the way, so that new positions cannot collide with old ones. */
+    @Query("UPDATE document_chunk SET position = -position - 1 WHERE documentId = :documentId")
+    suspend fun parkPositions(documentId: String)
+
+    @Query("UPDATE document_chunk SET position = :position WHERE id = :id")
+    suspend fun move(
+        id: Long,
+        position: Int,
+    )
+
+    /**
+     * A chunk whose page, heading and text did not change keeps its row, and with it its id and vector. Only the
+     * others are removed or added (plan T3.1.7).
+     */
     @Transaction
     suspend fun replaceChunks(
         documentId: String,
         chunks: List<ChunkEntity>,
     ) {
-        deleteChunks(documentId)
-        insertChunks(chunks)
+        val old = chunks(documentId).groupByTo(mutableMapOf()) { Triple(it.page, it.heading, it.text) }
+        parkPositions(documentId)
+        val added = mutableListOf<ChunkEntity>()
+        for (chunk in chunks) {
+            val same = old[Triple(chunk.page, chunk.heading, chunk.text)]?.removeFirstOrNull()
+            if (same == null) added += chunk else move(same.id, chunk.position)
+        }
+        old.values
+            .flatten()
+            .map { it.id }
+            .chunked(MAX_BOUND)
+            .forEach { deleteChunks(it) }
+        insertChunks(added)
     }
 
     @Query("SELECT COUNT(*) FROM document_chunk WHERE documentId = :documentId")

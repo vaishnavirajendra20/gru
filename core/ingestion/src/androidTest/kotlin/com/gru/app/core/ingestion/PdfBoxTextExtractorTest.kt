@@ -44,7 +44,7 @@ class PdfBoxTextExtractorTest {
 
     private fun read(file: File): Pair<AppError?, List<String>> {
         val pages = mutableListOf<String>()
-        val error = runBlocking { extractor.extract(file) { _, _, text -> pages += text } }
+        val error = runBlocking { extractor.extract(file, 1) { _, _, text -> pages += text } }
         return error to pages
     }
 

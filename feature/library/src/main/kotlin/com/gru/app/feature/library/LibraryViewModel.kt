@@ -1,9 +1,7 @@
 package com.gru.app.feature.library
 
-import android.content.ContentResolver
 import android.content.Context
 import android.net.Uri
-import android.provider.OpenableColumns
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.gru.app.core.ingestion.DocumentImporter
@@ -37,7 +35,6 @@ class LibraryViewModel
         private val indexer: EmbeddingIndexer,
     ) : ViewModel() {
         val documents = importer.documents
-        val status = importer.status
 
         private val searched = MutableStateFlow(SearchState())
         val search: StateFlow<SearchState> = searched.asStateFlow()
@@ -70,17 +67,37 @@ class LibraryViewModel
             CoroutineScope(Dispatchers.Default).launch { indexer.release() }
         }
 
-        /** [uri] comes from the system file picker; [fallback] is the title when the file has no name. */
+        val jobs = importer.jobs
+        val notice = importer.notice
+
+        /** [uris] come from the system file picker; [fallback] is the title when a file has no name. */
         fun import(
-            uri: Uri,
+            uris: List<Uri>,
             fallback: String,
         ) {
             val resolver = context.contentResolver
-            importer.import(nameOf(resolver, uri) ?: fallback) { resolver.openInputStream(uri) }
+            viewModelScope.launch(Dispatchers.IO) { importer.import(uris.map { resolver.request(it, fallback) }) }
+        }
+
+        fun importFolder(tree: Uri) {
+            viewModelScope.launch(Dispatchers.IO) { importer.import(context.contentResolver.filesIn(tree)) }
+        }
+
+        /** A changed copy of a file becomes the next version of the document [id]. */
+        fun replace(
+            id: String,
+            uri: Uri,
+            fallback: String,
+        ) {
+            viewModelScope.launch(Dispatchers.IO) { importer.replace(id, context.contentResolver.request(uri, fallback)) }
         }
 
         fun retry(id: String) {
             importer.retry(id)
+        }
+
+        fun cancel(id: String) {
+            importer.cancel(id)
         }
 
         fun remove(id: String) {
@@ -90,14 +107,4 @@ class LibraryViewModel
                 search(searched.value.query)
             }
         }
-
-        private fun nameOf(
-            resolver: ContentResolver,
-            uri: Uri,
-        ): String? =
-            resolver
-                .query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)
-                ?.use { if (it.moveToFirst()) it.getString(0) else null }
-                ?.removeSuffix(".pdf")
-                ?.takeIf { it.isNotBlank() }
     }

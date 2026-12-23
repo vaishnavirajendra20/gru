@@ -47,3 +47,6 @@ Conversation tables (migration 1 to 2 tested); prompts `summarize-session@1`, `e
 
 ### 2026-12-23 - systemPrompts 1.2.0
 Added `repair-json@1`, `untrusted-rule@1`, `fallback-hint@1`, `fallback-unverified@1`; session summary schema tightened (D-025). Prompt regression datasets not run.
+
+### 2026-12-23 - dbSchema 6.0.0, parser 1.0.0
+Document versions, import jobs and the first parsers (D-036). Migration tests pass; seed-retrieval passes against baseline. seed-docs has no runner that goes through the parsers yet.

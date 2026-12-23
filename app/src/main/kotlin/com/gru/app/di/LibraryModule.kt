@@ -8,10 +8,21 @@ import com.gru.app.core.common.ContentFreeLogger
 import com.gru.app.core.common.DispatcherProvider
 import com.gru.app.core.common.IdGenerator
 import com.gru.app.core.database.DocumentStore
+import com.gru.app.core.database.ImportStore
 import com.gru.app.core.database.VectorStore
+import com.gru.app.core.ingestion.AndroidDerivedPdf
 import com.gru.app.core.ingestion.DocumentImporter
+import com.gru.app.core.ingestion.DocxParser
+import com.gru.app.core.ingestion.ImageParser
+import com.gru.app.core.ingestion.ImportPipeline
 import com.gru.app.core.ingestion.ImportServices
+import com.gru.app.core.ingestion.ImportSources
 import com.gru.app.core.ingestion.PdfBoxTextExtractor
+import com.gru.app.core.ingestion.PdfParser
+import com.gru.app.core.ingestion.Scans
+import com.gru.app.core.ingestion.SlidesParser
+import com.gru.app.core.ingestion.TextParser
+import com.gru.app.core.ingestion.WorkImportScheduler
 import com.gru.app.core.model.ModelCatalogue
 import com.gru.app.core.model.ModelPurpose
 import com.gru.app.core.modelmanager.ModelLifecycle
@@ -42,6 +53,12 @@ object LibraryModule {
     fun documentStore(
         @ApplicationContext context: Context,
     ): DocumentStore = DocumentStore.open(context)
+
+    @Provides
+    @Singleton
+    fun importStore(
+        @ApplicationContext context: Context,
+    ): ImportStore = ImportStore.open(context)
 
     @Provides
     @Singleton
@@ -89,21 +106,56 @@ object LibraryModule {
         )
 
     @Provides
-    @Singleton
-    fun documentImporter(
-        @ApplicationContext context: Context,
-        store: DocumentStore,
-        files: FileStore,
+    fun importServices(
         dispatchers: DispatcherProvider,
         clock: Clock,
         ids: IdGenerator,
         logger: ContentFreeLogger,
-    ): DocumentImporter =
-        DocumentImporter(
+    ): ImportServices = ImportServices(dispatchers, clock, ids, logger)
+
+    @Provides
+    @Singleton
+    fun scans(files: FileStore): Scans = Scans(files)
+
+    @Provides
+    @Singleton
+    fun importPipeline(
+        @ApplicationContext context: Context,
+        store: DocumentStore,
+        jobs: ImportStore,
+        files: FileStore,
+        services: ImportServices,
+    ): ImportPipeline =
+        ImportPipeline(
             store,
+            jobs,
             files,
-            PdfBoxTextExtractor(context),
-            CoroutineScope(SupervisorJob() + dispatchers.default),
-            ImportServices(dispatchers, clock, ids, logger),
+            ContentSources(context, files),
+            listOf(PdfParser(PdfBoxTextExtractor(context)), ImageParser(), TextParser(), DocxParser(), SlidesParser()),
+            AndroidDerivedPdf(),
+            services,
         )
+
+    @Provides
+    @Singleton
+    fun documentImporter(
+        @ApplicationContext context: Context,
+        store: DocumentStore,
+        jobs: ImportStore,
+        pipeline: ImportPipeline,
+        indexer: EmbeddingIndexer,
+        services: ImportServices,
+    ): DocumentImporter {
+        val importer =
+            DocumentImporter(
+                store,
+                jobs,
+                pipeline,
+                WorkImportScheduler(context),
+                CoroutineScope(SupervisorJob() + services.dispatchers.default),
+                services,
+            )
+        pipeline.hooks = importer.hooks { indexer.update().join() }
+        return importer
+    }
 }

@@ -316,6 +316,19 @@ Decision: add these to the named parts. Chunk size (500 characters), retrieval d
 Alternative: fix them in the slice (rejected: the slice exists to find them).
 Links: `AI_BUILD_PLAN.md`, `docs/slice/FINDINGS.md`.
 
+## D-036 - Import pipeline: resumable jobs, versions, one reader PDF for every type, camera scan without new libraries
+Date: 2026-12-23 | Status: accepted, DRAFT | Part: 3.1
+Context: Part 3.1 asks for resumable import of PDFs, pictures, text, Office files and camera scans, offline (D-018).
+Decision:
+- One WorkManager work per document runs the steps of T3.1.1; the next step and the page reached are saved in `index_job`, so it resumes after a kill. A step that kills the process three times in a row ends as a failure. Detect and Structure do no work yet (Parts 3.2, 3.3); the word index follows the chunk table by itself.
+- A changed file is brought in with "Replace with a newer file" on the document. Pages are kept per version; the earlier version stays until the new one succeeds, then its pages and file are deleted. The whole file is read again, but chunks that did not change keep their id and vector.
+- Text, Markdown, Word (.docx), slides (.pptx) and pictures get a derived PDF, page for page, so the reader and citations need no second code path. Word and slides give text only (no pictures, tables or layout). Old .doc and .ppt are refused.
+- Scanning uses the device's camera app (no camera permission, no CameraX). The page is guessed as the largest bright area, the student moves the corners, and Android's own perspective transform straightens it. No ML Kit (D-018).
+- Pictures and scans have no text until OCR (Part 3.2).
+Alternatives: a foreground service for long imports (not used: Android may stop long work and restart it, and the job then continues; not tried on hardware); CameraX with OpenCV (large dependencies); separate viewers per file type.
+Consequences: database version 6. Pages are keyed by document and version, and versions by document, which differs from the draft data model.
+Links: `core/ingestion/`, `core/database/`, `feature/library/`.
+
 ## OPEN DECISIONS (to be resolved in the part shown)
 - Runtime, models, embedding, vector index, PDF/OCR, handwriting, speech, symbolic engine, math renderer - Parts 0.5, 1.5-1.7 and the parts listed in AI_BUILD_PLAN.md section 5.2
 

@@ -6,7 +6,28 @@ import com.gru.app.core.model.Document
 import com.gru.app.core.model.DocumentChunk
 import com.gru.app.core.model.DocumentPage
 import com.gru.app.core.model.DocumentState
+import com.gru.app.core.model.DocumentType
+import com.gru.app.core.model.DocumentVersion
+import com.gru.app.core.model.ImportJob
+import com.gru.app.core.model.ImportStage
 import com.gru.app.core.model.SearchHit
+
+/** Unfinished imports and finished versions (Part 3.1). Removing a document removes both. */
+interface ImportStore {
+    suspend fun jobs(): List<ImportJob>
+
+    suspend fun saveJob(job: ImportJob)
+
+    suspend fun deleteJob(documentId: String)
+
+    suspend fun addVersion(version: DocumentVersion)
+
+    suspend fun versions(documentId: String): List<DocumentVersion>
+
+    companion object {
+        fun open(context: Context): ImportStore = RoomImportStore(GruDatabase.shared(context).imports())
+    }
+}
 
 /** Imported documents and their page text; no Room type crosses this boundary. */
 interface DocumentStore {
@@ -17,13 +38,28 @@ interface DocumentStore {
     /** Newest first. */
     suspend fun documents(): List<Document>
 
-    suspend fun addPage(page: DocumentPage)
+    /** Adds the page, or puts it in place of the one with the same number. */
+    suspend fun addPage(
+        page: DocumentPage,
+        version: Int = 1,
+    )
 
-    suspend fun pages(documentId: String): List<DocumentPage>
+    /** A null [version] means the current one. */
+    suspend fun pages(
+        documentId: String,
+        version: Int? = null,
+    ): List<DocumentPage>
 
-    suspend fun clearPages(documentId: String)
+    /** A null [version] removes the pages of every version. */
+    suspend fun clearPages(
+        documentId: String,
+        version: Int? = null,
+    )
 
-    /** Puts [chunks] in place of the document's chunks and updates the search index with them. */
+    /**
+     * Puts [chunks] in place of the document's chunks and updates the search index with them. Unchanged chunks keep
+     * their identity.
+     */
     suspend fun replaceChunks(
         documentId: String,
         chunks: List<DocumentChunk>,
@@ -66,15 +102,25 @@ internal class RoomDocumentStore(
                 pageCount = it.pageCount,
                 textPages = it.textPages,
                 error = it.error?.let(AppError::valueOf),
+                type = DocumentType.valueOf(it.type),
+                version = it.version,
             )
         }
 
-    override suspend fun addPage(page: DocumentPage) = dao.insert(DocumentPageEntity(page.documentId, page.number, page.text))
+    override suspend fun addPage(
+        page: DocumentPage,
+        version: Int,
+    ) = dao.insert(DocumentPageEntity(page.documentId, version, page.number, page.text))
 
-    override suspend fun pages(documentId: String): List<DocumentPage> =
-        dao.pages(documentId).map { DocumentPage(it.documentId, it.number, it.text) }
+    override suspend fun pages(
+        documentId: String,
+        version: Int?,
+    ): List<DocumentPage> = dao.pages(documentId, version).map { DocumentPage(it.documentId, it.number, it.text) }
 
-    override suspend fun clearPages(documentId: String) = dao.deletePages(documentId)
+    override suspend fun clearPages(
+        documentId: String,
+        version: Int?,
+    ) = dao.deletePages(documentId, version)
 
     override suspend fun delete(documentId: String) = dao.delete(documentId)
 
@@ -96,5 +142,76 @@ internal class RoomDocumentStore(
         }
 
     private fun Document.toEntity() =
-        DocumentEntity(id, title, sha256, sizeBytes, createdAt, createdAt, state.name, pageCount, textPages, error?.name)
+        DocumentEntity(
+            id,
+            title,
+            sha256,
+            sizeBytes,
+            createdAt,
+            createdAt,
+            state.name,
+            pageCount,
+            textPages,
+            error?.name,
+            type.name,
+            version,
+        )
+}
+
+internal class RoomImportStore(
+    private val importDao: ImportDao,
+) : ImportStore {
+    override suspend fun jobs(): List<ImportJob> =
+        importDao.jobs().map {
+            ImportJob(
+                documentId = it.documentId,
+                version = it.version,
+                name = it.name,
+                sources = it.sources.lines().filter(String::isNotEmpty),
+                stage = ImportStage.valueOf(it.stage),
+                type = DocumentType.valueOf(it.type),
+                page = it.page,
+                total = it.total,
+                attempt = it.attempt,
+                sha256 = it.sha256,
+                sizeBytes = it.sizeBytes,
+                error = it.error?.let(AppError::valueOf),
+            )
+        }
+
+    override suspend fun saveJob(job: ImportJob) =
+        with(job) {
+            importDao.save(
+                IndexJobEntity(
+                    documentId,
+                    version,
+                    name,
+                    sources.joinToString("\n"),
+                    stage.name,
+                    type.name,
+                    page,
+                    total,
+                    attempt,
+                    sha256,
+                    sizeBytes,
+                    error?.name,
+                ),
+            )
+        }
+
+    override suspend fun deleteJob(documentId: String) = importDao.deleteJob(documentId)
+
+    override suspend fun addVersion(version: DocumentVersion) =
+        with(version) {
+            importDao.add(
+                DocumentVersionEntity(documentId, number, sha256, sizeBytes, parserVersion, chunkerVersion, pageCount, createdAt),
+            )
+        }
+
+    override suspend fun versions(documentId: String): List<DocumentVersion> =
+        importDao.versions(documentId).map {
+            with(it) {
+                DocumentVersion(documentId, number, sha256, sizeBytes, parserVersion, chunkerVersion, pageCount, createdAt)
+            }
+        }
 }

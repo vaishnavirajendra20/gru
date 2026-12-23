@@ -1,5 +1,7 @@
 package com.gru.app.feature.library
 
+import android.content.ActivityNotFoundException
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.StringRes
@@ -17,6 +19,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
@@ -28,39 +31,50 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.core.content.FileProvider
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.gru.app.core.ingestion.ImportStatus
+import com.gru.app.core.ingestion.ImportNotice
 import com.gru.app.core.model.AppError
 import com.gru.app.core.model.Document
 import com.gru.app.core.model.DocumentState
+import com.gru.app.core.model.ImportJob
+import com.gru.app.core.model.ImportStage
 import com.gru.app.core.model.MATCH_END
 import com.gru.app.core.model.MATCH_START
 import com.gru.app.core.model.SearchHit
 import com.gru.app.core.retrieval.IndexStatus
+import java.io.File
 
-/** Minimal library of plan Part 2.11: import a PDF, see its state, retry or remove it. */
+/** The library: import files, a folder or scanned pages, follow each import, and open, replace or remove. */
 @Composable
 fun LibraryScreen(
     onBack: () -> Unit,
     onOpen: (String) -> Unit,
     viewModel: LibraryViewModel = hiltViewModel(),
+    scanner: ScanViewModel = hiltViewModel(),
 ) {
+    val scan by scanner.state.collectAsStateWithLifecycle()
+    var cameraMissing by rememberSaveable { mutableStateOf(false) }
+    val photograph = rememberCamera(scanner::photographed) { cameraMissing = true }
+    if (scan.open) {
+        BackHandler(onBack = scanner::cancel)
+        ScanScreen(scan, scanner, photograph)
+        return
+    }
     val documents by viewModel.documents.collectAsStateWithLifecycle()
-    val status by viewModel.status.collectAsStateWithLifecycle()
+    val jobs by viewModel.jobs.collectAsStateWithLifecycle()
+    val notice by viewModel.notice.collectAsStateWithLifecycle()
     val search by viewModel.search.collectAsStateWithLifecycle()
     val index by viewModel.index.collectAsStateWithLifecycle()
-    val untitled = stringResource(R.string.library_untitled)
-    val picker =
-        rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-            if (uri != null) viewModel.import(uri, untitled)
-        }
+    val add = rememberPickers(viewModel, documents)
     Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         LazyColumn(
             modifier = Modifier.safeDrawingPadding().padding(24.dp),
@@ -70,11 +84,11 @@ fun LibraryScreen(
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     TextButton(onClick = onBack) { Text(stringResource(R.string.library_back)) }
                     Text(stringResource(R.string.library_title), style = MaterialTheme.typography.headlineMedium)
-                    Button(
-                        onClick = { picker.launch(arrayOf("application/pdf")) },
-                        enabled = !status.copying && status.working == null,
-                    ) { Text(stringResource(R.string.library_import)) }
-                    Notice(status)
+                    AddButtons(add, photograph)
+                    if (cameraMissing) {
+                        Text(stringResource(R.string.library_no_camera), color = MaterialTheme.colorScheme.error)
+                    }
+                    notice?.let { Notice(it) }
                     if (documents.isEmpty()) {
                         Text(stringResource(R.string.library_empty))
                     } else {
@@ -85,11 +99,87 @@ fun LibraryScreen(
             }
             items(search.hits) { HitCard(it) }
             items(documents, key = { it.id }) { document ->
-                DocumentCard(document, status, { onOpen(document.id) }, { viewModel.retry(document.id) }) {
-                    viewModel.remove(document.id)
-                }
+                val actions =
+                    DocumentActions(
+                        open = { onOpen(document.id) },
+                        replace = { add.replace(document.id) },
+                        retry = { viewModel.retry(document.id) },
+                        cancel = { viewModel.cancel(document.id) },
+                        remove = { viewModel.remove(document.id) },
+                    )
+                DocumentCard(document, jobs[document.id], actions)
             }
         }
+    }
+}
+
+/** Opens the system camera and hands over the photo it wrote. */
+@Composable
+private fun rememberCamera(
+    onPhoto: (File) -> Unit,
+    onMissing: () -> Unit,
+): () -> Unit {
+    val context = LocalContext.current
+    val photo = File(context.cacheDir, "scans/photo.jpg")
+    val camera =
+        rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { taken ->
+            if (taken) onPhoto(photo)
+        }
+    return {
+        photo.parentFile?.mkdirs()
+        try {
+            camera.launch(FileProvider.getUriForFile(context, "${context.packageName}.files", photo))
+        } catch (ignored: ActivityNotFoundException) {
+            onMissing()
+        }
+    }
+}
+
+private class Pickers(
+    val files: () -> Unit,
+    val folder: () -> Unit,
+    val replace: (String) -> Unit,
+)
+
+@Composable
+private fun rememberPickers(
+    viewModel: LibraryViewModel,
+    documents: List<Document>,
+): Pickers {
+    val untitled = stringResource(R.string.library_untitled)
+    var replacing by rememberSaveable { mutableStateOf<String?>(null) }
+    val files =
+        rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
+            if (uris.isNotEmpty()) viewModel.import(uris, untitled)
+        }
+    val folder =
+        rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { tree ->
+            if (tree != null) viewModel.importFolder(tree)
+        }
+    val newer =
+        rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+            val id = replacing
+            if (uri != null && id != null && documents.any { it.id == id }) viewModel.replace(id, uri, untitled)
+        }
+    return Pickers(
+        files = { files.launch(PICKABLE) },
+        folder = { folder.launch(null) },
+        replace = {
+            replacing = it
+            newer.launch(PICKABLE)
+        },
+    )
+}
+
+@Composable
+private fun AddButtons(
+    add: Pickers,
+    onScan: () -> Unit,
+) {
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Button(onClick = add.files) { Text(stringResource(R.string.library_import)) }
+        OutlinedButton(onClick = add.folder) { Text(stringResource(R.string.library_import_folder)) }
+        OutlinedButton(onClick = onScan) { Text(stringResource(R.string.library_scan)) }
     }
 }
 
@@ -159,57 +249,58 @@ private fun marked(snippet: String): AnnotatedString =
     }
 
 @Composable
-private fun Notice(status: ImportStatus) {
-    if (status.copying) {
-        Text(stringResource(R.string.library_copying))
-        LinearProgressIndicator(Modifier.fillMaxWidth())
-    }
-    if (status.duplicate) Text(stringResource(R.string.library_duplicate))
-    status.error?.let { Text(stringResource(messageFor(it)), color = MaterialTheme.colorScheme.error) }
+private fun Notice(notice: ImportNotice) {
+    val text =
+        when (notice) {
+            ImportNotice.Duplicate -> R.string.library_duplicate
+            ImportNotice.Unchanged -> R.string.library_unchanged
+            is ImportNotice.Failed -> messageFor(notice.error)
+        }
+    Text(stringResource(text))
 }
 
+private class DocumentActions(
+    val open: () -> Unit,
+    val replace: () -> Unit,
+    val retry: () -> Unit,
+    val cancel: () -> Unit,
+    val remove: () -> Unit,
+)
+
+/** [job] is an import of this document that has not finished: its first one, or a replacement. */
 @Composable
 private fun DocumentCard(
     document: Document,
-    status: ImportStatus,
-    onOpen: () -> Unit,
-    onRetry: () -> Unit,
-    onRemove: () -> Unit,
+    job: ImportJob?,
+    actions: DocumentActions,
 ) {
     var asking by rememberSaveable(document.id) { mutableStateOf(false) }
     Card(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(document.title, style = MaterialTheme.typography.titleLarge)
-            when (document.state) {
-                DocumentState.IMPORTING -> {
-                    Text(stringResource(R.string.library_reading, status.page, status.total))
-                    LinearProgressIndicator(Modifier.fillMaxWidth())
-                }
+            DocumentLines(document, job)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                when {
+                    job != null && job.error == null -> {
+                        TextButton(onClick = actions.cancel) { Text(stringResource(R.string.library_cancel)) }
+                    }
 
-                DocumentState.READY -> {
-                    Text(stringResource(R.string.library_ready, document.pageCount))
-                    if (document.textPages < document.pageCount) {
-                        Text(stringResource(R.string.library_no_text, document.pageCount - document.textPages))
+                    document.state == DocumentState.FAILED -> {
+                        if (job != null) Button(onClick = actions.retry) { Text(stringResource(R.string.library_retry)) }
                     }
-                }
 
-                DocumentState.FAILED -> {
-                    Text(
-                        stringResource(messageFor(document.error ?: AppError.Unknown)),
-                        color = MaterialTheme.colorScheme.error,
-                    )
-                }
-            }
-            if (document.state != DocumentState.IMPORTING) {
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    if (document.state == DocumentState.FAILED) {
-                        Button(onClick = onRetry) { Text(stringResource(R.string.library_retry)) }
+                    job != null -> {
+                        Button(onClick = actions.retry) { Text(stringResource(R.string.library_retry)) }
+                        TextButton(onClick = actions.cancel) { Text(stringResource(R.string.library_dismiss)) }
                     }
-                    if (document.state == DocumentState.READY) {
-                        Button(onClick = onOpen) { Text(stringResource(R.string.library_open)) }
-                    }
-                    TextButton(onClick = { asking = true }) { Text(stringResource(R.string.library_remove)) }
                 }
+                if (document.state == DocumentState.READY) {
+                    Button(onClick = actions.open) { Text(stringResource(R.string.library_open)) }
+                    if (job == null) {
+                        TextButton(onClick = actions.replace) { Text(stringResource(R.string.library_replace)) }
+                    }
+                }
+                TextButton(onClick = { asking = true }) { Text(stringResource(R.string.library_remove)) }
             }
         }
     }
@@ -222,7 +313,7 @@ private fun DocumentCard(
                 TextButton(
                     onClick = {
                         asking = false
-                        onRemove()
+                        actions.remove()
                     },
                 ) { Text(stringResource(R.string.library_remove)) }
             },
@@ -230,6 +321,42 @@ private fun DocumentCard(
         )
     }
 }
+
+@Composable
+private fun DocumentLines(
+    document: Document,
+    job: ImportJob?,
+) {
+    if (job != null && job.error == null) {
+        val progress =
+            if (job.stage == ImportStage.PARSE && job.total > 0) {
+                stringResource(R.string.library_reading, job.page, job.total)
+            } else {
+                stringResource(stepName(job.stage))
+            }
+        Text(progress)
+        LinearProgressIndicator(Modifier.fillMaxWidth())
+    }
+    if (document.state == DocumentState.READY) {
+        Text(stringResource(R.string.library_ready, document.pageCount))
+        if (document.textPages < document.pageCount) {
+            Text(stringResource(R.string.library_no_text, document.pageCount - document.textPages))
+        }
+    }
+    val error = job?.error ?: document.error
+    if (error != null) {
+        if (document.state == DocumentState.READY) Text(stringResource(R.string.library_replace_failed))
+        Text(stringResource(messageFor(error)), color = MaterialTheme.colorScheme.error)
+    }
+}
+
+@StringRes
+private fun stepName(stage: ImportStage): Int =
+    when (stage) {
+        ImportStage.VALIDATE, ImportStage.COPY, ImportStage.HASH -> R.string.library_copying
+        ImportStage.DETECT, ImportStage.PARSE, ImportStage.STRUCTURE -> R.string.library_step_reading
+        else -> R.string.library_step_finishing
+    }
 
 @StringRes
 private fun messageFor(error: AppError): Int =
@@ -241,5 +368,6 @@ private fun messageFor(error: AppError): Int =
         AppError.StorageFull -> R.string.library_error_storage
         AppError.FileUnreadable -> R.string.library_error_unreadable
         AppError.Cancelled -> R.string.library_error_interrupted
+        AppError.OutOfMemory -> R.string.library_error_memory
         else -> R.string.library_error_other
     }

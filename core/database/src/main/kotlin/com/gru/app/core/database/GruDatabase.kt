@@ -20,8 +20,10 @@ import java.io.File
         DocumentPageEntity::class,
         ChunkEntity::class,
         EmbeddingEntity::class,
+        DocumentVersionEntity::class,
+        IndexJobEntity::class,
     ],
-    version = 5,
+    version = 6,
     exportSchema = true,
 )
 internal abstract class GruDatabase : RoomDatabase() {
@@ -32,6 +34,8 @@ internal abstract class GruDatabase : RoomDatabase() {
     abstract fun chunks(): ChunkDao
 
     abstract fun embeddings(): EmbeddingDao
+
+    abstract fun imports(): ImportDao
 
     companion object {
         /** Inside the app-private `database` folder of `core/storage`. */
@@ -54,7 +58,7 @@ internal abstract class GruDatabase : RoomDatabase() {
                 // Not WAL: there Room syncs lazily, and a power cut could bring deleted conversations back.
                 .setJournalMode(JournalMode.TRUNCATE)
                 .setQueryCoroutineContext(Dispatchers.IO)
-                .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5)
+                .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6)
                 .addCallback(createChunkIndex)
                 .build()
         }

@@ -76,3 +76,33 @@ internal val MIGRATION_4_5 =
             )
         }
     }
+
+/** Versioned documents and resumable imports (Part 3.1). Every existing file becomes version 1 of its document. */
+private val TO_VERSION_6 =
+    listOf(
+        "ALTER TABLE `document` ADD COLUMN `type` TEXT NOT NULL DEFAULT 'PDF'",
+        "ALTER TABLE `document` ADD COLUMN `version` INTEGER NOT NULL DEFAULT 1",
+        "CREATE TABLE `document_page_new` (`documentId` TEXT NOT NULL, `version` INTEGER NOT NULL, `number` " +
+            "INTEGER NOT NULL, `text` TEXT NOT NULL, PRIMARY KEY(`documentId`, `version`, `number`), FOREIGN " +
+            "KEY(`documentId`) REFERENCES `document`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "INSERT INTO `document_page_new` SELECT `documentId`, 1, `number`, `text` FROM `document_page`",
+        "DROP TABLE `document_page`",
+        "ALTER TABLE `document_page_new` RENAME TO `document_page`",
+        "CREATE TABLE IF NOT EXISTS `document_version` (`documentId` TEXT NOT NULL, `number` INTEGER NOT NULL, " +
+            "`sha256` TEXT NOT NULL, `sizeBytes` INTEGER NOT NULL, `parserVersion` TEXT NOT NULL, " +
+            "`chunkerVersion` TEXT NOT NULL, `pageCount` INTEGER NOT NULL, `createdAt` INTEGER NOT NULL, " +
+            "PRIMARY KEY(`documentId`, `number`), FOREIGN KEY(`documentId`) REFERENCES `document`(`id`) " +
+            "ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "INSERT INTO `document_version` SELECT `id`, 1, `sha256`, `sizeBytes`, '0', '2', `pageCount`, " +
+            "`createdAt` FROM `document` WHERE `state` = 'READY'",
+        "CREATE TABLE IF NOT EXISTS `index_job` (`documentId` TEXT NOT NULL, `version` INTEGER NOT NULL, `name` " +
+            "TEXT NOT NULL, `sources` TEXT NOT NULL, `stage` TEXT NOT NULL, `type` TEXT NOT NULL, `page` " +
+            "INTEGER NOT NULL, `total` INTEGER NOT NULL, `attempt` INTEGER NOT NULL, `sha256` TEXT NOT NULL, " +
+            "`sizeBytes` INTEGER NOT NULL, `error` TEXT, PRIMARY KEY(`documentId`), FOREIGN KEY(`documentId`) " +
+            "REFERENCES `document`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+    )
+
+internal val MIGRATION_5_6 =
+    object : Migration(5, 6) {
+        override fun migrate(connection: SQLiteConnection) = TO_VERSION_6.forEach(connection::execSQL)
+    }
