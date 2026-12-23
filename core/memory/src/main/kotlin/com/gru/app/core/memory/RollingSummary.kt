@@ -33,10 +33,13 @@ internal class RollingSummary(
                 maxTokens = SUMMARY_TOKENS,
                 preset = SamplingPreset.PRECISE,
                 outputSchema = SCHEMA,
+                // The prompt ends with the reply's shape, which this model follows better than a schema.
+                shapeInPrompt = true,
             )
         val result =
             generator.generate(spec, maxRetries = 1) { value ->
-                listOfNotNull("summary is empty".takeIf { summaryIn(value).isEmpty() })
+                // Punctuation, or the "..." of the shape copied back, is not a summary.
+                listOfNotNull("summary has no words".takeIf { summaryIn(value).none(Char::isLetter) })
             }
         return (result as? Structured.Ok)?.let { summaryIn(it.value) }
     }

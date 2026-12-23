@@ -79,8 +79,9 @@ class ModelBenchmarkTest {
             val session = (provider.createSession() as AppResult.Ok).value
             val answers = JSONArray()
             result.put("tasks", answers)
+            val constrained = provider.capabilities()?.supportsConstrainedDecoding == true
             for (task in tasks()) {
-                answers.put(session.answer(task))
+                answers.put(session.answer(task, constrained))
                 result.put("peakResidentKb", peakKb())
                 output.writeText(result.toString(2))
             }
@@ -90,13 +91,18 @@ class ModelBenchmarkTest {
             provider.unload()
         }
 
-    private suspend fun ModelSession.answer(task: Task): JSONObject {
+    /** Asks as the app does: a schema constrains the reply only where the provider says so, else it is put in words. */
+    private suspend fun ModelSession.answer(
+        task: Task,
+        constrained: Boolean = false,
+    ): JSONObject {
+        val inWords = task.schema?.takeUnless { constrained }?.let { "\nReply with only JSON matching this schema: $it" }
         val request =
             GenerationRequest(
-                messages = listOf(ChatMessage(Role.USER, task.prompt)),
+                messages = listOf(ChatMessage(Role.USER, task.prompt + inWords.orEmpty())),
                 maxTokens = MAX_TOKENS,
                 sampling = SamplingParams(temperature = 0.0),
-                outputSchema = task.schema,
+                outputSchema = task.schema?.takeIf { constrained },
             )
         val events = generate(request).toList()
         val metrics = events.filterIsInstance<GenerationEvent.Metrics>().singleOrNull()

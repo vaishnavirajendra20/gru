@@ -18,6 +18,8 @@ dependencies {
     androidTestImplementation(project(":core:ai-api"))
     androidTestImplementation(project(":core:common"))
     androidTestImplementation(project(":core:model"))
+    androidTestImplementation(project(":core:memory"))
+    androidTestImplementation(project(":core:reliability"))
     androidTestImplementation(libs.androidx.test.ext.junit)
     androidTestImplementation(libs.androidx.test.runner)
 }

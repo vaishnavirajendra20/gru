@@ -285,6 +285,7 @@ Context: Part 2.14 needs answers from the student's files only, with verified ci
 Decision: `grounded-answer@0` shows an example reply; `PromptSpec.shapeInPrompt` sends it without constraint and `StructuredGenerator` validates it. `GroundedAnswerer`: no matching passage means the model is not asked; a citation must name a supplied passage and any quote must be in it; at least half the longer words of the answer must come from the cited passages; otherwise nothing is shown but the passages.
 Result (EMULATOR-ONLY): `docs/eval-results/stage2-grounded/REPORT.md`.
 Consequences: other structured calls (session summaries, repair) still use constrained decoding and need the same check. The word-overlap test catches answers from memory, not subtle errors, and would reject a correct answer worded very differently from the source.
+Follow-up (2026-12-23): the LiteRT provider now reports no constrained decoding, so no feature constrains this model. The conversation summary sends its shape in the prompt and rejects a summary without words. `check.ps1` passes. EMULATOR-ONLY: four seeded conversations got readable summaries (`StructuredReplyTest`); one claimed the student had found the roots of an equation when they had not. The 20 structured benchmark prompts, with the schema only in words, gave 9 replies of the right shape and 11 that copied the schema back. So a new structured prompt for this model needs an example reply (`shapeInPrompt`), not just the schema.
 Links: `core/retrieval/`, `core/reliability/`.
 
 ## OPEN DECISIONS (to be resolved in the part shown)

@@ -3,14 +3,12 @@
 Live tracker for `AI_BUILD_PLAN.md`. Update after every task. Status codes: TODO | IN_PROGRESS | BLOCKED-HUMAN | BLOCKED-DEP | DONE | DONE-WITH-LIMITS | DONE-DEVICE-PENDING (done on host/emulator; real-device checks queued in `docs/device-queue.md`, decision D-010).
 A part is DONE only when all tasks are done, Accept criteria pass, tests pass and notes are recorded. Do not start a stage until the previous stage gate is PASSED.
 
-**Current position:** Stage 1 gate passed with limits; Stage 2. **Do the "Next task" below first**, then Part 2.15 (Parts 1.1 to 2.14 done; Stage 0 gate passed with limits; device checks queued, see `docs/device-queue.md`; no device needed until the final round, D-010).
+**Current position:** Stage 1 gate passed with limits; Stage 2. Next: Part 2.15 (Parts 1.1 to 2.14 done; Stage 0 gate passed with limits; device checks queued, see `docs/device-queue.md`; no device needed until the final round, D-010).
 
-## Next task (before Part 2.15): constrained decoding gives junk output
-Saved 2026-12-23 at the owner's request. Not started.
-- **Problem:** with LiteRT-LM constrained decoding, Qwen3 0.6B fills JSON fields with punctuation. Grounded answers got `", "` and `notFound: true` for every question (fixed for that one call, D-032). The 2.10 benchmark's structured replies show the same, for example `{"terms":[",", ",", "mass"]}`, counted as valid.
-- **Still affected:** every other call with an `outputSchema`, today `core/memory/.../RollingSummary.kt` (long-conversation summaries), so those may be junk. `LiteRtLanguageModelProvider` reports `supportsConstrainedDecoding = true`.
-- **Suggested fix:** stop constraining for this model (report `false`, so `PromptRunner` puts the schema in words, or give each prompt an example as `shapeInPrompt` does; on grounded answers the example worked, the schema in words was only tried together with the constraint). Then check real replies on the emulator, not just schema validity.
-- **Done when:** summaries and structured replies read sensibly on the emulator, with a test, and D-032 and the 2.10 report note are updated.
+## Before Part 2.15: constrained decoding fix (DONE-WITH-LIMITS, 2026-12-23)
+- The app no longer constrains this model; the conversation summary puts its shape in the prompt (D-032). `check.ps1` passes.
+- EMULATOR-ONLY: four test summaries read sensibly, one with a wrong claim about what the student had done.
+- Limit: with only a schema in words the model often copies the schema back, so new structured prompts need an example reply.
 
 ## Picking this up on another PC
 - Read `AGENTS.md`, `AI_BUILD_PLAN.md` sections 0-9, then this file. The owner does the commits and pushes.
@@ -69,7 +67,7 @@ Gate status: NOT PASSED
 | 2.11 | Slice: minimal import | DONE-WITH-LIMITS | "My files" screen: PDF import, unchanged copy with SHA-256, page text in Room (schema 3), duplicate, damaged and retry states (D-029). Tests and `check.ps1` pass; import run on the emulator with a generated 2-page PDF. No real school PDF tried (Q-025). |
 | 2.12 | Slice: minimal chunking and keyword retrieval | DONE-WITH-LIMITS | Page and heading chunks, FTS5 index (schema 4), `KeywordRetriever`, search box in "My files" (D-030). Seed set on the emulator: right page first 93/100, top three 100/100. Upgrade from schema 3 tried: the earlier import became searchable. No real textbook tried (Q-026). |
 | 2.13 | Slice: minimal vector retrieval | DONE-DEVICE-PENDING | MiniLM imported through "AI models", vectors in Room (schema 5), flat scan, hybrid search in "My files" (D-031). Seed set on the emulator, right page first: keyword 93, vector 100, hybrid 98 of 100 (short passages; report in `docs/eval-results/stage2-retrieval/`). Differently worded questions can still miss in mixed-topic chunks. Device timing and memory: Q-027. |
-| 2.14 | Slice: grounded answer with citations and abstention | DONE-WITH-LIMITS | `GroundedAnswerer` and `grounded-answer@0` (D-032). Emulator: 25/30 answered (24 citing the right passage), 0/20 unanswerable answered, 0/4 hidden instructions obeyed; short synthetic passages (`docs/eval-results/stage2-grounded/`). No screen yet (Part 2.15). Constrained decoding is broken for this model and still on elsewhere. |
+| 2.14 | Slice: grounded answer with citations and abstention | DONE-WITH-LIMITS | `GroundedAnswerer` and `grounded-answer@0` (D-032). Emulator: 25/30 answered (24 citing the right passage), 0/20 unanswerable answered, 0/4 hidden instructions obeyed; short synthetic passages (`docs/eval-results/stage2-grounded/`). No screen yet (Part 2.15). Constrained decoding is broken for this model and is now off (D-032). |
 | 2.15 | Slice: minimal tablet interface | TODO | |
 | 2.16 | Slice evaluation and learning | TODO | |
 

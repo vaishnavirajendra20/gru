@@ -80,6 +80,8 @@ class LiteRtProviderTest {
         runBlocking {
             assumeTrue("no model pushed", model.canRead())
             assertEquals(AppResult.Ok(Unit), provider.load(asset, model, LoadConfig(Accelerator.CPU, CONTEXT)))
+            // Features must not constrain this model: its constrained fields come out as punctuation (D-032).
+            assertEquals(false, provider.capabilities()?.supportsConstrainedDecoding)
             val session = (provider.createSession() as AppResult.Ok).value
 
             val (answer, end) = session.ask(request("What is 2 plus 3? Reply with the number.", SHORT))

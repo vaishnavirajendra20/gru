@@ -48,7 +48,7 @@ xychart-beta
 ```
 
 ## What these numbers do and do not show
-- **Schema-valid does not mean usable.** These runs used constrained decoding, which makes this model fill some fields with punctuation only (for example `{"terms":[",", ",", "mass"]}`), and those still count as valid (found in Part 2.14, D-032).
+- **Schema-valid does not mean usable.** These runs used constrained decoding, which makes this model fill some fields with punctuation only (for example `{"terms":[",", ",", "mass"]}`), and those still count as valid (found in Part 2.14, D-032). The app no longer constrains this model and the benchmark now asks the same way; the figures above have not been re-run. A later emulator run of the 20 structured prompts without the constraint gave 9 replies of the right shape; 11 copied the schema back.
 - The first load after install also builds the runtime's cache, so it is slower and its peak memory higher (the 2048 run here). The difference between the two rows is not caused by the context length.
 - EMULATOR-ONLY rows run on a PC processor. They show the harness works and compare settings with each other; they say nothing about tablet speed, heat or battery.
 - Only one model exists in the app's format (Qwen3 0.6B, D-021), so no model comparison is possible yet.

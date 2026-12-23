@@ -104,7 +104,8 @@ class LiteRtLanguageModelProvider(
         config: LoadConfig,
     ) = ProviderCapabilities(
         contextLength = config.contextLength,
-        supportsConstrainedDecoding = true,
+        // The runtime accepts a schema, but the only catalogue model then fills fields with punctuation (D-032).
+        supportsConstrainedDecoding = false,
         supportsTools = false,
         accelerator = config.accelerator,
         languages = asset.languages,

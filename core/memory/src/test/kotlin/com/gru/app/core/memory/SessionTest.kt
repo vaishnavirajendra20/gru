@@ -87,6 +87,17 @@ class SessionTest {
         }
 
     @Test
+    fun theSummaryIsNotConstrainedAndOneWithoutWordsIsNotKept() =
+        runTest {
+            load()
+            val id = conversation(4)
+            provider.reply = { listOf("""{"summary":", "}""") }
+            val context = build(id)
+            assertFalse(context.earlier!!.byModel)
+            assertTrue(provider.requests.all { it.outputSchema == null })
+        }
+
+    @Test
     fun unansweredQuestionsAreLeftOutAndOnlyARepliedTurnCanBeDropped() =
         runTest {
             load()
