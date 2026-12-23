@@ -194,3 +194,11 @@ class FileStore(
         const val DEFAULT_RESERVE_BYTES = 200L * 1024 * 1024
     }
 }
+
+/** The names of what is directly in [area]. */
+fun FileStore.names(area: StorageArea): List<String> =
+    resolve(area, "x")
+        .parentFile
+        ?.list()
+        ?.toList()
+        .orEmpty()

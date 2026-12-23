@@ -476,6 +476,17 @@ Decision:
 Consequences: the change gate (D-045) covers `core/database`, so this part re-ran the full evaluation.
 Links: `feature/dashboard/`, `core/database/LibraryFeed.kt`.
 
+## D-047 - Library folders, deletion, export and question scope
+Date: 2026-12-24 | Status: accepted | Part: 4.2
+Context: the plan asks for folders, subjects, tags, archive, clean deletion, search, export and a choice of which files questions may use.
+Decision:
+- Folders, filing and tags are their own tables (dbSchema 12.0.0); documents are not rewritten when filed or moved. Removing a folder moves its contents up one level and deletes no file.
+- A file is used in questions unless it, or a folder above it, is switched off, or it is archived. The reader asks about the open file unless "Chosen files" is picked. A citation into another file opens that file at the page, without highlighting.
+- Deleting a document removes its rows in one transaction, then its files; folders left by a killed process are swept at start.
+- Export writes a zip to a place the student picks: originals, extracted text, structure and filing. Notes and learning data join it when they exist.
+- The list reads 50 documents at a time.
+Limits: no conversation history, notes or flashcards exist yet, so the parts of docs/data/DELETION.md about them are not built. Archived files still show in search when "Archived" is on.
+
 ## OPEN DECISIONS (to be resolved in the part shown)
 - Runtime, models, embedding, vector index, PDF/OCR, handwriting, speech, symbolic engine, math renderer - Parts 0.5, 1.5-1.7 and the parts listed in AI_BUILD_PLAN.md section 5.2
 

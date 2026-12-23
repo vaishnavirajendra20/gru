@@ -36,7 +36,11 @@ fun AppNavHost() {
             )
         }
         composable(Routes.READER) {
-            ReaderScreen(onBack = { navController.popBackStack() }, onOpenModels = { navController.navigate(Routes.MODELS) })
+            ReaderScreen(
+                onBack = { navController.popBackStack() },
+                onOpenModels = { navController.navigate(Routes.MODELS) },
+                onOpen = { navController.navigate(Routes.reader(it)) },
+            )
         }
         composable(Routes.MODELS) { ModelsScreen(onBack = { navController.popBackStack() }) }
     }

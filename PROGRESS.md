@@ -3,7 +3,7 @@
 Live tracker for `AI_BUILD_PLAN.md`. Update after every task. Status codes: TODO | IN_PROGRESS | BLOCKED-HUMAN | BLOCKED-DEP | DONE | DONE-WITH-LIMITS | DONE-DEVICE-PENDING (done on host/emulator; real-device checks queued in `docs/device-queue.md`, decision D-010).
 A part is DONE only when all tasks are done, Accept criteria pass, tests pass and notes are recorded. Do not start a stage until the previous stage gate is PASSED.
 
-**Current position:** Stage 3 gate passed with limits; Stage 4. Next: Part 4.2 (Parts 1.1 to 4.1 done; Stage 0 gate passed with limits; device checks queued, see `docs/device-queue.md`; no device needed until the final round, D-010).
+**Current position:** Stage 3 gate passed with limits; Stage 4. Next: Part 4.3 (Parts 1.1 to 4.2 done; Stage 0 gate passed with limits; device checks queued, see `docs/device-queue.md`; no device needed until the final round, D-010).
 
 ## Before Part 2.15: constrained decoding fix (DONE-WITH-LIMITS, 2026-12-23)
 - The app no longer constrains this model; the conversation summary puts its shape in the prompt (D-032). `check.ps1` passes.
@@ -93,7 +93,7 @@ Gate status: NOT PASSED
 | Part | Title | Status | Notes / blockers / human gates |
 |---|---|---|---|
 | 4.1 | Dashboard | DONE | Home screen from real library and model status; reader keeps its page (D-046). UI and migration tests pass on the emulator; resume checked by hand. Goals, revision and tests are placeholders. |
-| 4.2 | Library and folder management | TODO | |
+| 4.2 | Library and folder management | DONE | Folders, tags, archive, search, filters, export, chosen files for questions (D-047). Database, retrieval and 1,500-file paging tests pass on the emulator. A cross-file question with a model was not tried in the app. |
 | 4.3 | Document reader | TODO | |
 | 4.4 | Highlighting and annotations | TODO | |
 | 4.5 | Contextual action toolbar | TODO | |

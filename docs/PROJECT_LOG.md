@@ -84,3 +84,6 @@ New set seed-library (five file formats and a camera picture, two-file questions
 
 ### 2026-12-24 - Part 4.1 dashboard, dbSchema 11.0.0
 New home screen; reading place stored per document (D-046). Migration tests and the full evaluation re-run. Emulator only; the debug build took about 36 s to start on it, not measured on a tablet or a release build.
+
+### 2026-12-24 - Part 4.2 library and folders, dbSchema 12.0.0
+Folders, filing, export, clean deletion and a choice of files for questions (D-047). First page of 1,500 documents read in under 10 ms on the emulator (EMULATOR-ONLY).

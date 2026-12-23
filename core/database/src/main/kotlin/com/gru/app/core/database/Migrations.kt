@@ -176,3 +176,22 @@ internal val MIGRATION_10_11 =
                     "`document`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
             )
     }
+
+private val TO_VERSION_12 =
+    listOf(
+        "CREATE TABLE IF NOT EXISTS `folder` (`id` TEXT NOT NULL, `name` TEXT NOT NULL, `parentId` TEXT, " +
+            "`excluded` INTEGER NOT NULL, PRIMARY KEY(`id`))",
+        "CREATE TABLE IF NOT EXISTS `filing` (`documentId` TEXT NOT NULL, `folderId` TEXT, `subject` TEXT NOT NULL " +
+            "DEFAULT '', `archived` INTEGER NOT NULL, `excluded` INTEGER NOT NULL, PRIMARY KEY(`documentId`), FOREIGN " +
+            "KEY(`documentId`) REFERENCES `document`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "CREATE INDEX IF NOT EXISTS `index_filing_folderId` ON `filing` (`folderId`)",
+        "CREATE TABLE IF NOT EXISTS `document_tag` (`documentId` TEXT NOT NULL, `tag` TEXT NOT NULL, PRIMARY " +
+            "KEY(`documentId`, `tag`), FOREIGN KEY(`documentId`) REFERENCES `document`(`id`) ON UPDATE NO ACTION " +
+            "ON DELETE CASCADE )",
+    )
+
+/** Folders, subjects and tags (Part 4.2). */
+internal val MIGRATION_11_12 =
+    object : Migration(11, 12) {
+        override fun migrate(connection: SQLiteConnection) = TO_VERSION_12.forEach(connection::execSQL)
+    }

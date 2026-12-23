@@ -23,6 +23,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -57,8 +58,10 @@ private val INDENT = 12.dp
 fun ReaderScreen(
     onBack: () -> Unit,
     onOpenModels: () -> Unit,
+    onOpen: (String) -> Unit,
     viewModel: ReaderViewModel = hiltViewModel(),
 ) {
+    LaunchedEffect(viewModel) { viewModel.open.collect(onOpen) }
     val file by viewModel.file.collectAsStateWithLifecycle()
     var chatOpen by rememberSaveable { mutableStateOf(true) }
     val activity = LocalActivity.current

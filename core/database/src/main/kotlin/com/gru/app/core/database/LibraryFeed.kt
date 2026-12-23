@@ -26,7 +26,9 @@ internal data class ReadingProgressEntity(
 
 @Dao
 internal interface LibraryFeedDao {
-    @Query("SELECT * FROM document ORDER BY createdAt DESC")
+    @Query(
+        "SELECT * FROM document WHERE id NOT IN (SELECT documentId FROM filing WHERE archived) ORDER BY createdAt DESC",
+    )
     fun documents(): Flow<List<DocumentEntity>>
 
     @Query("SELECT * FROM index_job")
@@ -44,6 +46,7 @@ internal interface LibraryFeedDao {
 
 /** The library as it changes, for screens that follow it, and the student's place in each document. */
 interface LibraryFeed {
+    /** Every document that is not archived. */
     fun documents(): Flow<List<Document>>
 
     fun jobs(): Flow<List<ImportJob>>

@@ -10,7 +10,10 @@
     <string name="reader_page_doubtful">Page %1$d · this page may be unreliable</string>
     <string name="reader_cannot_open">This file could not be opened.</string>
     <string name="reader_passage_not_marked">The passage is on page %1$d, but it could not be marked.</string>
-    <string name="chat_empty">Ask a question about this file. Each question is answered on its own.</string>
+    <string name="chat_empty">Ask a question about this file, or about the files chosen in My files. Each question is answered on its own.</string>
+    <string name="chat_this_file">This file</string>
+    <string name="chat_chosen_files">Chosen files</string>
+    <string name="chat_place">%1$s, %2$s</string>
     <string name="chat_question">Your question</string>
     <string name="chat_send">Send</string>
     <string name="chat_stop">Stop</string>

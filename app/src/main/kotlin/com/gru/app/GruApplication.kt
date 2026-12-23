@@ -3,7 +3,9 @@ package com.gru.app
 import android.app.Application
 import androidx.hilt.work.HiltWorkerFactory
 import androidx.work.Configuration
+import com.gru.app.core.database.DocumentStore
 import com.gru.app.core.ingestion.DocumentImporter
+import com.gru.app.core.ingestion.sweepOrphans
 import com.gru.app.core.retrieval.IndexKeeper
 import com.gru.app.core.storage.FileStore
 import dagger.hilt.android.HiltAndroidApp
@@ -25,12 +27,15 @@ class GruApplication :
 
     @Inject lateinit var indexes: IndexKeeper
 
+    @Inject lateinit var documents: DocumentStore
+
     override fun onCreate() {
         super.onCreate()
         // Six mkdirs and a sweep of leftover temp files; cheap enough to finish before anything else writes.
         fileStore.ensureLayout()
         importer.refresh()
         CoroutineScope(Dispatchers.Default).launch { indexes.repair() }
+        CoroutineScope(Dispatchers.IO).launch { sweepOrphans(fileStore, documents) }
     }
 
     override val workManagerConfiguration: Configuration

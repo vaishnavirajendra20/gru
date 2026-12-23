@@ -114,9 +114,9 @@ class GroundedAnswerer(
 ) {
     suspend fun answer(
         question: String,
-        documentId: String? = null,
+        scope: RetrievalScope = RetrievalScope.LIBRARY,
     ): GroundedResult {
-        val found = retrieve(question, RetrievalScope.of(documentId))
+        val found = retrieve(question, scope)
         if (found.route == Route.HISTORY) return GroundedResult.NoHistory
         found.counting?.let { return GroundedResult.Counted(it, found.count) }
         // Nothing close enough: the model is not asked, so it cannot fill the gap from memory.

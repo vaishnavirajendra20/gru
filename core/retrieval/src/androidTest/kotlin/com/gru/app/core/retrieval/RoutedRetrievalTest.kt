@@ -19,6 +19,7 @@ import org.junit.Before
 import org.junit.Test
 
 private const val ID = "route-test"
+private const val OTHER = "route-test-other"
 
 /** The routes that read the document's own structure, on the device database (no search model). */
 class RoutedRetrievalTest {
@@ -81,6 +82,25 @@ class RoutedRetrievalTest {
         assertEquals(setOf(1, 2, 3), found.hits.map { it.chunk.page }.toSet())
         assertEquals(8, found.hits.size)
     }
+
+    @Test
+    fun onlyTheChosenFilesAreSearched() =
+        runBlocking {
+            documents.delete(OTHER)
+            documents.insert(Document(OTHER, "Left out", OTHER, 1, 1, DocumentState.READY, pageCount = 1, textPages = 1))
+            documents.replaceChunks(OTHER, listOf(DocumentChunk(OTHER, 1, 0, null, "other cells")))
+
+            suspend fun found(chosen: Set<String>) =
+                retriever
+                    .retrieve("cells", RetrievalScope(chosen))
+                    .hits
+                    .map { it.chunk.documentId }
+                    .toSet()
+            assertEquals(setOf(ID), found(setOf(ID)))
+            assertEquals(setOf(ID, OTHER), found(setOf(ID, OTHER)))
+            assertEquals(emptySet<String>(), found(emptySet()))
+            documents.delete(OTHER)
+        }
 
     @Test
     fun countsAreCounted() {

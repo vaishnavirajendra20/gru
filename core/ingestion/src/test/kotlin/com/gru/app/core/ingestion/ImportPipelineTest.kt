@@ -8,11 +8,14 @@ import com.gru.app.core.common.AppResult
 import com.gru.app.core.common.ContentFreeLogger
 import com.gru.app.core.common.DispatcherProvider
 import com.gru.app.core.model.AppError
+import com.gru.app.core.model.Document
 import com.gru.app.core.model.DocumentState
 import com.gru.app.core.model.DocumentType
 import com.gru.app.core.model.ImportStage
 import com.gru.app.core.model.UntrustedText
 import com.gru.app.core.storage.FileStore
+import com.gru.app.core.storage.StorageArea
+import com.gru.app.core.storage.names
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
@@ -142,6 +145,17 @@ class ImportPipelineTest {
     private val job get() = runBlocking { store.jobs().singleOrNull() }
 
     private fun file(path: String) = File(folder.root, "documents/$path")
+
+    @Test
+    fun foldersOfDocumentsThatAreGoneAreRemoved() =
+        runBlocking {
+            MemoryStore().let { store ->
+                store.insert(Document("kept", "Cells", "hash", 1, 1))
+                listOf("kept", "gone").forEach { files.write(StorageArea.DOCUMENTS, "$it/original.txt", "x".byteInputStream()) }
+                sweepOrphans(files, store)
+                assertEquals(listOf("kept"), files.names(StorageArea.DOCUMENTS))
+            }
+        }
 
     @Test
     fun keepsTheOriginalItsPagesAndAVersion() {

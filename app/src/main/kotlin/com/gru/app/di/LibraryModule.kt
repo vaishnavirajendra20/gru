@@ -15,6 +15,7 @@ import com.gru.app.core.database.DocumentStore
 import com.gru.app.core.database.ImportStore
 import com.gru.app.core.database.IndexStore
 import com.gru.app.core.database.LibraryFeed
+import com.gru.app.core.database.LibraryStore
 import com.gru.app.core.database.VectorStore
 import com.gru.app.core.device.DeviceMonitor
 import com.gru.app.core.device.postponeBackgroundWork
@@ -27,6 +28,7 @@ import com.gru.app.core.ingestion.ImageParser
 import com.gru.app.core.ingestion.ImportPipeline
 import com.gru.app.core.ingestion.ImportServices
 import com.gru.app.core.ingestion.ImportSources
+import com.gru.app.core.ingestion.LibraryExport
 import com.gru.app.core.ingestion.PageReader
 import com.gru.app.core.ingestion.PdfBoxOutliner
 import com.gru.app.core.ingestion.PdfBoxTextExtractor
@@ -78,6 +80,19 @@ object LibraryModule {
     fun libraryFeed(
         @ApplicationContext context: Context,
     ): LibraryFeed = LibraryFeed.open(context)
+
+    @Provides
+    @Singleton
+    fun libraryStore(
+        @ApplicationContext context: Context,
+    ): LibraryStore = LibraryStore.open(context)
+
+    @Provides
+    fun libraryExport(
+        files: FileStore,
+        store: DocumentStore,
+        library: LibraryStore,
+    ): LibraryExport = LibraryExport(files, store, library)
 
     @Provides
     @Singleton

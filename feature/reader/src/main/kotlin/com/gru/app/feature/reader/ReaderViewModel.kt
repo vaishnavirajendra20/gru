@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.gru.app.core.database.DocumentStore
 import com.gru.app.core.database.LibraryFeed
+import com.gru.app.core.database.LibraryStore
 import com.gru.app.core.ingestion.DocumentImporter
 import com.gru.app.core.ingestion.PageBox
 import com.gru.app.core.ingestion.PdfPages
@@ -16,7 +17,9 @@ import com.gru.app.core.model.Document
 import com.gru.app.core.model.DocumentSection
 import com.gru.app.core.model.ModelPurpose
 import com.gru.app.core.model.ReadingProgress
+import com.gru.app.core.model.RetrievalScope
 import com.gru.app.core.model.SearchHit
+import com.gru.app.core.model.included
 import com.gru.app.core.modelmanager.LifecycleState
 import com.gru.app.core.modelmanager.ModelLifecycle
 import com.gru.app.core.modelmanager.ModelManager
@@ -28,11 +31,15 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -77,6 +84,7 @@ class ReaderViewModel
         private val indexer: EmbeddingIndexer,
         private val models: ModelManager,
         private val feed: LibraryFeed,
+        private val library: LibraryStore,
         lifecycle: ModelLifecycle,
         answerer: GroundedAnswerer,
     ) : ViewModel() {
@@ -112,7 +120,28 @@ class ReaderViewModel
                 }
             }.stateIn(viewModelScope, SharingStarted.Eagerly, ModelNote.NONE)
 
-        val chat = ReaderChat(viewModelScope) { question -> answerer.answer(question, documentId) }
+        private val everyFile = MutableStateFlow(false)
+
+        /** Whether a question may use every file chosen in the library, not only the open one. */
+        val allFiles: StateFlow<Boolean> = everyFile.asStateFlow()
+
+        private val elsewhere = Channel<String>(Channel.CONFLATED)
+
+        /** Documents to open because an answer pointed into them. */
+        val open: Flow<String> = elsewhere.receiveAsFlow()
+
+        val chat = ReaderChat(viewModelScope) { question -> answerer.answer(question, scope()) }
+
+        fun useAllFiles(use: Boolean) {
+            everyFile.value = use
+        }
+
+        private suspend fun scope(): RetrievalScope =
+            if (everyFile.value) {
+                RetrievalScope(included(store.documents(), library.filings().first(), library.folders().first()))
+            } else {
+                RetrievalScope.of(documentId)
+            }
 
         init {
             models.refresh()
@@ -156,7 +185,15 @@ class ReaderViewModel
             width: Int,
         ): Bitmap? = withContext(Dispatchers.Default) { pages?.render(index, width) }
 
-        fun show(hit: SearchHit) {
+        /** True when [hit] is in this file; otherwise its file is opened at its page. */
+        fun show(hit: SearchHit): Boolean {
+            if (hit.chunk.documentId != documentId) {
+                viewModelScope.launch {
+                    feed.save(ReadingProgress(hit.chunk.documentId, hit.chunk.page, System.currentTimeMillis()))
+                    elsewhere.send(hit.chunk.documentId)
+                }
+                return false
+            }
             marking?.cancel()
             val page = hit.chunk.page
             val request = (marked.value?.request ?: 0) + 1
@@ -169,6 +206,7 @@ class ReaderViewModel
                         }
                     marked.value = Mark(page, boxes, searching = false, request = request)
                 }
+            return true
         }
 
         fun goTo(page: Int) {

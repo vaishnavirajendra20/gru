@@ -4,26 +4,17 @@ import android.content.Context
 import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.gru.app.core.database.LibraryFeed
 import com.gru.app.core.ingestion.DocumentImporter
+import com.gru.app.core.model.ReadingProgress
 import com.gru.app.core.model.SearchHit
 import com.gru.app.core.retrieval.EmbeddingIndexer
-import com.gru.app.core.retrieval.HybridRetriever
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
-
-/** What is in the search box and what it found. */
-data class SearchState(
-    val query: String = "",
-    val hits: List<SearchHit> = emptyList(),
-)
 
 @HiltViewModel
 class LibraryViewModel
@@ -31,23 +22,10 @@ class LibraryViewModel
     constructor(
         @ApplicationContext private val context: Context,
         private val importer: DocumentImporter,
-        private val retriever: HybridRetriever,
         private val indexer: EmbeddingIndexer,
+        private val feed: LibraryFeed,
     ) : ViewModel() {
         val documents = importer.documents
-
-        private val searched = MutableStateFlow(SearchState())
-        val search: StateFlow<SearchState> = searched.asStateFlow()
-        private var searching: Job? = null
-
-        fun search(query: String) {
-            searching?.cancel()
-            searched.value = searched.value.copy(query = query)
-            searching =
-                viewModelScope.launch {
-                    searched.value = SearchState(query, retriever.search(query))
-                }
-        }
 
         val index = indexer.status
 
@@ -57,7 +35,6 @@ class LibraryViewModel
             viewModelScope.launch {
                 importer.documents.collect {
                     indexer.update().join()
-                    search(searched.value.query)
                 }
             }
         }
@@ -92,6 +69,17 @@ class LibraryViewModel
             viewModelScope.launch(Dispatchers.IO) { importer.replace(id, context.contentResolver.request(uri, fallback)) }
         }
 
+        /** Opens the file of a search result at its page. */
+        fun openAt(
+            hit: SearchHit,
+            open: (String) -> Unit,
+        ) {
+            viewModelScope.launch {
+                feed.save(ReadingProgress(hit.chunk.documentId, hit.chunk.page, System.currentTimeMillis()))
+                open(hit.chunk.documentId)
+            }
+        }
+
         fun retry(id: String) {
             importer.retry(id)
         }
@@ -105,10 +93,6 @@ class LibraryViewModel
         }
 
         fun remove(id: String) {
-            val removing = importer.remove(id)
-            viewModelScope.launch {
-                removing.join()
-                search(searched.value.query)
-            }
+            importer.remove(id)
         }
     }

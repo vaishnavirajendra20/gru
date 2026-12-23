@@ -7,14 +7,15 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.LinearProgressIndicator
@@ -26,6 +27,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -45,6 +47,8 @@ import com.gru.app.core.ingestion.ImportNotice
 import com.gru.app.core.model.AppError
 import com.gru.app.core.model.Document
 import com.gru.app.core.model.DocumentState
+import com.gru.app.core.model.Filing
+import com.gru.app.core.model.Folder
 import com.gru.app.core.model.ImportJob
 import com.gru.app.core.model.ImportStage
 import com.gru.app.core.model.MATCH_END
@@ -60,6 +64,7 @@ fun LibraryScreen(
     onOpen: (String) -> Unit,
     viewModel: LibraryViewModel = hiltViewModel(),
     scanner: ScanViewModel = hiltViewModel(),
+    browse: BrowseViewModel = hiltViewModel(),
 ) {
     val scan by scanner.state.collectAsStateWithLifecycle()
     var cameraMissing by rememberSaveable { mutableStateOf(false) }
@@ -72,9 +77,16 @@ fun LibraryScreen(
     val documents by viewModel.documents.collectAsStateWithLifecycle()
     val jobs by viewModel.jobs.collectAsStateWithLifecycle()
     val notice by viewModel.notice.collectAsStateWithLifecycle()
-    val search by viewModel.search.collectAsStateWithLifecycle()
     val index by viewModel.index.collectAsStateWithLifecycle()
+    val state by browse.state.collectAsStateWithLifecycle()
+    val exported by browse.export.collectAsStateWithLifecycle()
     val add = rememberPickers(viewModel, documents)
+    val export = rememberExporter(browse)
+    var naming by rememberSaveable { mutableStateOf(false) }
+    val open = state.browse.folderId
+    BackHandler(enabled = open != null) {
+        browse.change { it.copy(folderId = state.folders.firstOrNull { folder -> folder.id == open }?.parentId) }
+    }
     Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         LazyColumn(
             modifier = Modifier.safeDrawingPadding().padding(24.dp),
@@ -89,28 +101,101 @@ fun LibraryScreen(
                         Text(stringResource(R.string.library_no_camera), color = MaterialTheme.colorScheme.error)
                     }
                     notice?.let { Notice(it) }
-                    if (documents.isEmpty()) {
-                        Text(stringResource(R.string.library_empty))
-                    } else {
-                        SearchBox(search, viewModel::search)
-                        IndexNotice(index)
-                    }
+                    Tools(state, browse, { naming = true }, documents.isNotEmpty(), { export(null) })
+                    ExportNotice(exported)
+                    IndexNotice(index)
+                    if (open != null) FolderTrail(state, browse)
+                    if (documents.isEmpty()) Text(stringResource(R.string.library_empty))
                 }
             }
-            items(search.hits) { HitCard(it) }
-            items(documents, key = { it.id }) { document ->
-                val actions =
-                    DocumentActions(
-                        open = { onOpen(document.id) },
-                        replace = { add.replace(document.id) },
-                        retry = { viewModel.retry(document.id) },
-                        cancel = { viewModel.cancel(document.id) },
-                        remove = { viewModel.remove(document.id) },
-                        read = { viewModel.reread(document.id) },
-                    )
-                DocumentCard(document, jobs[document.id], actions)
+            folderItems(state, browse)
+            items(state.hits) { hit -> HitCard(hit) { viewModel.openAt(hit, onOpen) } }
+            items(state.documents, key = { it.id }) { document ->
+                val actions = actionsFor(document.id, viewModel, onOpen, add, export)
+                DocumentCard(document, jobs[document.id], actions, state, browse)
+            }
+            // Reaching the end of a full page reads the next one.
+            if (state.documents.size >= state.browse.limit) {
+                item(key = "more") { LaunchedEffect(state.browse.limit) { browse.more() } }
             }
         }
+    }
+    if (naming) NameDialog(stringResource(R.string.library_new_folder), "", { naming = false }, browse::newFolder)
+}
+
+/** The folders of the open folder or, in a search, those whose name matches. */
+private fun LazyListScope.folderItems(
+    state: BrowseState,
+    browse: BrowseViewModel,
+) {
+    val search = state.browse.search.trim()
+    val shown =
+        when {
+            !state.browse.query.anyFolder -> state.folders.filter { it.parentId == state.browse.folderId }
+            search.isNotEmpty() -> state.folders.filter { it.name.contains(search, ignoreCase = true) }
+            else -> emptyList()
+        }
+    items(shown, key = { "folder-${it.id}" }) { FolderCard(it, state.folders, browse) }
+    val nothing = shown.isEmpty() && state.documents.isEmpty() && state.hits.isEmpty()
+    if (search.isNotEmpty() && nothing) {
+        item { Text(stringResource(R.string.library_no_hits)) }
+    }
+}
+
+/** Search, sort, filters and what can be done with the library as a whole. */
+@Composable
+private fun Tools(
+    state: BrowseState,
+    browse: BrowseViewModel,
+    onNewFolder: () -> Unit,
+    canExport: Boolean,
+    onExportAll: () -> Unit,
+) {
+    // The box holds its own text: state that comes back through the database is too late to type into.
+    var typed by rememberSaveable(state.browse.folderId) { mutableStateOf(state.browse.search) }
+    SearchBox(typed) { text ->
+        typed = text
+        browse.change { it.copy(search = text) }
+    }
+    Filters(state) { filters -> browse.change { it.copy(filters = filters) } }
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        OutlinedButton(onClick = onNewFolder) { Text(stringResource(R.string.library_new_folder)) }
+        if (canExport) OutlinedButton(onClick = onExportAll) { Text(stringResource(R.string.library_export_all)) }
+    }
+}
+
+@Composable
+private fun FolderTrail(
+    state: BrowseState,
+    browse: BrowseViewModel,
+) {
+    val open = state.browse.folderId
+    TextButton(
+        onClick = { browse.change { it.copy(folderId = state.folders.firstOrNull { folder -> folder.id == open }?.parentId) } },
+    ) { Text(stringResource(R.string.library_up, folderName(state.folders, open))) }
+}
+
+/** Asks the system where to put the zip file, then writes one document or, for null, all of them. */
+@Composable
+private fun rememberExporter(browse: BrowseViewModel): (String?) -> Unit {
+    var chosen by rememberSaveable { mutableStateOf<String?>(null) }
+    val name = stringResource(R.string.library_export_name)
+    val picker =
+        rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/zip")) { target ->
+            if (target != null) browse.export(target, chosen?.let(::setOf))
+        }
+    return {
+        chosen = it
+        picker.launch(name)
+    }
+}
+
+@Composable
+private fun ExportNotice(result: ExportResult) {
+    when (result) {
+        ExportResult.NONE -> Unit
+        ExportResult.DONE -> Text(stringResource(R.string.library_exported))
+        ExportResult.FAILED -> Text(stringResource(R.string.library_export_failed), color = MaterialTheme.colorScheme.error)
     }
 }
 
@@ -186,17 +271,16 @@ private fun AddButtons(
 
 @Composable
 private fun SearchBox(
-    search: SearchState,
+    query: String,
     onSearch: (String) -> Unit,
 ) {
     OutlinedTextField(
-        value = search.query,
+        value = query,
         onValueChange = onSearch,
         label = { Text(stringResource(R.string.library_search)) },
         singleLine = true,
         modifier = Modifier.fillMaxWidth(),
     )
-    if (search.query.isNotBlank() && search.hits.isEmpty()) Text(stringResource(R.string.library_no_hits))
 }
 
 @Composable
@@ -227,8 +311,11 @@ private fun IndexNotice(index: IndexStatus) {
 }
 
 @Composable
-private fun HitCard(hit: SearchHit) {
-    OutlinedCard(modifier = Modifier.fillMaxWidth()) {
+private fun HitCard(
+    hit: SearchHit,
+    onOpen: () -> Unit,
+) {
+    OutlinedCard(onClick = onOpen, modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(
                 stringResource(R.string.library_hit_place, hit.documentTitle, hit.chunk.page),
@@ -264,6 +351,22 @@ private fun Notice(notice: ImportNotice) {
     Text(stringResource(text))
 }
 
+private fun actionsFor(
+    id: String,
+    viewModel: LibraryViewModel,
+    onOpen: (String) -> Unit,
+    add: Pickers,
+    export: (String?) -> Unit,
+) = DocumentActions(
+    open = { onOpen(id) },
+    replace = { add.replace(id) },
+    retry = { viewModel.retry(id) },
+    cancel = { viewModel.cancel(id) },
+    remove = { viewModel.remove(id) },
+    read = { viewModel.reread(id) },
+    export = { export(id) },
+)
+
 private class DocumentActions(
     val open: () -> Unit,
     val replace: () -> Unit,
@@ -271,6 +374,7 @@ private class DocumentActions(
     val cancel: () -> Unit,
     val remove: () -> Unit,
     val read: () -> Unit,
+    val export: () -> Unit,
 )
 
 /** [job] is an import of this document that has not finished: its first one, or a replacement. */
@@ -279,13 +383,18 @@ private fun DocumentCard(
     document: Document,
     job: ImportJob?,
     actions: DocumentActions,
+    state: BrowseState,
+    browse: BrowseViewModel,
 ) {
     var asking by rememberSaveable(document.id) { mutableStateOf(false) }
+    var organising by rememberSaveable(document.id) { mutableStateOf(false) }
+    val filing = state.filings[document.id] ?: Filing(document.id)
     Card(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(document.title, style = MaterialTheme.typography.titleLarge)
             DocumentLines(document, job)
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FiledLine(filing, state.folders)
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 when {
                     job != null && job.error == null -> {
                         TextButton(onClick = actions.cancel) { Text(stringResource(R.string.library_cancel)) }
@@ -309,26 +418,32 @@ private fun DocumentCard(
                         TextButton(onClick = actions.replace) { Text(stringResource(R.string.library_replace)) }
                     }
                 }
+                if (document.state == DocumentState.READY) {
+                    TextButton(onClick = { organising = true }) { Text(stringResource(R.string.library_organise)) }
+                    TextButton(onClick = actions.export) { Text(stringResource(R.string.library_export)) }
+                }
                 TextButton(onClick = { asking = true }) { Text(stringResource(R.string.library_remove)) }
             }
         }
     }
-    if (asking) {
-        AlertDialog(
-            onDismissRequest = { asking = false },
-            title = { Text(stringResource(R.string.library_remove)) },
-            text = { Text(stringResource(R.string.library_remove_warning, document.title)) },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        asking = false
-                        actions.remove()
-                    },
-                ) { Text(stringResource(R.string.library_remove)) }
-            },
-            dismissButton = { TextButton(onClick = { asking = false }) { Text(stringResource(R.string.library_keep)) } },
+    if (asking) RemoveDialog(document, { browse.footprint(document.id) }, { asking = false }, actions.remove)
+    if (organising) OrganiseDialog(document.title, filing, state.folders, { organising = false }, browse::file)
+}
+
+@Composable
+private fun FiledLine(
+    filing: Filing,
+    folders: List<Folder>,
+) {
+    val parts =
+        listOfNotNull(
+            filing.folderId?.let { folderName(folders, it) },
+            filing.subject.ifEmpty { null },
+            filing.tags.joinToString(", ").ifEmpty { null },
+            if (filing.excluded) stringResource(R.string.library_not_in_questions) else null,
+            if (filing.archived) stringResource(R.string.library_archived) else null,
         )
-    }
+    if (parts.isNotEmpty()) Text(parts.joinToString(" \u00b7 "), style = MaterialTheme.typography.bodySmall)
 }
 
 @Composable

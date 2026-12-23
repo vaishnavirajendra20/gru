@@ -14,6 +14,7 @@ import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Button
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -50,18 +51,22 @@ internal fun ChatPanel(
     onShown: () -> Unit,
 ) {
     val turns by viewModel.chat.turns.collectAsStateWithLifecycle()
+    val allFiles by viewModel.allFiles.collectAsStateWithLifecycle()
     val scroll = rememberScrollState()
     val last = turns.lastOrNull()
     // Follow the newest text as it arrives.
     LaunchedEffect(turns.size, last?.result) { scroll.animateScrollTo(scroll.maxValue) }
     Column(modifier = modifier.imePadding().padding(horizontal = 16.dp, vertical = 8.dp)) {
         Notices(viewModel, onOpenModels)
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FilterChip(!allFiles, { viewModel.useAllFiles(false) }, { Text(stringResource(R.string.chat_this_file)) })
+            FilterChip(allFiles, { viewModel.useAllFiles(true) }, { Text(stringResource(R.string.chat_chosen_files)) })
+        }
         Column(modifier = Modifier.weight(1f).verticalScroll(scroll), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             if (turns.isEmpty()) Text(stringResource(R.string.chat_empty))
             turns.forEach { turn ->
                 Turn(turn) { hit ->
-                    viewModel.show(hit)
-                    onShown()
+                    if (viewModel.show(hit)) onShown()
                 }
             }
         }
@@ -192,6 +197,11 @@ private fun Result(
     }
 }
 
+/** The file and page a passage is on: an answer may come from several files. */
+@Composable
+private fun place(hit: SearchHit): String =
+    stringResource(R.string.chat_place, hit.documentTitle, stringResource(R.string.reader_page, hit.chunk.page))
+
 /** The file's own words, apart from what the model wrote (plan T3.9.1); a chip opens the page and marks them. */
 @Composable
 private fun Quotes(
@@ -201,7 +211,7 @@ private fun Quotes(
     citations.forEach { citation ->
         val hit = citation.hit
         Text(stringResource(R.string.chat_quote, citation.quote), style = MaterialTheme.typography.bodyMedium, fontStyle = FontStyle.Italic)
-        val label = stringResource(R.string.chat_citation, citation.id, stringResource(R.string.reader_page, hit.chunk.page))
+        val label = stringResource(R.string.chat_citation, citation.id, place(hit))
         AssistChip(onClick = { onShow(hit.copy(chunk = hit.chunk.copy(text = citation.quote))) }, label = { Text(label) })
     }
 }
@@ -220,7 +230,7 @@ private fun Searched(
     if (!open) return
     passages.forEach { hit ->
         Text(hit.chunk.text, style = MaterialTheme.typography.bodySmall)
-        AssistChip(onClick = { onShow(hit) }, label = { Text(stringResource(R.string.reader_page, hit.chunk.page)) })
+        AssistChip(onClick = { onShow(hit) }, label = { Text(place(hit)) })
     }
 }
 

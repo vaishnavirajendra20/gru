@@ -16,6 +16,7 @@ import com.gru.app.core.model.DocumentState
 import com.gru.app.core.model.LoadConfig
 import com.gru.app.core.model.ModelCatalogue
 import com.gru.app.core.model.ModelPurpose
+import com.gru.app.core.model.RetrievalScope
 import com.gru.app.core.reliability.PromptRunner
 import com.gru.app.core.reliability.ReliabilityMetrics
 import com.gru.app.core.reliability.StructuredGenerator
@@ -107,7 +108,7 @@ class GroundedAnswerTest {
                 document: String? = null,
             ) {
                 val started = SystemClock.elapsedRealtime()
-                val result = answerer.answer(question, document)
+                val result = answerer.answer(question, RetrievalScope.of(document))
                 val line =
                     JSONObject()
                         .put("kind", kind)
@@ -192,7 +193,7 @@ class GroundedAnswerTest {
             val questions = listOf("What is on page 2?", "Explain page 5", "Summarise this document", "What is this document about?")
             for (document in listOf("mechanics", "atoms-bonding", "algebra-basics")) {
                 for (question in questions) {
-                    val result = answerer.answer(question, PREFIX + document)
+                    val result = answerer.answer(question, RetrievalScope.of(PREFIX + document))
                     val text = (result as? GroundedResult.Answered)?.text?.replace('\n', ' ').orEmpty()
                     println("$TAG structure $document | $question | ${result.javaClass.simpleName} | $text")
                 }
