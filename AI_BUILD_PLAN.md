@@ -816,6 +816,7 @@ Tasks:
 - T3.4.6 Tune chunk size/overlap against the retrieval evaluation set, not guesses; record in `chunking_config` version.
 Tests: golden chunk outputs for fixtures; invariants (no empty chunks, coverage of all text, ordering).
 Accept: chunk quality measured by retrieval metrics; config versioned.
+Slice findings (D-035): chunks small enough that a highlight marks a passage, not most of a page.
 
 ### PART 3.5 - Local embedding model integration
 Master: Stage 3 Part 3.5 | Depends: 3.4, 2.13 | Human gate: HG-DEVICE
@@ -847,6 +848,7 @@ Tasks:
 - T3.7.5 Retrieval across selected books/folders/entire library (`RetrievalScope`), with source diversity controls.
 Tests: eval suite runs per route; latency per tier; routing accuracy.
 Accept: hybrid beats single-path baselines on the gold set (or logged why not).
+Slice findings (D-035): "what is on page N" and "this document" questions were refused; route them to document structure.
 
 ### PART 3.8 - Context assembly
 Master: Stage 3 Part 3.8, section 5.8, 8.3 | Depends: 3.7, 2.4 | Human gate: none
@@ -868,6 +870,7 @@ Tasks:
 - T3.9.5 Never invent page numbers (page numbers come only from `SourceRef`).
 Tests: groundedness dataset; conflicts dataset; abstention dataset.
 Accept: Q2/Q3 targets measured and met or logged.
+Slice findings (D-035): reduce false refusals on reworded questions; answers must keep the key value or formula; reconsider the unchecked draft.
 
 ### PART 3.10 - Retrieval evaluation suite (extends the Part 0.4 harness)
 Master: Stage 3 Part 3.10, section 5.12 | Depends: 3.9, 0.4 | Human gate: HG-EXPERT (sample review)
@@ -1000,6 +1003,7 @@ Tasks:
 - T5.1.4 Plug-in registry so later stages register new actions without editing the dispatcher core.
 Tests: payload contracts per action; broad-task path uses staged summarization; cancellation.
 Accept: every toolbar action reaches a workflow with correct context.
+Slice findings (D-035): "summarise this document" was refused; it needs the broad-task path.
 
 ### PART 5.2 - Teaching policy engine
 Master: Stage 5 Part 5.2, sections 6.3, 6.4 | Depends: 5.1, 1.9 | Human gate: none
@@ -1064,6 +1068,7 @@ Tasks:
 - T5.7.6 Safety evaluation dataset run (distress, sensitive-educational, injection); thresholds as acceptance.
 Tests: safety dataset; injection documents; repeated-request behaviour.
 Accept: safety behaviours pass dataset and expert review.
+Slice findings (D-035): "explain that more simply" was refused; follow-ups need the previous turns.
 
 ### PART 5.8 - Built-in teaching strategy library
 Master: Stage 5 Part 5.8, sections 6.1-6.2 | Depends: 1.9 | Human gate: HG-EXPERT (educator approval of each strategy)
@@ -1106,6 +1111,8 @@ Checkpoint (master): the AI answers about selected material, guides through a pr
 # STAGE 6 - VERIFIED REASONING AND SUBJECT-SPECIFIC TEACHING
 ===========================================================================
 Purpose: make quantitative and subject-specific tutoring trustworthy: the model proposes, deterministic tools verify. (Master: Stage 5.5.)
+
+Slice findings (D-035): a calculation with the student's own numbers was withheld as unverifiable; until verified maths exists, say why.
 
 ### PART 6.1 - Subject families for the launch segment
 Master: Stage 5.5 Part 5.5.1, section 6A.1 | Depends: 5.10, 1.1 | Human gate: HG-OWNER (confirm launch subjects), HG-EXPERT (subject teacher)

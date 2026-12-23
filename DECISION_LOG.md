@@ -296,6 +296,26 @@ Alternative: show nothing until checked (safer, no streaming).
 Consequences: a student can briefly read text that is then withdrawn. No zoom, thumbnails or text selection yet (Parts 4.3, 4.5); the chat is not saved; rotated PDF pages have not been tried.
 Links: `feature/reader/`, `core/ingestion/`.
 
+## D-034 - Precise int8 arithmetic for the search model
+Date: 2026-12-23 | Status: accepted | Part: 2.16
+Context: on the x86_64 emulator (AVX2, no VNNI) the app's vectors matched the reference at only 0.988 to 0.993 and `RetrievalComparisonTest` failed. Part 2.13 had recorded 1.000; why that run differed is not known.
+Decision: set the ONNX Runtime option `session.x64quantprecision=1`. With it the match is 1.000 and the Part 2.13 retrieval numbers reproduce.
+Consequences: slightly slower embedding on x86. The option is for x86 only, so ARM tablets should be unaffected (not measured: Q-027). Vectors already stored on an x86 emulator are not rebuilt.
+Links: `ai/embedding/`.
+
+## D-035 - What the slice changes in later parts
+Date: 2026-12-23 | Status: accepted, DRAFT | Part: 2.16
+Context: `docs/slice/FINDINGS.md`. Evidence is an emulator, seed material and a walkthrough by the agent, not students.
+Decision: add these to the named parts. Chunk size (500 characters), retrieval depth, prompt and model stay as they are until measured on real textbooks.
+- 3.4: chunks small enough that a highlight marks a passage, not most of a page; tune on real textbooks.
+- 3.7: route page-number and "this document" questions to the document structure, not to similarity search.
+- 3.9: fewer false refusals on reworded questions; answers must keep the key value or formula; reconsider showing the unchecked draft.
+- 5.1: "summarise this" needs the broad-task path; in the slice it is refused.
+- 5.7: follow-up questions need the previous turns.
+- Stage 6: calculations with the student's own numbers are withheld until verified maths exists; say so to the student.
+Alternative: fix them in the slice (rejected: the slice exists to find them).
+Links: `AI_BUILD_PLAN.md`, `docs/slice/FINDINGS.md`.
+
 ## OPEN DECISIONS (to be resolved in the part shown)
 - Runtime, models, embedding, vector index, PDF/OCR, handwriting, speech, symbolic engine, math renderer - Parts 0.5, 1.5-1.7 and the parts listed in AI_BUILD_PLAN.md section 5.2
 

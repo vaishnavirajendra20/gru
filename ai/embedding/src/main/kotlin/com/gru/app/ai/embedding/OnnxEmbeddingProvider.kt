@@ -87,6 +87,8 @@ class OnnxEmbeddingProvider(
     private fun open(file: File): OrtSession =
         OrtSession.SessionOptions().use {
             it.setIntraOpNumThreads(THREADS)
+            // Without this, int8 sums saturate on x86 without VNNI and vectors drift (D-034). No effect on ARM.
+            it.addConfigEntry("session.x64quantprecision", "1")
             OrtEnvironment.getEnvironment().createSession(file.path, it)
         }
 

@@ -24,6 +24,10 @@ Chronological, one line per stage gate or major event. Decisions have their own 
 Milestone 1 (Stages 0-6), Milestone 2 (Stages 7-9), Milestone 3 (Stages 10-11): not reached.
 
 ## Stage gates
+### Stage 2 - 2026-12-23 - PASSED-WITH-LIMITS
+Evidence: deliverables present (local inference, provider and reliability layer, lifecycle, model manager, benchmark report, slice, `docs/slice/FINDINGS.md`); `tools\check.ps1` green; instrumented tests of `app`, `core/database` (migrations), `core/ingestion`, `core/retrieval`, `ai/litert` and the retrieval and structured-reply benchmarks pass on the emulator (one acceleration probe skipped: it needs an argument); retrieval eval passes against baseline; the slice answered with citations in airplane mode.
+Limits: everything is EMULATOR-ONLY on synthetic material; no tablet, student or teacher (D-010); performance has no accepted baseline or target met on hardware; 5 of 30 answerable questions were withheld and several ordinary requests are refused (findings); the runtime and model remain provisional.
+
 ### Stage 0 - 2026-12-22 - PASSED-WITH-LIMITS
 Evidence: `tools\check.ps1` green (build, ktlint, detekt, lint, unit and architecture tests, 134 licence components, 0 problems); 17 eval tests pass; live eval of seed-retrieval against the accepted baseline passes and `injectedWorseResultFailsAgainstBaseline` proves a regression fails; spike summary complete; deliverables present (roles, repo and CI, schedule and resource plan, harness and six seed datasets, spike reports, decision and project logs, version registry).
 Limits (all logged): seed datasets are synthetic and UNREVIEWED (HG-0-4-1 for real documents, not blocking); only SPIKE-D has a result, SPIKE-A/B/C are undecided until the Device Validation Round (D-010, `docs/device-queue.md`); benchmark numbers are EMULATOR-ONLY; no device or tablet claim is made. Stages 1-10 proceed on provider interfaces (R14).

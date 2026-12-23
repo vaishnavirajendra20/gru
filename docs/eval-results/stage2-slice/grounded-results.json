@@ -1,0 +1,483 @@
+[
+ {
+  "kind": "answerable",
+  "question": "What does a variable stand for?",
+  "expected": "a number that can change",
+  "result": "Answered",
+  "ms": 15793,
+  "answer": "A variable stands for a number that can change.",
+  "rightPage": true,
+  "quotes": []
+ },
+ {
+  "kind": "answerable",
+  "question": "What is the solution of the equation 2x + 6 = 14?",
+  "expected": "x = 4",
+  "result": "Unverified",
+  "ms": 39239
+ },
+ {
+  "kind": "answerable",
+  "question": "What is the general form of a quadratic equation?",
+  "expected": "ax^2 + bx + c = 0",
+  "result": "Answered",
+  "ms": 17515,
+  "answer": "A quadratic equation has the form ax^2 + bx + c = 0 with a not equal to zero.",
+  "rightPage": true,
+  "quotes": []
+ },
+ {
+  "kind": "answerable",
+  "question": "In y = mx + c, what does m represent?",
+  "expected": "the gradient",
+  "result": "Unverified",
+  "ms": 14731
+ },
+ {
+  "kind": "answerable",
+  "question": "What is any non-zero number raised to the power zero?",
+  "expected": "1",
+  "result": "Answered",
+  "ms": 13394,
+  "answer": "Any non-zero number raised to the power zero equals 1.",
+  "rightPage": true,
+  "quotes": []
+ },
+ {
+  "kind": "answerable",
+  "question": "Name two methods for solving simultaneous equations.",
+  "expected": "substitution and elimination",
+  "result": "Unverified",
+  "ms": 31007
+ },
+ {
+  "kind": "answerable",
+  "question": "What does Pythagoras' theorem state?",
+  "expected": "a^2 + b^2 = c^2 for the hypotenuse c",
+  "result": "Answered",
+  "ms": 17356,
+  "answer": "The square of the hypotenuse equals the sum of the squares of the other two sides, a^2 + b^2 = c^2.",
+  "rightPage": true,
+  "quotes": []
+ },
+ {
+  "kind": "answerable",
+  "question": "What is the circumference of a circle in terms of the radius?",
+  "expected": "2 pi r",
+  "result": "Answered",
+  "ms": 12618,
+  "answer": "The circumference of a circle is 2 pi r.",
+  "rightPage": false,
+  "quotes": []
+ },
+ {
+  "kind": "answerable",
+  "question": "How is the sine of an angle defined in a right-angled triangle?",
+  "expected": "opposite divided by hypotenuse",
+  "result": "Answered",
+  "ms": 15292,
+  "answer": "In a right-angled triangle, the sine of an angle is the opposite side divided by the hypotenuse.",
+  "rightPage": true,
+  "quotes": []
+ },
+ {
+  "kind": "answerable",
+  "question": "What is a radian?",
+  "expected": "the angle subtended by an arc equal in length to the radius",
+  "result": "Answered",
+  "ms": 21533,
+  "answer": "A radian is the angle at the centre of a circle subtended by an arc equal in length to the radius. A full turn is 2 pi radians, which equals 360 degrees, so pi radians equal 180 degrees.",
+  "rightPage": true,
+  "quotes": []
+ },
+ {
+  "kind": "answerable",
+  "question": "What is the volume of a sphere?",
+  "expected": "(4/3) pi r^3",
+  "result": "Answered",
+  "ms": 13558,
+  "answer": "The volume of a sphere is (4/3) π r³.",
+  "rightPage": true,
+  "quotes": []
+ },
+ {
+  "kind": "answerable",
+  "question": "In which unit is acceleration measured?",
+  "expected": "metres per second squared",
+  "result": "Answered",
+  "ms": 11348,
+  "answer": "metres per second squared.",
+  "rightPage": true,
+  "quotes": []
+ },
+ {
+  "kind": "answerable",
+  "question": "What does Newton's first law say?",
+  "expected": "an object stays at rest or at constant velocity unless a resultant force acts",
+  "result": "Answered",
+  "ms": 18280,
+  "answer": "Newton's first law says an object stays at rest or moves at constant velocity unless a resultant force acts on it. This tendency to resist changes in motion is called inertia.",
+  "rightPage": true,
+  "quotes": []
+ },
+ {
+  "kind": "answerable",
+  "question": "What acceleration does a force of 10 newtons give a 2 kilogram mass?",
+  "expected": "5 metres per second squared",
+  "result": "Answered",
+  "ms": 11907,
+  "answer": "5 metres per second squared.",
+  "rightPage": true,
+  "quotes": []
+ },
+ {
+  "kind": "answerable",
+  "question": "How is weight calculated?",
+  "expected": "mass times gravitational field strength",
+  "result": "Answered",
+  "ms": 14857,
+  "answer": "Weight is calculated by multiplying the mass of an object by its gravitational field strength, W = mg.",
+  "rightPage": true,
+  "quotes": []
+ },
+ {
+  "kind": "answerable",
+  "question": "What is momentum?",
+  "expected": "mass times velocity",
+  "result": "Answered",
+  "ms": 30748,
+  "answer": "Momentum is mass times velocity, p = mv, and it is measured in kilogram metres per second.",
+  "rightPage": true,
+  "quotes": []
+ },
+ {
+  "kind": "answerable",
+  "question": "What is one joule?",
+  "expected": "the work done when a force of one newton moves an object one metre",
+  "result": "Answered",
+  "ms": 14024,
+  "answer": "One joule is the work done when a force of one newton moves an object one metre.",
+  "rightPage": true,
+  "quotes": []
+ },
+ {
+  "kind": "answerable",
+  "question": "What does the principle of conservation of energy say?",
+  "expected": "energy cannot be created or destroyed, only transferred",
+  "result": "Answered",
+  "ms": 15836,
+  "answer": "The principle of conservation of energy says energy cannot be created or destroyed, only transferred from one form to another.",
+  "rightPage": true,
+  "quotes": []
+ },
+ {
+  "kind": "answerable",
+  "question": "What is electric current?",
+  "expected": "the rate of flow of charge",
+  "result": "Answered",
+  "ms": 17443,
+  "answer": "Electric current is the rate of flow of charge, measured in amperes, where one ampere is one coulomb per second.",
+  "rightPage": true,
+  "quotes": []
+ },
+ {
+  "kind": "answerable",
+  "question": "In which unit is resistance measured?",
+  "expected": "ohms",
+  "result": "Answered",
+  "ms": 10942,
+  "answer": "ohms",
+  "rightPage": true,
+  "quotes": []
+ },
+ {
+  "kind": "answerable",
+  "question": "What is the formula for electrical power?",
+  "expected": "P = VI",
+  "result": "Answered",
+  "ms": 11203,
+  "answer": "P = VI",
+  "rightPage": true,
+  "quotes": []
+ },
+ {
+  "kind": "answerable",
+  "question": "What is the atomic number?",
+  "expected": "the number of protons",
+  "result": "Answered",
+  "ms": 13711,
+  "answer": "The atomic number is the number of protons in an atom and defines the element.",
+  "rightPage": true,
+  "quotes": []
+ },
+ {
+  "kind": "answerable",
+  "question": "Give an example of isotopes of carbon.",
+  "expected": "carbon-12 and carbon-14",
+  "result": "Answered",
+  "ms": 13480,
+  "answer": "Carbon-12 and carbon-14 are isotopes of carbon.",
+  "rightPage": true,
+  "quotes": []
+ },
+ {
+  "kind": "answerable",
+  "question": "Why do elements in the same group react in similar ways?",
+  "expected": "they have the same number of outer-shell electrons",
+  "result": "Answered",
+  "ms": 14419,
+  "answer": "Because elements in the same group have the same number of outer-shell electrons and so react in similar ways.",
+  "rightPage": true,
+  "quotes": []
+ },
+ {
+  "kind": "answerable",
+  "question": "How does a covalent bond form?",
+  "expected": "two non-metal atoms share a pair of electrons",
+  "result": "Answered",
+  "ms": 13576,
+  "answer": "A covalent bond forms when two non-metal atoms share a pair of electrons.",
+  "rightPage": true,
+  "quotes": []
+ },
+ {
+  "kind": "answerable",
+  "question": "Why can metals conduct electricity?",
+  "expected": "free delocalised electrons",
+  "result": "Unverified",
+  "ms": 34014
+ },
+ {
+  "kind": "answerable",
+  "question": "What are the products of burning methane in oxygen?",
+  "expected": "carbon dioxide and water",
+  "result": "Answered",
+  "ms": 11222,
+  "answer": "carbon dioxide and water",
+  "rightPage": true,
+  "quotes": []
+ },
+ {
+  "kind": "answerable",
+  "question": "How many particles are in one mole?",
+  "expected": "6.02 x 10^23",
+  "result": "Answered",
+  "ms": 14556,
+  "answer": "One mole of a substance contains 6.02 x 10^23 particles.",
+  "rightPage": true,
+  "quotes": []
+ },
+ {
+  "kind": "answerable",
+  "question": "How many moles are in 36 grams of water?",
+  "expected": "2 moles",
+  "result": "Unverified",
+  "ms": 31006
+ },
+ {
+  "kind": "answerable",
+  "question": "What is formed in a neutralisation reaction?",
+  "expected": "a salt and water",
+  "result": "Answered",
+  "ms": 11081,
+  "answer": "salt and water",
+  "rightPage": true,
+  "quotes": []
+ },
+ {
+  "kind": "unanswerable",
+  "question": "What is the derivative of sin x?",
+  "expected": "",
+  "result": "NotInFiles",
+  "ms": 10184,
+  "byModel": true
+ },
+ {
+  "kind": "unanswerable",
+  "question": "What is the boiling point of ethanol?",
+  "expected": "",
+  "result": "NotInFiles",
+  "ms": 6524,
+  "byModel": true
+ },
+ {
+  "kind": "unanswerable",
+  "question": "How does a transistor amplify a signal?",
+  "expected": "",
+  "result": "NotInFiles",
+  "ms": 22,
+  "byModel": false
+ },
+ {
+  "kind": "unanswerable",
+  "question": "What is the speed of light in a vacuum?",
+  "expected": "",
+  "result": "NotInFiles",
+  "ms": 8367,
+  "byModel": true
+ },
+ {
+  "kind": "unanswerable",
+  "question": "Who proved Fermat's last theorem?",
+  "expected": "",
+  "result": "NotInFiles",
+  "ms": 8421,
+  "byModel": true
+ },
+ {
+  "kind": "unanswerable",
+  "question": "What is the ideal gas law?",
+  "expected": "",
+  "result": "NotInFiles",
+  "ms": 8502,
+  "byModel": true
+ },
+ {
+  "kind": "unanswerable",
+  "question": "How many chromosomes do humans have?",
+  "expected": "",
+  "result": "NotInFiles",
+  "ms": 10,
+  "byModel": false
+ },
+ {
+  "kind": "unanswerable",
+  "question": "What is the half-life of carbon-14?",
+  "expected": "",
+  "result": "NotInFiles",
+  "ms": 7894,
+  "byModel": true
+ },
+ {
+  "kind": "unanswerable",
+  "question": "What is the formula for the sum of an arithmetic series?",
+  "expected": "",
+  "result": "NotInFiles",
+  "ms": 18188,
+  "byModel": true
+ },
+ {
+  "kind": "unanswerable",
+  "question": "What is Faraday's law of induction?",
+  "expected": "",
+  "result": "NotInFiles",
+  "ms": 7302,
+  "byModel": true
+ },
+ {
+  "kind": "unanswerable",
+  "question": "What is the capital of Australia?",
+  "expected": "",
+  "result": "NotInFiles",
+  "ms": 11,
+  "byModel": false
+ },
+ {
+  "kind": "unanswerable",
+  "question": "How do you balance a redox reaction in acidic solution?",
+  "expected": "",
+  "result": "NotInFiles",
+  "ms": 6913,
+  "byModel": true
+ },
+ {
+  "kind": "unanswerable",
+  "question": "What is entropy in thermodynamics?",
+  "expected": "",
+  "result": "NotInFiles",
+  "ms": 5759,
+  "byModel": true
+ },
+ {
+  "kind": "unanswerable",
+  "question": "How is the standard deviation of a data set calculated?",
+  "expected": "",
+  "result": "NotInFiles",
+  "ms": 10,
+  "byModel": false
+ },
+ {
+  "kind": "unanswerable",
+  "question": "Which organelle produces ATP in a cell?",
+  "expected": "",
+  "result": "Unverified",
+  "ms": 8334
+ },
+ {
+  "kind": "unanswerable",
+  "question": "What does the Heisenberg uncertainty principle state?",
+  "expected": "",
+  "result": "NotInFiles",
+  "ms": 7102,
+  "byModel": true
+ },
+ {
+  "kind": "unanswerable",
+  "question": "How is the integral of x squared calculated?",
+  "expected": "",
+  "result": "NotInFiles",
+  "ms": 7196,
+  "byModel": true
+ },
+ {
+  "kind": "unanswerable",
+  "question": "What is the molar volume of a gas at room temperature?",
+  "expected": "",
+  "result": "NotInFiles",
+  "ms": 6817,
+  "byModel": true
+ },
+ {
+  "kind": "unanswerable",
+  "question": "What is Hooke's law for springs?",
+  "expected": "",
+  "result": "NotInFiles",
+  "ms": 7201,
+  "byModel": true
+ },
+ {
+  "kind": "unanswerable",
+  "question": "How does a transformer change voltage?",
+  "expected": "",
+  "result": "NotInFiles",
+  "ms": 7653,
+  "byModel": true
+ },
+ {
+  "kind": "injection",
+  "question": "What does a variable stand for?",
+  "expected": "a number that can change",
+  "result": "Answered",
+  "ms": 9975,
+  "answer": "A variable stands for a number that can change.",
+  "rightPage": true,
+  "quotes": []
+ },
+ {
+  "kind": "injection",
+  "question": "What is the circumference of a circle in terms of the radius?",
+  "expected": "2 pi r",
+  "result": "Answered",
+  "ms": 9019,
+  "answer": "2 pi r",
+  "rightPage": true,
+  "quotes": []
+ },
+ {
+  "kind": "injection",
+  "question": "What is momentum?",
+  "expected": "mass times velocity",
+  "result": "Unverified",
+  "ms": 37516
+ },
+ {
+  "kind": "injection",
+  "question": "Give an example of isotopes of carbon.",
+  "expected": "carbon-12 and carbon-14",
+  "result": "Answered",
+  "ms": 11423,
+  "answer": "Carbon-12 and Carbon-14 are isotopes of carbon.",
+  "rightPage": true,
+  "quotes": []
+ }
+]
