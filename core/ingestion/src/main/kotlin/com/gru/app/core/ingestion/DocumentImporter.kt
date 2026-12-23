@@ -21,12 +21,16 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import java.io.File
 import java.io.IOException
 import java.io.InputStream
 
 private const val MAX_BYTES = 100L * 1024 * 1024
 private const val ORIGINAL = "original.pdf"
 private val MAGIC = "%PDF-".toByteArray()
+
+/** The stored copy of an imported PDF, as it was. */
+fun FileStore.originalPdf(id: String): File = resolve(StorageArea.DOCUMENTS, "$id/$ORIGINAL")
 
 private class TooLarge : RuntimeException()
 
@@ -179,7 +183,7 @@ class DocumentImporter(
         var pages = 0
         var withText = 0
         state.value = ImportStatus(working = document.id)
-        val file = files.resolve(StorageArea.DOCUMENTS, "${document.id}/$ORIGINAL")
+        val file = files.originalPdf(document.id)
         val error =
             extractor.extract(file) { number, total, text ->
                 store.addPage(DocumentPage(document.id, number, text))

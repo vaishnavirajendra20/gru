@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reader_back">Back</string>
+    <string name="reader_show_chat">Show chat</string>
+    <string name="reader_hide_chat">Hide chat</string>
+    <string name="reader_divider">Drag to resize the page and the chat</string>
+    <string name="reader_page">Page %1$d</string>
+    <string name="reader_cannot_open">This file could not be opened.</string>
+    <string name="reader_passage_not_marked">The passage is on page %1$d, but it could not be marked.</string>
+    <string name="chat_empty">Ask a question about this file. Each question is answered on its own.</string>
+    <string name="chat_question">Your question</string>
+    <string name="chat_send">Send</string>
+    <string name="chat_stop">Stop</string>
+    <string name="chat_retry">Try again</string>
+    <string name="chat_you">You</string>
+    <string name="chat_thinking">Searching the file and thinking…</string>
+    <string name="chat_draft">Draft, not yet checked against your file</string>
+    <string name="chat_stopped">Stopped</string>
+    <string name="chat_from_file">From your file</string>
+    <string name="chat_citation">%1$s · %2$s</string>
+    <string name="chat_not_found">This file does not contain that.</string>
+    <string name="chat_unverified">The reply could not be checked against your file, so it is not shown.</string>
+    <string name="chat_closest">Closest pages to read:</string>
+    <string name="chat_indexing">Preparing search (%1$d/%2$d). Until it finishes, search mostly matches words.</string>
+    <string name="chat_keyword_only">Search by meaning is off. Only matching words are found.</string>
+    <string name="chat_model_loading">Loading the model…</string>
+    <string name="chat_model_not_loaded">The model is not loaded.</string>
+    <string name="chat_load">Load model</string>
+    <string name="chat_model_missing">No model is installed. Add one in AI models.</string>
+    <string name="chat_model_failed">The model could not be loaded.</string>
+    <string name="chat_models">AI models</string>
+    <string name="chat_error_no_model">No model is loaded. Load one, then try again.</string>
+    <string name="chat_error_long">That question and its passages are too long. Shorten it and try again.</string>
+    <string name="chat_error_memory">Not enough memory. Close other apps and try again.</string>
+    <string name="chat_error_other">The model could not answer. Try again.</string>
+</resources>

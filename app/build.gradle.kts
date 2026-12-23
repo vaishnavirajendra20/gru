@@ -53,6 +53,7 @@ dependencies {
     implementation(project(":core:retrieval"))
     implementation(project(":ai:embedding"))
     implementation(project(":feature:library"))
+    implementation(project(":feature:reader"))
     implementation(project(":core:modelmanager"))
     implementation(project(":core:reliability"))
     implementation(project(":core:memory"))

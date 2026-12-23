@@ -4,6 +4,7 @@ import com.gru.app.core.model.AppError
 import com.gru.app.core.model.ChatMessage
 import com.gru.app.core.model.GenerationEvent
 import com.gru.app.core.model.Role
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.toList
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
@@ -29,10 +30,14 @@ class StructuredGenerator(
     private val runner: PromptRunner,
     private val metrics: ReliabilityMetrics = ReliabilityMetrics(),
 ) {
-    /** [rules] adds checks a schema cannot express and returns what is wrong. */
+    /**
+     * [rules] adds checks a schema cannot express and returns what is wrong. [onReply] sees each attempt's text as it
+     * grows; none of it has been checked.
+     */
     suspend fun generate(
         spec: PromptSpec,
         maxRetries: Int = DEFAULT_RETRIES,
+        onReply: (String) -> Unit = {},
         rules: suspend (JsonObject) -> List<String> = { emptyList() },
     ): Structured {
         val schema = Json.parseToJsonElement(requireNotNull(spec.outputSchema) { "no schema" }).jsonObject
@@ -40,13 +45,18 @@ class StructuredGenerator(
         var attempt = spec
         repeat(maxRetries + 1) { index ->
             if (index > 0) metrics.record(key, Outcome.RETRY)
-            val events = runner.run(attempt).toList()
+            val text = StringBuilder()
+            val events =
+                runner
+                    .run(attempt)
+                    .onEach { if (it is GenerationEvent.Token) onReply(text.append(it.text).toString()) }
+                    .toList()
             val last = events.lastOrNull()
             if (last is GenerationEvent.Failed) {
                 metrics.record(key, Outcome.ERROR)
                 return Structured.Fallback(last.error)
             }
-            val reply = events.filterIsInstance<GenerationEvent.Token>().joinToString("") { it.text }
+            val reply = text.toString()
             val value = parse(reply)
             val problems =
                 if (value == null) {

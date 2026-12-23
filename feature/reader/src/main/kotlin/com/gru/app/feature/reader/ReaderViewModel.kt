@@ -1,0 +1,150 @@
+package com.gru.app.feature.reader
+
+import android.graphics.Bitmap
+import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.gru.app.core.ingestion.DocumentImporter
+import com.gru.app.core.ingestion.PageBox
+import com.gru.app.core.ingestion.PdfPages
+import com.gru.app.core.ingestion.PdfPassageLocator
+import com.gru.app.core.ingestion.originalPdf
+import com.gru.app.core.model.ModelPurpose
+import com.gru.app.core.model.SearchHit
+import com.gru.app.core.modelmanager.LifecycleState
+import com.gru.app.core.modelmanager.ModelLifecycle
+import com.gru.app.core.modelmanager.ModelManager
+import com.gru.app.core.modelmanager.ModelState
+import com.gru.app.core.retrieval.EmbeddingIndexer
+import com.gru.app.core.retrieval.GroundedAnswerer
+import com.gru.app.core.storage.FileStore
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import javax.inject.Inject
+
+/** The route argument naming the file to open. */
+const val DOCUMENT_ID = "documentId"
+
+/** What stands between the student and a reply from the model. */
+enum class ModelNote { NONE, NOT_INSTALLED, NOT_LOADED, LOADING, FAILED }
+
+data class OpenFile(
+    val title: String = "",
+    val pageCount: Int = 0,
+    val opening: Boolean = true,
+)
+
+/** The passage marked in the reader. [boxes] is empty when it could not be found on the page. */
+data class Mark(
+    val page: Int,
+    val boxes: List<PageBox> = emptyList(),
+    val searching: Boolean = true,
+    /** Counts taps, so that tapping the same citation again scrolls back to it. */
+    val request: Int = 0,
+)
+
+@HiltViewModel
+class ReaderViewModel
+    @Inject
+    constructor(
+        saved: SavedStateHandle,
+        private val importer: DocumentImporter,
+        private val files: FileStore,
+        private val indexer: EmbeddingIndexer,
+        private val models: ModelManager,
+        lifecycle: ModelLifecycle,
+        answerer: GroundedAnswerer,
+    ) : ViewModel() {
+        private val documentId: String = checkNotNull(saved[DOCUMENT_ID])
+        private var pages: PdfPages? = null
+
+        private val opened = MutableStateFlow(OpenFile())
+        val file: StateFlow<OpenFile> = opened.asStateFlow()
+
+        private val marked = MutableStateFlow<Mark?>(null)
+        val mark: StateFlow<Mark?> = marked.asStateFlow()
+        private var marking: Job? = null
+
+        val index = indexer.status
+
+        val model: StateFlow<ModelNote> =
+            combine(models.models, lifecycle.status) { all, status ->
+                val language = all.filter { it.model.asset.purpose == ModelPurpose.LANGUAGE }
+                when {
+                    status.state == LifecycleState.LOADING -> ModelNote.LOADING
+
+                    language.any { it.state is ModelState.Checking || it.state == ModelState.Loading } -> ModelNote.LOADING
+
+                    // A model the app took out of memory by itself comes back with the next question.
+                    language.any { it.state == ModelState.Loaded } -> ModelNote.NONE
+
+                    language.any { it.error != null } -> ModelNote.FAILED
+
+                    language.any { it.state == ModelState.Installed } -> ModelNote.NOT_LOADED
+
+                    else -> ModelNote.NOT_INSTALLED
+                }
+            }.stateIn(viewModelScope, SharingStarted.Eagerly, ModelNote.NONE)
+
+        val chat = ReaderChat(viewModelScope) { question, onDraft -> answerer.answer(question, documentId, onDraft) }
+
+        init {
+            models.refresh()
+            indexer.update()
+            viewModelScope.launch {
+                // The list is empty until the importer has read it once.
+                importer.refresh().join()
+                val title =
+                    importer.documents.value
+                        .firstOrNull { it.id == documentId }
+                        ?.title
+                        .orEmpty()
+                pages = withContext(Dispatchers.IO) { PdfPages.open(files.originalPdf(documentId)) }
+                opened.value = OpenFile(title, pages?.count ?: 0, opening = false)
+            }
+        }
+
+        suspend fun render(
+            index: Int,
+            width: Int,
+        ): Bitmap? = withContext(Dispatchers.Default) { pages?.render(index, width) }
+
+        fun show(hit: SearchHit) {
+            marking?.cancel()
+            val page = hit.chunk.page
+            val request = (marked.value?.request ?: 0) + 1
+            marked.value = Mark(page, request = request)
+            marking =
+                viewModelScope.launch {
+                    val boxes =
+                        withContext(Dispatchers.IO) {
+                            PdfPassageLocator.locate(files.originalPdf(documentId), page, hit.chunk.text)
+                        }
+                    marked.value = Mark(page, boxes, searching = false, request = request)
+                }
+        }
+
+        fun loadModel() {
+            val installed =
+                models.models.value.firstOrNull {
+                    it.model.asset.purpose == ModelPurpose.LANGUAGE && it.state == ModelState.Installed
+                }
+            if (installed != null) models.load(installed.model.asset.id)
+        }
+
+        override fun onCleared() {
+            pages?.close()
+            // viewModelScope is already cancelled here.
+            CoroutineScope(Dispatchers.Default).launch { indexer.release() }
+        }
+    }

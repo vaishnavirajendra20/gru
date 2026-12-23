@@ -1,3 +1,17 @@
 plugins {
     id("gru.android.library")
+    id("gru.android.compose")
+    id("gru.android.hilt")
+}
+
+dependencies {
+    implementation(project(":core:ingestion"))
+    implementation(project(":core:modelmanager"))
+    implementation(project(":core:retrieval"))
+    implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.hilt.navigation.compose)
+    implementation(libs.androidx.lifecycle.runtime.compose)
+    implementation(libs.androidx.lifecycle.viewmodel.compose)
+
+    testImplementation(libs.kotlinx.coroutines.test)
 }

@@ -49,6 +49,7 @@ import com.gru.app.core.retrieval.IndexStatus
 @Composable
 fun LibraryScreen(
     onBack: () -> Unit,
+    onOpen: (String) -> Unit,
     viewModel: LibraryViewModel = hiltViewModel(),
 ) {
     val documents by viewModel.documents.collectAsStateWithLifecycle()
@@ -84,7 +85,9 @@ fun LibraryScreen(
             }
             items(search.hits) { HitCard(it) }
             items(documents, key = { it.id }) { document ->
-                DocumentCard(document, status, { viewModel.retry(document.id) }) { viewModel.remove(document.id) }
+                DocumentCard(document, status, { onOpen(document.id) }, { viewModel.retry(document.id) }) {
+                    viewModel.remove(document.id)
+                }
             }
         }
     }
@@ -169,6 +172,7 @@ private fun Notice(status: ImportStatus) {
 private fun DocumentCard(
     document: Document,
     status: ImportStatus,
+    onOpen: () -> Unit,
     onRetry: () -> Unit,
     onRemove: () -> Unit,
 ) {
@@ -200,6 +204,9 @@ private fun DocumentCard(
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     if (document.state == DocumentState.FAILED) {
                         Button(onClick = onRetry) { Text(stringResource(R.string.library_retry)) }
+                    }
+                    if (document.state == DocumentState.READY) {
+                        Button(onClick = onOpen) { Text(stringResource(R.string.library_open)) }
                     }
                     TextButton(onClick = { asking = true }) { Text(stringResource(R.string.library_remove)) }
                 }

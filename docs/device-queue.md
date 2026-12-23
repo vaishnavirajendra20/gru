@@ -43,6 +43,7 @@ There is no tablet, and the owner does not want to connect devices repeatedly. E
 | Q-026 | 2.12 | Keyword search on a real textbook, on the oldest and newest Android available | search box in My files | known topics found on the right page; headings sensible; results appear without visible delay | real PDFs; any device | PREP |
 | Q-027 | 2.13 | Search by meaning on a device: time to prepare a whole textbook, search delay, memory with the model open next to the language model | My files with the search model imported | times and memory recorded; differently worded questions find the page | real PDFs; any device | PREP |
 | Q-028 | 2.14 | Grounded answers on a device with a real textbook: time per answer, false refusals, wrong answers | `GroundedAnswerTest`, then the chat of Part 2.15 | times recorded; answers read by the owner | real PDFs; any device | PREP |
+| Q-029 | 2.15 | Reader beside chat on a real tablet, internet off: import, ask, tap a citation; page scrolling, memory on a large book, rotation, split screen, indexing progress | My files, Open | answers and marked passage correct; no crash or visible stutter; memory recorded | real PDFs; tablet | PREP |
 
 Entries for later parts are appended by the agent working on them.
 

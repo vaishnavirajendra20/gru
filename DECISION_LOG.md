@@ -288,6 +288,14 @@ Consequences: other structured calls (session summaries, repair) still use const
 Follow-up (2026-12-23): the LiteRT provider now reports no constrained decoding, so no feature constrains this model. The conversation summary sends its shape in the prompt and rejects a summary without words. `check.ps1` passes. EMULATOR-ONLY: four seeded conversations got readable summaries (`StructuredReplyTest`); one claimed the student had found the roots of an equation when they had not. The 20 structured benchmark prompts, with the schema only in words, gave 9 replies of the right shape and 11 that copied the schema back. So a new structured prompt for this model needs an example reply (`shapeInPrompt`), not just the schema.
 Links: `core/retrieval/`, `core/reliability/`.
 
+## D-033 - Reader with chat: unchecked drafts, platform page drawing, PdfBox passage marking
+Date: 2026-12-23 | Status: accepted, DRAFT | Part: 2.15
+Context: the plan asks for a streamed answer, but a reply can only be checked once it is complete.
+Decision: the answer is streamed as a draft labelled "not yet checked against your file" and replaced by the checked result; a draft that fails, or is stopped, is removed. Pages are drawn by the platform `PdfRenderer`. The cited passage is located with the same PdfBox text reader that made the chunks, ignoring spaces. Each question is answered on its own from the open file. Narrow windows show the page or the chat, not the bottom sheet of the UX spec.
+Alternative: show nothing until checked (safer, no streaming).
+Consequences: a student can briefly read text that is then withdrawn. No zoom, thumbnails or text selection yet (Parts 4.3, 4.5); the chat is not saved; rotated PDF pages have not been tried.
+Links: `feature/reader/`, `core/ingestion/`.
+
 ## OPEN DECISIONS (to be resolved in the part shown)
 - Runtime, models, embedding, vector index, PDF/OCR, handwriting, speech, symbolic engine, math renderer - Parts 0.5, 1.5-1.7 and the parts listed in AI_BUILD_PLAN.md section 5.2
 

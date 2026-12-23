@@ -14,9 +14,13 @@ import com.gru.app.core.ingestion.ImportServices
 import com.gru.app.core.ingestion.PdfBoxTextExtractor
 import com.gru.app.core.model.ModelCatalogue
 import com.gru.app.core.model.ModelPurpose
+import com.gru.app.core.modelmanager.ModelLifecycle
 import com.gru.app.core.modelmanager.ModelManager
+import com.gru.app.core.reliability.ReliabilityMetrics
+import com.gru.app.core.reliability.StructuredGenerator
 import com.gru.app.core.retrieval.EmbeddingIndexer
 import com.gru.app.core.retrieval.FlatVectorIndex
+import com.gru.app.core.retrieval.GroundedAnswerer
 import com.gru.app.core.retrieval.HybridRetriever
 import com.gru.app.core.retrieval.KeywordRetriever
 import com.gru.app.core.retrieval.vectorKey
@@ -69,6 +73,20 @@ object LibraryModule {
         vectors: VectorStore,
         provider: EmbeddingProvider,
     ): HybridRetriever = HybridRetriever(KeywordRetriever(documents), provider, FlatVectorIndex(vectors, provider.vectorKey), vectors)
+
+    @Provides
+    fun groundedAnswerer(
+        retriever: HybridRetriever,
+        generator: StructuredGenerator,
+        lifecycle: ModelLifecycle,
+        metrics: ReliabilityMetrics,
+    ): GroundedAnswerer =
+        GroundedAnswerer(
+            { query, document -> retriever.search(query, document) },
+            generator,
+            { lifecycle.capabilities()?.modelId },
+            metrics,
+        )
 
     @Provides
     @Singleton

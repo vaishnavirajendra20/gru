@@ -81,6 +81,25 @@ sealed interface GroundedResult {
     ) : GroundedResult
 }
 
+private val ANSWER_START = Regex(""""answer"\s*:\s*"""")
+private val ESCAPES = mapOf('n' to '\n', 't' to ' ')
+
+/** What a reply that is still being written says so far in its "answer" field. */
+internal fun draftAnswer(reply: String): String {
+    val start = ANSWER_START.find(reply) ?: return ""
+    val out = StringBuilder()
+    var escaped = false
+    for (c in reply.substring(start.range.last + 1)) {
+        when {
+            escaped -> out.append(ESCAPES[c] ?: c).also { escaped = false }
+            c == '\\' -> escaped = true
+            c == '"' -> break
+            else -> out.append(c)
+        }
+    }
+    return out.toString()
+}
+
 /** Answers a question from the student's files only, with checked citations (plan Part 2.14). */
 class GroundedAnswerer(
     private val search: suspend (query: String, documentId: String?) -> List<SearchHit>,
@@ -91,12 +110,14 @@ class GroundedAnswerer(
     suspend fun answer(
         question: String,
         documentId: String? = null,
+        onDraft: (String) -> Unit = {},
     ): GroundedResult {
         val hits = search(question, documentId).take(PASSAGES)
         // Nothing close enough: the model is not asked, so it cannot fill the gap from memory.
         if (hits.isEmpty()) return GroundedResult.NotInFiles(byModel = false, passages = hits)
         val sources = hits.mapIndexed { i, hit -> "C${i + 1}" to hit }.toMap()
-        val reply = generator.generate(specFor(question, sources)) { problems(it, sources) }
+        val reply =
+            generator.generate(specFor(question, sources), onReply = { onDraft(draftAnswer(it)) }) { problems(it, sources) }
         return when (reply) {
             is Structured.Ok -> {
                 checked(reply.value, sources)
