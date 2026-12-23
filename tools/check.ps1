@@ -41,6 +41,19 @@ Invoke-Step 'Permission allow-list (fully offline, D-018)' { python (Join-Path $
 
 Invoke-Step 'Teaching library schema' { python (Join-Path $repoRoot 'tools\check_teaching.py') }
 
+# The fast part of the evaluation (Part 3.10); results go to build/ so that a check leaves no files behind.
+Invoke-Step 'Retrieval baseline (host)' {
+    & (Join-Path $repoRoot 'gradlew.bat') ':tools:eval:eval' `
+        '-PevalArgs=--dataset seed-retrieval/v1 --component bm25-baseline --out build/eval --baseline-dir docs/eval-results/baseline' `
+        --console=plain -q
+}
+
+# A change to parsing, chunking, embedding, retrieval or answering runs the full evaluation again.
+Invoke-Step 'Evaluation baseline up to date' {
+    python (Join-Path $repoRoot 'tools\eval_fingerprint.py') --check
+    if ($LASTEXITCODE -ne 0) { python (Join-Path $repoRoot 'tools\eval_full.py') }
+}
+
 if (-not $SkipLicences) {
     Invoke-Step 'Licence report' { python (Join-Path $repoRoot 'tools\gen_licence_report.py') }
 }

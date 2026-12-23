@@ -431,6 +431,41 @@ Measured (emulator, EMULATOR-ONLY, Qwen3 0.6B, seed passages cut into one chunk 
 Consequences: widening showed no gain here; these questions are answered by one sentence, so the set cannot show its use for answers spread over several. Re-measure on real textbooks, and remove it if it still gains nothing.
 Links: `core/retrieval/`, `core/model/ContextPackage.kt`.
 
+## D-044 - Grounded answers: what is shown, and what is taken out
+Date: 2026-12-24 | Status: accepted, DRAFT | Part: 3.9
+Context: the plan asks for source wording apart from AI explanation, checked citations, abstention, conflicts and a passage inspector. D-035 asks for fewer false refusals, answers that keep the value, and a rethink of the unchecked draft.
+Decision:
+- Prompt `grounded-answer@1`. The model explains and names its sources; the quotation shown under the answer is the file's own sentence, picked by the app, so it cannot be misquoted.
+- A sentence is taken out when under half its longer words are in the cited passages, when it has a number that is in neither them nor the question, or names a page not cited. Unknown citation ids are dropped. The student is told when a part was left out.
+- Two passages that use the same words and differ in a number or a "not" are shown as a disagreement, both cited, without asking the model.
+- The unchecked draft is no longer shown (replaces that part of D-033); the chat shows that it is working.
+- "Not found" says what happened: nothing matched, nothing found in the passages searched, or the reply could not be checked. Every result can list the passages searched.
+Alternative: ask the model for quotes and for conflicts (not used: a 0.6B model withheld or misquoted too often to rely on).
+Measured (emulator, EMULATOR-ONLY, Qwen3 0.6B, seed passages one chunk per sentence; `docs/eval-results/stage3-grounded/`), before (D-043) and after:
+| Measure | Before | After |
+|---|---|---|
+| 30 seed questions answered | 20 | 25 |
+| Of those, citing the right page | 19 | 25 |
+| 20 unanswerable questions answered anyway | 0 | 1 |
+| of the rest: "not found" / withheld | 15 / 5 | 7 / 12 |
+- Q2 (citation correctness, by right page): 25 of 25 seed, 6 of 7 reworded. Q3 (abstention): 19 of 20. Both meet the targets on this set.
+- 10 reworded questions (`seed-grounded/v1`): 7 answered, 3 withheld. One answer was about the wrong thing (a catalyst, for acceleration).
+- `seed-conflicts/v1`: 18 of 20 pairs judged as labelled, no false warning; the 2 missed are disagreements in other words.
+Consequences: the sets are small, synthetic and written by the agent; the conflict rule was adjusted on its set. The checks catch invented values and other subjects, not a wrong statement built from the file's words, and can drop a correct computed value (Stage 6). The one answer to an unanswerable question was a true sentence of the file that did not answer it.
+Links: `core/retrieval/`, `feature/reader/`, `datasets/seed-grounded/`, `datasets/seed-conflicts/`.
+
+## D-045 - Retrieval evaluation suite: what runs where, and when it runs again
+Date: 2026-12-24 | Status: accepted | Part: 3.10
+Context: the plan asks for a baseline that any change to parser, chunker, embedder or retriever re-runs by itself. Only the device runs the real ones.
+Decision:
+- `tools/eval_full.py` imports `datasets/seed-library` (Markdown, Word, PDF, slides, text, camera picture) through the app's own pipeline on an emulator or phone, searches and answers, and the harness scores the recorded predictions against the stored baseline (component `device-replay`).
+- The change gate is a fingerprint of the parser, chunker, embedder, retriever, prompt, versions, gold sets and scoring code, not the version numbers, which a change can forget to bump. When it differs, `tools/check.ps1` runs the full evaluation; it is stored again only after a run that passed.
+- `check.ps1` always runs the fast part: BM25 on seed-retrieval against its baseline. Routing and conflict rules are covered by their unit tests.
+- A cited passage is replaced when the answer is said word for word in another one given to the model and not in the cited one.
+Measured (emulator, EMULATOR-ONLY, `docs/eval-results/stage3-suite/`): recall@5 1.00, MRR 0.98; cited passage right in every answer given (Q2); 20/20 unanswerable questions refused (Q3); answered 27/30 seed, 9/10 reworded, 8/10 two-file. Search p50 11 ms, answer p50 16 s, peak memory 2.3 GB, database 225 KB, files 684 KB.
+Consequences: a change to these folders costs about 25 minutes and needs the models in `~/gru-models`. Two-file questions are mostly answered in half (`citation_coverage` 0.56), for Stage 4 and later. The automatic groundedness score passed one false statement (`stage3-suite/self-review.md`). The citation rule was written after seeing these questions, so its 1.00 is not an independent measure. English only (D-004). All sets are small, synthetic and unreviewed.
+Links: `tools/eval_full.py`, `tools/eval_fingerprint.py`, `docs/eval/HOWTO.md`.
+
 ## OPEN DECISIONS (to be resolved in the part shown)
 - Runtime, models, embedding, vector index, PDF/OCR, handwriting, speech, symbolic engine, math renderer - Parts 0.5, 1.5-1.7 and the parts listed in AI_BUILD_PLAN.md section 5.2
 

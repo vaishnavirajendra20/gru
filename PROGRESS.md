@@ -3,7 +3,7 @@
 Live tracker for `AI_BUILD_PLAN.md`. Update after every task. Status codes: TODO | IN_PROGRESS | BLOCKED-HUMAN | BLOCKED-DEP | DONE | DONE-WITH-LIMITS | DONE-DEVICE-PENDING (done on host/emulator; real-device checks queued in `docs/device-queue.md`, decision D-010).
 A part is DONE only when all tasks are done, Accept criteria pass, tests pass and notes are recorded. Do not start a stage until the previous stage gate is PASSED.
 
-**Current position:** Stage 2 gate passed with limits; Stage 3. Next: Part 3.9 (Parts 1.1 to 3.8 done; Stage 0 gate passed with limits; device checks queued, see `docs/device-queue.md`; no device needed until the final round, D-010).
+**Current position:** Stage 2 gate passed with limits; Stage 3. Next: Stage 3 gate, then Part 4.1 (Parts 1.1 to 3.10 done; Stage 0 gate passed with limits; device checks queued, see `docs/device-queue.md`; no device needed until the final round, D-010).
 
 ## Before Part 2.15: constrained decoding fix (DONE-WITH-LIMITS, 2026-12-23)
 - The app no longer constrains this model; the conversation summary puts its shape in the prompt (D-032). `check.ps1` passes.
@@ -84,8 +84,8 @@ Gate status: NOT PASSED
 | 3.6 | Full-text and vector indexes | DONE | Filtered, paged, checked and repaired at start, rebuildable; ready only when sound; deletion leaves nothing (D-041). Tested on the emulator; large libraries not measured; source label filter waits for notes. |
 | 3.7 | Hybrid retrieval | DONE-DEVICE-PENDING | Rule router, page/overview/count routes, parallel hybrid, `RetrievalScope`, reranker off (D-042). Measured on the emulator, small synthetic sets. Latency per tier queued (Q-034). Page and summary answers still often withheld (3.9, 5.1). |
 | 3.8 | Context assembly | DONE | `ContextAssembler` and `ContextPackage`: deduplicated, within the model window, labelled and numbered (D-043). Widening measured on the emulator with no gain; revisit on real textbooks. |
-| 3.9 | Grounded answers and citations | TODO | |
-| 3.10 | Retrieval evaluation suite (extends the Part 0.4 harness) | TODO | |
+| 3.9 | Grounded answers and citations | DONE-DEVICE-PENDING | Checked sentences, file quotes, disagreements, passage list, no unchecked draft (D-044). Q2/Q3 met on the small seed sets (emulator). Chat screen not viewed; queued (Q-035). |
+| 3.10 | Retrieval evaluation suite (extends the Part 0.4 harness) | DONE-DEVICE-PENDING | Gold sets in every import format, full run and change gate (D-045), baseline stored (emulator). Self-review instead of HG-EXPERT. Two-file questions mostly half answered. Phone run queued (Q-036). |
 
 ## Stage 4 - DIGITAL LEARNING WORKSPACE
 Gate status: NOT PASSED

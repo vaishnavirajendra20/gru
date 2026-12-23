@@ -78,6 +78,14 @@ class GroundedAnswererTest {
     }
 
     @Test
+    fun aShortAnswerCitesThePassageThatSaysIt() {
+        val passages = listOf(hit("The formula has 4 parts."), hit("Divide by 2 to find x = 4.", 1))
+        val result = ask(reply("x = 4", """[{"citationId":"C1"}]"""), passages, "Solve it")
+        val citation = (result as GroundedResult.Answered).citations.single()
+        assertEquals("C2" to "Divide by 2 to find x = 4.", citation.id to citation.quote)
+    }
+
+    @Test
     fun anInventedNumberOrPageIsNeverShown() {
         val number = ask(reply("The mitochondrion releases 38 units of energy.", """[{"citationId":"C1"}]"""))
         assertTrue(number is GroundedResult.Unverified)

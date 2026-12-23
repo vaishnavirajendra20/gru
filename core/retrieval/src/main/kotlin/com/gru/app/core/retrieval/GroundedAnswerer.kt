@@ -220,7 +220,8 @@ class GroundedAnswerer(
             metrics.record(key, Outcome.ABSTAINED)
             return GroundedResult.NotInFiles(byModel = true, passages = hits)
         }
-        val ids = cited(value, sources)
+        val named = cited(value, sources)
+        val ids = rightlyCited(text(value), named, sources.mapValues { it.value.text })
         val used = ids.map { sources.getValue(it) }
         val kept = supported(text(value), used.map { it.text }, used.map { it.hit.chunk.page }.toSet(), question)
         val answer =

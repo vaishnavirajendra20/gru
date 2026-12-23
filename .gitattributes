@@ -1,2 +1,7 @@
 # Dataset checksums are computed on LF bytes; never convert them on checkout.
 datasets/** text eol=lf
+
+# Binary evaluation files: the rule above would rewrite bytes inside them.
+datasets/**/*.docx binary
+datasets/**/*.pptx binary
+datasets/**/*.pdf binary

@@ -49,6 +49,8 @@ There is no tablet, and the owner does not want to connect devices repeatedly. E
 | Q-032 | 3.2 | Reading real scans on a tablet: photographed textbook pages, a scanned PDF, pages with equations and tables | Scan pages, My files | character errors against hand-typed text; seconds per page; memory; whether flagged pages are the bad ones | real pages; tablet with camera | PREP |
 | Q-033 | 3.5 | Embedding on tablets: chunks per second, memory with the language model loaded, both running at once, pause and resume when hot and on low battery | `EmbeddingMeasureTest`, then a large import with a model loaded | speed per tier; whether the two may run together; indexing resumes by itself | tablet; search and language models | PREP |
 | Q-034 | 3.7 | Retrieval time per route and time to a page or summary answer on each tier | `RoutedComparisonTest`; `GroundedAnswerTest#answerQuestionsAboutAPageAndTheFile` | search under 0.5 s; answer time per tier | tablet; search and language models | PREP |
+| Q-035 | 3.9 | Chat on a tablet: the quoted sentence is marked on its page; the passage list and a disagreement read well; waiting without a draft is acceptable | Ask questions of an imported textbook | the marked text is the quoted sentence | tablet; search and language models; textbook | PREP |
+| Q-036 | 3.10 | The evaluation suite on a real tablet: same scores as the emulator; search and answer time, memory per tier | `python tools\\eval_full.py` with the tablet connected | no metric below baseline by more than 0.02 | tablet; search, reading and language models | PREP |
 
 Entries for later parts are appended by the agent working on them.
 

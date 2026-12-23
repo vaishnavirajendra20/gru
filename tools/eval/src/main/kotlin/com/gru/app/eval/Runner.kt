@@ -22,7 +22,7 @@ object Scorers {
 
     fun forTask(taskType: String): ((JsonObject, JsonObject) -> Map<String, Double>)? =
         when (taskType) {
-            "retrieval" -> ::scoreRetrieval
+            "retrieval", "grounded-answer" -> ::scoreRetrieval
             else -> null
         }
 
@@ -31,8 +31,10 @@ object Scorers {
         prediction: JsonObject,
     ): Map<String, Double> {
         val expectedAbstain = record.bool("mustAbstain")
-        val abstained = prediction.bool("abstained")
-        val out = mutableMapOf("abstention_accuracy" to if (abstained == expectedAbstain) 1.0 else 0.0)
+        val out = mutableMapOf<String, Double>()
+        // A run of retrieval alone decides nothing about refusing.
+        if ("abstained" in prediction) out["abstention_accuracy"] = score(prediction.bool("abstained") == expectedAbstain)
+        if ("answered" in prediction) out += scoreAnswer(record, prediction)
         if (!expectedAbstain) {
             val relevant = record.strings("expectedPassageIds").toSet()
             val ranked = prediction.strings("ranked")
@@ -43,6 +45,27 @@ object Scorers {
         }
         return out
     }
+
+    /** Plan targets Q2 (citation correctness) and Q3 (refusal of what the files do not hold), and groundedness. */
+    private fun scoreAnswer(
+        record: JsonObject,
+        prediction: JsonObject,
+    ): Map<String, Double> {
+        val answered = prediction.bool("answered")
+        if (record.bool("mustAbstain")) return mapOf("unanswerable_refused" to score(!answered))
+        val out = mutableMapOf("answered_rate" to score(answered))
+        if (answered) {
+            val expected = record.strings("expectedPassageIds").toSet()
+            val cited = prediction.strings("cited").toSet()
+            out["citation_correctness"] = score(cited.any { it in expected })
+            // Below 1 when a question with several parts was answered only in part.
+            out["citation_coverage"] = expected.count { it in cited }.toDouble() / expected.size.coerceAtLeast(1)
+            out["groundedness"] = score(prediction.bool("grounded"))
+        }
+        return out
+    }
+
+    private fun score(holds: Boolean) = if (holds) 1.0 else 0.0
 }
 
 /** Metrics where a smaller value is better. */
@@ -91,21 +114,25 @@ class Runner(
             put("timestamp", clock().toString())
             put("component", component.component)
             put("componentVersion", component.version)
-            put("environment", "HOST-JVM (${System.getProperty("os.name")}, java ${System.getProperty("java.version")})")
+            put("environment", environment(component))
             put("seed", seed)
             put("dataset", datasetInfo(dataset))
             put("versions", buildJsonObject { component.versions.forEach { (k, v) -> put(k, v) } })
             put("sampleGuidance", sampleGuidance(dataset.records.size))
             put("metrics", metricsJson(perMetric))
-            put(
-                "latencyMs",
-                buildJsonObject {
-                    put("p50", Metrics.percentile(latencies, P50))
-                    put("p90", Metrics.percentile(latencies, P90))
-                    put("p99", Metrics.percentile(latencies, P99))
-                },
-            )
+            // Looking up a recorded prediction takes no time worth storing; the device's times are in resources.json.
+            if (component !is ReplayComponent) put("latencyMs", latencyJson(latencies))
             put("humanReviewSample", stringArray(reviewSample(dataset)))
+        }
+
+    private fun environment(component: Evaluable): String =
+        component.versions["environment"] ?: "HOST-JVM (${System.getProperty("os.name")}, java ${System.getProperty("java.version")})"
+
+    private fun latencyJson(latencies: List<Double>): JsonObject =
+        buildJsonObject {
+            put("p50", Metrics.percentile(latencies, P50))
+            put("p90", Metrics.percentile(latencies, P90))
+            put("p99", Metrics.percentile(latencies, P99))
         }
 
     private fun datasetInfo(dataset: Dataset): JsonObject =

@@ -1,0 +1,44 @@
+{
+  "name": "seed-library",
+  "version": 1,
+  "description": "The seed passages as Markdown, Word, PDF, slides, plain text and scan files, and questions that need two files.",
+  "language": "en",
+  "licence": "CC0-1.0 (written for this project; no third-party material)",
+  "taskType": "retrieval",
+  "schemaVersion": 1,
+  "author": "agent:hand-written",
+  "synthetic": true,
+  "reviewStatus": "UNREVIEWED",
+  "files": [
+    {
+      "path": "documents/algebra-basics.md",
+      "sha256": "4a2f48f8f9e415299a37747e0c43db1bf96982960a509e30b24c748c13588c2a"
+    },
+    {
+      "path": "documents/atoms-bonding.txt",
+      "sha256": "06d0bdf6e0d0f557ad1874906833b557c478e61b7ce1a9cec1b20c676d7add8b"
+    },
+    {
+      "path": "documents/energy-electricity.pptx",
+      "sha256": "ba809b1b9aeebfe655d19f932bd2016a970931d828ee5b9c9bd664512d9e1c87"
+    },
+    {
+      "path": "documents/geometry-trigonometry.docx",
+      "sha256": "5c26652ed3508b93ffb86b11390d8093b8209ef3769e920f00726a1bde79fe12"
+    },
+    {
+      "path": "documents/mechanics.pdf",
+      "sha256": "3d52ddc58ed538113af5a8ac54976660b7a319e21001b2d260a487e1d5f56250"
+    },
+    {
+      "path": "documents/reactions-moles.scan.txt",
+      "sha256": "bebfe202fc32e59fe643e9d9d24c906ddd05da919cf77f4b90694d7619260277"
+    },
+    {
+      "path": "questions.jsonl",
+      "sha256": "b9250a9df4dce6e791e88e3798d6cc475e711ee22ad5617a6aec5c8745a69b90"
+    }
+  ],
+  "checksum": "5111e3b8ff03110df253095ecf7bd0ae65a2d739783d0556bad8c0939da0ef1e",
+  "corpus": "seed-docs/v1"
+}

@@ -50,6 +50,20 @@ internal fun supported(
 }
 
 /**
+ * The ids to show for [answer]. A short answer such as "x = 4" gives the word check nothing to judge, so where no cited
+ * passage says it word for word and another passage given to the model does, that one is cited instead.
+ */
+internal fun rightlyCited(
+    answer: String,
+    cited: List<String>,
+    sources: Map<String, String>,
+): List<String> {
+    val said = tokens(answer.replace(TAG, " ")).joinToString(" ", " ", " ")
+    val holding = sources.filterValues { said in tokens(it).joinToString(" ", " ", " ") }.keys
+    return if (holding.isEmpty() || cited.any { it in holding }) cited else listOf(holding.first())
+}
+
+/**
  * The source's own sentence that best matches [answer]: what is quoted and marked on the page. It is taken from the
  * file and never from the model, so it cannot be misquoted.
  */

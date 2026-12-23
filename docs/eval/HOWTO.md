@@ -33,6 +33,16 @@ Implement `Evaluable` in `tools/eval` (id, version, versions map with model and 
 
 Add a function to `Scorers.forTask` that returns per-record metric values from (record, prediction). Add metrics to `Metrics` with unit tests on tiny known inputs. Higher is better unless the metric name starts with `wer`, `cer` or `latency`.
 
+## Retrieval evaluation suite (Part 3.10)
+
+```powershell
+python tools\eval_full.py
+```
+
+The app imports, searches and answers on the gold sets on a connected device (or the `Pixel_8` emulator, which it starts), and the harness compares with the baselines in `docs/eval-results/baseline/*-device-replay.json`. It takes about 25 minutes and needs the models in `~/gru-models` (or `GRU_MODELS`). Results, latency, memory and storage are in `docs/eval-results/stage3-suite/`.
+
+`tools/check.ps1` runs it by itself when the parser, chunker, embedder, retriever, prompt, versions, gold sets or scoring code changed (`tools/eval_fingerprint.py`). After a change that is meant to move the numbers, read the answers, then run with `--accept-baseline`. `--retrieval-only` skips the language model and does not satisfy the gate.
+
 ## On-device benchmark
 
 ```powershell

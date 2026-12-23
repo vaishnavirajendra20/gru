@@ -71,3 +71,9 @@ Questions are routed by rules (D-042); new dataset seed-routes v1. Emulator only
 
 ### 2026-12-24 - Part 3.8 context assembly
 Passages are deduplicated, fitted to the model window and labelled before the model sees them (D-043). Emulator only.
+
+### 2026-12-24 - Part 3.9 grounded answers
+Prompt grounded-answer@1; unsupported sentences removed; new sets seed-grounded and seed-conflicts (D-044). Emulator only.
+
+### 2026-12-24 - Part 3.10 retrieval evaluation suite
+New set seed-library (five file formats and a camera picture, two-file questions); `tools/eval_full.py` and a change gate in `check.ps1` (D-045). Short answers now cite the passage that says them. Emulator only.

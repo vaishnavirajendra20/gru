@@ -21,6 +21,8 @@ private class Options(
     val tolerance: Double,
     val seed: Long,
     val acceptBaseline: Boolean,
+    val baselineDir: File,
+    val predictions: File?,
 )
 
 private fun parse(args: Array<String>): Options {
@@ -48,6 +50,10 @@ private fun parse(args: Array<String>): Options {
         tolerance = values["tolerance"]?.toDouble() ?: DEFAULT_TOLERANCE,
         seed = values["seed"]?.toLong() ?: Runner.DEFAULT_SEED,
         acceptBaseline = accept,
+        baselineDir =
+            File(values["baseline-dir"] ?: "docs/eval-results/baseline").takeIf { "baseline-dir" in values || "out" !in values }
+                ?: File(values.getValue("out"), "baseline"),
+        predictions = values["predictions"]?.let(::File),
     )
 }
 
@@ -73,14 +79,15 @@ private fun run(
     o: Options,
     components: List<Evaluable>,
 ): Int {
-    val component = components.firstOrNull { it.component == o.component }
-    requireNotNull(component) { "Unknown component '${o.component}'. Known: ${components.joinToString { it.component }}" }
+    val all = components + listOfNotNull(o.predictions?.let(::ReplayComponent))
+    val component = all.firstOrNull { it.component == o.component }
+    requireNotNull(component) { "Unknown component '${o.component}'. Known: ${all.joinToString { it.component }}" }
     val dataset = Dataset.load(o.datasetsDir, o.dataset)
     val result = Runner(o.datasetsDir, o.seed).run(dataset, component)
     val stamp = Runner.timestampFormat.format(Instant.now())
     o.outDir.mkdirs()
     val out = File(o.outDir, "$stamp-${component.component}-${dataset.manifest.name}.json")
-    val baselineFile = File(File(o.outDir, "baseline"), "${dataset.manifest.name}-v${dataset.manifest.version}-${component.component}.json")
+    val baselineFile = File(o.baselineDir, "${dataset.manifest.name}-v${dataset.manifest.version}-${component.component}.json")
     val regressions =
         if (baselineFile.isFile && !o.acceptBaseline) {
             checkBaseline(baselineFile, dataset, result, o.tolerance)
