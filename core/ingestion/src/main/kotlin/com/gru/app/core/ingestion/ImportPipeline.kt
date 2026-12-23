@@ -1,5 +1,6 @@
 package com.gru.app.core.ingestion
 
+import com.gru.app.core.common.AppResult
 import com.gru.app.core.database.DocumentStore
 import com.gru.app.core.database.ImportStore
 import com.gru.app.core.model.AppError
@@ -20,7 +21,7 @@ import java.io.IOException
 import java.util.zip.ZipException
 
 /** Bumped when a parser starts to read a file differently. */
-const val PARSER_VERSION = "1"
+const val PARSER_VERSION = "2"
 
 /** A step that kills the process every time must not be retried for ever. */
 private const val MAX_ATTEMPTS = 3
@@ -59,11 +60,12 @@ class ImportPipeline(
     private val sources: ImportSources,
     parsers: List<DocumentParser>,
     derived: DerivedPdf,
+    reader: PageReader,
     private val services: ImportServices,
 ) {
     private val lock = Mutex()
     var hooks = PipelineHooks()
-    private val steps = ImportSteps(store, jobs, files, sources, parsers, derived, services) { hooks }
+    private val steps = ImportSteps(store, jobs, files, sources, parsers, derived, reader, services) { hooks }
 
     suspend fun run(documentId: String) =
         withContext(services.dispatchers.io) {
@@ -109,6 +111,32 @@ class ImportPipeline(
         lock.withLock {
             val job = find(documentId) ?: return@withLock
             if (job.version > 1) drop(job) else fail(job, AppError.Cancelled)
+        }
+
+    /**
+     * A job that reads the stored originals once more, as a new version, so that the current one stays if it fails.
+     * Used for scans imported before the reading models were.
+     */
+    suspend fun rereading(documentId: String): ImportJob? =
+        lock.withLock {
+            val document = store.documents().firstOrNull { it.id == documentId && it.state == DocumentState.READY }
+            if (document == null || find(documentId) != null) return@withLock null
+            val version = document.version + 1
+            DocumentFiles.originals(files, documentId, document.version, document.type).forEachIndexed { i, original ->
+                val path = DocumentFiles.original(documentId, version, document.type, i + 1)
+                val copied = original.inputStream().use { files.write(StorageArea.DOCUMENTS, path, it) }
+                if (copied is AppResult.Err) return@withLock null
+            }
+            ImportJob(
+                documentId,
+                version,
+                document.title,
+                emptyList(),
+                ImportStage.PARSE,
+                document.type,
+                sha256 = document.sha256,
+                sizeBytes = document.sizeBytes,
+            )
         }
 
     /** Removes the document, its files and its job. */

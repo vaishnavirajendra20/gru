@@ -5,6 +5,7 @@ plugins {
 }
 
 dependencies {
+    implementation(project(":core:database"))
     implementation(project(":core:ingestion"))
     implementation(project(":core:modelmanager"))
     implementation(project(":core:retrieval"))

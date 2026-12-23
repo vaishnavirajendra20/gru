@@ -54,13 +54,41 @@ data class Document(
     val type: DocumentType = DocumentType.PDF,
     /** The version whose pages and file are current. */
     val version: Int = 1,
+    /** Pages whose text may be wrong or is missing, see [DocumentPage.doubtful]. */
+    val doubtfulPages: Int = 0,
 )
 
-/** [number] starts at 1, as printed viewers count. */
+/** Where a page's text came from. [NONE] is a picture of a page that could not be read. */
+enum class PageSource { EMBEDDED, OCR, NONE }
+
+/** Recognised text the reader is less sure of than this is flagged to the student (set from the seed pages, D-037). */
+const val DOUBTFUL_CONFIDENCE = 0.95f
+
+/** [number] starts at 1, as printed viewers count. [confidence] is null unless the text was recognised. */
 data class DocumentPage(
     val documentId: String,
     val number: Int,
     val text: String,
+    val source: PageSource = PageSource.EMBEDDED,
+    val confidence: Float? = null,
+) {
+    val doubtful: Boolean get() = source == PageSource.NONE || (confidence ?: 1f) < DOUBTFUL_CONFIDENCE
+}
+
+enum class BlockType { FORMULA, TABLE }
+
+/**
+ * A part of a page that plain text does not carry well (plan T3.2.5, T3.2.6). [text] is a best effort; a table has
+ * one line per row and a tab between cells. The box is in fractions of the page, top left first, so the picture of
+ * the block can be cut from the stored original at any size.
+ */
+data class PageBlock(
+    val type: BlockType,
+    val text: String,
+    val left: Float,
+    val top: Float,
+    val right: Float,
+    val bottom: Float,
 )
 
 /** A piece of one page, small enough to give to the model. [position] orders the chunks of a document. */

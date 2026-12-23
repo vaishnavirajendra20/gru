@@ -9,6 +9,6 @@ fun interface PdfTextExtractor {
     suspend fun extract(
         file: File,
         fromPage: Int,
-        onPage: suspend (number: Int, total: Int, text: String) -> Unit,
+        onPage: suspend (number: Int, total: Int, page: ParsedPage) -> Unit,
     ): AppError?
 }

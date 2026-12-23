@@ -87,7 +87,7 @@ internal fun PageList(
         }
         LazyColumn(state = list, verticalArrangement = Arrangement.spacedBy(8.dp)) {
             items(file.pageCount) { index ->
-                Page(viewModel, index, width, current?.takeIf { it.page == index + 1 })
+                Page(viewModel, index, width, current?.takeIf { it.page == index + 1 }, index + 1 in file.doubtful)
             }
         }
     }
@@ -99,10 +99,11 @@ private fun Page(
     index: Int,
     width: Int,
     mark: Mark?,
+    doubtful: Boolean,
 ) {
     // Pages that scroll out of view are forgotten, so memory holds only the few on screen.
     val bitmap by produceState<Bitmap?>(null, index, width) { value = viewModel.render(index, width) }
-    val label = stringResource(R.string.reader_page, index + 1)
+    val label = stringResource(if (doubtful) R.string.reader_page_doubtful else R.string.reader_page, index + 1)
     Column(modifier = Modifier.fillMaxWidth()) {
         Text(label, style = MaterialTheme.typography.labelSmall, modifier = Modifier.padding(horizontal = 8.dp))
         val drawn = bitmap

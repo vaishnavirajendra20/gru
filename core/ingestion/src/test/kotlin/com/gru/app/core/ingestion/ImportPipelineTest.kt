@@ -1,10 +1,17 @@
 package com.gru.app.core.ingestion
 
+import com.gru.app.core.aiapi.Box
+import com.gru.app.core.aiapi.ImageRef
+import com.gru.app.core.aiapi.OcrProvider
+import com.gru.app.core.aiapi.TextBlock
+import com.gru.app.core.common.AppResult
 import com.gru.app.core.common.ContentFreeLogger
 import com.gru.app.core.common.DispatcherProvider
 import com.gru.app.core.model.AppError
 import com.gru.app.core.model.DocumentState
+import com.gru.app.core.model.DocumentType
 import com.gru.app.core.model.ImportStage
+import com.gru.app.core.model.UntrustedText
 import com.gru.app.core.storage.FileStore
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -47,9 +54,9 @@ class ImportPipelineTest {
     /** Two pages, the second saying what the file says, so that versions differ. */
     private val extractor =
         PdfTextExtractor { file, fromPage, onPage ->
-            if (fromPage <= 1) onPage(1, 2, "Cells are small.")
+            if (fromPage <= 1) onPage(1, 2, ParsedPage("Cells are small."))
             failure ?: run {
-                onPage(2, 2, file.readText().removePrefix("%PDF-"))
+                onPage(2, 2, ParsedPage(file.readText().removePrefix("%PDF-")))
                 null
             }
         }
@@ -60,6 +67,32 @@ class ImportPipelineTest {
             override val default = Dispatchers.Unconfined
             override val io = Dispatchers.Unconfined
         }
+
+    /** What recognising any page gives; null means the reading models are not installed. */
+    private var recognised: String? = null
+
+    private val reader =
+        PageReader(
+            object : PageImages {
+                override fun page(
+                    documentId: String,
+                    type: DocumentType,
+                    originals: List<File>,
+                    number: Int,
+                ) = ImageRef("page-$number", 100, 100)
+
+                override fun discard(image: ImageRef) = Unit
+            },
+            object : OcrProvider {
+                override suspend fun recognize(
+                    image: ImageRef,
+                    languages: Set<String>,
+                ): AppResult<List<TextBlock>> {
+                    val text = recognised ?: return AppResult.Err(AppError.ModelMissing)
+                    return AppResult.Ok(listOf(TextBlock(UntrustedText(text), Box(0f, 0f, 90f, 10f), 0.95f)))
+                }
+            },
+        )
 
     private val files by lazy { FileStore(folder.root, reserveBytes = 10).also { it.ensureLayout() } }
     private val services = ImportServices(inline, { 1L }, { "d${++ids}" }, ContentFreeLogger {})
@@ -72,6 +105,7 @@ class ImportPipelineTest {
             sources,
             listOf(PdfParser(extractor), ImageParser(), TextParser()),
             { _, _, pages, out -> out.write(pages.joinToString("|").toByteArray()) },
+            reader,
             services,
         ).also { it.hooks = PipelineHooks(notice = { notice -> notices += notice }, entering = entering) }
 
@@ -261,6 +295,30 @@ class ImportPipelineTest {
         assertEquals(2 to 0, store.saved.getValue(scan).let { it.pageCount to it.textPages })
         assertEquals("\u00FF\u00D8\u00FF two", file("$scan/original/2.img").readText(Charsets.ISO_8859_1))
         assertEquals(true, file("$scan/reader.pdf").exists())
+    }
+
+    @Test
+    fun aScanIsReadAgainOnceTheReadersAreInstalled() {
+        val scan = add("Scan.jpg", "\u00FF\u00D8\u00FF page")
+        run(scan)
+        assertEquals(0 to 1, store.saved.getValue(scan).let { it.textPages to it.doubtfulPages })
+
+        recognised = "Water boils at a lower temperature on a mountain."
+        runBlocking { importer().reread(scan).join() }
+        assertEquals(scan, enqueued.last())
+        run(scan)
+        val document = store.saved.getValue(scan)
+        assertEquals(listOf(2, 1, 0), listOf(document.version, document.textPages, document.doubtfulPages))
+        assertEquals(listOf(recognised), pages(scan))
+        assertEquals(
+            recognised,
+            store.chunks
+                .getValue(scan)
+                .single()
+                .text,
+        )
+        assertEquals(true, file("$scan/original-v2/1.img").exists())
+        assertEquals(false, file("$scan/original/1.img").exists())
     }
 
     @Test

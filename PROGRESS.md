@@ -3,7 +3,7 @@
 Live tracker for `AI_BUILD_PLAN.md`. Update after every task. Status codes: TODO | IN_PROGRESS | BLOCKED-HUMAN | BLOCKED-DEP | DONE | DONE-WITH-LIMITS | DONE-DEVICE-PENDING (done on host/emulator; real-device checks queued in `docs/device-queue.md`, decision D-010).
 A part is DONE only when all tasks are done, Accept criteria pass, tests pass and notes are recorded. Do not start a stage until the previous stage gate is PASSED.
 
-**Current position:** Stage 2 gate passed with limits; Stage 3. Next: Part 3.2 (Parts 1.1 to 3.1 done; Stage 0 gate passed with limits; device checks queued, see `docs/device-queue.md`; no device needed until the final round, D-010).
+**Current position:** Stage 2 gate passed with limits; Stage 3. Next: Part 3.3 (Parts 1.1 to 3.2 done; Stage 0 gate passed with limits; device checks queued, see `docs/device-queue.md`; no device needed until the final round, D-010).
 
 ## Before Part 2.15: constrained decoding fix (DONE-WITH-LIMITS, 2026-12-23)
 - The app no longer constrains this model; the conversation summary puts its shape in the prompt (D-032). `check.ps1` passes.
@@ -77,7 +77,7 @@ Gate status: NOT PASSED
 | Part | Title | Status | Notes / blockers / human gates |
 |---|---|---|---|
 | 3.1 | File import | DONE-DEVICE-PENDING | Resumable import job, versions and replace, several files and folders, PDF, pictures, text, Markdown, .docx, .pptx, camera scan (D-036). `check.ps1` and on-device tests pass. Emulator only: force-stop mid-import resumed and finished 1500 pages at about 160 MB or less. Test files were made by the agent (HG-ASSET: no real files supplied). No OCR until 3.2. Device run queued (Q-031). |
-| 3.2 | Parsing and OCR routing | TODO | |
+| 3.2 | Parsing and OCR routing | DONE-DEVICE-PENDING | Page-by-page routing, text repair, PP-OCRv5 reading, confidence flags, formula and table blocks (D-037). `check.ps1` and on-device tests pass. Emulator only, computer-drawn pages: clean 0% character errors, degraded 0.8%, poor 27% (flagged). No real scans or equation/table PDFs from the owner; reading order scored on one two-column page. OCR speed on a device not measured (Q-032). |
 | 3.3 | Document structure reconstruction | TODO | |
 | 3.4 | Source-aware chunking | TODO | |
 | 3.5 | Local embedding model integration | TODO | |

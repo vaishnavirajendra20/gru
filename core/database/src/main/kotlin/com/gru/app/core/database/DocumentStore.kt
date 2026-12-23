@@ -2,6 +2,7 @@ package com.gru.app.core.database
 
 import android.content.Context
 import com.gru.app.core.model.AppError
+import com.gru.app.core.model.BlockType
 import com.gru.app.core.model.Document
 import com.gru.app.core.model.DocumentChunk
 import com.gru.app.core.model.DocumentPage
@@ -10,6 +11,8 @@ import com.gru.app.core.model.DocumentType
 import com.gru.app.core.model.DocumentVersion
 import com.gru.app.core.model.ImportJob
 import com.gru.app.core.model.ImportStage
+import com.gru.app.core.model.PageBlock
+import com.gru.app.core.model.PageSource
 import com.gru.app.core.model.SearchHit
 
 /** Unfinished imports and finished versions (Part 3.1). Removing a document removes both. */
@@ -38,10 +41,11 @@ interface DocumentStore {
     /** Newest first. */
     suspend fun documents(): List<Document>
 
-    /** Adds the page, or puts it in place of the one with the same number. */
+    /** Adds the page and its blocks, or puts them in place of those with the same number. */
     suspend fun addPage(
         page: DocumentPage,
         version: Int = 1,
+        blocks: List<PageBlock> = emptyList(),
     )
 
     /** A null [version] means the current one. */
@@ -50,7 +54,13 @@ interface DocumentStore {
         version: Int? = null,
     ): List<DocumentPage>
 
-    /** A null [version] removes the pages of every version. */
+    /** Formulas and tables found on a page of the current version. */
+    suspend fun blocks(
+        documentId: String,
+        page: Int,
+    ): List<PageBlock>
+
+    /** A null [version] removes the pages and blocks of every version. */
     suspend fun clearPages(
         documentId: String,
         version: Int? = null,
@@ -104,23 +114,47 @@ internal class RoomDocumentStore(
                 error = it.error?.let(AppError::valueOf),
                 type = DocumentType.valueOf(it.type),
                 version = it.version,
+                doubtfulPages = it.doubtfulPages,
             )
         }
 
     override suspend fun addPage(
         page: DocumentPage,
         version: Int,
-    ) = dao.insert(DocumentPageEntity(page.documentId, version, page.number, page.text))
+        blocks: List<PageBlock>,
+    ) {
+        dao.insert(DocumentPageEntity(page.documentId, version, page.number, page.text, page.source.name, page.confidence))
+        dao.deletePageBlocks(page.documentId, version, page.number)
+        dao.insert(
+            blocks.mapIndexed { i, b ->
+                PageBlockEntity(page.documentId, version, page.number, i, b.type.name, b.text, b.left, b.top, b.right, b.bottom)
+            },
+        )
+    }
 
     override suspend fun pages(
         documentId: String,
         version: Int?,
-    ): List<DocumentPage> = dao.pages(documentId, version).map { DocumentPage(it.documentId, it.number, it.text) }
+    ): List<DocumentPage> =
+        dao.pages(documentId, version).map {
+            DocumentPage(it.documentId, it.number, it.text, PageSource.valueOf(it.source), it.confidence)
+        }
+
+    override suspend fun blocks(
+        documentId: String,
+        page: Int,
+    ): List<PageBlock> =
+        dao.blocks(documentId, page).map {
+            PageBlock(BlockType.valueOf(it.type), it.text, it.boxLeft, it.boxTop, it.boxRight, it.boxBottom)
+        }
 
     override suspend fun clearPages(
         documentId: String,
         version: Int?,
-    ) = dao.deletePages(documentId, version)
+    ) {
+        dao.deletePages(documentId, version)
+        dao.deleteBlocks(documentId, version)
+    }
 
     override suspend fun delete(documentId: String) = dao.delete(documentId)
 
@@ -140,23 +174,24 @@ internal class RoomDocumentStore(
             val chunk = DocumentChunk(it.documentId, it.page, it.position, it.heading, it.text)
             SearchHit(it.title, chunk, it.snippet, -it.weight)
         }
-
-    private fun Document.toEntity() =
-        DocumentEntity(
-            id,
-            title,
-            sha256,
-            sizeBytes,
-            createdAt,
-            createdAt,
-            state.name,
-            pageCount,
-            textPages,
-            error?.name,
-            type.name,
-            version,
-        )
 }
+
+private fun Document.toEntity() =
+    DocumentEntity(
+        id,
+        title,
+        sha256,
+        sizeBytes,
+        createdAt,
+        createdAt,
+        state.name,
+        pageCount,
+        textPages,
+        error?.name,
+        type.name,
+        version,
+        doubtfulPages,
+    )
 
 internal class RoomImportStore(
     private val importDao: ImportDao,

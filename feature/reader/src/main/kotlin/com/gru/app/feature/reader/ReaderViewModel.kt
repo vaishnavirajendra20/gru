@@ -4,6 +4,7 @@ import android.graphics.Bitmap
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.gru.app.core.database.DocumentStore
 import com.gru.app.core.ingestion.DocumentImporter
 import com.gru.app.core.ingestion.PageBox
 import com.gru.app.core.ingestion.PdfPages
@@ -43,6 +44,8 @@ data class OpenFile(
     val title: String = "",
     val pageCount: Int = 0,
     val opening: Boolean = true,
+    /** Numbers of the pages whose text may be wrong or is missing. */
+    val doubtful: Set<Int> = emptySet(),
 )
 
 /** The passage marked in the reader. [boxes] is empty when it could not be found on the page. */
@@ -61,6 +64,7 @@ class ReaderViewModel
         saved: SavedStateHandle,
         private val importer: DocumentImporter,
         private val files: FileStore,
+        private val store: DocumentStore,
         private val indexer: EmbeddingIndexer,
         private val models: ModelManager,
         lifecycle: ModelLifecycle,
@@ -109,7 +113,13 @@ class ReaderViewModel
                 val found = importer.documents.value.firstOrNull { it.id == documentId }
                 document = found
                 pages = withContext(Dispatchers.IO) { found?.let { PdfPages.open(files.readerPdf(it)) } }
-                opened.value = OpenFile(found?.title.orEmpty(), pages?.count ?: 0, opening = false)
+                val doubtful =
+                    store
+                        .pages(documentId)
+                        .filter { it.doubtful }
+                        .map { it.number }
+                        .toSet()
+                opened.value = OpenFile(found?.title.orEmpty(), pages?.count ?: 0, opening = false, doubtful)
             }
         }
 

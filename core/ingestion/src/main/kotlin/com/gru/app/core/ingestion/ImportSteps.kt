@@ -38,6 +38,7 @@ internal class ImportSteps(
     private val sources: ImportSources,
     private val parsers: List<DocumentParser>,
     private val derived: DerivedPdf,
+    private val reader: PageReader,
     private val services: ImportServices,
     private val hooks: () -> PipelineHooks,
 ) {
@@ -59,8 +60,8 @@ internal class ImportSteps(
 
             ImportStage.VERIFY -> job.also { verify(it) }
 
-            // Reading embedded text or needing OCR follows from the type until Part 3.2 decides page by page. The
-            // word index follows the chunk table by itself.
+            // Whether a page needs recognising is decided page by page while parsing. The word index follows the
+            // chunk table by itself.
             ImportStage.DETECT, ImportStage.INDEX, ImportStage.COMPLETE -> job
         }
 
@@ -124,11 +125,16 @@ internal class ImportSteps(
         if (originals.isEmpty()) throw Unreadable(AppError.FileUnreadable)
         var current = job
         val error =
-            parser.parse(originals, job.page + 1) { number, total, text ->
-                currentCoroutineContext().ensureActive()
-                store.addPage(DocumentPage(job.documentId, number, text), job.version)
-                current = save(current.copy(page = number, total = total, attempt = 1))
-                hooks().changed()
+            try {
+                parser.parse(originals, job.page + 1) { number, total, parsed ->
+                    currentCoroutineContext().ensureActive()
+                    val read = reader.read(job.documentId, job.type, originals, number, parsed)
+                    store.addPage(read.page, job.version, read.blocks)
+                    current = save(current.copy(page = number, total = total, attempt = 1))
+                    hooks().changed()
+                }
+            } finally {
+                reader.release()
             }
         if (error != null) throw Unreadable(error)
         return current
@@ -172,7 +178,7 @@ internal class ImportSteps(
                 services.clock.nowMillis(),
             ),
         )
-        store.update(ready(document, job, pages.size, pages.count { it.text.isNotBlank() }))
+        store.update(ready(document, job, pages))
         for (old in 1 until job.version) {
             store.clearPages(job.documentId, old)
             DocumentFiles.delete(files, job.documentId, old)
@@ -189,16 +195,16 @@ internal class ImportSteps(
 private fun ready(
     document: Document,
     job: ImportJob,
-    pages: Int,
-    textPages: Int,
+    pages: List<DocumentPage>,
 ) = document.copy(
     sha256 = job.sha256,
     sizeBytes = job.sizeBytes,
     type = job.type,
     version = job.version,
     state = DocumentState.READY,
-    pageCount = pages,
-    textPages = textPages,
+    pageCount = pages.size,
+    textPages = pages.count { it.text.isNotBlank() },
+    doubtfulPages = pages.count { it.doubtful },
     error = null,
 )
 

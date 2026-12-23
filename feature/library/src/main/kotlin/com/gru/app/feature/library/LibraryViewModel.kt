@@ -100,6 +100,10 @@ class LibraryViewModel
             importer.cancel(id)
         }
 
+        fun reread(id: String) {
+            importer.reread(id)
+        }
+
         fun remove(id: String) {
             val removing = importer.remove(id)
             viewModelScope.launch {

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "catalogVersion": "1.1.0",
+  "catalogVersion": "1.2.0",
   "models": [
     {
       "id": "qwen3-0.6b-int8",
@@ -42,6 +42,50 @@
           "fileName": "model_qint8_avx512.onnx",
           "sizeBytes": 23026053,
           "sha256": "4278337fd0ff3c68bfb6291042cad8ab363e1d9fbc43dcb499fe91c871902474"
+        }
+      ]
+    },
+    {
+      "id": "ppocrv5-mobile-det",
+      "name": "Scan reader 1 of 2: finds lines",
+      "family": "ppocrv5",
+      "quantization": "float32",
+      "source": "huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det_onnx (inference.onnx)",
+      "licenceId": "apache-2.0",
+      "purpose": "READING",
+      "contextLength": 1,
+      "languages": ["en"],
+      "minRamMb": 2000,
+      "providers": ["onnx"],
+      "accelerators": ["CPU"],
+      "releases": [
+        {
+          "version": "e6f4fa85",
+          "fileName": "PP-OCRv5_mobile_det.onnx",
+          "sizeBytes": 4826518,
+          "sha256": "a431985659dc921974177a95adcfbb90fd9e51989a5e04d70d0b75f597b6e61d"
+        }
+      ]
+    },
+    {
+      "id": "ppocrv5-en-mobile-rec",
+      "name": "Scan reader 2 of 2: reads English",
+      "family": "ppocrv5",
+      "quantization": "float32",
+      "source": "huggingface.co/PaddlePaddle/en_PP-OCRv5_mobile_rec_onnx (inference.onnx)",
+      "licenceId": "apache-2.0",
+      "purpose": "READING",
+      "contextLength": 1,
+      "languages": ["en"],
+      "minRamMb": 2000,
+      "providers": ["onnx"],
+      "accelerators": ["CPU"],
+      "releases": [
+        {
+          "version": "3fafbc3b",
+          "fileName": "en_PP-OCRv5_mobile_rec.onnx",
+          "sizeBytes": 7848423,
+          "sha256": "b5f833dfc5d0eb71da397b4efa06ebeee9b431b690a47d6af40d77d8eabc557f"
         }
       ]
     }

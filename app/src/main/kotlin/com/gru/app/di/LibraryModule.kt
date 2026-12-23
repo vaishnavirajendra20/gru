@@ -2,7 +2,9 @@ package com.gru.app.di
 
 import android.content.Context
 import com.gru.app.ai.embedding.OnnxEmbeddingProvider
+import com.gru.app.ai.ocr.PaddleOcrProvider
 import com.gru.app.core.aiapi.EmbeddingProvider
+import com.gru.app.core.aiapi.OcrProvider
 import com.gru.app.core.common.Clock
 import com.gru.app.core.common.ContentFreeLogger
 import com.gru.app.core.common.DispatcherProvider
@@ -11,12 +13,14 @@ import com.gru.app.core.database.DocumentStore
 import com.gru.app.core.database.ImportStore
 import com.gru.app.core.database.VectorStore
 import com.gru.app.core.ingestion.AndroidDerivedPdf
+import com.gru.app.core.ingestion.AndroidPageImages
 import com.gru.app.core.ingestion.DocumentImporter
 import com.gru.app.core.ingestion.DocxParser
 import com.gru.app.core.ingestion.ImageParser
 import com.gru.app.core.ingestion.ImportPipeline
 import com.gru.app.core.ingestion.ImportServices
 import com.gru.app.core.ingestion.ImportSources
+import com.gru.app.core.ingestion.PageReader
 import com.gru.app.core.ingestion.PdfBoxTextExtractor
 import com.gru.app.core.ingestion.PdfParser
 import com.gru.app.core.ingestion.Scans
@@ -119,12 +123,25 @@ object LibraryModule {
 
     @Provides
     @Singleton
+    fun ocrProvider(
+        @ApplicationContext context: Context,
+        manager: ModelManager,
+    ): OcrProvider =
+        PaddleOcrProvider(
+            context,
+            detectorFile = { manager.installedFile("ppocrv5-mobile-det") },
+            readerFile = { manager.installedFile("ppocrv5-en-mobile-rec") },
+        )
+
+    @Provides
+    @Singleton
     fun importPipeline(
         @ApplicationContext context: Context,
         store: DocumentStore,
         jobs: ImportStore,
         files: FileStore,
         services: ImportServices,
+        ocr: OcrProvider,
     ): ImportPipeline =
         ImportPipeline(
             store,
@@ -133,6 +150,7 @@ object LibraryModule {
             ContentSources(context, files),
             listOf(PdfParser(PdfBoxTextExtractor(context)), ImageParser(), TextParser(), DocxParser(), SlidesParser()),
             AndroidDerivedPdf(),
+            PageReader(AndroidPageImages(files), ocr),
             services,
         )
 

@@ -94,7 +94,7 @@ private fun ModelCard(
             Text(stringResource(R.string.models_file, status.model.fileName, size))
             Text(stringResource(R.string.models_version, status.active.asset.version))
             Text(stringResource(fitText(status.fit)), style = MaterialTheme.typography.bodySmall)
-            if (status.model.asset.purpose == ModelPurpose.SEARCH) Text(stringResource(R.string.models_search_use))
+            useOf(status.model.asset.purpose)?.let { Text(stringResource(it)) }
             if (status.updateAvailable) Text(stringResource(R.string.models_update, status.model.asset.version))
             Text(stringResource(R.string.models_source, status.model.source), style = MaterialTheme.typography.bodySmall)
             Text(stringResource(R.string.models_licence), style = MaterialTheme.typography.bodySmall)
@@ -314,3 +314,11 @@ private fun messageFor(error: AppError): Int =
     }
 
 private const val PERCENT = 100
+
+/** What a model that is not the tutor is for. */
+private fun useOf(purpose: ModelPurpose): Int? =
+    when (purpose) {
+        ModelPurpose.LANGUAGE -> null
+        ModelPurpose.SEARCH -> R.string.models_search_use
+        ModelPurpose.READING -> R.string.models_reading_use
+    }

@@ -12,6 +12,9 @@ android {
 
 dependencies {
     androidTestImplementation(project(":ai:litert"))
+    androidTestImplementation(project(":ai:ocr"))
+    androidTestImplementation(project(":core:ingestion"))
+    androidTestImplementation(project(":core:storage"))
     androidTestImplementation(project(":core:retrieval"))
     androidTestImplementation(project(":core:database"))
     androidTestImplementation(project(":ai:embedding"))

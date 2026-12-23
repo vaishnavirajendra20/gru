@@ -23,7 +23,7 @@ class ParsersTest {
         fromPage: Int = 1,
     ): Pair<AppError?, List<String>> {
         val pages = mutableListOf<String>()
-        val error = runBlocking { runCatching { parser.parse(listOf(file), fromPage) { _, _, text -> pages += text } } }
+        val error = runBlocking { runCatching { parser.parse(listOf(file), fromPage) { _, _, page -> pages += page.text } } }
         return error.getOrElse { (it as Unreadable).error } to pages
     }
 

@@ -106,6 +106,7 @@ fun LibraryScreen(
                         retry = { viewModel.retry(document.id) },
                         cancel = { viewModel.cancel(document.id) },
                         remove = { viewModel.remove(document.id) },
+                        read = { viewModel.reread(document.id) },
                     )
                 DocumentCard(document, jobs[document.id], actions)
             }
@@ -265,6 +266,7 @@ private class DocumentActions(
     val retry: () -> Unit,
     val cancel: () -> Unit,
     val remove: () -> Unit,
+    val read: () -> Unit,
 )
 
 /** [job] is an import of this document that has not finished: its first one, or a replacement. */
@@ -296,6 +298,9 @@ private fun DocumentCard(
                 }
                 if (document.state == DocumentState.READY) {
                     Button(onClick = actions.open) { Text(stringResource(R.string.library_open)) }
+                    if (job == null && document.textPages < document.pageCount) {
+                        TextButton(onClick = actions.read) { Text(stringResource(R.string.library_read_scans)) }
+                    }
                     if (job == null) {
                         TextButton(onClick = actions.replace) { Text(stringResource(R.string.library_replace)) }
                     }
@@ -342,6 +347,9 @@ private fun DocumentLines(
         if (document.textPages < document.pageCount) {
             Text(stringResource(R.string.library_no_text, document.pageCount - document.textPages))
         }
+        // Pages with no text at all are counted by the line above.
+        val unsure = document.doubtfulPages - (document.pageCount - document.textPages)
+        if (unsure > 0) Text(stringResource(R.string.library_doubtful, unsure))
     }
     val error = job?.error ?: document.error
     if (error != null) {

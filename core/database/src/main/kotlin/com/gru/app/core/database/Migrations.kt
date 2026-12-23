@@ -106,3 +106,21 @@ internal val MIGRATION_5_6 =
     object : Migration(5, 6) {
         override fun migrate(connection: SQLiteConnection) = TO_VERSION_6.forEach(connection::execSQL)
     }
+
+/** Where each page's text came from, how sure the reading was, and formula and table blocks (Part 3.2). */
+private val TO_VERSION_7 =
+    listOf(
+        "ALTER TABLE `document` ADD COLUMN `doubtfulPages` INTEGER NOT NULL DEFAULT 0",
+        "ALTER TABLE `document_page` ADD COLUMN `source` TEXT NOT NULL DEFAULT 'EMBEDDED'",
+        "ALTER TABLE `document_page` ADD COLUMN `confidence` REAL",
+        "CREATE TABLE IF NOT EXISTS `page_block` (`documentId` TEXT NOT NULL, `version` INTEGER NOT NULL, `page` " +
+            "INTEGER NOT NULL, `position` INTEGER NOT NULL, `type` TEXT NOT NULL, `text` TEXT NOT NULL, `boxLeft` " +
+            "REAL NOT NULL, `boxTop` REAL NOT NULL, `boxRight` REAL NOT NULL, `boxBottom` REAL NOT NULL, PRIMARY " +
+            "KEY(`documentId`, `version`, `page`, `position`), FOREIGN KEY(`documentId`) REFERENCES `document`(`id`) " +
+            "ON UPDATE NO ACTION ON DELETE CASCADE )",
+    )
+
+internal val MIGRATION_6_7 =
+    object : Migration(6, 7) {
+        override fun migrate(connection: SQLiteConnection) = TO_VERSION_7.forEach(connection::execSQL)
+    }

@@ -23,7 +23,7 @@ private val SENTENCE_END = Regex("""[.!?:]["')\]]?$""")
 object Chunker {
     fun chunk(pages: List<DocumentPage>): List<DocumentChunk> {
         val builder = Builder()
-        pages.forEach(builder::add)
+        TextCleanup.withoutRunningLines(pages).forEach(builder::add)
         return builder.chunks
     }
 

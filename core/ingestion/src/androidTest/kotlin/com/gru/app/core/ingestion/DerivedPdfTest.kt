@@ -26,7 +26,7 @@ class DerivedPdfTest {
         assertEquals(2, shown.count)
         shown.close()
         val read = mutableListOf<String>()
-        assertNull(runBlocking { PdfBoxTextExtractor(context).extract(file, 1) { _, _, text -> read += text } })
+        assertNull(runBlocking { PdfBoxTextExtractor(context).extract(file, 1) { _, _, page -> read += page.text } })
         assertTrue(read[0], "nucleus holds the DNA" in read[0])
         assertTrue(PdfPassageLocator.locate(file, 1, "The nucleus holds the DNA.").isNotEmpty())
     }
@@ -36,7 +36,7 @@ class DerivedPdfTest {
         val file = File(cache, "word.pdf")
         file.outputStream().use { AndroidDerivedPdf().write(DocumentType.DOCX, emptyList(), listOf("# Forces\nPush # pull."), it) }
         val read = mutableListOf<String>()
-        assertNull(runBlocking { PdfBoxTextExtractor(context).extract(file, 1) { _, _, text -> read += text } })
+        assertNull(runBlocking { PdfBoxTextExtractor(context).extract(file, 1) { _, _, page -> read += page.text } })
         assertEquals(listOf("Forces", "Push # pull."), read.single().lines().map(String::trim))
     }
 

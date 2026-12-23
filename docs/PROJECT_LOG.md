@@ -50,3 +50,6 @@ Added `repair-json@1`, `untrusted-rule@1`, `fallback-hint@1`, `fallback-unverifi
 
 ### 2026-12-23 - dbSchema 6.0.0, parser 1.0.0
 Document versions, import jobs and the first parsers (D-036). Migration tests pass; seed-retrieval passes against baseline. seed-docs has no runner that goes through the parsers yet.
+
+### 2026-12-23 - dbSchema 7.0.0, parser 2.0.0, modelCatalog 1.2.0
+Page source and confidence, page blocks, two reading models (D-037). Migration tests pass; seed-retrieval passes against baseline. OCR on computer-drawn seed pages in `docs/eval-results/stage3-ocr/`.

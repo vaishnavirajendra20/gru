@@ -329,6 +329,21 @@ Alternatives: a foreground service for long imports (not used: Android may stop 
 Consequences: database version 6. Pages are keyed by document and version, and versions by document, which differs from the draft data model.
 Links: `core/ingestion/`, `core/database/`, `feature/library/`.
 
+## D-037 - Reading scans: PP-OCRv5 mobile on ONNX Runtime, decided page by page
+Date: 2026-12-23 | Status: accepted, DRAFT | Part: 3.2
+Context: pictures and scanned pages had no text (D-036). D-017 chose PaddleOCR models; the 1.7 host test lost word spaces on degraded pages.
+Decision:
+- Models: `PP-OCRv5_mobile_det` (4.8 MB) and `en_PP-OCRv5_mobile_rec` (7.8 MB), PaddlePaddle's own ONNX exports, Apache-2.0, two catalogue entries imported by the student (D-018). Owner approved the download on 2026-12-23. Only the character list ships. English only (D-004).
+- A PDF page is recognised when it has no letters, garbled characters, or under 25 letters and pictures over 20% of it; pictures always. The longer text wins. Other file types are never recognised.
+- Before recognition: page drawn at 2000 px on the long side, deskewed (up to 5 degrees), contrast stretched. Detection at 960 px. Post-processing is our own (upright boxes, no OpenCV).
+- Pages with OCR confidence under 0.95, or with a picture that could not be read, are flagged in the list and the reader. On the seed pages every page with over 3% character errors scored 0.94 or lower; the threshold was set on those same pages and is not validated on real scans.
+- Formulas and tables are stored as page blocks (box, best-effort text; table rows and tab-separated cells). The crop is cut from the stored original when needed, so no image is saved. Nothing uses the blocks yet.
+- Column order for recognised pages comes from box positions; PDF text keeps the file's own order. Running headers and footers are left out of search only.
+- A document with unread pages offers "Read scans", which builds a new version from the stored file.
+Alternatives: ML Kit (not used, D-018); Tesseract (not tested); Chinese-and-English recogniser (lost spaces in 1.7); bundling the models in the APK (against D-018).
+Consequences: database version 7, parser 2.0.0, model catalogue 1.2.0. No handwriting, no formulas as formulas, no text from pictures inside Word or slides.
+Links: `ai/ocr/`, `core/ingestion/`, `docs/eval-results/stage3-ocr/`.
+
 ## OPEN DECISIONS (to be resolved in the part shown)
 - Runtime, models, embedding, vector index, PDF/OCR, handwriting, speech, symbolic engine, math renderer - Parts 0.5, 1.5-1.7 and the parts listed in AI_BUILD_PLAN.md section 5.2
 

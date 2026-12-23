@@ -61,6 +61,9 @@ interface OcrProvider {
         image: ImageRef,
         languages: Set<String>,
     ): AppResult<List<TextBlock>>
+
+    /** Frees the model's memory; the next [recognize] loads it again. */
+    suspend fun release() {}
 }
 
 data class StrokePoint(

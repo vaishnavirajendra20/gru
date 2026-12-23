@@ -1,0 +1,41 @@
+OCR page variant=clean n=0 cer=0.0 wer=0.0 confidence=0.984807 doubtful=false
+OCR page variant=clean n=1 cer=0.0 wer=0.0 confidence=0.9890793 doubtful=false
+OCR page variant=clean n=2 cer=0.0 wer=0.0 confidence=0.98592836 doubtful=false
+OCR page variant=clean n=3 cer=0.0 wer=0.0 confidence=0.988054 doubtful=false
+OCR page variant=clean n=4 cer=0.0 wer=0.0 confidence=0.99000317 doubtful=false
+OCR page variant=clean n=5 cer=0.0 wer=0.0 confidence=0.9879077 doubtful=false
+OCR page variant=clean n=6 cer=0.0 wer=0.0 confidence=0.98535156 doubtful=false
+OCR page variant=clean n=7 cer=0.0 wer=0.0 confidence=0.98956984 doubtful=false
+OCR summary variant=clean pages=8 cer=0.0 wer=0.0
+OCR page variant=degraded n=0 cer=0.008830022075055188 wer=0.022222222222222223 confidence=0.9796074 doubtful=false
+OCR page variant=degraded n=1 cer=0.017713365539452495 wer=0.08653846153846154 confidence=0.98106337 doubtful=false
+OCR page variant=degraded n=2 cer=0.0022026431718061676 wer=0.010416666666666666 confidence=0.9701241 doubtful=false
+OCR page variant=degraded n=3 cer=0.0017574692442882249 wer=0.009433962264150943 confidence=0.98018 doubtful=false
+OCR page variant=degraded n=4 cer=0.0034071550255536627 wer=0.030612244897959183 confidence=0.962657 doubtful=false
+OCR page variant=degraded n=5 cer=0.022617124394184167 wer=0.06862745098039216 confidence=0.95764095 doubtful=false
+OCR page variant=degraded n=6 cer=0.001869158878504673 wer=0.010869565217391304 confidence=0.96988654 doubtful=false
+OCR page variant=degraded n=7 cer=0.0016155088852988692 wer=0.008547008547008548 confidence=0.9843824 doubtful=false
+OCR summary variant=degraded pages=8 cer=0.007501555901767931 wer=0.030908447791781573
+OCR page variant=poor n=0 cer=0.12582781456953643 wer=0.4 confidence=0.8092402 doubtful=true
+OCR page variant=poor n=1 cer=0.49114331723027377 wer=0.7211538461538461 confidence=0.7949972 doubtful=true
+OCR page variant=poor n=2 cer=0.22466960352422907 wer=0.3541666666666667 confidence=0.91917163 doubtful=true
+OCR page variant=poor n=3 cer=0.37785588752196836 wer=0.4716981132075472 confidence=0.9093837 doubtful=true
+OCR page variant=poor n=4 cer=0.013628620102214651 wer=0.10204081632653061 confidence=0.93764496 doubtful=true
+OCR page variant=poor n=5 cer=0.6284329563812601 wer=0.696078431372549 confidence=0.9157749 doubtful=true
+OCR page variant=poor n=6 cer=0.037383177570093455 wer=0.14130434782608695 confidence=0.90846086 doubtful=true
+OCR page variant=poor n=7 cer=0.25848142164781907 wer=0.4358974358974359 confidence=0.8737244 doubtful=true
+OCR summary variant=poor pages=8 cer=0.26967784981842435 wer=0.4152924571813328
+OCR page variant=worse n=0 cer=0.8432671081677704 wer=0.9888888888888889 confidence=0.46366644 doubtful=true
+OCR page variant=worse n=1 cer=0.9533011272141707 wer=0.9903846153846154 confidence=0.39391223 doubtful=true
+OCR page variant=worse n=2 cer=0.8370044052863436 wer=1.0 confidence=0.41062292 doubtful=true
+OCR page variant=worse n=3 cer=0.8927943760984183 wer=0.9905660377358491 confidence=0.4249763 doubtful=true
+OCR page variant=worse n=4 cer=0.8194207836456558 wer=0.9795918367346939 confidence=0.48645392 doubtful=true
+OCR page variant=worse n=5 cer=0.9176090468497576 wer=1.0 confidence=0.4677258 doubtful=true
+OCR page variant=worse n=6 cer=0.7682242990654206 wer=0.9456521739130435 confidence=0.4762477 doubtful=true
+OCR page variant=worse n=7 cer=0.7980613893376414 wer=0.9658119658119658 confidence=0.5690387 doubtful=true
+OCR summary variant=worse pages=8 cer=0.8537103169581473 wer=0.9826119398086322
+OCR columns cer=0.0 wer=0.0
+OCR table cells=12/12 text=Metal | Symbol | Density / Iron | Fe | 7.9 / Copper | Cu | 8.9 / Lead | Pb | 11.3
+OCR formulas=[density = mass ÷ volume, V = u + at]
+OCR scannedPdf pictures=1.0 source=OCR cer=0.0
+OCR time pages=34 meanMs=906 slowestMs=1751 pssKbGrowth=312400

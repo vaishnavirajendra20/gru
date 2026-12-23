@@ -124,6 +124,13 @@ class DocumentImporter(
             start(job.copy(error = null, attempt = 0))
         }
 
+    /** Reads a ready document's pages again, for scans that could not be read before. */
+    fun reread(id: String): Job =
+        action {
+            said.value = null
+            pipeline.rereading(id)?.let { start(it) }
+        }
+
     fun cancel(id: String): Job =
         action {
             scheduler.cancel(id)

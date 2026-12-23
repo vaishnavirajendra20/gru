@@ -30,7 +30,9 @@
     <string name="library_duplicate">You have already imported this file.</string>
     <string name="library_reading">Reading page %1$d of %2$d</string>
     <string name="library_ready">Ready. Pages: %1$d</string>
-    <string name="library_no_text">Pages without readable text: %1$d. They may be scans or pictures, which cannot be read yet.</string>
+    <string name="library_no_text">Pages without readable text: %1$d. To read scans and pictures, add both scan readers in AI models, then tap Read scans.</string>
+    <string name="library_read_scans">Read scans</string>
+    <string name="library_doubtful">Pages that may be unreliable: %1$d. Check them against the page itself.</string>
     <string name="library_retry">Try again</string>
     <string name="library_remove">Remove</string>
     <string name="library_keep">Keep</string>

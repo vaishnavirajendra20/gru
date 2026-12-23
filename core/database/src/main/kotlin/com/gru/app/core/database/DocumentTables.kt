@@ -25,6 +25,7 @@ internal data class DocumentEntity(
     val error: String?,
     @ColumnInfo(defaultValue = "PDF") val type: String,
     @ColumnInfo(defaultValue = "1") val version: Int,
+    @ColumnInfo(defaultValue = "0") val doubtfulPages: Int,
 )
 
 @Entity(
@@ -37,6 +38,26 @@ internal data class DocumentPageEntity(
     val version: Int,
     val number: Int,
     val text: String,
+    @ColumnInfo(defaultValue = "EMBEDDED") val source: String,
+    val confidence: Float?,
+)
+
+@Entity(
+    tableName = "page_block",
+    primaryKeys = ["documentId", "version", "page", "position"],
+    foreignKeys = [ForeignKey(DocumentEntity::class, ["id"], ["documentId"], onDelete = ForeignKey.CASCADE)],
+)
+internal data class PageBlockEntity(
+    val documentId: String,
+    val version: Int,
+    val page: Int,
+    val position: Int,
+    val type: String,
+    val text: String,
+    val boxLeft: Float,
+    val boxTop: Float,
+    val boxRight: Float,
+    val boxBottom: Float,
 )
 
 @Entity(
@@ -101,6 +122,31 @@ internal interface DocumentDao {
         documentId: String,
         version: Int?,
     ): List<DocumentPageEntity>
+
+    @Insert
+    suspend fun insert(blocks: List<PageBlockEntity>)
+
+    @Query("DELETE FROM page_block WHERE documentId = :documentId AND version = :version AND page = :page")
+    suspend fun deletePageBlocks(
+        documentId: String,
+        version: Int,
+        page: Int,
+    )
+
+    @Query("DELETE FROM page_block WHERE documentId = :documentId AND (:version IS NULL OR version = :version)")
+    suspend fun deleteBlocks(
+        documentId: String,
+        version: Int?,
+    )
+
+    @Query(
+        "SELECT * FROM page_block WHERE documentId = :documentId AND page = :page AND " +
+            "version = (SELECT version FROM document WHERE id = :documentId) ORDER BY position",
+    )
+    suspend fun blocks(
+        documentId: String,
+        page: Int,
+    ): List<PageBlockEntity>
 
     @Query("DELETE FROM document_page WHERE documentId = :documentId AND (:version IS NULL OR version = :version)")
     suspend fun deletePages(

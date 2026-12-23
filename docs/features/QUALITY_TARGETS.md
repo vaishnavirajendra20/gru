@@ -1,7 +1,7 @@
 # Quality targets (ratified)
 
 Source: `AI_BUILD_PLAN.md` section 5.3. Ratified 2026-12-22 (Part 1.1, task T1.1.7).
-These are targets to test against, not claims. Nothing is measured on a tablet yet (D-010): device numbers come from the Device Validation Round (Part 11.1), and the thresholds marked "revise" are re-set from real measurement.
+These are targets to test against, not claims. Reading accuracy (from SPIKE-B): character error rate 5% or less on clean printed scans; met on computer-drawn pages only (D-037). Nothing is measured on a tablet yet (D-010): device numbers come from the Device Validation Round (Part 11.1), and the thresholds marked "revise" are re-set from real measurement.
 
 | ID | Target | Ratified | Change from default | Measured where / when |
 |---|---|---|---|---|

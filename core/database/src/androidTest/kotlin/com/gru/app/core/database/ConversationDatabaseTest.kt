@@ -127,6 +127,25 @@ class ConversationDatabaseTest {
     }
 
     @Test
+    fun migratesFromVersion6TreatingPagesAsTheFilesOwnText() {
+        helper.createDatabase(6).apply {
+            execSQL(
+                "INSERT INTO document (id, title, sha256, sizeBytes, createdAt, updatedAt, state, pageCount, textPages) " +
+                    "VALUES ('d', 't', 'h', 7, 1, 1, 'READY', 1, 1)",
+            )
+            execSQL("INSERT INTO document_page (documentId, version, number, text) VALUES ('d', 1, 1, 'net force')")
+            close()
+        }
+        helper.runMigrationsAndValidate(7, listOf(MIGRATION_6_7)).apply {
+            prepare("SELECT d.doubtfulPages, p.source, p.confidence IS NULL FROM document d, document_page p").use {
+                assertEquals(true, it.step())
+                assertEquals(listOf("0", "EMBEDDED", "1"), (0..2).map(it::getText))
+            }
+            close()
+        }
+    }
+
+    @Test
     fun unchangedChunksKeepTheirVectorsAndJobsSurvive() =
         runBlocking {
             val database = GruDatabase.open(instrumentation.targetContext, file)

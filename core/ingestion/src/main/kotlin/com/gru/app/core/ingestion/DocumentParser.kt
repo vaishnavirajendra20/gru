@@ -25,7 +25,7 @@ interface DocumentParser {
     suspend fun parse(
         files: List<File>,
         fromPage: Int,
-        onPage: suspend (number: Int, total: Int, text: String) -> Unit,
+        onPage: suspend (number: Int, total: Int, page: ParsedPage) -> Unit,
     ): AppError?
 }
 
@@ -37,20 +37,20 @@ class PdfParser(
     override suspend fun parse(
         files: List<File>,
         fromPage: Int,
-        onPage: suspend (number: Int, total: Int, text: String) -> Unit,
+        onPage: suspend (number: Int, total: Int, page: ParsedPage) -> Unit,
     ): AppError? = extractor.extract(files.first(), fromPage, onPage)
 }
 
-/** A picture has no text until OCR reads it (Part 3.2); each one is a page. */
+/** A picture has no text of its own; each one is a page, to be recognised. */
 class ImageParser : DocumentParser {
     override val types = setOf(DocumentType.IMAGE)
 
     override suspend fun parse(
         files: List<File>,
         fromPage: Int,
-        onPage: suspend (number: Int, total: Int, text: String) -> Unit,
+        onPage: suspend (number: Int, total: Int, page: ParsedPage) -> Unit,
     ): AppError? {
-        for (number in fromPage..files.size) onPage(number, files.size, "")
+        for (number in fromPage..files.size) onPage(number, files.size, ParsedPage("", pictures = 1f))
         return null
     }
 }
@@ -62,7 +62,7 @@ class TextParser : DocumentParser {
     override suspend fun parse(
         files: List<File>,
         fromPage: Int,
-        onPage: suspend (number: Int, total: Int, text: String) -> Unit,
+        onPage: suspend (number: Int, total: Int, page: ParsedPage) -> Unit,
     ): AppError? {
         val text = files.first().readText().removePrefix("\uFEFF")
         if (text.any { it == '\u0000' }) return AppError.ParseFailed
@@ -73,11 +73,11 @@ class TextParser : DocumentParser {
 internal suspend fun emit(
     pages: List<String>,
     fromPage: Int,
-    onPage: suspend (Int, Int, String) -> Unit,
+    onPage: suspend (Int, Int, ParsedPage) -> Unit,
 ): AppError? {
     if (pages.none(String::isNotBlank)) return AppError.ParseFailed
     if (pages.size > MAX_PAGES) return AppError.FileTooLarge
-    for (number in fromPage..pages.size) onPage(number, pages.size, pages[number - 1])
+    for (number in fromPage..pages.size) onPage(number, pages.size, ParsedPage(pages[number - 1]))
     return null
 }
 

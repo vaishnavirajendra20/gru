@@ -7,6 +7,7 @@ import com.gru.app.core.model.DocumentChunk
 import com.gru.app.core.model.DocumentPage
 import com.gru.app.core.model.DocumentVersion
 import com.gru.app.core.model.ImportJob
+import com.gru.app.core.model.PageBlock
 import com.gru.app.core.model.SearchHit
 
 /** The store's contract in memory: pages per version, one job per document, a unique checksum. */
@@ -31,8 +32,10 @@ internal class MemoryStore :
     override suspend fun addPage(
         page: DocumentPage,
         version: Int,
+        blocks: List<PageBlock>,
     ) {
         pages[Triple(page.documentId, version, page.number)] = page
+        found[Triple(page.documentId, version, page.number)] = blocks
     }
 
     override suspend fun pages(
@@ -45,6 +48,13 @@ internal class MemoryStore :
             .values
             .sortedBy { it.number }
     }
+
+    private val found = mutableMapOf<Triple<String, Int, Int>, List<PageBlock>>()
+
+    override suspend fun blocks(
+        documentId: String,
+        page: Int,
+    ) = found[Triple(documentId, saved.getValue(documentId).version, page)].orEmpty()
 
     override suspend fun clearPages(
         documentId: String,

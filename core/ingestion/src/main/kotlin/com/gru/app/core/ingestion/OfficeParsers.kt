@@ -98,7 +98,7 @@ class DocxParser : DocumentParser {
     override suspend fun parse(
         files: List<File>,
         fromPage: Int,
-        onPage: suspend (number: Int, total: Int, text: String) -> Unit,
+        onPage: suspend (number: Int, total: Int, page: ParsedPage) -> Unit,
     ): AppError? {
         val text = Text("w")
         ZipFile(files.first()).use { zip ->
@@ -115,7 +115,7 @@ class SlidesParser : DocumentParser {
     override suspend fun parse(
         files: List<File>,
         fromPage: Int,
-        onPage: suspend (number: Int, total: Int, text: String) -> Unit,
+        onPage: suspend (number: Int, total: Int, page: ParsedPage) -> Unit,
     ): AppError? {
         val slides =
             ZipFile(files.first()).use { zip ->
