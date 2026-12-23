@@ -165,3 +165,14 @@ internal val MIGRATION_9_10 =
             connection.execSQL("ALTER TABLE `chunk_embedding` ADD COLUMN `checksum` INTEGER NOT NULL DEFAULT 0")
         }
     }
+
+/** The student's place in each document (Part 4.1). */
+internal val MIGRATION_10_11 =
+    object : Migration(10, 11) {
+        override fun migrate(connection: SQLiteConnection) =
+            connection.execSQL(
+                "CREATE TABLE IF NOT EXISTS `reading_progress` (`documentId` TEXT NOT NULL, `page` INTEGER NOT NULL, " +
+                    "`openedAt` INTEGER NOT NULL, PRIMARY KEY(`documentId`), FOREIGN KEY(`documentId`) REFERENCES " +
+                    "`document`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+            )
+    }

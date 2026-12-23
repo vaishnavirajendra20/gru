@@ -23,6 +23,7 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -34,6 +35,7 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import kotlinx.coroutines.flow.drop
 
 // Yellow that leaves the black text under it readable.
 private val HIGHLIGHT = Color(0x66FFD54F)
@@ -67,6 +69,8 @@ internal fun PageList(
         if (page != null && top != null) list.scrollToItem(current.page - 1, (page.size * top - height / LEAD).toInt().coerceAtLeast(0))
         shown = current.request
     }
+    // The first value is where the list starts, not somewhere the student went.
+    LaunchedEffect(list) { snapshotFlow { list.firstVisibleItemIndex }.drop(1).collect { viewModel.seen(it + 1) } }
     Column(
         modifier =
             modifier.onSizeChanged {

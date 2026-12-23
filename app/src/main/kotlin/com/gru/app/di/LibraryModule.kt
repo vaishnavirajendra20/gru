@@ -14,6 +14,7 @@ import com.gru.app.core.database.ChunkContext
 import com.gru.app.core.database.DocumentStore
 import com.gru.app.core.database.ImportStore
 import com.gru.app.core.database.IndexStore
+import com.gru.app.core.database.LibraryFeed
 import com.gru.app.core.database.VectorStore
 import com.gru.app.core.device.DeviceMonitor
 import com.gru.app.core.device.postponeBackgroundWork
@@ -71,6 +72,12 @@ object LibraryModule {
     fun documentStore(
         @ApplicationContext context: Context,
     ): DocumentStore = DocumentStore.open(context)
+
+    @Provides
+    @Singleton
+    fun libraryFeed(
+        @ApplicationContext context: Context,
+    ): LibraryFeed = LibraryFeed.open(context)
 
     @Provides
     @Singleton

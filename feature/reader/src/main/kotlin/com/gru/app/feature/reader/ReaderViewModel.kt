@@ -5,6 +5,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.gru.app.core.database.DocumentStore
+import com.gru.app.core.database.LibraryFeed
 import com.gru.app.core.ingestion.DocumentImporter
 import com.gru.app.core.ingestion.PageBox
 import com.gru.app.core.ingestion.PdfPages
@@ -14,6 +15,7 @@ import com.gru.app.core.ingestion.readerPdf
 import com.gru.app.core.model.Document
 import com.gru.app.core.model.DocumentSection
 import com.gru.app.core.model.ModelPurpose
+import com.gru.app.core.model.ReadingProgress
 import com.gru.app.core.model.SearchHit
 import com.gru.app.core.modelmanager.LifecycleState
 import com.gru.app.core.modelmanager.ModelLifecycle
@@ -74,6 +76,7 @@ class ReaderViewModel
         private val structures: Structures,
         private val indexer: EmbeddingIndexer,
         private val models: ModelManager,
+        private val feed: LibraryFeed,
         lifecycle: ModelLifecycle,
         answerer: GroundedAnswerer,
     ) : ViewModel() {
@@ -127,9 +130,24 @@ class ReaderViewModel
                         .map { it.number }
                         .toSet()
                 opened.value = OpenFile(found?.title.orEmpty(), pages?.count ?: 0, opening = false, doubtful)
+                if (found != null) resume()
                 // The pages show at once; an older file may need its contents worked out first.
                 val sections = found?.let { withContext(Dispatchers.IO) { structures.of(it).sections } }.orEmpty()
                 opened.value = opened.value.copy(sections = sections)
+            }
+        }
+
+        /** Goes back to the page the student left, unless they have already asked for another one. */
+        private suspend fun resume() {
+            val page = feed.progressOf(documentId)?.page ?: 1
+            if (page > 1 && marked.value == null) goTo(page)
+            seen(page)
+        }
+
+        /** [page] is at the top of the screen. */
+        fun seen(page: Int) {
+            viewModelScope.launch {
+                if (document != null) feed.save(ReadingProgress(documentId, page, System.currentTimeMillis()))
             }
         }
 

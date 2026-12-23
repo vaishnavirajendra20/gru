@@ -81,3 +81,6 @@ Prompt grounded-answer@1; unsupported sentences removed; new sets seed-grounded 
 
 ### 2026-12-24 - Part 3.10 retrieval evaluation suite
 New set seed-library (five file formats and a camera picture, two-file questions); `tools/eval_full.py` and a change gate in `check.ps1` (D-045). Short answers now cite the passage that says them. Emulator only.
+
+### 2026-12-24 - Part 4.1 dashboard, dbSchema 11.0.0
+New home screen; reading place stored per document (D-046). Migration tests and the full evaluation re-run. Emulator only; the debug build took about 36 s to start on it, not measured on a tablet or a release build.

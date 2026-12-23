@@ -14,9 +14,11 @@ import com.gru.app.core.model.ElementType
 import com.gru.app.core.model.EmbeddingSet
 import com.gru.app.core.model.ImportJob
 import com.gru.app.core.model.ImportStage
+import com.gru.app.core.model.ReadingProgress
 import com.gru.app.core.model.Role
 import com.gru.app.core.model.SearchFilter
 import com.gru.app.core.model.SessionSummary
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -278,6 +280,32 @@ class ConversationDatabaseTest {
             // A vector that arrives after its chunk has gone is dropped, not an error.
             vectors.save(chunk.id, "m", byteArrayOf(1))
             assertEquals(0, vectors.vectors("m").size)
+            database.close()
+        }
+
+    @Test
+    fun migratesFromVersion10AndTheLibraryFeedFollowsChanges() =
+        runBlocking {
+            helper.createDatabase(10).close()
+            helper.runMigrationsAndValidate(11, listOf(MIGRATION_10_11)).close()
+            val database = GruDatabase.open(instrumentation.targetContext, file)
+            val documents = RoomDocumentStore(database.documents(), database.chunks())
+            val feed = RoomLibraryFeed(database.feed())
+            assertEquals(emptyList<Document>(), feed.documents().first())
+            documents.insert(Document("d", "Cells", "hash", 10, 1, DocumentState.READY))
+            feed.save(ReadingProgress("d", 3, 5))
+            feed.save(ReadingProgress("d", 4, 6))
+            assertEquals(
+                "Cells",
+                feed
+                    .documents()
+                    .first()
+                    .single()
+                    .title,
+            )
+            assertEquals(listOf(ReadingProgress("d", 4, 6)), feed.progress().first())
+            documents.delete("d")
+            assertEquals(null, feed.progressOf("d"))
             database.close()
         }
 

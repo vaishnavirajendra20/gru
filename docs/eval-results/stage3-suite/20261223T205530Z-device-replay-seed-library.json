@@ -1,0 +1,86 @@
+{
+    "resultSchema": 1,
+    "timestamp": "2026-12-23T20:55:30.270824100Z",
+    "component": "device-replay",
+    "componentVersion": "1",
+    "environment": "EMULATOR-ONLY",
+    "seed": 20260101,
+    "dataset": {
+        "name": "seed-library",
+        "version": 1,
+        "checksum": "5111e3b8ff03110df253095ecf7bd0ae65a2d739783d0556bad8c0939da0ef1e",
+        "synthetic": true,
+        "sampleSize": 10
+    },
+    "versions": {
+        "environment": "EMULATOR-ONLY",
+        "model": "see versions.json",
+        "prompt": "see versions.json"
+    },
+    "sampleGuidance": "n=10: too small for conclusions; indicative only",
+    "metrics": {
+        "abstention_accuracy": {
+            "mean": 0.8,
+            "ci95": 0.26133333333333336,
+            "n": 10
+        },
+        "answered_rate": {
+            "mean": 0.8,
+            "ci95": 0.26133333333333336,
+            "n": 10
+        },
+        "recall@5": {
+            "mean": 1.0,
+            "ci95": 0.0,
+            "n": 10
+        },
+        "precision@5": {
+            "mean": 0.39999999999999997,
+            "ci95": 3.626728547108845E-17,
+            "n": 10
+        },
+        "mrr": {
+            "mean": 0.95,
+            "ci95": 0.09799999999999999,
+            "n": 10
+        },
+        "ndcg@10": {
+            "mean": 0.9410083297251697,
+            "ci95": 0.06099236034065557,
+            "n": 10
+        },
+        "citation_correctness": {
+            "mean": 1.0,
+            "ci95": 0.0,
+            "n": 8
+        },
+        "citation_coverage": {
+            "mean": 0.5625,
+            "ci95": 0.1225,
+            "n": 8
+        },
+        "groundedness": {
+            "mean": 1.0,
+            "ci95": 0.0,
+            "n": 8
+        }
+    },
+    "humanReviewSample": [
+        "lib-01",
+        "lib-02",
+        "lib-03",
+        "lib-04",
+        "lib-05",
+        "lib-06",
+        "lib-07",
+        "lib-08",
+        "lib-09",
+        "lib-10"
+    ],
+    "comparison": {
+        "baselineFile": "docs\\eval-results\\baseline\\seed-library-v1-device-replay.json",
+        "tolerance": 0.02,
+        "regressions": [],
+        "status": "PASS"
+    }
+}

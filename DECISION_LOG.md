@@ -466,6 +466,16 @@ Measured (emulator, EMULATOR-ONLY, `docs/eval-results/stage3-suite/`): recall@5 
 Consequences: a change to these folders costs about 25 minutes and needs the models in `~/gru-models`. Two-file questions are mostly answered in half (`citation_coverage` 0.56), for Stage 4 and later. The automatic groundedness score passed one false statement (`stage3-suite/self-review.md`). The citation rule was written after seeing these questions, so its 1.00 is not an independent measure. English only (D-004). All sets are small, synthetic and unreviewed.
 Links: `tools/eval_full.py`, `tools/eval_fingerprint.py`, `docs/eval/HOWTO.md`.
 
+## D-046 - Dashboard, and the reading place
+Date: 2026-12-24 | Status: accepted | Part: 4.1
+Context: the dashboard has to show "continue studying" from real data, and nothing recorded where the student was. The plan asks for Room Flows.
+Decision:
+- `feature/dashboard` is the start screen and replaces the placeholder. It follows documents, import jobs and reading places through `LibraryFeed` (Room Flows), and models and indexing through their existing flows. Goals, revision and tests say they are not available yet (Stages 7 and 10).
+- One row per document holds the page at the top of the reader and when it was open (dbSchema 11.0.0). The reader goes back to it. Part 4.3 extends this with scroll position, time and bookmarks.
+- Screenshot tests draw the screen at portrait and landscape sizes, check the layout and keep a picture to look at. No pixel comparison: that needs another library and stored images per device.
+Consequences: the change gate (D-045) covers `core/database`, so this part re-ran the full evaluation.
+Links: `feature/dashboard/`, `core/database/LibraryFeed.kt`.
+
 ## OPEN DECISIONS (to be resolved in the part shown)
 - Runtime, models, embedding, vector index, PDF/OCR, handwriting, speech, symbolic engine, math renderer - Parts 0.5, 1.5-1.7 and the parts listed in AI_BUILD_PLAN.md section 5.2
 

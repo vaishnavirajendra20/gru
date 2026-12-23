@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dashboard_title">Home</string>
+    <string name="dashboard_library">My files</string>
+    <string name="dashboard_ask">Ask the model</string>
+    <string name="dashboard_failed">Your library could not be read.</string>
+    <string name="dashboard_retry">Try again</string>
+    <string name="dashboard_continue">Continue studying</string>
+    <string name="dashboard_nothing_open">Open a file and it will be here next time.</string>
+    <string name="dashboard_page">Page %1$d of %2$d</string>
+    <string name="dashboard_resume">Continue</string>
+    <string name="dashboard_recent">Recent files</string>
+    <string name="dashboard_no_files">No files yet. Add one in My files.</string>
+    <string name="dashboard_status">Models and connection</string>
+    <string name="dashboard_offline">Works offline: nothing leaves this device.</string>
+    <string name="dashboard_model">%1$s: %2$s</string>
+    <string name="dashboard_model_language">Tutor</string>
+    <string name="dashboard_model_search">Search by meaning</string>
+    <string name="dashboard_model_reading">Reading scans</string>
+    <string name="dashboard_model_ready">installed</string>
+    <string name="dashboard_model_adding">being added</string>
+    <string name="dashboard_model_missing">not installed</string>
+    <string name="dashboard_models">AI models</string>
+    <string name="dashboard_imports">Importing and indexing</string>
+    <string name="dashboard_import_failed">%1$s could not be imported.</string>
+    <string name="dashboard_import_pages">%1$s: page %2$d of %3$d</string>
+    <string name="dashboard_import_waiting">%1$s: importing</string>
+    <string name="dashboard_index_checking">Checking the search index.</string>
+    <string name="dashboard_index_ready">The search index is up to date.</string>
+    <string name="dashboard_index_working">Indexing: %1$d of %2$d</string>
+    <string name="dashboard_index_paused">Indexing paused at %1$d of %2$d</string>
+    <string name="dashboard_index_keywords">Search finds words only.</string>
+    <string name="dashboard_goals">Current goals</string>
+    <string name="dashboard_goals_later">Goals are not available yet.</string>
+    <string name="dashboard_revision">Suggested revision</string>
+    <string name="dashboard_revision_later">Revision suggestions are not available yet.</string>
+    <string name="dashboard_tests">Recent tests</string>
+    <string name="dashboard_tests_later">Tests are not available yet.</string>
+</resources>

@@ -3,8 +3,8 @@
     "registry":  1,
     "entries":  {
                     "dbSchema":  {
-                                     "version":  "10.0.0",
-                                     "notes":  "Vector checksums (D-041).",
+                                     "version":  "11.0.0",
+                                     "notes":  "Reading place per document (Part 4.1).",
                                      "regression":  [
                                                         "migration-tests"
                                                     ]

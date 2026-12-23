@@ -166,23 +166,7 @@ internal class RoomDocumentStore(
 
     override suspend fun update(document: Document) = dao.update(document.toEntity())
 
-    override suspend fun documents(): List<Document> =
-        dao.documents().map {
-            Document(
-                id = it.id,
-                title = it.title,
-                sha256 = it.sha256,
-                sizeBytes = it.sizeBytes,
-                createdAt = it.createdAt,
-                state = DocumentState.valueOf(it.state),
-                pageCount = it.pageCount,
-                textPages = it.textPages,
-                error = it.error?.let(AppError::valueOf),
-                type = DocumentType.valueOf(it.type),
-                version = it.version,
-                doubtfulPages = it.doubtfulPages,
-            )
-        }
+    override suspend fun documents(): List<Document> = dao.documents().map { it.toModel() }
 
     override suspend fun addPage(
         page: DocumentPage,
@@ -321,23 +305,7 @@ private fun Document.toEntity() =
 internal class RoomImportStore(
     private val importDao: ImportDao,
 ) : ImportStore {
-    override suspend fun jobs(): List<ImportJob> =
-        importDao.jobs().map {
-            ImportJob(
-                documentId = it.documentId,
-                version = it.version,
-                name = it.name,
-                sources = it.sources.lines().filter(String::isNotEmpty),
-                stage = ImportStage.valueOf(it.stage),
-                type = DocumentType.valueOf(it.type),
-                page = it.page,
-                total = it.total,
-                attempt = it.attempt,
-                sha256 = it.sha256,
-                sizeBytes = it.sizeBytes,
-                error = it.error?.let(AppError::valueOf),
-            )
-        }
+    override suspend fun jobs(): List<ImportJob> = importDao.jobs().map { it.toModel() }
 
     override suspend fun saveJob(job: ImportJob) =
         with(job) {
@@ -375,3 +343,35 @@ internal class RoomImportStore(
             }
         }
 }
+
+internal fun DocumentEntity.toModel() =
+    Document(
+        id = id,
+        title = title,
+        sha256 = sha256,
+        sizeBytes = sizeBytes,
+        createdAt = createdAt,
+        state = DocumentState.valueOf(state),
+        pageCount = pageCount,
+        textPages = textPages,
+        error = error?.let(AppError::valueOf),
+        type = DocumentType.valueOf(type),
+        version = version,
+        doubtfulPages = doubtfulPages,
+    )
+
+internal fun IndexJobEntity.toModel() =
+    ImportJob(
+        documentId = documentId,
+        version = version,
+        name = name,
+        sources = sources.lines().filter(String::isNotEmpty),
+        stage = ImportStage.valueOf(stage),
+        type = DocumentType.valueOf(type),
+        page = page,
+        total = total,
+        attempt = attempt,
+        sha256 = sha256,
+        sizeBytes = sizeBytes,
+        error = error?.let(AppError::valueOf),
+    )

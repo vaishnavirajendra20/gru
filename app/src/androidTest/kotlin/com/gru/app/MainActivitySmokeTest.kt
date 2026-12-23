@@ -13,7 +13,7 @@ class MainActivitySmokeTest {
     val composeRule = createAndroidComposeRule<MainActivity>()
 
     @Test
-    fun launchShowsHello() {
-        composeRule.onNodeWithText("Hello").assertExists()
+    fun launchShowsTheDashboard() {
+        composeRule.onNodeWithText("Continue studying").assertExists()
     }
 }
