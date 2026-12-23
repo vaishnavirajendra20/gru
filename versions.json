@@ -10,8 +10,8 @@
                                                     ]
                                  },
                     "parser":  {
-                                   "version":  "2.0.0",
-                                   "notes":  "Page-by-page OCR routing and text repair (D-037).",
+                                   "version":  "3.0.0",
+                                   "notes":  "Word heading levels, slide titles, document structure (D-038).",
                                    "regression":  [
                                                       "seed-docs",
                                                       "seed-retrieval"

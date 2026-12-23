@@ -54,10 +54,11 @@ interface DocumentStore {
         version: Int? = null,
     ): List<DocumentPage>
 
-    /** Formulas and tables found on a page of the current version. */
+    /** Formulas and tables found on a page; a null [version] means the current one. */
     suspend fun blocks(
         documentId: String,
         page: Int,
+        version: Int? = null,
     ): List<PageBlock>
 
     /** A null [version] removes the pages and blocks of every version. */
@@ -143,8 +144,9 @@ internal class RoomDocumentStore(
     override suspend fun blocks(
         documentId: String,
         page: Int,
+        version: Int?,
     ): List<PageBlock> =
-        dao.blocks(documentId, page).map {
+        dao.blocks(documentId, page, version).map {
             PageBlock(BlockType.valueOf(it.type), it.text, it.boxLeft, it.boxTop, it.boxRight, it.boxBottom)
         }
 

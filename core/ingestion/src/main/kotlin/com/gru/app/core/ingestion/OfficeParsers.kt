@@ -12,6 +12,7 @@ import javax.xml.parsers.SAXParserFactory
 
 /** A small zipped file can unpack to gigabytes, so each part is read only up to this. */
 private const val MAX_PART_BYTES = 20 * 1024 * 1024
+private const val MAX_LEVEL = 6
 
 private fun ZipFile.part(name: String): ByteArray? {
     val entry = getEntry(name) ?: return null
@@ -44,7 +45,10 @@ private class Text(
     val pages = mutableListOf(StringBuilder())
     private val paragraph = StringBuilder()
     private var inText = false
-    private var heading = false
+
+    /** The heading level of the paragraph being read, or 0. */
+    private var heading = 0
+    private var titleShape = false
 
     override fun startElement(
         uri: String?,
@@ -55,7 +59,8 @@ private class Text(
         when (qName) {
             "$prefix:t" -> inText = true
             "$prefix:tab" -> paragraph.append(' ')
-            "$prefix:pStyle" -> heading = attributes.getValue("$prefix:val")?.startsWith("Heading") == true
+            "$prefix:pStyle" -> heading = level(attributes.getValue("$prefix:val").orEmpty())
+            "p:ph" -> titleShape = attributes.getValue("type") in setOf("title", "ctrTitle")
             "$prefix:br" -> if (attributes.getValue("$prefix:type") == "page") newPage() else paragraph.append('\n')
         }
     }
@@ -75,14 +80,19 @@ private class Text(
     ) {
         if (qName == "$prefix:t") inText = false
         if (qName == "$prefix:p") endParagraph()
+        if (qName == "p:sp") titleShape = false
     }
 
+    private fun level(style: String): Int =
+        if (style.startsWith("Heading")) style.removePrefix("Heading").toIntOrNull()?.coerceIn(1, MAX_LEVEL) ?: 1 else 0
+
     private fun endParagraph() {
-        // The chunker reads "# " as a heading.
-        if (heading && paragraph.isNotBlank()) pages.last().append("# ")
+        // The chunker and the structure read "# " as a heading.
+        val level = if (titleShape) 1 else heading
+        if (level > 0 && paragraph.isNotBlank()) pages.last().append("#".repeat(level)).append(' ')
         pages.last().append(paragraph).append('\n')
         paragraph.clear()
-        heading = false
+        heading = 0
     }
 
     private fun newPage() {

@@ -106,6 +106,7 @@ class ImportPipelineTest {
             listOf(PdfParser(extractor), ImageParser(), TextParser()),
             { _, _, pages, out -> out.write(pages.joinToString("|").toByteArray()) },
             reader,
+            Structures(store, files) { PdfLayout() },
             services,
         ).also { it.hooks = PipelineHooks(notice = { notice -> notices += notice }, entering = entering) }
 

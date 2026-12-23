@@ -9,8 +9,10 @@ import com.gru.app.core.ingestion.DocumentImporter
 import com.gru.app.core.ingestion.PageBox
 import com.gru.app.core.ingestion.PdfPages
 import com.gru.app.core.ingestion.PdfPassageLocator
+import com.gru.app.core.ingestion.Structures
 import com.gru.app.core.ingestion.readerPdf
 import com.gru.app.core.model.Document
+import com.gru.app.core.model.DocumentSection
 import com.gru.app.core.model.ModelPurpose
 import com.gru.app.core.model.SearchHit
 import com.gru.app.core.modelmanager.LifecycleState
@@ -46,6 +48,8 @@ data class OpenFile(
     val opening: Boolean = true,
     /** Numbers of the pages whose text may be wrong or is missing. */
     val doubtful: Set<Int> = emptySet(),
+    /** Headings to jump to; empty when none were found. */
+    val sections: List<DocumentSection> = emptyList(),
 )
 
 /** The passage marked in the reader. [boxes] is empty when it could not be found on the page. */
@@ -55,6 +59,8 @@ data class Mark(
     val searching: Boolean = true,
     /** Counts taps, so that tapping the same citation again scrolls back to it. */
     val request: Int = 0,
+    /** A jump from the contents, with no passage to mark. */
+    val jump: Boolean = false,
 )
 
 @HiltViewModel
@@ -65,6 +71,7 @@ class ReaderViewModel
         private val importer: DocumentImporter,
         private val files: FileStore,
         private val store: DocumentStore,
+        private val structures: Structures,
         private val indexer: EmbeddingIndexer,
         private val models: ModelManager,
         lifecycle: ModelLifecycle,
@@ -120,6 +127,9 @@ class ReaderViewModel
                         .map { it.number }
                         .toSet()
                 opened.value = OpenFile(found?.title.orEmpty(), pages?.count ?: 0, opening = false, doubtful)
+                // The pages show at once; an older file may need its contents worked out first.
+                val sections = found?.let { withContext(Dispatchers.IO) { structures.of(it).sections } }.orEmpty()
+                opened.value = opened.value.copy(sections = sections)
             }
         }
 
@@ -141,6 +151,11 @@ class ReaderViewModel
                         }
                     marked.value = Mark(page, boxes, searching = false, request = request)
                 }
+        }
+
+        fun goTo(page: Int) {
+            marking?.cancel()
+            marked.value = Mark(page, searching = false, request = (marked.value?.request ?: 0) + 1, jump = true)
         }
 
         fun loadModel() {

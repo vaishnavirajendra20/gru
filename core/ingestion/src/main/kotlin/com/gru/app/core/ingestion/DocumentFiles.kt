@@ -34,6 +34,16 @@ object DocumentFiles {
         version: Int,
     ): String = "$id/reader${suffix(version)}.pdf"
 
+    fun structure(
+        id: String,
+        version: Int,
+    ): String = "$id/structure${suffix(version)}.json"
+
+    fun summary(
+        id: String,
+        version: Int,
+    ): String = "$id/document_summary${suffix(version)}.json"
+
     /** The stored originals of a version, in page order. */
     fun originals(
         files: FileStore,
@@ -57,6 +67,8 @@ object DocumentFiles {
             files.delete(StorageArea.DOCUMENTS, path)
         }
         files.delete(StorageArea.DOCUMENTS, derived(id, version))
+        files.delete(StorageArea.DOCUMENTS, structure(id, version))
+        files.delete(StorageArea.DOCUMENTS, summary(id, version))
     }
 }
 

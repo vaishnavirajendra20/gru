@@ -16,6 +16,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -38,6 +40,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.gru.app.core.model.DocumentSection
 
 // Widths and shares from the UX spec, sections 2 and 5.3.
 private val SIDE_BY_SIDE = 600.dp
@@ -47,6 +50,7 @@ private const val MEDIUM_SHARE = 0.55f
 private const val LEAST_SHARE = 0.35f
 private const val MOST_SHARE = 0.7f
 private val HANDLE = 16.dp
+private val INDENT = 12.dp
 
 /** Plan Part 2.15: the pages of one file beside a chat about it. */
 @Composable
@@ -71,7 +75,12 @@ fun ReaderScreen(
             // On a narrow window the chat covers the reader, so Back returns to the page first.
             BackHandler(enabled = !wide && chatOpen) { chatOpen = false }
             Column(modifier = Modifier.fillMaxSize()) {
-                Header(file.title, chatOpen, onBack) { chatOpen = !chatOpen }
+                Header(file.title, chatOpen, onBack, { chatOpen = !chatOpen }) {
+                    Contents(file.sections) {
+                        if (!wide) chatOpen = false
+                        viewModel.goTo(it)
+                    }
+                }
                 Row(modifier = Modifier.weight(1f)) {
                     if (wide || !chatOpen) {
                         val modifier = if (wide && chatOpen) Modifier.fillMaxWidth(share) else Modifier.fillMaxWidth()
@@ -94,6 +103,7 @@ private fun Header(
     chatOpen: Boolean,
     onBack: () -> Unit,
     onToggleChat: () -> Unit,
+    actions: @Composable () -> Unit,
 ) {
     Row(modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
         TextButton(onClick = onBack) { Text(stringResource(R.string.reader_back)) }
@@ -104,8 +114,38 @@ private fun Header(
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
         )
+        actions()
         TextButton(onClick = onToggleChat) {
             Text(stringResource(if (chatOpen) R.string.reader_hide_chat else R.string.reader_show_chat))
+        }
+    }
+}
+
+/** The headings of the file, indented by depth; choosing one shows its first page. */
+@Composable
+private fun Contents(
+    sections: List<DocumentSection>,
+    onChoose: (Int) -> Unit,
+) {
+    if (sections.isEmpty()) return
+    var open by rememberSaveable { mutableStateOf(false) }
+    Box {
+        TextButton(onClick = { open = true }) { Text(stringResource(R.string.reader_contents)) }
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            sections.forEach { section ->
+                DropdownMenuItem(
+                    text = {
+                        Text(
+                            stringResource(R.string.reader_contents_entry, section.title, section.startPage),
+                            Modifier.padding(start = INDENT * (section.level - 1)),
+                        )
+                    },
+                    onClick = {
+                        open = false
+                        onChoose(section.startPage)
+                    },
+                )
+            }
         }
     }
 }

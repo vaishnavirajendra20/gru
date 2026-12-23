@@ -13,6 +13,7 @@ android {
 dependencies {
     androidTestImplementation(project(":ai:litert"))
     androidTestImplementation(project(":ai:ocr"))
+    androidTestImplementation(libs.pdfbox.android)
     androidTestImplementation(project(":core:ingestion"))
     androidTestImplementation(project(":core:storage"))
     androidTestImplementation(project(":core:retrieval"))

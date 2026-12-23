@@ -4,6 +4,8 @@
     <string name="reader_show_chat">Show chat</string>
     <string name="reader_hide_chat">Hide chat</string>
     <string name="reader_divider">Drag to resize the page and the chat</string>
+    <string name="reader_contents">Contents</string>
+    <string name="reader_contents_entry">%1$s · %2$d</string>
     <string name="reader_page">Page %1$d</string>
     <string name="reader_page_doubtful">Page %1$d · this page may be unreliable</string>
     <string name="reader_cannot_open">This file could not be opened.</string>

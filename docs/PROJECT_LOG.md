@@ -53,3 +53,6 @@ Document versions, import jobs and the first parsers (D-036). Migration tests pa
 
 ### 2026-12-23 - dbSchema 7.0.0, parser 2.0.0, modelCatalog 1.2.0
 Page source and confidence, page blocks, two reading models (D-037). Migration tests pass; seed-retrieval passes against baseline. OCR on computer-drawn seed pages in `docs/eval-results/stage3-ocr/`.
+
+### 2026-12-23 - parser 3.0.0
+Document structure reconstruction (D-038). Seed heading test in `docs/eval-results/stage3-structure/`; seed-retrieval passes against baseline.

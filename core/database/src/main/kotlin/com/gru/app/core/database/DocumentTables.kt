@@ -141,11 +141,12 @@ internal interface DocumentDao {
 
     @Query(
         "SELECT * FROM page_block WHERE documentId = :documentId AND page = :page AND " +
-            "version = (SELECT version FROM document WHERE id = :documentId) ORDER BY position",
+            "version = COALESCE(:version, (SELECT version FROM document WHERE id = :documentId)) ORDER BY position",
     )
     suspend fun blocks(
         documentId: String,
         page: Int,
+        version: Int?,
     ): List<PageBlockEntity>
 
     @Query("DELETE FROM document_page WHERE documentId = :documentId AND (:version IS NULL OR version = :version)")

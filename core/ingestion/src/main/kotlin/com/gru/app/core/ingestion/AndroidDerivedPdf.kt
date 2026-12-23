@@ -19,7 +19,7 @@ private const val WIDTH = 595
 private const val HEIGHT = 842
 private const val MARGIN = 48
 private const val TEXT_SIZE = 12f
-private val HEADING = Regex("(?m)^# ")
+private val HEADING = Regex("(?m)^#{1,6} ")
 
 /** The longer side a picture is decoded at: sharp enough for OCR, small enough for memory. */
 private const val MAX_IMAGE_SIDE = 2000

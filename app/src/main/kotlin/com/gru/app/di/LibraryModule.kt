@@ -21,10 +21,12 @@ import com.gru.app.core.ingestion.ImportPipeline
 import com.gru.app.core.ingestion.ImportServices
 import com.gru.app.core.ingestion.ImportSources
 import com.gru.app.core.ingestion.PageReader
+import com.gru.app.core.ingestion.PdfBoxOutliner
 import com.gru.app.core.ingestion.PdfBoxTextExtractor
 import com.gru.app.core.ingestion.PdfParser
 import com.gru.app.core.ingestion.Scans
 import com.gru.app.core.ingestion.SlidesParser
+import com.gru.app.core.ingestion.Structures
 import com.gru.app.core.ingestion.TextParser
 import com.gru.app.core.ingestion.WorkImportScheduler
 import com.gru.app.core.model.ModelCatalogue
@@ -135,6 +137,14 @@ object LibraryModule {
 
     @Provides
     @Singleton
+    fun structures(
+        @ApplicationContext context: Context,
+        store: DocumentStore,
+        files: FileStore,
+    ): Structures = Structures(store, files, PdfBoxOutliner(context))
+
+    @Provides
+    @Singleton
     fun importPipeline(
         @ApplicationContext context: Context,
         store: DocumentStore,
@@ -142,6 +152,7 @@ object LibraryModule {
         files: FileStore,
         services: ImportServices,
         ocr: OcrProvider,
+        structures: Structures,
     ): ImportPipeline =
         ImportPipeline(
             store,
@@ -151,6 +162,7 @@ object LibraryModule {
             listOf(PdfParser(PdfBoxTextExtractor(context)), ImageParser(), TextParser(), DocxParser(), SlidesParser()),
             AndroidDerivedPdf(),
             PageReader(AndroidPageImages(files), ocr),
+            structures,
             services,
         )
 

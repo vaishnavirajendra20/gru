@@ -21,7 +21,7 @@ import java.io.IOException
 import java.util.zip.ZipException
 
 /** Bumped when a parser starts to read a file differently. */
-const val PARSER_VERSION = "2"
+const val PARSER_VERSION = "3"
 
 /** A step that kills the process every time must not be retried for ever. */
 private const val MAX_ATTEMPTS = 3
@@ -61,11 +61,12 @@ class ImportPipeline(
     parsers: List<DocumentParser>,
     derived: DerivedPdf,
     reader: PageReader,
+    structures: Structures,
     private val services: ImportServices,
 ) {
     private val lock = Mutex()
     var hooks = PipelineHooks()
-    private val steps = ImportSteps(store, jobs, files, sources, parsers, derived, reader, services) { hooks }
+    private val steps = ImportSteps(store, jobs, files, sources, parsers, derived, reader, structures, services) { hooks }
 
     suspend fun run(documentId: String) =
         withContext(services.dispatchers.io) {

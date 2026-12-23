@@ -54,7 +54,8 @@ internal class MemoryStore :
     override suspend fun blocks(
         documentId: String,
         page: Int,
-    ) = found[Triple(documentId, saved.getValue(documentId).version, page)].orEmpty()
+        version: Int?,
+    ) = found[Triple(documentId, version ?: saved.getValue(documentId).version, page)].orEmpty()
 
     override suspend fun clearPages(
         documentId: String,

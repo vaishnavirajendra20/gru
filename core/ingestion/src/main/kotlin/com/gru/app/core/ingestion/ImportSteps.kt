@@ -39,30 +39,52 @@ internal class ImportSteps(
     private val parsers: List<DocumentParser>,
     private val derived: DerivedPdf,
     private val reader: PageReader,
+    private val structures: Structures,
     private val services: ImportServices,
     private val hooks: () -> PipelineHooks,
 ) {
     suspend fun run(job: ImportJob): ImportJob =
         when (job.stage) {
-            ImportStage.VALIDATE -> validate(job)
+            ImportStage.VALIDATE -> {
+                validate(job)
+            }
 
-            ImportStage.COPY -> copy(job)
+            ImportStage.COPY -> {
+                copy(job)
+            }
 
-            ImportStage.HASH -> hash(job)
+            ImportStage.HASH -> {
+                hash(job)
+            }
 
-            ImportStage.PARSE -> parse(job)
+            ImportStage.PARSE -> {
+                parse(job)
+            }
 
-            ImportStage.STRUCTURE -> job.also { derive(it) }
+            ImportStage.STRUCTURE -> {
+                job.also {
+                    derive(it)
+                    structures.build(it.documentId, it.version, it.type)
+                }
+            }
 
-            ImportStage.CHUNK -> job.also { chunk(it.documentId, it.version) }
+            ImportStage.CHUNK -> {
+                job.also { chunk(it.documentId, it.version) }
+            }
 
-            ImportStage.EMBED -> job.also { hooks().embed() }
+            ImportStage.EMBED -> {
+                job.also { hooks().embed() }
+            }
 
-            ImportStage.VERIFY -> job.also { verify(it) }
+            ImportStage.VERIFY -> {
+                job.also { verify(it) }
+            }
 
             // Whether a page needs recognising is decided page by page while parsing. The word index follows the
             // chunk table by itself.
-            ImportStage.DETECT, ImportStage.INDEX, ImportStage.COMPLETE -> job
+            ImportStage.DETECT, ImportStage.INDEX, ImportStage.COMPLETE -> {
+                job
+            }
         }
 
     private fun validate(job: ImportJob): ImportJob {

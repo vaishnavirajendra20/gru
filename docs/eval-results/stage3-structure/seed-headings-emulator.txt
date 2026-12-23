@@ -1,0 +1,4 @@
+STRUCTURE style=SIZES expected=32 found=32 precision=1.0 recall=1.0 valid=true source=INFERRED elements={PARAGRAPH=46, FIGURE_CAPTION=12, LIST=9, CALLOUT=6, DEFINITION=1} ms=515
+STRUCTURE style=BOLD_NUMBERED expected=32 found=32 precision=1.0 recall=1.0 valid=true source=INFERRED elements={PARAGRAPH=41, FIGURE_CAPTION=12, LIST=9, CALLOUT=6, DEFINITION=1} ms=309
+STRUCTURE style=BOOKMARKS expected=32 found=32 precision=1.0 recall=1.0 valid=true source=OUTLINE elements={PARAGRAPH=46, FIGURE_CAPTION=12, LIST=9, CALLOUT=6, DEFINITION=1} ms=294
+STRUCTURE style=CONTENTS expected=6 found=6 precision=1.0 recall=1.0 valid=true source=CONTENTS elements={PARAGRAPH=36, FIGURE_CAPTION=12, LIST=9, CALLOUT=6, DEFINITION=1} ms=234

@@ -13,6 +13,7 @@ private const val MIN_CAPITALS = 4
 private val DANGLING = setOf("a", "an", "and", "as", "at", "by", "for", "from", "in", "is", "of", "on", "or", "the", "to", "with")
 
 private val NUMBERED = Regex("""^((chapter|unit|section)\s+\d+\b.*|\d+(\.\d+)+\.?\s+\p{Lu}.*)$""", RegexOption.IGNORE_CASE)
+private val MARKDOWN = Regex("""^#{1,6} """)
 private val SENTENCE_END = Regex("""[.!?:]["')\]]?$""")
 
 /**
@@ -70,11 +71,16 @@ object Chunker {
     private fun isHeading(
         line: String,
         previous: String,
-    ): Boolean {
-        val markdown = line.startsWith("# ") || line.startsWith("## ")
-        val couldBe = line.length <= MAX_HEADING && !SENTENCE_END.containsMatchIn(line)
-        return markdown || (couldBe && (NUMBERED.matches(line) || isCapitals(line) || isShortTitle(line, previous)))
-    }
+    ): Boolean = MARKDOWN.containsMatchIn(line) || looksLikeTitle(line, previous)
+
+    /** A heading in text that carries no styles, judged from the line and the one before. */
+    fun looksLikeTitle(
+        line: String,
+        previous: String,
+    ): Boolean =
+        line.length <= MAX_HEADING &&
+            !SENTENCE_END.containsMatchIn(line) &&
+            (NUMBERED.matches(line) || isCapitals(line) || isShortTitle(line, previous))
 
     private fun isCapitals(line: String): Boolean {
         val letters = line.filter(Char::isLetter)

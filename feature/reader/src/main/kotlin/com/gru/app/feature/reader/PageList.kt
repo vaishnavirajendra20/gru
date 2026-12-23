@@ -78,7 +78,7 @@ internal fun PageList(
             file.opening -> CircularProgressIndicator(Modifier.align(Alignment.CenterHorizontally).padding(24.dp))
             file.pageCount == 0 -> Text(stringResource(R.string.reader_cannot_open), Modifier.padding(24.dp))
         }
-        if (current != null && !current.searching && current.boxes.isEmpty()) {
+        if (current != null && current.unmarked) {
             Text(
                 stringResource(R.string.reader_passage_not_marked, current.page),
                 style = MaterialTheme.typography.bodySmall,
@@ -125,3 +125,6 @@ private fun Page(
         }
     }
 }
+
+/** A passage was looked for on the page and not found. */
+private val Mark.unmarked: Boolean get() = !jump && !searching && boxes.isEmpty()

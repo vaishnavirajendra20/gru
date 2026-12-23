@@ -344,6 +344,18 @@ Alternatives: ML Kit (not used, D-018); Tesseract (not tested); Chinese-and-Engl
 Consequences: database version 7, parser 2.0.0, model catalogue 1.2.0. No handwriting, no formulas as formulas, no text from pictures inside Word or slides.
 Links: `ai/ocr/`, `core/ingestion/`, `docs/eval-results/stage3-ocr/`.
 
+## D-038 - Document structure by rules, kept as derived files
+Date: 2026-12-23 | Status: accepted, DRAFT | Part: 3.3
+Context: the plan asks for a section tree, page blocks and extracted definitions, formulas and key terms, with model help optional.
+Decision:
+- Headings come from the first of: the PDF's bookmarks; a contents page whose titles are found again on later pages; the look of the lines (size, weight where bold is rare, numbering, Markdown or Word heading level, slide title). Text with no styles (scans, plain text) uses numbering and the existing title guess.
+- Paragraphs, lists, captions, definitions, callouts, tables and formulas are told apart by rules. No model is used, so nothing is marked AI-derived; the producer is `rules@1`.
+- Kept as `structure.json` (sections, elements) and `document_summary.json` (definitions, formulas, key terms) beside each version. No database table: both can be rebuilt, and nothing queries across documents yet. No written summary is produced; that needs a model and is left to a later part.
+- Files imported earlier get their structure when first opened. The reader has a Contents menu.
+Alternatives: a `DocumentSection` table now (nothing needs it before 3.4); model-assisted classification (optional in the plan; slow on device and unmeasured).
+Consequences: parser 3.0.0 (Word heading levels and slide titles). Chunking is unchanged; Part 3.4 takes its parents from the elements. Figures are found by their captions only.
+Links: `core/ingestion/`, `docs/eval-results/stage3-structure/`.
+
 ## OPEN DECISIONS (to be resolved in the part shown)
 - Runtime, models, embedding, vector index, PDF/OCR, handwriting, speech, symbolic engine, math renderer - Parts 0.5, 1.5-1.7 and the parts listed in AI_BUILD_PLAN.md section 5.2
 
