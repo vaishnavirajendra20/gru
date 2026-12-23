@@ -3,15 +3,15 @@
     "registry":  1,
     "entries":  {
                     "dbSchema":  {
-                                     "version":  "6.0.0",
-                                     "notes":  "Document versions and import jobs (D-036).",
+                                     "version":  "7.0.0",
+                                     "notes":  "Page source, confidence and blocks (D-037).",
                                      "regression":  [
                                                         "migration-tests"
                                                     ]
                                  },
                     "parser":  {
-                                   "version":  "1.0.0",
-                                   "notes":  "PDF, picture, text, Word and slide parsers (D-036).",
+                                   "version":  "2.0.0",
+                                   "notes":  "Page-by-page OCR routing and text repair (D-037).",
                                    "regression":  [
                                                       "seed-docs",
                                                       "seed-retrieval"
