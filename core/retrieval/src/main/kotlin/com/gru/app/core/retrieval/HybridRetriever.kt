@@ -4,6 +4,7 @@ import com.gru.app.core.aiapi.EmbedKind
 import com.gru.app.core.aiapi.EmbeddingProvider
 import com.gru.app.core.common.AppResult
 import com.gru.app.core.database.VectorStore
+import com.gru.app.core.model.SearchFilter
 import com.gru.app.core.model.SearchHit
 
 private const val DEFAULT_LIMIT = 8
@@ -30,9 +31,11 @@ class HybridRetriever(
         query: String,
         documentId: String? = null,
         limit: Int = DEFAULT_LIMIT,
+        filter: SearchFilter = SearchFilter(),
     ): List<SearchHit> {
-        val words = keyword.search(query, documentId, CANDIDATES)
-        val meaning = if (query.isBlank() || '"' in query) emptyList() else similar(query, documentId, CANDIDATES)
+        val within = filter.within(documentId)
+        val words = keyword.search(query, limit = CANDIDATES, filter = within)
+        val meaning = if (query.isBlank() || '"' in query) emptyList() else similar(query, limit = CANDIDATES, filter = within)
         return fuse(words, meaning).take(limit)
     }
 
@@ -42,10 +45,11 @@ class HybridRetriever(
         documentId: String? = null,
         limit: Int = DEFAULT_LIMIT,
         floor: Float = MIN_SIMILARITY,
+        filter: SearchFilter = SearchFilter(),
     ): List<SearchHit> {
         val vector = (provider.embed(listOf(query), EmbedKind.QUERY) as? AppResult.Ok)?.value?.single()
         if (vector == null) return emptyList()
-        val near = index.nearest(vector, documentId, limit).filter { it.similarity >= floor }
+        val near = index.nearest(vector, filter.within(documentId), limit).filter { it.similarity >= floor }
         val chunks = store.chunks(near.map { it.chunkId }).associateBy { it.id }
         return near.mapNotNull { neighbour ->
             chunks[neighbour.chunkId]?.let {

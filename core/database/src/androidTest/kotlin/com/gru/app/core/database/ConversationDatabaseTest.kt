@@ -15,6 +15,7 @@ import com.gru.app.core.model.EmbeddingSet
 import com.gru.app.core.model.ImportJob
 import com.gru.app.core.model.ImportStage
 import com.gru.app.core.model.Role
+import com.gru.app.core.model.SearchFilter
 import com.gru.app.core.model.SessionSummary
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
@@ -88,7 +89,7 @@ class ConversationDatabaseTest {
             val document = Document("d", "Cells", "hash", 10, 1, DocumentState.READY)
             store.insert(document)
             store.replaceChunks("d", listOf(DocumentChunk("d", 1, 0, null, "A cell is a unit of life.")))
-            assertEquals(1, store.search("cell", null, 5).size)
+            assertEquals(1, store.search("cell", SearchFilter(), 5).size)
             store.delete("d")
             // A row left in the index would be joined to nothing, so look at the index itself.
             database.close()
@@ -187,8 +188,8 @@ class ConversationDatabaseTest {
             vectors.save(chunk.id, new.key, byteArrayOf(3, 4))
             vectors.keepOnly(new.key)
             assertEquals(listOf(new), vectors.sets())
-            assertEquals(0, vectors.vectors(old.key, null).size)
-            assertEquals(1, vectors.vectors(new.key, null).size)
+            assertEquals(0, vectors.vectors(old.key).size)
+            assertEquals(1, vectors.vectors(new.key).size)
             database.close()
         }
 
@@ -222,7 +223,7 @@ class ConversationDatabaseTest {
             documents.replaceChunks("d", chunks)
             assertEquals(chunks, context.neighbours("d", 1))
             assertEquals(chunks.take(2), context.section("d", 0))
-            assertEquals(chunks[1], documents.search("water", null, 5).single().chunk)
+            assertEquals(chunks[1], documents.search("water", SearchFilter(), 5).single().chunk)
             // The same text keeps its row and takes the new details.
             val moved = chunks[1].copy(position = 0, sectionPath = "Cells", nextId = null)
             documents.replaceChunks("d", listOf(moved))
@@ -248,9 +249,9 @@ class ConversationDatabaseTest {
                 listOf(DocumentChunk("d", 1, 0, null, "New."), DocumentChunk("d", 1, 1, null, "Kept.")),
             )
             assertEquals(1, vectors.pendingCount("m"))
-            assertEquals(1, vectors.vectors("m", null).size)
-            assertEquals(1, documents.search("kept", null, 5).size)
-            assertEquals(0, documents.search("old", null, 5).size)
+            assertEquals(1, vectors.vectors("m").size)
+            assertEquals(1, documents.search("kept", SearchFilter(), 5).size)
+            assertEquals(0, documents.search("old", SearchFilter(), 5).size)
 
             val job = ImportJob("d", 2, "a.pdf", listOf("content://a", "content://b"), ImportStage.PARSE, page = 3)
             imports.saveJob(job)
@@ -273,10 +274,10 @@ class ConversationDatabaseTest {
             assertEquals(0, vectors.pendingCount("m"))
             assertEquals("Cells", vectors.chunks(listOf(chunk.id)).single().documentTitle)
             documents.delete("d")
-            assertEquals(0, vectors.vectors("m", null).size)
+            assertEquals(0, vectors.vectors("m").size)
             // A vector that arrives after its chunk has gone is dropped, not an error.
             vectors.save(chunk.id, "m", byteArrayOf(1))
-            assertEquals(0, vectors.vectors("m", null).size)
+            assertEquals(0, vectors.vectors("m").size)
             database.close()
         }
 

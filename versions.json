@@ -3,8 +3,8 @@
     "registry":  1,
     "entries":  {
                     "dbSchema":  {
-                                     "version":  "9.0.0",
-                                     "notes":  "What made each vector set (D-040).",
+                                     "version":  "10.0.0",
+                                     "notes":  "Vector checksums (D-041).",
                                      "regression":  [
                                                         "migration-tests"
                                                     ]
@@ -33,8 +33,8 @@
                                                           ]
                                        },
                     "vectorIndex":  {
-                                        "version":  "1.0.0",
-                                        "notes":  "Flat scan over int8 vectors (D-031).",
+                                        "version":  "2.0.0",
+                                        "notes":  "Paged, filtered, checksummed (D-041).",
                                         "regression":  [
                                                            "seed-retrieval"
                                                        ]

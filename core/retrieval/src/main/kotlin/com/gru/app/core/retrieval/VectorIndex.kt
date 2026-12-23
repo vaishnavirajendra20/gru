@@ -1,10 +1,13 @@
 package com.gru.app.core.retrieval
 
 import com.gru.app.core.database.VectorStore
+import com.gru.app.core.model.SearchFilter
 import kotlin.math.roundToInt
 import kotlin.math.sqrt
 
 private const val SCALE = 127
+private const val PAGE = 500
+private val CLOSEST = compareByDescending<Neighbour> { it.similarity }.thenBy { it.chunkId }
 
 /** A chunk and how close its vector is to the query's (cosine, -1 to 1). */
 data class Neighbour(
@@ -16,7 +19,7 @@ interface VectorIndex {
     /** The closest [limit] chunks, closest first. */
     suspend fun nearest(
         query: FloatArray,
-        documentId: String?,
+        filter: SearchFilter,
         limit: Int,
     ): List<Neighbour>
 }
@@ -29,18 +32,25 @@ class FlatVectorIndex(
     private val store: VectorStore,
     /** Read at each search, as the installed model can change. */
     private val model: () -> String,
+    private val pageSize: Int = PAGE,
 ) : VectorIndex {
     override suspend fun nearest(
         query: FloatArray,
-        documentId: String?,
+        filter: SearchFilter,
         limit: Int,
-    ): List<Neighbour> =
-        store
-            .vectors(model(), documentId)
-            .filter { it.vector.size == query.size }
-            .map { Neighbour(it.chunkId, cosine(query, it.vector)) }
-            .sortedWith(compareByDescending<Neighbour> { it.similarity }.thenBy { it.chunkId })
-            .take(limit)
+    ): List<Neighbour> {
+        val key = model()
+        var best = emptyList<Neighbour>()
+        var after = 0L
+        // A page at a time, keeping only the closest so far.
+        do {
+            val page = store.vectors(key, filter, after, pageSize)
+            val scored = page.filter { it.vector.size == query.size }.map { Neighbour(it.chunkId, cosine(query, it.vector)) }
+            best = (best + scored).sortedWith(CLOSEST).take(limit)
+            after = page.lastOrNull()?.chunkId ?: after
+        } while (page.size == pageSize)
+        return best
+    }
 
     private fun cosine(
         query: FloatArray,

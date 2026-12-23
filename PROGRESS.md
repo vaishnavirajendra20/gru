@@ -3,7 +3,7 @@
 Live tracker for `AI_BUILD_PLAN.md`. Update after every task. Status codes: TODO | IN_PROGRESS | BLOCKED-HUMAN | BLOCKED-DEP | DONE | DONE-WITH-LIMITS | DONE-DEVICE-PENDING (done on host/emulator; real-device checks queued in `docs/device-queue.md`, decision D-010).
 A part is DONE only when all tasks are done, Accept criteria pass, tests pass and notes are recorded. Do not start a stage until the previous stage gate is PASSED.
 
-**Current position:** Stage 2 gate passed with limits; Stage 3. Next: Part 3.6 (Parts 1.1 to 3.5 done; Stage 0 gate passed with limits; device checks queued, see `docs/device-queue.md`; no device needed until the final round, D-010).
+**Current position:** Stage 2 gate passed with limits; Stage 3. Next: Part 3.7 (Parts 1.1 to 3.6 done; Stage 0 gate passed with limits; device checks queued, see `docs/device-queue.md`; no device needed until the final round, D-010).
 
 ## Before Part 2.15: constrained decoding fix (DONE-WITH-LIMITS, 2026-12-23)
 - The app no longer constrains this model; the conversation summary puts its shape in the prompt (D-032). `check.ps1` passes.
@@ -81,7 +81,7 @@ Gate status: NOT PASSED
 | 3.3 | Document structure reconstruction | DONE | Section tree from bookmarks, contents page or line styles; page blocks; definitions, formulas and key terms; Contents menu (D-038). Heading precision and recall 1.0 on four layouts the agent made from the seed documents (emulator); real textbooks untested. |
 | 3.4 | Source-aware chunking | DONE | Chunks by section and block, 64 tokens, full details and stable ids, neighbour and section lookup (D-039). Tuned on the seed set on the emulator only; hybrid first-place hits 0.98 (old chunker 0.92). Real textbooks untested. |
 | 3.5 | Local embedding model integration | DONE-DEVICE-PENDING | Waits for the language model, pauses for heat or low battery, records what made each vector set, rebuilds on a model change (D-040). About 85-90 chunks/s offline on the emulator; per-tier speed queued (Q-033). English only. |
-| 3.6 | Full-text and vector indexes | TODO | |
+| 3.6 | Full-text and vector indexes | DONE | Filtered, paged, checked and repaired at start, rebuildable; ready only when sound; deletion leaves nothing (D-041). Tested on the emulator; large libraries not measured; source label filter waits for notes. |
 | 3.7 | Hybrid retrieval | TODO | |
 | 3.8 | Context assembly | TODO | |
 | 3.9 | Grounded answers and citations | TODO | |

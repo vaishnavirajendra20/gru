@@ -1,6 +1,7 @@
 package com.gru.app.core.retrieval
 
 import com.gru.app.core.database.DocumentStore
+import com.gru.app.core.model.SearchFilter
 import com.gru.app.core.model.SearchHit
 
 private const val DEFAULT_LIMIT = 8
@@ -24,9 +25,10 @@ class KeywordRetriever(
         query: String,
         documentId: String? = null,
         limit: Int = DEFAULT_LIMIT,
+        filter: SearchFilter = SearchFilter(),
     ): List<SearchHit> {
         val match = matchExpression(query) ?: return emptyList()
-        return store.search(match, documentId, limit)
+        return store.search(match, filter.within(documentId), limit)
     }
 
     companion object {

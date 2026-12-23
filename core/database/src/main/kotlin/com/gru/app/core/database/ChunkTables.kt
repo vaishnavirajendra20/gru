@@ -50,6 +50,16 @@ internal data class SearchRow(
 )
 
 /**
+ * The chunks a search may return (plan T3.6.5): those of ready documents, of the version in use, inside the filter.
+ * `c` is document_chunk and `d` its document.
+ */
+internal const val SEARCHABLE =
+    "d.state = 'READY' AND c.version = d.version AND (:anyDocument OR c.documentId IN (:documents)) " +
+        "AND (:anyType OR c.blockType IN (:types)) AND c.page BETWEEN :firstPage AND :lastPage " +
+        "AND (:chapter IS NULL OR c.sectionPath = :chapter " +
+        "OR substr(c.sectionPath, 1, length(:chapter) + 3) = :chapter || ' > ')"
+
+/**
  * The FTS5 index over chunk headings and text. Room cannot declare FTS5 tables, so it is created by hand, and the
  * triggers keep it in step inside the same transaction as the chunk rows (cascading deletes included).
  */
@@ -134,12 +144,18 @@ internal interface ChunkDao {
             "bm25(chunk_index, 2.0, 1.0) AS weight " +
             "FROM chunk_index JOIN document_chunk c ON c.id = chunk_index.rowid " +
             "JOIN document d ON d.id = c.documentId " +
-            "WHERE chunk_index MATCH :match AND d.state = 'READY' AND (:documentId IS NULL OR c.documentId = :documentId) " +
-            "ORDER BY weight, c.documentId, c.position LIMIT :limit",
+            "WHERE chunk_index MATCH :match AND $SEARCHABLE ORDER BY weight, c.documentId, c.position LIMIT :limit",
     )
+    @Suppress("LongParameterList") // Room cannot bind the fields of one object
     suspend fun search(
         match: String,
-        documentId: String?,
+        anyDocument: Boolean,
+        documents: List<String>,
+        anyType: Boolean,
+        types: List<String>,
+        firstPage: Int,
+        lastPage: Int,
+        chapter: String?,
         limit: Int,
     ): List<SearchRow>
 }

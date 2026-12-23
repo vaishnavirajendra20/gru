@@ -8,6 +8,7 @@ import com.gru.app.core.model.DocumentPage
 import com.gru.app.core.model.DocumentVersion
 import com.gru.app.core.model.ImportJob
 import com.gru.app.core.model.PageBlock
+import com.gru.app.core.model.SearchFilter
 import com.gru.app.core.model.SearchHit
 
 /** The store's contract in memory: pages per version, one job per document, a unique checksum. */
@@ -92,7 +93,7 @@ internal class MemoryStore :
 
     override suspend fun search(
         match: String,
-        documentId: String?,
+        filter: SearchFilter,
         limit: Int,
     ) = emptyList<SearchHit>()
 

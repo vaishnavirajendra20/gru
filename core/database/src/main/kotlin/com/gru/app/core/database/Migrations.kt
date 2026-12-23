@@ -156,3 +156,12 @@ internal val MIGRATION_8_9 =
                     "NOT NULL, PRIMARY KEY(`model`))",
             )
     }
+
+/** Vectors carry a checksum (Part 3.6). Those without one are dropped and made again from their chunks. */
+internal val MIGRATION_9_10 =
+    object : Migration(9, 10) {
+        override fun migrate(connection: SQLiteConnection) {
+            connection.execSQL("DELETE FROM chunk_embedding")
+            connection.execSQL("ALTER TABLE `chunk_embedding` ADD COLUMN `checksum` INTEGER NOT NULL DEFAULT 0")
+        }
+    }

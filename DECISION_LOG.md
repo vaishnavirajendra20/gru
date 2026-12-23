@@ -383,6 +383,18 @@ Language (D-004, English only): 4 questions each. French and Spanish found the r
 Consequences: a question can wait for one batch of indexing; indexing waits for a whole reply. Speed per device tier is not known (Q-033). The catalogue has one search model version, so a real model swap has only been tested with stand-ins.
 Links: `core/modelmanager/`, `core/retrieval/`.
 
+## D-041 - Search indexes: kept in the database, checked at start, filtered, read in pages
+Date: 2026-12-23 | Status: accepted | Part: 3.6
+Context: the plan asks for persisted, filtered full-text and vector indexes with a lifecycle: checks, rebuild and no orphans.
+Decision:
+- Vectors stay as rows beside their chunks (D-031), so they are saved in the same transactions and deleted with them. Search reads them 500 at a time and keeps the closest. No separate index file.
+- `SearchFilter` limits both searches by documents, chapter (section path), pages and block type. A folder or subject is a set of documents. Every chunk is the student's original file, so a source label filter waits for notes (Part 4).
+- When the app starts, `IndexKeeper` runs the word index's own integrity check against the chunks and rebuilds it if that fails, and drops vectors with a wrong checksum or size or no chunk; they are made again. A search that meets a damaged index rebuilds it and answers. `rebuildAll` remakes both.
+- A new file is ready only after the word index checks sound. Chunks of a version still being imported are not searched, so a file being replaced returns nothing between cutting and completion.
+- Chunks of a file being imported are now embedded during its import, not only when a screen is next opened.
+Consequences: db schema 10 (drops stored vectors once; they are remade), vector index 2.0.0. Filters have no screen yet (Parts 3.7, 4.2). The start-up check reads the whole index; its cost on a large library is not measured. Damage to the database file itself is not covered.
+Links: `core/database/`, `core/retrieval/`.
+
 ## OPEN DECISIONS (to be resolved in the part shown)
 - Runtime, models, embedding, vector index, PDF/OCR, handwriting, speech, symbolic engine, math renderer - Parts 0.5, 1.5-1.7 and the parts listed in AI_BUILD_PLAN.md section 5.2
 

@@ -25,7 +25,7 @@ import java.io.File
         IndexJobEntity::class,
         PageBlockEntity::class,
     ],
-    version = 9,
+    version = 10,
     exportSchema = true,
 )
 internal abstract class GruDatabase : RoomDatabase() {
@@ -38,6 +38,8 @@ internal abstract class GruDatabase : RoomDatabase() {
     abstract fun embeddings(): EmbeddingDao
 
     abstract fun imports(): ImportDao
+
+    abstract fun indexes(): IndexDao
 
     companion object {
         /** Inside the app-private `database` folder of `core/storage`. */
@@ -69,6 +71,7 @@ internal abstract class GruDatabase : RoomDatabase() {
                     MIGRATION_6_7,
                     MIGRATION_7_8,
                     MIGRATION_8_9,
+                    MIGRATION_9_10,
                 ).addCallback(createChunkIndex)
                 .build()
         }

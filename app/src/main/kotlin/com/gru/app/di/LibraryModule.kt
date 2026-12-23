@@ -12,6 +12,7 @@ import com.gru.app.core.common.IdGenerator
 import com.gru.app.core.database.ChunkContext
 import com.gru.app.core.database.DocumentStore
 import com.gru.app.core.database.ImportStore
+import com.gru.app.core.database.IndexStore
 import com.gru.app.core.database.VectorStore
 import com.gru.app.core.device.DeviceMonitor
 import com.gru.app.core.device.postponeBackgroundWork
@@ -44,6 +45,7 @@ import com.gru.app.core.retrieval.EmbeddingIndexer
 import com.gru.app.core.retrieval.FlatVectorIndex
 import com.gru.app.core.retrieval.GroundedAnswerer
 import com.gru.app.core.retrieval.HybridRetriever
+import com.gru.app.core.retrieval.IndexKeeper
 import com.gru.app.core.retrieval.KeywordRetriever
 import com.gru.app.core.retrieval.vectorKey
 import com.gru.app.core.storage.FileStore
@@ -123,6 +125,13 @@ object LibraryModule {
             },
             onPaused = { IndexWorker.enqueue(context) },
         )
+
+    @Provides
+    @Singleton
+    fun indexKeeper(
+        @ApplicationContext context: Context,
+        indexer: EmbeddingIndexer,
+    ): IndexKeeper = IndexKeeper(IndexStore.open(context), indexer)
 
     @Provides
     fun hybridRetriever(
@@ -216,6 +225,7 @@ object LibraryModule {
         jobs: ImportStore,
         pipeline: ImportPipeline,
         indexer: EmbeddingIndexer,
+        keeper: IndexKeeper,
         services: ImportServices,
     ): DocumentImporter {
         val importer =
@@ -227,7 +237,7 @@ object LibraryModule {
                 CoroutineScope(SupervisorJob() + services.dispatchers.default),
                 services,
             )
-        pipeline.hooks = importer.hooks { indexer.update().join() }
+        pipeline.hooks = importer.hooks({ indexer.update().join() }, keeper::wordsValid)
         return importer
     }
 }

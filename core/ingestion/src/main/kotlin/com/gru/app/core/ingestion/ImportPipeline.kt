@@ -48,6 +48,8 @@ class PipelineHooks(
     val notice: (ImportNotice) -> Unit = {},
     /** Called before each step; tests use it to stop the process there. */
     val entering: (ImportStage) -> Unit = {},
+    /** Whether the search index is sound; a document is not called ready until it is (plan T3.6.4). */
+    val validate: suspend () -> Boolean = { true },
 )
 
 /**

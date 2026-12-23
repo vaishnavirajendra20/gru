@@ -196,6 +196,15 @@ class ImportPipelineTest {
     }
 
     @Test
+    fun aFileIsNotReadyUntilItsSearchIndexIsSound() {
+        val id = add("Notes.pdf", "%PDF-Plants make glucose.")
+        val broken = pipeline()
+        broken.hooks = PipelineHooks(validate = { false })
+        run(id, broken)
+        assertEquals(DocumentState.FAILED, store.saved.getValue(id).state)
+    }
+
+    @Test
     fun theSameFileIsNotImportedTwice() {
         run(add("Notes.pdf", "%PDF-same"))
         run(add("Copy.pdf", "%PDF-same"))

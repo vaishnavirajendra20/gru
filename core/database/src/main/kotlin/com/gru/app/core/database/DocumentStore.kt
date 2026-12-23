@@ -1,6 +1,7 @@
 package com.gru.app.core.database
 
 import android.content.Context
+import androidx.sqlite.SQLiteException
 import com.gru.app.core.model.AppError
 import com.gru.app.core.model.BlockType
 import com.gru.app.core.model.Document
@@ -14,6 +15,7 @@ import com.gru.app.core.model.ImportJob
 import com.gru.app.core.model.ImportStage
 import com.gru.app.core.model.PageBlock
 import com.gru.app.core.model.PageSource
+import com.gru.app.core.model.SearchFilter
 import com.gru.app.core.model.SearchHit
 
 /** Unfinished imports and finished versions (Part 3.1). Removing a document removes both. */
@@ -114,10 +116,13 @@ interface DocumentStore {
 
     suspend fun chunkCount(documentId: String): Int
 
-    /** [match] is an FTS5 expression; only documents that are ready are searched. Best match first. */
+    /**
+     * [match] is an FTS5 expression; only documents that are ready are searched, within [filter]. Best match first. A
+     * damaged index is built again.
+     */
     suspend fun search(
         match: String,
-        documentId: String?,
+        filter: SearchFilter,
         limit: Int,
     ): List<SearchHit>
 
@@ -125,13 +130,15 @@ interface DocumentStore {
     suspend fun delete(documentId: String)
 
     companion object {
-        fun open(context: Context): DocumentStore = GruDatabase.shared(context).let { RoomDocumentStore(it.documents(), it.chunks()) }
+        fun open(context: Context): DocumentStore =
+            GruDatabase.shared(context).let { RoomDocumentStore(it.documents(), it.chunks(), it.indexes()) }
     }
 }
 
 internal class RoomDocumentStore(
     private val dao: DocumentDao,
     private val chunkDao: ChunkDao,
+    private val indexDao: IndexDao? = null,
 ) : DocumentStore {
     override suspend fun insert(document: Document) = dao.insert(document.toEntity())
 
@@ -205,12 +212,31 @@ internal class RoomDocumentStore(
 
     override suspend fun search(
         match: String,
-        documentId: String?,
+        filter: SearchFilter,
         limit: Int,
-    ): List<SearchHit> =
-        chunkDao.search(match, documentId, limit).map {
-            SearchHit(it.title, it.chunk.toModel(), it.snippet, -it.weight)
-        }
+    ): List<SearchHit> {
+        suspend fun rows() =
+            chunkDao.search(
+                match,
+                filter.documents == null,
+                filter.documents.orEmpty().toList(),
+                filter.types == null,
+                filter.types.orEmpty().map { it.name },
+                filter.pages?.first ?: 0,
+                filter.pages?.last ?: Int.MAX_VALUE,
+                filter.chapter,
+                limit,
+            )
+        val found =
+            try {
+                rows()
+            } catch (failure: SQLiteException) {
+                if (indexDao == null) throw failure
+                indexDao.rebuildWords()
+                rows()
+            }
+        return found.map { SearchHit(it.title, it.chunk.toModel(), it.snippet, -it.weight) }
+    }
 }
 
 private fun DocumentChunk.toEntity(document: String) =

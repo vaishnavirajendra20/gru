@@ -71,7 +71,10 @@ class DocumentImporter(
     val notice: StateFlow<ImportNotice?> = said.asStateFlow()
 
     /** The pipeline reports through this; call once when both are built. */
-    fun hooks(embed: suspend () -> Unit) = PipelineHooks(embed, ::publish, { said.value = it })
+    fun hooks(
+        embed: suspend () -> Unit,
+        validate: suspend () -> Boolean = { true },
+    ) = PipelineHooks(embed, ::publish, { said.value = it }, validate = validate)
 
     /** Picks up imports a killed process left behind, and cuts documents chunked in an older way again. */
     fun refresh(): Job =

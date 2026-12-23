@@ -1,5 +1,6 @@
 package com.gru.app.core.database
 
+import androidx.room.ColumnInfo
 import androidx.room.Dao
 import androidx.room.Embedded
 import androidx.room.Entity
@@ -19,6 +20,7 @@ internal class EmbeddingEntity(
     val chunkId: Long,
     val model: String,
     val vector: ByteArray,
+    @ColumnInfo(defaultValue = "0") val checksum: Long,
 )
 
 @Entity(tableName = "embedding_set")
@@ -50,7 +52,7 @@ internal class ChunkRow(
 private const val PENDING =
     "FROM document_chunk c JOIN document d ON d.id = c.documentId " +
         "LEFT JOIN chunk_embedding e ON e.chunkId = c.id AND e.model = :model " +
-        "WHERE d.state = 'READY' AND e.chunkId IS NULL"
+        "WHERE d.state != 'FAILED' AND e.chunkId IS NULL"
 
 @Dao
 internal interface EmbeddingDao {
@@ -78,23 +80,33 @@ internal interface EmbeddingDao {
 
     /** Writes nothing when the chunk was removed while its vector was being computed. */
     @Query(
-        "INSERT OR REPLACE INTO chunk_embedding (chunkId, model, vector) " +
-            "SELECT :chunkId, :model, :vector WHERE EXISTS (SELECT 1 FROM document_chunk WHERE id = :chunkId)",
+        "INSERT OR REPLACE INTO chunk_embedding (chunkId, model, vector, checksum) " +
+            "SELECT :chunkId, :model, :vector, :checksum WHERE EXISTS (SELECT 1 FROM document_chunk WHERE id = :chunkId)",
     )
     suspend fun save(
         chunkId: Long,
         model: String,
         vector: ByteArray,
+        checksum: Long,
     )
 
     @Query(
         "SELECT e.chunkId AS id, e.vector AS vector FROM chunk_embedding e " +
             "JOIN document_chunk c ON c.id = e.chunkId JOIN document d ON d.id = c.documentId " +
-            "WHERE e.model = :model AND d.state = 'READY' AND (:documentId IS NULL OR c.documentId = :documentId)",
+            "WHERE e.model = :model AND e.chunkId > :after AND $SEARCHABLE ORDER BY e.chunkId LIMIT :limit",
     )
+    @Suppress("LongParameterList") // Room cannot bind the fields of one object
     suspend fun vectors(
         model: String,
-        documentId: String?,
+        anyDocument: Boolean,
+        documents: List<String>,
+        anyType: Boolean,
+        types: List<String>,
+        firstPage: Int,
+        lastPage: Int,
+        chapter: String?,
+        after: Long,
+        limit: Int,
     ): List<VectorRow>
 
     @Query(

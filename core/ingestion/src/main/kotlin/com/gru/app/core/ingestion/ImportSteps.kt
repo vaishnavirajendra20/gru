@@ -178,6 +178,7 @@ internal class ImportSteps(
         val hashes = DocumentFiles.originals(files, job.documentId, job.version, job.type).map { files.sha256(it) }
         if (combine(hashes) != job.sha256) throw Unreadable(AppError.FileUnreadable)
         if (store.pages(job.documentId, job.version).size != job.total) throw Unreadable(AppError.ParseFailed)
+        if (!hooks().validate()) throw Unreadable(AppError.ParseFailed)
     }
 
     suspend fun complete(job: ImportJob) {

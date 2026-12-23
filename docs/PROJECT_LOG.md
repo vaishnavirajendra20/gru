@@ -62,3 +62,6 @@ Structure-aware chunking (D-039). Sweep in `docs/eval-results/stage3-chunking/`;
 
 ### 2026-12-23 - dbSchema 9.0.0
 Embedding scheduling, vector set metadata and rebuild (D-040). Measurements in `docs/eval-results/stage3-embedding/`; migration tests pass.
+
+### 2026-12-23 - dbSchema 10.0.0, vectorIndex 2.0.0
+Index filtering, paging, checks and repair (D-041). Migration and index tests pass; seed-retrieval passes against baseline, results unchanged.

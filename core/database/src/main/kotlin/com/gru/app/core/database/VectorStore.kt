@@ -3,6 +3,7 @@ package com.gru.app.core.database
 import android.content.Context
 import com.gru.app.core.model.DocumentChunk
 import com.gru.app.core.model.EmbeddingSet
+import com.gru.app.core.model.SearchFilter
 
 /** A chunk that still needs a vector. */
 data class PendingChunk(
@@ -46,9 +47,15 @@ interface VectorStore {
         vector: ByteArray,
     )
 
+    /**
+     * A page of the searchable vectors inside [filter], by chunk id, starting after [after]. Reading in pages keeps a
+     * large library out of memory.
+     */
     suspend fun vectors(
         model: String,
-        documentId: String?,
+        filter: SearchFilter = SearchFilter(),
+        after: Long = 0,
+        limit: Int = Int.MAX_VALUE,
     ): List<StoredVector>
 
     /** In no particular order; ids that no longer exist are left out. */
@@ -84,12 +91,26 @@ internal class RoomVectorStore(
         chunkId: Long,
         model: String,
         vector: ByteArray,
-    ) = dao.save(chunkId, model, vector)
+    ) = dao.save(chunkId, model, vector, checksum(vector))
 
     override suspend fun vectors(
         model: String,
-        documentId: String?,
-    ) = dao.vectors(model, documentId).map { StoredVector(it.id, it.vector) }
+        filter: SearchFilter,
+        after: Long,
+        limit: Int,
+    ) = dao
+        .vectors(
+            model,
+            filter.documents == null,
+            filter.documents.orEmpty().toList(),
+            filter.types == null,
+            filter.types.orEmpty().map { it.name },
+            filter.pages?.first ?: 0,
+            filter.pages?.last ?: Int.MAX_VALUE,
+            filter.chapter,
+            after,
+            limit,
+        ).map { StoredVector(it.id, it.vector) }
 
     override suspend fun chunks(ids: List<Long>) =
         dao.chunks(ids).map {
