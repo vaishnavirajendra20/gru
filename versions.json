@@ -3,8 +3,8 @@
     "registry":  1,
     "entries":  {
                     "dbSchema":  {
-                                     "version":  "7.0.0",
-                                     "notes":  "Page source, confidence and blocks (D-037).",
+                                     "version":  "8.0.0",
+                                     "notes":  "Chunk details (D-039).",
                                      "regression":  [
                                                         "migration-tests"
                                                     ]
@@ -18,8 +18,8 @@
                                                   ]
                                },
                     "chunkingConfig":  {
-                                           "version":  "2.0.0",
-                                           "notes":  "Chunks up to 500 characters (D-031).",
+                                           "version":  "3.0.0",
+                                           "notes":  "Structure-aware chunks up to 64 tokens, no overlap (D-039).",
                                            "regression":  [
                                                               "seed-docs",
                                                               "seed-retrieval"

@@ -107,6 +107,7 @@ class ImportPipelineTest {
             { _, _, pages, out -> out.write(pages.joinToString("|").toByteArray()) },
             reader,
             Structures(store, files) { PdfLayout() },
+            Chunker(),
             services,
         ).also { it.hooks = PipelineHooks(notice = { notice -> notices += notice }, entering = entering) }
 
@@ -178,6 +179,20 @@ class ImportPipelineTest {
         repeat(3) { runCatching { run(id, pipeline { if (it == ImportStage.PARSE) throw Killed() }) } }
         run(id)
         assertEquals(DocumentState.FAILED, store.saved.getValue(id).state)
+    }
+
+    @Test
+    fun filesChunkedAnOlderWayAreCutAgainWhenTheLibraryOpens() {
+        val id = add("Notes.pdf", "%PDF-Plants make glucose.")
+        run(id)
+        val made = runBlocking { store.versions(id).single() }
+        runBlocking {
+            store.addVersion(made.copy(chunkerVersion = "2"))
+            store.replaceChunks(id, emptyList())
+            importer().refresh().join()
+        }
+        assertEquals(listOf(CHUNKER_VERSION, CHUNKER_VERSION), store.chunks.getValue(id).map { it.chunkerVersion })
+        assertEquals(made, runBlocking { store.versions(id).single() })
     }
 
     @Test

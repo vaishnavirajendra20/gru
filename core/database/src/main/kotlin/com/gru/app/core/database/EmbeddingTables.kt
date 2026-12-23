@@ -1,6 +1,7 @@
 package com.gru.app.core.database
 
 import androidx.room.Dao
+import androidx.room.Embedded
 import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.Query
@@ -29,13 +30,8 @@ internal class VectorRow(
 )
 
 internal class ChunkRow(
-    val id: Long,
     val title: String,
-    val documentId: String,
-    val page: Int,
-    val position: Int,
-    val heading: String?,
-    val text: String,
+    @Embedded val chunk: ChunkEntity,
 )
 
 private const val PENDING =
@@ -76,8 +72,7 @@ internal interface EmbeddingDao {
     ): List<VectorRow>
 
     @Query(
-        "SELECT c.id AS id, d.title AS title, c.documentId AS documentId, c.page AS page, c.position AS position, " +
-            "c.heading AS heading, c.text AS text FROM document_chunk c " +
+        "SELECT d.title AS title, c.* FROM document_chunk c " +
             "JOIN document d ON d.id = c.documentId WHERE c.id IN (:ids)",
     )
     suspend fun chunks(ids: List<Long>): List<ChunkRow>

@@ -356,6 +356,19 @@ Alternatives: a `DocumentSection` table now (nothing needs it before 3.4); model
 Consequences: parser 3.0.0 (Word heading levels and slide titles). Chunking is unchanged; Part 3.4 takes its parents from the elements. Figures are found by their captions only.
 Links: `core/ingestion/`, `docs/eval-results/stage3-structure/`.
 
+## D-039 - Chunks follow the document structure, 64 tokens, no overlap
+Date: 2026-12-23 | Status: accepted, DRAFT | Part: 3.4
+Context: the plan asks for chunks cut by section and block, sized in the search model's tokens, tuned on the retrieval set, with stable ids and the text around them available. D-035 asks that a highlight mark a passage.
+Decision:
+- Chunks are built from the elements of D-038 and never cross a page or a section. Neighbouring blocks are packed to 64 tokens (the search model's tokenizer). A definition keeps its explanation, a formula its surrounding text, a caption its table and a lead-in ending in ":" what it introduces, up to 128 tokens. Long paragraphs are cut between sentences, lists and code between lines, tables between rows with the header repeated. A heading with nothing under it becomes its own chunk. Fenced code is a new block type (`rules@2`).
+- Each chunk stores its id (document, page, section path, text), version, section id and path, block type, confidence, previous and next ids, parser and chunker versions and a content hash. The embedding model and version stay with the vector. A chunk is on one page, so start and end page are both `page`.
+- `ChunkContext` gives a chunk's neighbours and its section. Nothing calls it yet; context assembly is Part 3.7.
+- Files chunked by another version are cut again when the library is opened; unchanged text keeps its vector.
+- No overlap: overlap of 0 and 1 sentence measured the same.
+Result (EMULATOR-ONLY, `docs/eval-results/stage3-chunking/`): hybrid first-place hits 0.98 against 0.92 for the old 500-character chunker; keyword 0.93 against 0.91.
+Limits: the seed passages average about 40 tokens, so the set favours a size that holds one of them, and it cannot tell overlap settings apart. Textbook paragraphs are often longer and will be cut at 64 tokens. Re-tune on real textbooks.
+Consequences: db schema 8, chunking config 3.0.0. The model gets four smaller passages than before on real files; `GroundedAnswerTest` already used one seed passage per chunk, so its results are unaffected.
+
 ## OPEN DECISIONS (to be resolved in the part shown)
 - Runtime, models, embedding, vector index, PDF/OCR, handwriting, speech, symbolic engine, math renderer - Parts 0.5, 1.5-1.7 and the parts listed in AI_BUILD_PLAN.md section 5.2
 

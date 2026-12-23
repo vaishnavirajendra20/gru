@@ -37,6 +37,8 @@ class ContractTest {
         runTest {
             val embedding =
                 object : EmbeddingProvider {
+                    override fun countTokens(text: String) = text.length
+
                     override val modelId = "e"
                     override val modelVersion = "1"
                     override val dimensions = 2

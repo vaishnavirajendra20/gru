@@ -17,7 +17,7 @@ data class DocumentSection(
     val source: HeadingSource,
 )
 
-enum class ElementType { PARAGRAPH, LIST, TABLE, FIGURE_CAPTION, DEFINITION, CALLOUT, FORMULA }
+enum class ElementType { PARAGRAPH, LIST, TABLE, FIGURE_CAPTION, DEFINITION, CALLOUT, FORMULA, CODE }
 
 /** A logical block of a page, in reading order; [section] is the id of the heading it falls under. */
 data class DocumentElement(

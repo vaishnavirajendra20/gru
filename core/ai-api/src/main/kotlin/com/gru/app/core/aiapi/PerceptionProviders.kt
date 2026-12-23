@@ -16,6 +16,9 @@ interface EmbeddingProvider {
     val dimensions: Int
     val maxTokens: Int
 
+    /** How many tokens the model sees in [text], without its markers; works while the model is not installed. */
+    fun countTokens(text: String): Int
+
     /** One vector of [dimensions] per text, in order. The same text and kind give the same vector. */
     suspend fun embed(
         texts: List<String>,

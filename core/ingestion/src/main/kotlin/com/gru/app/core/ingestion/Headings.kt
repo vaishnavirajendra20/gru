@@ -21,6 +21,14 @@ private const val MAX_WORDS = 12
 private const val MIN_CONTENTS_LINES = 3
 private const val MAX_LEVEL = 6
 
+private const val MAX_TITLE = 70
+private const val MAX_TITLE_WORDS = 9
+private const val MIN_CAPITALS = 4
+internal const val FENCE = "```"
+
+// A title does not stop on one of these; a sentence that wrapped often does.
+private val DANGLING = setOf("a", "an", "and", "as", "at", "by", "for", "from", "in", "is", "of", "on", "or", "the", "to", "with")
+private val SENTENCE_END = Regex("""[.!?:]["')\]]?$""")
 private val MARKDOWN = Regex("""^(#{1,6})\s+(.*)$""")
 private val CHAPTER = Regex("""^(chapter|unit|part)\s+(\d+|[ivxlc]+)\b.*""", RegexOption.IGNORE_CASE)
 private val SECTION_WORD = Regex("""^(section|lesson|topic)\s+\d+\b.*""", RegexOption.IGNORE_CASE)
@@ -154,8 +162,9 @@ internal object Headings {
                     .flatMap { it.text.lines() }
                     .map(::key)
                     .toSet()
+            val code = fenced(lines)
             lines.mapIndexedNotNull { i, line ->
-                if (key(line) in inBlocks || CAPTION.matches(line)) return@mapIndexedNotNull null
+                if (i in code || key(line) in inBlocks || CAPTION.matches(line)) return@mapIndexedNotNull null
                 val style = styled[key(line)]
                 val level =
                     MARKDOWN
@@ -211,8 +220,38 @@ internal object Headings {
     ): Int? =
         when {
             !couldBeTitle(line) || !unstyled -> null
-            else -> numberedLevel(line) ?: 1.takeIf { Chunker.looksLikeTitle(line, previous) }
+            else -> numberedLevel(line) ?: 1.takeIf { looksLikeTitle(line, previous) }
         }
+
+    /** A heading in text that carries no styles, judged from the line and the one before. */
+    private fun looksLikeTitle(
+        line: String,
+        previous: String,
+    ): Boolean {
+        val words = line.split(' ')
+        val letters = line.filter(Char::isLetter)
+        val capitals = letters.length >= MIN_CAPITALS && letters.all(Char::isUpperCase)
+        // A short title on its own, not the tail of a sentence that wrapped.
+        val alone =
+            (previous.isEmpty() || SENTENCE_END.containsMatchIn(previous)) &&
+                line.first().isUpperCase() &&
+                line.none { it in "=,;" } &&
+                words.size <= MAX_TITLE_WORDS &&
+                words.last().lowercase() !in DANGLING
+        return line.length <= MAX_TITLE && !SENTENCE_END.containsMatchIn(line) && (capitals || alone)
+    }
+
+    /** Which of [lines] are code between ``` marks, the marks included. */
+    fun fenced(lines: List<String>): Set<Int> {
+        val inside = mutableSetOf<Int>()
+        var open = false
+        lines.forEachIndexed { i, line ->
+            val mark = line.startsWith(FENCE)
+            if (open || mark) inside += i
+            if (mark) open = !open
+        }
+        return inside
+    }
 
     private fun numberedLevel(line: String): Int? {
         val numbers = NUMBERED.matchEntire(line)?.groupValues?.get(1)

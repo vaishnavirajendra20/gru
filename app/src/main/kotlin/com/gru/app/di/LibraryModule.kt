@@ -9,11 +9,13 @@ import com.gru.app.core.common.Clock
 import com.gru.app.core.common.ContentFreeLogger
 import com.gru.app.core.common.DispatcherProvider
 import com.gru.app.core.common.IdGenerator
+import com.gru.app.core.database.ChunkContext
 import com.gru.app.core.database.DocumentStore
 import com.gru.app.core.database.ImportStore
 import com.gru.app.core.database.VectorStore
 import com.gru.app.core.ingestion.AndroidDerivedPdf
 import com.gru.app.core.ingestion.AndroidPageImages
+import com.gru.app.core.ingestion.Chunker
 import com.gru.app.core.ingestion.DocumentImporter
 import com.gru.app.core.ingestion.DocxParser
 import com.gru.app.core.ingestion.ImageParser
@@ -137,6 +139,12 @@ object LibraryModule {
 
     @Provides
     @Singleton
+    fun chunkContext(
+        @ApplicationContext context: Context,
+    ): ChunkContext = ChunkContext.open(context)
+
+    @Provides
+    @Singleton
     fun structures(
         @ApplicationContext context: Context,
         store: DocumentStore,
@@ -153,6 +161,7 @@ object LibraryModule {
         services: ImportServices,
         ocr: OcrProvider,
         structures: Structures,
+        embeddings: EmbeddingProvider,
     ): ImportPipeline =
         ImportPipeline(
             store,
@@ -163,6 +172,7 @@ object LibraryModule {
             AndroidDerivedPdf(),
             PageReader(AndroidPageImages(files), ocr),
             structures,
+            Chunker(count = embeddings::countTokens),
             services,
         )
 

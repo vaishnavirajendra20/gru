@@ -20,7 +20,6 @@ import java.io.ByteArrayOutputStream
 import java.io.InputStream
 import java.security.MessageDigest
 
-private const val CHUNKER_VERSION = "2"
 private const val MAX_IMAGES = 100
 
 internal class TooLarge : RuntimeException()
@@ -40,6 +39,7 @@ internal class ImportSteps(
     private val derived: DerivedPdf,
     private val reader: PageReader,
     private val structures: Structures,
+    private val chunking: Chunking,
     private val services: ImportServices,
     private val hooks: () -> PipelineHooks,
 ) {
@@ -69,7 +69,7 @@ internal class ImportSteps(
             }
 
             ImportStage.CHUNK -> {
-                job.also { chunk(it.documentId, it.version) }
+                job.also { chunking.chunk(it.documentId, it.version, it.type, PARSER_VERSION) }
             }
 
             ImportStage.EMBED -> {
@@ -172,11 +172,6 @@ internal class ImportSteps(
         val written = files.write(StorageArea.DOCUMENTS, path, out.toByteArray().inputStream())
         if (written is AppResult.Err) throw Unreadable(written.error)
     }
-
-    suspend fun chunk(
-        documentId: String,
-        version: Int,
-    ) = store.replaceChunks(documentId, Chunker.chunk(store.pages(documentId, version)))
 
     /** The stored original is still what was copied, and no page is missing. */
     private suspend fun verify(job: ImportJob) {

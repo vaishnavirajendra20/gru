@@ -73,7 +73,7 @@ class DocumentImporter(
     /** The pipeline reports through this; call once when both are built. */
     fun hooks(embed: suspend () -> Unit) = PipelineHooks(embed, ::publish, { said.value = it })
 
-    /** Picks up imports a killed process left behind, and chunks documents imported before search existed. */
+    /** Picks up imports a killed process left behind, and cuts documents chunked in an older way again. */
     fun refresh(): Job =
         action {
             val jobs = imports.jobs().associateBy { it.documentId }
@@ -81,8 +81,9 @@ class DocumentImporter(
                 if (document.state == DocumentState.IMPORTING && document.id !in jobs) {
                     store.update(document.copy(state = DocumentState.FAILED, error = AppError.Cancelled))
                 }
-                if (document.state == DocumentState.READY && document.textPages > 0 && store.chunkCount(document.id) == 0) {
-                    store.replaceChunks(document.id, Chunker.chunk(store.pages(document.id)))
+                // One being replaced is chunked by its import.
+                if (document.state == DocumentState.READY && document.textPages > 0 && document.id !in jobs) {
+                    pipeline.upToDate(document)
                 }
             }
             jobs.values.filter { it.error == null }.forEach { scheduler.enqueue(it.documentId) }

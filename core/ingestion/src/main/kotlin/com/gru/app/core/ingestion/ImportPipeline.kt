@@ -4,6 +4,7 @@ import com.gru.app.core.common.AppResult
 import com.gru.app.core.database.DocumentStore
 import com.gru.app.core.database.ImportStore
 import com.gru.app.core.model.AppError
+import com.gru.app.core.model.Document
 import com.gru.app.core.model.DocumentState
 import com.gru.app.core.model.ImportJob
 import com.gru.app.core.model.ImportStage
@@ -62,11 +63,13 @@ class ImportPipeline(
     derived: DerivedPdf,
     reader: PageReader,
     structures: Structures,
+    chunker: Chunker,
     private val services: ImportServices,
 ) {
     private val lock = Mutex()
     var hooks = PipelineHooks()
-    private val steps = ImportSteps(store, jobs, files, sources, parsers, derived, reader, structures, services) { hooks }
+    private val chunking = Chunking(store, jobs, structures, chunker)
+    private val steps = ImportSteps(store, jobs, files, sources, parsers, derived, reader, structures, chunking, services) { hooks }
 
     suspend fun run(documentId: String) =
         withContext(services.dispatchers.io) {
@@ -106,6 +109,14 @@ class ImportPipeline(
             fail(job, AppError.OutOfMemory)
         }
     }
+
+    /** Puts back the chunks of the version a replacement was going to take over from. */
+    private suspend fun restore(job: ImportJob) {
+        val document = store.documents().firstOrNull { it.id == job.documentId } ?: return
+        chunking.chunk(document.id, job.version - 1, document.type, PARSER_VERSION)
+    }
+
+    suspend fun upToDate(document: Document) = chunking.upToDate(document)
 
     /** After the running work was cancelled: a new file waits for "try again", a replacement is thrown away. */
     suspend fun cancel(documentId: String) =
@@ -154,7 +165,7 @@ class ImportPipeline(
         error: AppError,
     ) {
         store.clearPages(job.documentId, job.version)
-        steps.chunk(job.documentId, job.version - 1)
+        restore(job)
         // Once the file is copied, trying again works from the copy; the chosen source may be out of reach by then.
         val again = if (job.stage > ImportStage.HASH) ImportStage.PARSE else ImportStage.VALIDATE
         save(job.copy(stage = again, page = 0, total = 0, attempt = 0, error = error))
@@ -170,7 +181,7 @@ class ImportPipeline(
     private suspend fun drop(job: ImportJob) {
         job.sources.forEach(sources::release)
         if (job.version > 1) {
-            steps.chunk(job.documentId, job.version - 1)
+            restore(job)
             store.clearPages(job.documentId, job.version)
             DocumentFiles.delete(files, job.documentId, job.version)
             jobs.deleteJob(job.documentId)

@@ -9,6 +9,7 @@ import com.gru.app.core.model.DocumentPage
 import com.gru.app.core.model.DocumentState
 import com.gru.app.core.model.DocumentType
 import com.gru.app.core.model.DocumentVersion
+import com.gru.app.core.model.ElementType
 import com.gru.app.core.model.ImportJob
 import com.gru.app.core.model.ImportStage
 import com.gru.app.core.model.PageBlock
@@ -30,6 +31,41 @@ interface ImportStore {
     companion object {
         fun open(context: Context): ImportStore = RoomImportStore(GruDatabase.shared(context).imports())
     }
+}
+
+/** The text around a chunk (plan T3.4.4), for giving the model more than the passage that matched. */
+interface ChunkContext {
+    /** The chunk at [position] and up to [radius] on each side of it, in reading order. */
+    suspend fun neighbours(
+        documentId: String,
+        position: Int,
+        radius: Int = 1,
+    ): List<DocumentChunk>
+
+    /** The chunks of a chunk's parent section, in reading order; subsections are not included. */
+    suspend fun section(
+        documentId: String,
+        sectionId: Int,
+    ): List<DocumentChunk>
+
+    companion object {
+        fun open(context: Context): ChunkContext = RoomChunkContext(GruDatabase.shared(context).chunks())
+    }
+}
+
+internal class RoomChunkContext(
+    private val dao: ChunkDao,
+) : ChunkContext {
+    override suspend fun neighbours(
+        documentId: String,
+        position: Int,
+        radius: Int,
+    ) = dao.range(documentId, position - radius, position + radius).map { it.toModel() }
+
+    override suspend fun section(
+        documentId: String,
+        sectionId: Int,
+    ) = dao.section(documentId, sectionId).map { it.toModel() }
 }
 
 /** Imported documents and their page text; no Room type crosses this boundary. */
@@ -163,7 +199,7 @@ internal class RoomDocumentStore(
     override suspend fun replaceChunks(
         documentId: String,
         chunks: List<DocumentChunk>,
-    ) = chunkDao.replaceChunks(documentId, chunks.map { ChunkEntity(documentId, it.page, it.position, it.heading, it.text) })
+    ) = chunkDao.replaceChunks(documentId, chunks.map { it.toEntity(documentId) })
 
     override suspend fun chunkCount(documentId: String): Int = chunkDao.chunkCount(documentId)
 
@@ -173,10 +209,49 @@ internal class RoomDocumentStore(
         limit: Int,
     ): List<SearchHit> =
         chunkDao.search(match, documentId, limit).map {
-            val chunk = DocumentChunk(it.documentId, it.page, it.position, it.heading, it.text)
-            SearchHit(it.title, chunk, it.snippet, -it.weight)
+            SearchHit(it.title, it.chunk.toModel(), it.snippet, -it.weight)
         }
 }
+
+private fun DocumentChunk.toEntity(document: String) =
+    ChunkEntity(
+        document,
+        page,
+        position,
+        heading,
+        text,
+        id,
+        version,
+        sectionId,
+        sectionPath,
+        type.name,
+        confidence,
+        previousId,
+        nextId,
+        contentHash,
+        parserVersion,
+        chunkerVersion,
+    )
+
+internal fun ChunkEntity.toModel() =
+    DocumentChunk(
+        documentId,
+        page,
+        position,
+        heading,
+        text,
+        chunkId,
+        version,
+        sectionId,
+        sectionPath,
+        ElementType.valueOf(blockType),
+        confidence,
+        previousId,
+        nextId,
+        contentHash,
+        parserVersion,
+        chunkerVersion,
+    )
 
 private fun Document.toEntity() =
     DocumentEntity(

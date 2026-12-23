@@ -24,6 +24,9 @@ import kotlin.math.sqrt
 private const val DIMENSIONS = 384
 private const val MAX_TOKENS = 512
 private const val THREADS = 2
+
+/** The start and end tokens. */
+private const val MARKERS = 2
 private const val VOCABULARY = "minilm-vocab.txt"
 
 /**
@@ -45,6 +48,8 @@ class OnnxEmbeddingProvider(
     private val tokenizer by lazy { WordPieceTokenizer(assets.open(VOCABULARY).bufferedReader().readLines()) }
     private val lock = Mutex()
     private var session: OrtSession? = null
+
+    override fun countTokens(text: String) = tokenizer.encode(text, Int.MAX_VALUE).size - MARKERS
 
     override suspend fun embed(
         texts: List<String>,

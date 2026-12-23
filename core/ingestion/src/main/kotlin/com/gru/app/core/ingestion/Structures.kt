@@ -9,7 +9,7 @@ import com.gru.app.core.storage.FileStore
 import com.gru.app.core.storage.StorageArea
 
 /** Bumped when the rules start to see a document differently. */
-const val STRUCTURE_PRODUCER = "rules@1"
+const val STRUCTURE_PRODUCER = "rules@2"
 
 /**
  * Works out a document's structure from its stored pages and original (plan Part 3.3), and keeps it beside them. No
@@ -21,8 +21,13 @@ class Structures(
     private val outliner: PdfOutliner,
 ) {
     /** The stored structure of the current version, built first for a document imported before there was any. */
-    suspend fun of(document: Document): DocumentStructure =
-        read(document.id, document.version) ?: build(document.id, document.version, document.type)
+    suspend fun of(document: Document): DocumentStructure = of(document.id, document.version, document.type)
+
+    suspend fun of(
+        documentId: String,
+        version: Int,
+        type: DocumentType,
+    ): DocumentStructure = read(documentId, version) ?: build(documentId, version, type)
 
     suspend fun build(
         documentId: String,

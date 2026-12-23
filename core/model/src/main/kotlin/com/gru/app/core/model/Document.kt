@@ -91,13 +91,28 @@ data class PageBlock(
     val bottom: Float,
 )
 
-/** A piece of one page, small enough to give to the model. [position] orders the chunks of a document. */
+/**
+ * A piece of one page, small enough to give to the model (plan T3.4.3). [position] orders the chunks of a document.
+ * [id] stays the same while the text, page and section do. [confidence] is the page's, null unless it was recognised.
+ */
 data class DocumentChunk(
     val documentId: String,
     val page: Int,
     val position: Int,
     val heading: String?,
     val text: String,
+    val id: String = "",
+    val version: Int = 1,
+    val sectionId: Int? = null,
+    /** The headings above the chunk, outermost first, joined by " > ". */
+    val sectionPath: String = "",
+    val type: ElementType = ElementType.PARAGRAPH,
+    val confidence: Float? = null,
+    val previousId: String? = null,
+    val nextId: String? = null,
+    val contentHash: String = "",
+    val parserVersion: String = "",
+    val chunkerVersion: String = "",
 )
 
 /** Ends of a matched word inside [SearchHit.snippet]. */

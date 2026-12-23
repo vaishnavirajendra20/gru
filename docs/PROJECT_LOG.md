@@ -56,3 +56,6 @@ Page source and confidence, page blocks, two reading models (D-037). Migration t
 
 ### 2026-12-23 - parser 3.0.0
 Document structure reconstruction (D-038). Seed heading test in `docs/eval-results/stage3-structure/`; seed-retrieval passes against baseline.
+
+### 2026-12-23 - chunkingConfig 3.0.0, dbSchema 8.0.0
+Structure-aware chunking (D-039). Sweep in `docs/eval-results/stage3-chunking/`; migration tests and seed-retrieval pass.

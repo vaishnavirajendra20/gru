@@ -10,6 +10,7 @@ import com.gru.app.core.model.Document
 import com.gru.app.core.model.DocumentChunk
 import com.gru.app.core.model.DocumentPage
 import com.gru.app.core.model.DocumentState
+import com.gru.app.core.model.ElementType
 import com.gru.app.core.model.ImportJob
 import com.gru.app.core.model.ImportStage
 import com.gru.app.core.model.Role
@@ -144,6 +145,63 @@ class ConversationDatabaseTest {
             close()
         }
     }
+
+    @Test
+    fun migratesFromVersion7KeepingChunksSearchable() {
+        helper.createDatabase(7).apply {
+            execSQL(
+                "INSERT INTO document (id, title, sha256, sizeBytes, createdAt, updatedAt, state, pageCount, textPages) " +
+                    "VALUES ('d', 't', 'h', 7, 1, 1, 'READY', 1, 1)",
+            )
+            execSQL("INSERT INTO document_chunk (documentId, page, position, text) VALUES ('d', 1, 0, 'net force')")
+            close()
+        }
+        helper.runMigrationsAndValidate(8, listOf(MIGRATION_7_8)).apply {
+            prepare("SELECT blockType, chunkId, previousId IS NULL, text FROM document_chunk").use {
+                assertEquals(true, it.step())
+                assertEquals(listOf("PARAGRAPH", "", "1", "net force"), (0..3).map(it::getText))
+            }
+            close()
+        }
+    }
+
+    @Test
+    fun chunkDetailsAreStoredAndTheTextAroundAChunkIsFound() =
+        runBlocking {
+            val database = GruDatabase.open(instrumentation.targetContext, file)
+            val documents = RoomDocumentStore(database.documents(), database.chunks())
+            val context = RoomChunkContext(database.chunks())
+            documents.insert(Document("d", "Cells", "hash", 10, 1, DocumentState.READY))
+            val chunks =
+                listOf("Walls are stiff.", "Water moves.", "Cells divide.").mapIndexed { i, text ->
+                    DocumentChunk(
+                        "d",
+                        1,
+                        i,
+                        "Cells",
+                        text,
+                        id = "c$i",
+                        sectionId = i / 2,
+                        sectionPath = "Biology > Cells",
+                        type = ElementType.DEFINITION,
+                        confidence = 0.5f,
+                        previousId = "p",
+                        nextId = "n",
+                        contentHash = "h$i",
+                        parserVersion = "3",
+                        chunkerVersion = "3",
+                    )
+                }
+            documents.replaceChunks("d", chunks)
+            assertEquals(chunks, context.neighbours("d", 1))
+            assertEquals(chunks.take(2), context.section("d", 0))
+            assertEquals(chunks[1], documents.search("water", null, 5).single().chunk)
+            // The same text keeps its row and takes the new details.
+            val moved = chunks[1].copy(position = 0, sectionPath = "Cells", nextId = null)
+            documents.replaceChunks("d", listOf(moved))
+            assertEquals(listOf(moved), context.neighbours("d", 0))
+            database.close()
+        }
 
     @Test
     fun unchangedChunksKeepTheirVectorsAndJobsSurvive() =

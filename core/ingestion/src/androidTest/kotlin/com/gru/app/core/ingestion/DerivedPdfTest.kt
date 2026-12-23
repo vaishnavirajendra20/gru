@@ -3,7 +3,13 @@ package com.gru.app.core.ingestion
 import android.graphics.Bitmap
 import android.graphics.Color
 import androidx.test.platform.app.InstrumentationRegistry
+import com.gru.app.core.model.DocumentElement
+import com.gru.app.core.model.DocumentPage
+import com.gru.app.core.model.DocumentSection
+import com.gru.app.core.model.DocumentStructure
 import com.gru.app.core.model.DocumentType
+import com.gru.app.core.model.ElementType
+import com.gru.app.core.model.HeadingSource
 import com.gru.app.core.storage.FileStore
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
@@ -29,6 +35,26 @@ class DerivedPdfTest {
         assertNull(runBlocking { PdfBoxTextExtractor(context).extract(file, 1) { _, _, page -> read += page.text } })
         assertTrue(read[0], "nucleus holds the DNA" in read[0])
         assertTrue(PdfPassageLocator.locate(file, 1, "The nucleus holds the DNA.").isNotEmpty())
+    }
+
+    /** D-035: a highlight should mark a passage, not most of a page. */
+    @Test
+    fun everyChunkIsFoundOnItsPageAndMarksOnlyPartOfIt() {
+        val paragraph = "Leaves are wide and flat so that they catch light. Small openings let gases move in and out."
+        val text = "# Plants\n\n" + (1..6).joinToString("\n\n") { "## Part $it\n\nPoint $it. $paragraph" }
+        PdfBoxTextExtractor(context) // sets PdfBox up
+        val file = File(cache, "chunks.pdf")
+        file.outputStream().use { AndroidDerivedPdf().write(DocumentType.MARKDOWN, emptyList(), listOf(text), it) }
+        val elements =
+            (1..6).map { DocumentElement(1, ElementType.PARAGRAPH, "Point $it. $paragraph", it - 1) }
+        val sections = (1..6).map { DocumentSection(it - 1, null, 1, "Part $it", 1, 1, HeadingSource.INFERRED) }
+        val chunks = Chunker().chunk(listOf(DocumentPage("d", 1, text)), DocumentStructure(sections, elements))
+        assertEquals(6, chunks.size)
+        chunks.forEach { chunk ->
+            val boxes = PdfPassageLocator.locate(file, 1, chunk.text)
+            assertTrue("not found: ${chunk.text}", boxes.isNotEmpty())
+            assertTrue("marks too much", boxes.maxOf { it.bottom } - boxes.minOf { it.top } < 0.15f)
+        }
     }
 
     @Test

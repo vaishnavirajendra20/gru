@@ -75,45 +75,78 @@ internal object Elements {
         private var type = ElementType.PARAGRAPH
         private var section: Int? = null
 
+        private var at = 0
+        private var code: MutableList<String>? = null
+
         fun build(): List<DocumentElement> {
             val width = page.text.lines().maxOfOrNull { it.trim().length } ?: 0
             val tables = blocks.filter { it.type == BlockType.TABLE }
             val rows = tables.flatMap { table -> table.text.lines().map { Headings.key(it) to table } }.toMap()
             val formulas = blocks.filter { it.type == BlockType.FORMULA }.map { Headings.key(it.text) }.toSet()
             val written = mutableSetOf<PageBlock>()
-            var at = 0
             for (raw in page.text.lines()) {
                 val line = raw.trim()
-                if (line.isEmpty()) {
-                    flush()
-                    continue
-                }
-                // Running lines were removed from [page], so find the line's place among all of them.
-                while (at < allLines.size - 1 && allLines[at] != line) at++
-                val key = Headings.key(line)
-                val table = rows[key]
                 when {
-                    key in titles -> {
-                        flush()
+                    code != null || line.startsWith(FENCE) -> {
+                        code = code(code, raw.trimEnd(), at)
                     }
 
-                    table != null -> {
+                    line.isEmpty() -> {
                         flush()
-                        if (written.add(table)) single(ElementType.TABLE, table.text, at)
-                    }
-
-                    key in formulas -> {
-                        flush()
-                        single(ElementType.FORMULA, line, at)
                     }
 
                     else -> {
-                        add(line, at, width)
+                        val key = Headings.key(line)
+                        val table = rows[key]
+                        locate(line)
+                        when {
+                            key in titles -> {
+                                flush()
+                            }
+
+                            table != null -> {
+                                flush()
+                                if (written.add(table)) single(ElementType.TABLE, table.text, at)
+                            }
+
+                            key in formulas -> {
+                                flush()
+                                single(ElementType.FORMULA, line, at)
+                            }
+
+                            else -> {
+                                add(line, at, width)
+                            }
+                        }
                     }
                 }
             }
+            // A fence that never closed still keeps its lines.
+            code?.let { single(ElementType.CODE, it.joinToString("\n"), at) }
             flush()
             return out
+        }
+
+        /** Running lines were removed from [page], so find the line's place among all of them. */
+        private fun locate(line: String) {
+            while (at < allLines.size - 1 && allLines[at] != line) at++
+        }
+
+        /** Adds a line to the code block, and returns the block while it is still open. */
+        private fun code(
+            open: MutableList<String>?,
+            line: String,
+            at: Int,
+        ): MutableList<String>? {
+            val mark = line.trim().startsWith(FENCE)
+            if (open == null) {
+                flush()
+                return mutableListOf(line)
+            }
+            open += line
+            if (!mark) return open
+            single(ElementType.CODE, open.joinToString("\n"), at)
+            return null
         }
 
         private fun add(

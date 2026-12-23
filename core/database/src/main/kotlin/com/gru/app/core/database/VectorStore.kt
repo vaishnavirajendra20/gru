@@ -73,6 +73,6 @@ internal class RoomVectorStore(
 
     override suspend fun chunks(ids: List<Long>) =
         dao.chunks(ids).map {
-            StoredChunk(it.id, it.title, DocumentChunk(it.documentId, it.page, it.position, it.heading, it.text))
+            StoredChunk(it.chunk.id, it.title, it.chunk.toModel())
         }
 }

@@ -124,3 +124,24 @@ internal val MIGRATION_6_7 =
     object : Migration(6, 7) {
         override fun migrate(connection: SQLiteConnection) = TO_VERSION_7.forEach(connection::execSQL)
     }
+
+/** Chunk details (Part 3.4). Old chunks stay searchable until the library cuts them again. */
+private val TO_VERSION_8 =
+    listOf(
+        "`chunkId` TEXT NOT NULL DEFAULT ''",
+        "`version` INTEGER NOT NULL DEFAULT 1",
+        "`sectionId` INTEGER",
+        "`sectionPath` TEXT NOT NULL DEFAULT ''",
+        "`blockType` TEXT NOT NULL DEFAULT 'PARAGRAPH'",
+        "`confidence` REAL",
+        "`previousId` TEXT",
+        "`nextId` TEXT",
+        "`contentHash` TEXT NOT NULL DEFAULT ''",
+        "`parserVersion` TEXT NOT NULL DEFAULT ''",
+        "`chunkerVersion` TEXT NOT NULL DEFAULT ''",
+    ).map { "ALTER TABLE `document_chunk` ADD COLUMN $it" }
+
+internal val MIGRATION_7_8 =
+    object : Migration(7, 8) {
+        override fun migrate(connection: SQLiteConnection) = TO_VERSION_8.forEach(connection::execSQL)
+    }
