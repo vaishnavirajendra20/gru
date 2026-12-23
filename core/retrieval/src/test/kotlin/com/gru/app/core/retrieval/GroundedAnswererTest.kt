@@ -20,11 +20,15 @@ class GroundedAnswererTest {
 
     private var found: Retrieval? = null
 
-    private fun hit(text: String) = SearchHit("Cells", DocumentChunk("d", 3, 0, null, text), "", 1.0)
+    private fun hit(
+        text: String,
+        position: Int = 0,
+    ) = SearchHit("Cells", DocumentChunk("d", 3, position, null, text), "", 1.0)
 
     private fun ask(
         reply: String,
         hits: List<SearchHit> = listOf(hit("The mitochondrion releases energy from glucose.")),
+        question: String = "What releases energy?",
     ): GroundedResult =
         runBlocking {
             provider.load(ModelCatalogue.models.first().asset, File("unused"), LoadConfig(contextLength = 2048))
@@ -35,7 +39,7 @@ class GroundedAnswererTest {
             val generator = StructuredGenerator(PromptRunner(provider))
             GroundedAnswerer({ _, _ -> found ?: Retrieval(Route.CONCEPT, hits) }, generator, {
                 "fake"
-            }, ReliabilityMetrics()).answer("What releases energy?")
+            }, ReliabilityMetrics()).answer(question)
         }
 
     private fun reply(
@@ -58,9 +62,36 @@ class GroundedAnswererTest {
     }
 
     @Test
-    fun aQuoteThatIsNotInTheSourceIsWithheld() {
-        val result = ask(reply("Energy.", """[{"citationId":"C1","quote":"the nucleus stores DNA"}]"""))
-        assertTrue(result is GroundedResult.Unverified)
+    fun theQuoteIsTheFilesOwnSentenceNotTheModels() {
+        val result = ask(reply("It releases energy.", """[{"citationId":"C1","quote":"the nucleus stores DNA"}]"""))
+        val citation = (result as GroundedResult.Answered).citations.single()
+        assertEquals("The mitochondrion releases energy from glucose.", citation.quote)
+    }
+
+    @Test
+    fun anUnsupportedSentenceAndAnUnknownCitationAreTakenOut() {
+        val answer = "The mitochondrion releases energy. Volcanoes erupt under pressure. It makes 38 molecules."
+        val result = ask(reply(answer, """[{"citationId":"C1"},{"citationId":"C7"}]""")) as GroundedResult.Answered
+        assertEquals("The mitochondrion releases energy.", result.text)
+        assertTrue(result.partial)
+        assertEquals(listOf("C1"), result.citations.map { it.id })
+    }
+
+    @Test
+    fun anInventedNumberOrPageIsNeverShown() {
+        val number = ask(reply("The mitochondrion releases 38 units of energy.", """[{"citationId":"C1"}]"""))
+        assertTrue(number is GroundedResult.Unverified)
+        val page = ask(reply("Page 9 says the mitochondrion releases energy.", """[{"citationId":"C1"}]"""))
+        assertTrue(page is GroundedResult.Unverified)
+    }
+
+    @Test
+    fun passagesThatDisagreeAreShownWithoutAskingTheModel() {
+        val result =
+            ask("unused", listOf(hit("Water boils at 100 degrees."), hit("Water boils at 90 degrees.", 1)), "When does water boil?")
+        val both = result as GroundedResult.Disagreement
+        assertEquals(listOf("Water boils at 100 degrees.", "Water boils at 90 degrees."), listOf(both.first.quote, both.second.quote))
+        assertEquals(0, prompts.size)
     }
 
     @Test

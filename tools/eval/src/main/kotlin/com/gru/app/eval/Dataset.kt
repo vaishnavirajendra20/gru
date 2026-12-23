@@ -19,6 +19,7 @@ object RecordSchemas {
         mapOf(
             "retrieval" to listOf("question", "expectedPassageIds", "mustAbstain"),
             "routing" to listOf("question", "route", "expectedPassageIds"),
+            "conflicts" to listOf("question", "passages", "conflict"),
             "grounded-answer" to listOf("question", "expectedFacts", "mustAbstain"),
             "strategy-selection" to listOf("scenario", "expectedStrategy", "acceptableAlternatives"),
             "hint-ladder" to listOf("scenario", "expectedLevel", "expectedBehaviour"),

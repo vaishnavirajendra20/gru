@@ -30,6 +30,7 @@ Datasets are versioned folders: `datasets/<name>/v<N>/` with a `manifest.json` a
 |---|---|
 | passages | docId, title, text (the corpus a retrieval set points at) |
 | retrieval | question, expectedPassageIds[], mustAbstain |
+| conflicts | question, passages[2], conflict (whether the two disagree about the question) |
 | routing | question, route (the route the question should take), expectedPassageIds[] (empty when not searched) |
 | grounded-answer | question, expectedFacts[], mustAbstain |
 | strategy-selection | scenario, expectedStrategy, acceptableAlternatives[] |

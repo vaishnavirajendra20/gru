@@ -6,6 +6,7 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -15,20 +16,15 @@ class ReaderChatTest {
     private var asked = 0
 
     @Test
-    fun theDraftShowsWhileWritingAndIsDroppedAtTheEnd() =
+    fun aTurnRunsUntilItsResultArrives() =
         runTest {
-            val chat =
-                ReaderChat(backgroundScope) { _, onDraft ->
-                    onDraft("A cell is")
-                    gate.await()
-                }
+            val chat = ReaderChat(backgroundScope) { gate.await() }
             chat.ask("What is a cell?")
             runCurrent()
-            assertEquals(
-                "A cell is",
+            assertTrue(
                 chat.turns.value
                     .single()
-                    .draft,
+                    .running,
             )
             gate.complete(notFound)
             runCurrent()
@@ -36,12 +32,11 @@ class ReaderChatTest {
         }
 
     @Test
-    fun stopDropsTheUncheckedDraftAndTryAgainAsksOnceMore() =
+    fun stopEndsTheTurnAndTryAgainAsksOnceMore() =
         runTest {
             val chat =
-                ReaderChat(backgroundScope) { _, onDraft ->
+                ReaderChat(backgroundScope) {
                     asked++
-                    onDraft("Half")
                     gate.await()
                 }
             chat.ask("Question")
@@ -63,7 +58,7 @@ class ReaderChatTest {
     @Test
     fun aSecondQuestionWaitsForTheFirst() =
         runTest {
-            val chat = ReaderChat(backgroundScope) { _, _ -> gate.await() }
+            val chat = ReaderChat(backgroundScope) { gate.await() }
             chat.ask("One")
             chat.ask("Two")
             chat.ask(" ")

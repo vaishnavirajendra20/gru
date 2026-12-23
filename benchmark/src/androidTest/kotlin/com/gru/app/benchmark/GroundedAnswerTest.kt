@@ -130,7 +130,7 @@ class GroundedAnswerTest {
                         line.put("error", result.error.name)
                     }
 
-                    is GroundedResult.Unverified, is GroundedResult.Counted, GroundedResult.NoHistory -> {}
+                    is GroundedResult.Unverified, is GroundedResult.Counted, is GroundedResult.Disagreement, GroundedResult.NoHistory -> {}
                 }
                 println("$TAG $line")
             }
@@ -203,11 +203,11 @@ class GroundedAnswerTest {
         }
 
     /**
-     * T3.8: the same questions with the passages alone and with the text around them, on passages cut into one chunk
-     * per sentence, so that a page holds several.
+     * T3.9: the seed questions, the reworded ones and the unanswerable ones through the app's search, assembly, prompt
+     * and checks, on passages cut into one chunk per sentence.
      */
     @Test
-    fun compareWithAndWithoutTheTextAround() =
+    fun measureGroundedAnswers() =
         runBlocking {
             val model = File("/data/local/tmp/gru-model.litertlm")
             assumeTrue("model not pushed", model.canRead())
@@ -230,22 +230,19 @@ class GroundedAnswerTest {
             val all = lines("seed-retrieval/v1/questions.jsonl")
             val answerable = all.filterNot { it.getBoolean("mustAbstain") }
             val chosen = List(30) { answerable[it * answerable.size / 30] } + all.filter { it.getBoolean("mustAbstain") }
-            val assemblers =
-                mapOf(
-                    "alone" to ContextAssembler(window = { 2048 }, count = count),
-                    "widened" to ContextAssembler({ id, at -> chunks.neighbours(id, at) }, { 2048 }, count),
+            val assembler = ContextAssembler({ id, at -> chunks.neighbours(id, at) }, { 2048 }, count)
+            val reworded = lines("seed-grounded/v1/questions.jsonl")
+            val metrics = ReliabilityMetrics()
+            val answerer =
+                GroundedAnswerer(
+                    router::retrieve,
+                    StructuredGenerator(PromptRunner(provider), metrics),
+                    { provider.capabilities()?.modelId },
+                    metrics,
+                    assembler,
                 )
-            for ((name, assembler) in assemblers) {
-                val metrics = ReliabilityMetrics()
-                val answerer =
-                    GroundedAnswerer(
-                        router::retrieve,
-                        StructuredGenerator(PromptRunner(provider), metrics),
-                        { provider.capabilities()?.modelId },
-                        metrics,
-                        assembler,
-                    )
-                for (q in chosen) {
+            run {
+                for (q in chosen + reworded) {
                     val ids = q.getJSONArray("expectedPassageIds")
                     val wanted = (0 until ids.length()).map { pageOf.getValue(ids.getString(it)) }
                     val started = SystemClock.elapsedRealtime()
@@ -254,7 +251,10 @@ class GroundedAnswerTest {
                     val right = answered?.citations?.any { it.hit.chunk.documentId to it.hit.chunk.page in wanted }
                     val line =
                         JSONObject()
-                            .put("context", name)
+                            .put("reworded", q.has("expectedFacts"))
+                            .put("facts", q.optJSONArray("expectedFacts"))
+                            .put("quotes", JSONArray(answered?.citations?.map { it.quote }.orEmpty()))
+                            .put("partial", answered?.partial)
                             .put("abstain", wanted.isEmpty())
                             .put("result", result.javaClass.simpleName)
                             .put("rightPage", right)

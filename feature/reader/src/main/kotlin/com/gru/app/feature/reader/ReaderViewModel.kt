@@ -109,7 +109,7 @@ class ReaderViewModel
                 }
             }.stateIn(viewModelScope, SharingStarted.Eagerly, ModelNote.NONE)
 
-        val chat = ReaderChat(viewModelScope) { question, onDraft -> answerer.answer(question, documentId, onDraft) }
+        val chat = ReaderChat(viewModelScope) { question -> answerer.answer(question, documentId) }
 
         init {
             models.refresh()

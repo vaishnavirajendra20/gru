@@ -17,11 +17,17 @@
     <string name="chat_retry">Try again</string>
     <string name="chat_you">You</string>
     <string name="chat_thinking">Searching the file and thinking…</string>
-    <string name="chat_draft">Draft, not yet checked against your file</string>
     <string name="chat_stopped">Stopped</string>
-    <string name="chat_from_file">From your file</string>
     <string name="chat_citation">%1$s · %2$s</string>
-    <string name="chat_not_found">This file does not contain that.</string>
+    <string name="chat_explanation">Explanation by the AI, checked against your file</string>
+    <string name="chat_partial">A part your file does not support was left out.</string>
+    <string name="chat_quote">Your file says: “%1$s”</string>
+    <string name="chat_disagree">Your file says two different things about this. Check which is right:</string>
+    <string name="chat_not_found">No answer was found in the passages that were searched. The file may still cover it in other words.</string>
+    <string name="chat_no_match">Nothing in this file matched your question.</string>
+    <string name="chat_unverified">The reply could not be checked against your file, so it is not shown.</string>
+    <string name="chat_show_passages">Show searched passages (%1$d)</string>
+    <string name="chat_hide_passages">Hide searched passages</string>
     <string name="chat_no_history">Your mistakes, tests and revision are not recorded yet, so this cannot be answered.</string>
     <plurals name="chat_pages">
         <item quantity="one">This file has %1$d page.</item>
@@ -31,8 +37,6 @@
         <item quantity="one">Your library has %1$d file.</item>
         <item quantity="other">Your library has %1$d files.</item>
     </plurals>
-    <string name="chat_unverified">The reply could not be checked against your file, so it is not shown.</string>
-    <string name="chat_closest">Closest pages to read:</string>
     <string name="chat_index_paused">Preparing search is paused to save battery or let the device cool (%1$d/%2$d). Until it finishes, search mostly matches words.</string>
     <string name="chat_indexing">Preparing search (%1$d/%2$d). Until it finishes, search mostly matches words.</string>
     <string name="chat_keyword_only">Search by meaning is off. Only matching words are found.</string>

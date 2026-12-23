@@ -1,0 +1,62 @@
+package com.gru.app.core.retrieval
+
+private val SENTENCE_END = Regex("""(?<=[.!?])\s+|\n+""")
+private val TOKEN = Regex("""\p{N}+(?:[.,]\p{N}+)*|\p{L}+""")
+private val TAG = Regex("""\[C\d+]""")
+private val PAGE_NAMED = Regex("""\bpage\s+(\d{1,4})\b""", RegexOption.IGNORE_CASE)
+
+private const val LONG_WORD = 4
+
+/** What an answer keeps after checking: [dropped] is true when a part of it was taken out. */
+data class Supported(
+    val text: String,
+    val dropped: Boolean,
+)
+
+internal fun sentences(text: String): List<String> = text.split(SENTENCE_END).map { it.trim() }.filter { it.isNotEmpty() }
+
+internal fun tokens(text: String): List<String> = TOKEN.findAll(text.lowercase()).map { it.value }.toList()
+
+internal fun String.isNumber() = first().isDigit()
+
+/**
+ * Keeps only the sentences the cited passages support (plan T3.9.2): at least half of a sentence's longer words are
+ * in them, every number in it is in them or in the question, and a page it names is a cited one (T3.9.5). Null when
+ * nothing is left. It catches invented values and other subjects, not a wrong statement made of the file's own words.
+ */
+internal fun supported(
+    answer: String,
+    cited: List<String>,
+    pages: Set<Int>,
+    question: String,
+): Supported? {
+    val source = tokens(cited.joinToString(" ")).toSet()
+    val asked = tokens(question).filter { it.isNumber() }.toSet()
+    val all = sentences(answer)
+    val kept =
+        all.filter { sentence ->
+            val plain = sentence.replace(TAG, " ")
+            val named = PAGE_NAMED.findAll(plain).map { it.groupValues[1].toInt() }.toSet()
+            val words = tokens(plain.replace(PAGE_NAMED, " "))
+            val long = words.filter { !it.isNumber() && it.length >= LONG_WORD }
+            words.filter { it.isNumber() }.all { it in source || it in asked } &&
+                pages.containsAll(named) &&
+                long.count { it in source } * 2 >= long.size
+        }
+    // A kept sentence with nothing in it, such as "Yes.", is not an answer by itself when the rest was refused.
+    val dropped = kept.size < all.size
+    val empty = kept.isEmpty() || (dropped && kept.all { tokens(it).none { word -> word.length >= LONG_WORD || word.isNumber() } })
+    return if (empty) null else Supported(kept.joinToString(" "), dropped)
+}
+
+/**
+ * The source's own sentence that best matches [answer]: what is quoted and marked on the page. It is taken from the
+ * file and never from the model, so it cannot be misquoted.
+ */
+internal fun supportingSentence(
+    answer: String,
+    source: String,
+): String? {
+    val said = tokens(answer.replace(TAG, " ")).filter { it.isNumber() || it.length >= LONG_WORD }.toSet()
+    return sentences(source).maxByOrNull { sentence -> tokens(sentence).toSet().count { it in said } }
+}

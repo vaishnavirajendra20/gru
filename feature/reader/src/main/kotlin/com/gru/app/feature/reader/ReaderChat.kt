@@ -12,8 +12,6 @@ import kotlinx.coroutines.launch
 /** One question and what became of it. */
 data class ChatTurn(
     val question: String,
-    /** The reply as it is being written. It is unchecked, and is dropped when the turn ends. */
-    val draft: String = "",
     val result: GroundedResult? = null,
     val stopped: Boolean = false,
 ) {
@@ -23,7 +21,7 @@ data class ChatTurn(
 /** Each question is answered on its own from the open file; earlier turns are not sent to the model. */
 class ReaderChat(
     private val scope: CoroutineScope,
-    private val answer: suspend (question: String, onDraft: (String) -> Unit) -> GroundedResult,
+    private val answer: suspend (question: String) -> GroundedResult,
 ) {
     private val mutable = MutableStateFlow(emptyList<ChatTurn>())
     val turns: StateFlow<List<ChatTurn>> = mutable.asStateFlow()
@@ -40,7 +38,7 @@ class ReaderChat(
     fun stop() {
         if (!running) return
         job?.cancel()
-        change { it.copy(draft = "", stopped = true) }
+        change { it.copy(stopped = true) }
     }
 
     /** Asks the last question again. */
@@ -57,8 +55,8 @@ class ReaderChat(
             scope.launch {
                 // A stopped reply must have let go of the model first.
                 previous?.join()
-                val result = answer(question) { draft -> change { if (it.running) it.copy(draft = draft) else it } }
-                change { it.copy(draft = "", result = result) }
+                val result = answer(question)
+                change { it.copy(result = result) }
             }
     }
 

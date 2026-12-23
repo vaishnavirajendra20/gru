@@ -32,10 +32,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.gru.app.core.model.AppError
 import com.gru.app.core.model.SearchHit
+import com.gru.app.core.retrieval.AnswerCitation
 import com.gru.app.core.retrieval.Counting
 import com.gru.app.core.retrieval.GroundedResult
 import com.gru.app.core.retrieval.IndexStatus
@@ -51,7 +53,7 @@ internal fun ChatPanel(
     val scroll = rememberScrollState()
     val last = turns.lastOrNull()
     // Follow the newest text as it arrives.
-    LaunchedEffect(turns.size, last?.draft?.length, last?.result) { scroll.animateScrollTo(scroll.maxValue) }
+    LaunchedEffect(turns.size, last?.result) { scroll.animateScrollTo(scroll.maxValue) }
     Column(modifier = modifier.imePadding().padding(horizontal = 16.dp, vertical = 8.dp)) {
         Notices(viewModel, onOpenModels)
         Column(modifier = Modifier.weight(1f).verticalScroll(scroll), verticalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -131,21 +133,17 @@ private fun Turn(
         ) {
             when {
                 turn.stopped -> Text(stringResource(R.string.chat_stopped), style = MaterialTheme.typography.labelLarge)
-                turn.result == null -> Draft(turn.draft)
+                turn.result == null -> Working()
                 else -> Result(turn.result, onShow)
             }
         }
     }
 }
 
+/** Nothing the model writes is shown before it has been checked: text that is then withdrawn misleads (D-044). */
 @Composable
-private fun Draft(draft: String) {
-    if (draft.isEmpty()) {
-        Text(stringResource(R.string.chat_thinking), style = MaterialTheme.typography.labelLarge)
-    } else {
-        Text(stringResource(R.string.chat_draft), style = MaterialTheme.typography.labelLarge)
-        Text(draft, color = MaterialTheme.colorScheme.onSurfaceVariant)
-    }
+private fun Working() {
+    Text(stringResource(R.string.chat_thinking), style = MaterialTheme.typography.labelLarge)
     LinearProgressIndicator(Modifier.fillMaxWidth())
 }
 
@@ -156,19 +154,27 @@ private fun Result(
 ) {
     when (result) {
         is GroundedResult.Answered -> {
-            Text(stringResource(R.string.chat_from_file), style = MaterialTheme.typography.labelMedium)
+            Text(stringResource(R.string.chat_explanation), style = MaterialTheme.typography.labelMedium)
             SelectionContainer { Text(result.text) }
-            Citations(result.citations.map { it.id to it.hit }, onShow)
+            if (result.partial) Text(stringResource(R.string.chat_partial), style = MaterialTheme.typography.bodySmall)
+            Quotes(result.citations, onShow)
+            Searched(result.passages, onShow)
+        }
+
+        is GroundedResult.Disagreement -> {
+            Text(stringResource(R.string.chat_disagree))
+            Quotes(listOf(result.first, result.second), onShow)
+            Searched(result.passages, onShow)
         }
 
         is GroundedResult.NotInFiles -> {
-            Text(stringResource(R.string.chat_not_found))
-            Related(result.passages, onShow)
+            Text(stringResource(if (result.byModel) R.string.chat_not_found else R.string.chat_no_match))
+            Searched(result.passages, onShow)
         }
 
         is GroundedResult.Unverified -> {
             Text(stringResource(R.string.chat_unverified))
-            Related(result.passages, onShow)
+            Searched(result.passages, onShow)
         }
 
         is GroundedResult.Failed -> {
@@ -186,30 +192,35 @@ private fun Result(
     }
 }
 
-/** What was searched, offered for the student to read; these do not support any answer. */
+/** The file's own words, apart from what the model wrote (plan T3.9.1); a chip opens the page and marks them. */
 @Composable
-private fun Related(
+private fun Quotes(
+    citations: List<AnswerCitation>,
+    onShow: (SearchHit) -> Unit,
+) {
+    citations.forEach { citation ->
+        val hit = citation.hit
+        Text(stringResource(R.string.chat_quote, citation.quote), style = MaterialTheme.typography.bodyMedium, fontStyle = FontStyle.Italic)
+        val label = stringResource(R.string.chat_citation, citation.id, stringResource(R.string.reader_page, hit.chunk.page))
+        AssistChip(onClick = { onShow(hit.copy(chunk = hit.chunk.copy(text = citation.quote))) }, label = { Text(label) })
+    }
+}
+
+/** The passages that were searched, for the student to inspect (plan T3.9.4). */
+@Composable
+private fun Searched(
     passages: List<SearchHit>,
     onShow: (SearchHit) -> Unit,
 ) {
     if (passages.isEmpty()) return
-    Text(stringResource(R.string.chat_closest), style = MaterialTheme.typography.labelMedium)
-    Citations(passages.distinctBy { it.chunk.page }.map { null to it }, onShow)
-}
-
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-private fun Citations(
-    citations: List<Pair<String?, SearchHit>>,
-    onShow: (SearchHit) -> Unit,
-) {
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        citations.forEach { (id, hit) ->
-            val page = stringResource(R.string.reader_page, hit.chunk.page)
-            // The id matches the [C1] written in the answer.
-            val label = if (id == null) page else stringResource(R.string.chat_citation, id, page)
-            AssistChip(onClick = { onShow(hit) }, label = { Text(label) })
-        }
+    var open by rememberSaveable { mutableStateOf(false) }
+    TextButton(onClick = { open = !open }) {
+        Text(stringResource(if (open) R.string.chat_hide_passages else R.string.chat_show_passages, passages.size))
+    }
+    if (!open) return
+    passages.forEach { hit ->
+        Text(hit.chunk.text, style = MaterialTheme.typography.bodySmall)
+        AssistChip(onClick = { onShow(hit) }, label = { Text(stringResource(R.string.reader_page, hit.chunk.page)) })
     }
 }
 

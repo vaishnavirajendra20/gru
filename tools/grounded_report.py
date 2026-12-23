@@ -39,7 +39,7 @@ def main(log):
         "",
         "**EMULATOR-ONLY**, CPU. Test: `benchmark/.../GroundedAnswerTest.kt`; report: `tools/grounded_report.py`;",
         "replies: `results.json`. Seed set (synthetic, unreviewed), one passage per page. Model: Qwen3 0.6B int8;",
-        "prompt `grounded-answer@0`. Scores are rough text matches.",
+        "prompt `grounded-answer@1`. Scores are rough text matches.",
         "",
         "## Answerable questions",
         "| Measure | Result |",
