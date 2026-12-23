@@ -413,6 +413,24 @@ Measured (emulator, EMULATOR-ONLY, passages of seed-docs; share of answering pas
 Consequences: the sets are small, synthetic and easy. A summary rests on 8 short passages, so it covers only part of a long file. Page questions worded "Explain page 5" were all withheld (3 of 3).
 Links: `core/retrieval/`, `datasets/seed-routes/`.
 
+## D-043 - Context assembly: what goes to the model, and how much
+Date: 2026-12-24 | Status: accepted, DRAFT | Part: 3.8
+Context: the plan asks for a deterministic `ContextPackage` with deduplication, expansion, a token budget, labels and citation ids.
+Decision:
+- `ContextAssembler` takes passages in retrieval's order, drops repeats and (when there is better) text the recogniser was unsure of, fits them to the loaded model's window counted with its tokenizer, and labels and numbers them. 640 tokens are kept free: 384 for the answer, 256 for a retry.
+- Only the best passage is widened, with the chunks next to it on the same page and section, under its section heading.
+- Irrelevant passages are left to retrieval (the similarity floor and the number of passages); no second threshold.
+- A summary is used only beside the student's own text. Nothing makes summaries yet, so every item is `ORIGINAL`; the label is not yet written into the prompt.
+- Prerequisites, memories, session summary, preferences and teaching mode have no source yet (Stages 5, 10). Conversation reserve is zero while each chat question stands alone (5.7).
+Measured (emulator, EMULATOR-ONLY, Qwen3 0.6B, seed passages cut into one chunk per sentence; 30 answerable + 20 unanswerable):
+| Widened | Answered | Citing the right page | Unanswerable answered |
+|---|---|---|---|
+| none | 21 | 19 | 0 |
+| best 2 | 19 | 18 | 0 |
+| best 1 (kept) | 20 | 19 | 0 |
+Consequences: widening showed no gain here; these questions are answered by one sentence, so the set cannot show its use for answers spread over several. Re-measure on real textbooks, and remove it if it still gains nothing.
+Links: `core/retrieval/`, `core/model/ContextPackage.kt`.
+
 ## OPEN DECISIONS (to be resolved in the part shown)
 - Runtime, models, embedding, vector index, PDF/OCR, handwriting, speech, symbolic engine, math renderer - Parts 0.5, 1.5-1.7 and the parts listed in AI_BUILD_PLAN.md section 5.2
 

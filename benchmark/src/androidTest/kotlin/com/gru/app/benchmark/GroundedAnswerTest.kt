@@ -19,6 +19,7 @@ import com.gru.app.core.model.ModelPurpose
 import com.gru.app.core.reliability.PromptRunner
 import com.gru.app.core.reliability.ReliabilityMetrics
 import com.gru.app.core.reliability.StructuredGenerator
+import com.gru.app.core.retrieval.ContextAssembler
 import com.gru.app.core.retrieval.EmbeddingIndexer
 import com.gru.app.core.retrieval.FlatVectorIndex
 import com.gru.app.core.retrieval.GroundedAnswerer
@@ -201,19 +202,93 @@ class GroundedAnswerTest {
             embedder.release()
         }
 
-    private suspend fun load(documents: DocumentStore): Map<String, Pair<String, Int>> {
+    /**
+     * T3.8: the same questions with the passages alone and with the text around them, on passages cut into one chunk
+     * per sentence, so that a page holds several.
+     */
+    @Test
+    fun compareWithAndWithoutTheTextAround() =
+        runBlocking {
+            val model = File("/data/local/tmp/gru-model.litertlm")
+            assumeTrue("model not pushed", model.canRead())
+            val context = instrumentation.targetContext
+            val documents = DocumentStore.open(context)
+            val vectors = VectorStore.open(context)
+            val chunks = ChunkContext.open(context)
+            val provider = LiteRtLanguageModelProvider(context.cacheDir, AndroidDispatchers())
+            val assets = ModelCatalogue.models.map { it.asset }
+            val language = assets.first { it.purpose == ModelPurpose.LANGUAGE }
+            check(provider.load(language, model, LoadConfig(contextLength = 2048)) is AppResult.Ok)
+            val pageOf = load(documents) { it.split(Regex("(?<=[.?!]) ")) }
+            val search = assets.first { it.purpose == ModelPurpose.SEARCH }
+            val embedder = OnnxEmbeddingProvider(context, search) { File("/data/local/tmp/gru-embed.onnx") }
+            EmbeddingIndexer(vectors, embedder, CoroutineScope(Dispatchers.Default)).update().join()
+            val keyword = KeywordRetriever(documents)
+            val hybrid = HybridRetriever(keyword, embedder, FlatVectorIndex(vectors, { embedder.vectorKey }), vectors)
+            val router = RoutedRetriever(hybrid, keyword, chunks, documents)
+            val count: suspend (String) -> Int = { (provider.countTokens(it) as AppResult.Ok).value }
+            val all = lines("seed-retrieval/v1/questions.jsonl")
+            val answerable = all.filterNot { it.getBoolean("mustAbstain") }
+            val chosen = List(30) { answerable[it * answerable.size / 30] } + all.filter { it.getBoolean("mustAbstain") }
+            val assemblers =
+                mapOf(
+                    "alone" to ContextAssembler(window = { 2048 }, count = count),
+                    "widened" to ContextAssembler({ id, at -> chunks.neighbours(id, at) }, { 2048 }, count),
+                )
+            for ((name, assembler) in assemblers) {
+                val metrics = ReliabilityMetrics()
+                val answerer =
+                    GroundedAnswerer(
+                        router::retrieve,
+                        StructuredGenerator(PromptRunner(provider), metrics),
+                        { provider.capabilities()?.modelId },
+                        metrics,
+                        assembler,
+                    )
+                for (q in chosen) {
+                    val ids = q.getJSONArray("expectedPassageIds")
+                    val wanted = (0 until ids.length()).map { pageOf.getValue(ids.getString(it)) }
+                    val started = SystemClock.elapsedRealtime()
+                    val result = answerer.answer(q.getString("question"))
+                    val answered = result as? GroundedResult.Answered
+                    val right = answered?.citations?.any { it.hit.chunk.documentId to it.hit.chunk.page in wanted }
+                    val line =
+                        JSONObject()
+                            .put("context", name)
+                            .put("abstain", wanted.isEmpty())
+                            .put("result", result.javaClass.simpleName)
+                            .put("rightPage", right)
+                            .put("ms", SystemClock.elapsedRealtime() - started)
+                            .put("question", q.getString("question"))
+                            .put("expected", q.optString("expectedAnswer"))
+                            .put("answer", answered?.text)
+                    println("$TAG context $line")
+                }
+            }
+            documents.documents().filter { it.id.startsWith(PREFIX) }.forEach { documents.delete(it.id) }
+            provider.unload()
+            embedder.release()
+        }
+
+    /** One passage is one page; [cut] says which chunks it is stored as. */
+    private suspend fun load(
+        documents: DocumentStore,
+        cut: (String) -> List<String> = { listOf(it) },
+    ): Map<String, Pair<String, Int>> {
         val pageOf = mutableMapOf<String, Pair<String, Int>>()
         documents.documents().forEach { documents.delete(it.id) }
         lines("seed-docs/v1/passages.jsonl").groupBy { it.getString("docId") }.forEach { (docId, passages) ->
             val id = PREFIX + docId
             documents.insert(Document(id, docId, id, 1, 1, DocumentState.READY, passages.size, passages.size))
-            documents.replaceChunks(
-                id,
-                passages.mapIndexed { i, passage ->
+            var position = 0
+            val chunks =
+                passages.flatMapIndexed { i, passage ->
                     pageOf[passage.getString("id")] = id to i + 1
-                    DocumentChunk(id, i + 1, i, passage.getString("title"), passage.getString("text"))
-                },
-            )
+                    cut(passage.getString("text")).map {
+                        DocumentChunk(id, i + 1, position++, passage.getString("title"), it)
+                    }
+                }
+            documents.replaceChunks(id, chunks)
         }
         return pageOf
     }

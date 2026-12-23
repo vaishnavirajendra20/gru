@@ -68,3 +68,6 @@ Index filtering, paging, checks and repair (D-041). Migration and index tests pa
 
 ### 2026-12-23 - Part 3.7 retrieval routing
 Questions are routed by rules (D-042); new dataset seed-routes v1. Emulator only; reranker off.
+
+### 2026-12-24 - Part 3.8 context assembly
+Passages are deduplicated, fitted to the model window and labelled before the model sees them (D-043). Emulator only.

@@ -32,6 +32,12 @@ import kotlinx.serialization.json.jsonPrimitive
 
 private const val MAX_ANSWER_TOKENS = 384
 
+// A retry sends the refused reply back with what was wrong with it; room is kept so that it still fits.
+private const val RETRY_TOKENS = 256
+
+/** The words around the passages and the question, and the role markers. */
+private const val FRAME_TOKENS = 24
+
 // An answer with no word this long, for example "x = 4", gives the word-overlap check nothing to compare.
 private const val JUDGED_WORD = 4
 
@@ -115,6 +121,7 @@ class GroundedAnswerer(
     private val generator: StructuredGenerator,
     private val modelId: () -> String?,
     private val metrics: ReliabilityMetrics,
+    private val assembler: ContextAssembler = ContextAssembler(),
 ) {
     suspend fun answer(
         question: String,
@@ -124,12 +131,22 @@ class GroundedAnswerer(
         val found = retrieve(question, RetrievalScope.of(documentId))
         if (found.route == Route.HISTORY) return GroundedResult.NoHistory
         found.counting?.let { return GroundedResult.Counted(it, found.count) }
-        val hits = found.hits
         // Nothing close enough: the model is not asked, so it cannot fill the gap from memory.
-        if (hits.isEmpty()) return GroundedResult.NotInFiles(byModel = false, passages = hits)
-        val sources = hits.mapIndexed { i, hit -> "C${i + 1}" to hit }.toMap()
+        if (found.hits.isEmpty()) return GroundedResult.NotInFiles(byModel = false, passages = found.hits)
+        return ask(found.ask ?: question, found.hits, onDraft)
+    }
+
+    private suspend fun ask(
+        question: String,
+        found: List<SearchHit>,
+        onDraft: (String) -> Unit,
+    ): GroundedResult {
+        val sources = sourcesFor(question, found)
+        // Only a question too long to leave room for any passage gets here.
+        if (sources.isEmpty()) return GroundedResult.Failed(AppError.PromptTooLong)
+        val hits = sources.values.toList()
         val reply =
-            generator.generate(specFor(found.ask ?: question, sources), onReply = { onDraft(draftAnswer(it)) }) { problems(it, sources) }
+            generator.generate(specFor(question, sources), onReply = { onDraft(draftAnswer(it)) }) { problems(it, sources) }
         return when (reply) {
             is Structured.Ok -> {
                 checked(reply.value, sources)
@@ -142,6 +159,20 @@ class GroundedAnswerer(
                     GroundedResult.Failed(reply.error)
                 }
             }
+        }
+    }
+
+    /** The passages as the model is given them, by citation id; each keeps the place it was found at. */
+    private suspend fun sourcesFor(
+        question: String,
+        hits: List<SearchHit>,
+    ): Map<String, SearchHit> {
+        val fixed = assembler.count(Prompts.text(Prompts.GROUNDED_ANSWER)) + assembler.count(question) + FRAME_TOKENS
+        val spend = Spend(fixed, MAX_ANSWER_TOKENS + RETRY_TOKENS)
+        val made = assembler.assemble(question, hits.map { Candidate(it) }, spend)
+        return made.evidence.associate { evidence ->
+            val hit = hits.first { it.chunk.documentId == evidence.source.documentId && it.chunk.position in evidence.source.positions }
+            evidence.citationId to hit.copy(chunk = hit.chunk.copy(text = evidence.text))
         }
     }
 
