@@ -1,0 +1,12 @@
+Stage 3 gate run, 2026-12-24, EMULATOR-ONLY, airplane mode on. benchmark/.../Stage3GateTest; book: the 50 seed passages, one per PDF page.
+imported pages=50
+want=4 cited=[4] | What is the general form of a quadratic equation? | A quadratic equation has the form ax^2 + bx + c = 0 with a not equal to zero.
+want=16 cited=[16] | What is a radian? | A radian is the angle at the centre of a circle subtended by an arc equal in length to the radius. A full turn is 2 pi radians, which equals 360 degrees, so pi radians equal 180 degrees.
+want=21 cited=[21] | What does Newton's first law say? | An object stays at rest or moves at constant velocity unless a resultant force acts on it. This tendency to resist changes in motion is called inertia.
+want=26 cited=[26] | What is momentum? | Momentum is mass times velocity, p = mv, and it is measured in kilogram metres per second.
+want=31 cited=[31] | What is electric current? | Electric current is the rate of flow of charge, measured in amperes, where one ampere is one coulomb per second.
+want=41 cited=[41] | How does a covalent bond form? | A covalent bond forms when two non-metal atoms share a pair of electrons.
+want=46 cited=[46] | How many particles are in one mole? | One mole of a substance contains 6.02 x 10^23 particles.
+want=49 cited=[49] | What is formed in a neutralisation reaction? | salt
+want=0 cited=[] | Who painted the Mona Lisa? | NotInFiles
+want=0 cited=[] | What is the capital city of Australia? | NotInFiles

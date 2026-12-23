@@ -24,6 +24,10 @@ Chronological, one line per stage gate or major event. Decisions have their own 
 Milestone 1 (Stages 0-6), Milestone 2 (Stages 7-9), Milestone 3 (Stages 10-11): not reached.
 
 ## Stage gates
+
+### Stage 3 - 2026-12-24 - PASSED-WITH-LIMITS
+Evidence: deliverables present (PDF and image import, structure and chunk storage, FTS and vector search, hybrid retrieval, page-aware citations, evaluation suite); `tools\check.ps1` green and the full evaluation at baseline (Part 3.10). With the emulator in airplane mode a 50-page PDF was imported through the app's pipeline and asked 10 questions: 8 of 8 answers cited the right page, 2 of 2 questions the book does not hold were refused, and the app started (`docs/eval-results/stage3-suite/gate-run.txt`).
+Limits: EMULATOR-ONLY on a small synthetic book; no tablet or student (D-010, Q-036); the import and questions ran from an instrumented test, not by tapping the screens, and the chat screen with citations has not been viewed (Q-035); one answer was incomplete ("salt" for salt and water); two-file questions are mostly half answered (D-045); instrumented tests of `app`, `core/database`, `core/ingestion` and `core/retrieval` last ran at Part 3.9.
 ### Stage 2 - 2026-12-23 - PASSED-WITH-LIMITS
 Evidence: deliverables present (local inference, provider and reliability layer, lifecycle, model manager, benchmark report, slice, `docs/slice/FINDINGS.md`); `tools\check.ps1` green; instrumented tests of `app`, `core/database` (migrations), `core/ingestion`, `core/retrieval`, `ai/litert` and the retrieval and structured-reply benchmarks pass on the emulator (one acceleration probe skipped: it needs an argument); retrieval eval passes against baseline; the slice answered with citations in airplane mode.
 Limits: everything is EMULATOR-ONLY on synthetic material; no tablet, student or teacher (D-010); performance has no accepted baseline or target met on hardware; 5 of 30 answerable questions were withheld and several ordinary requests are refused (findings); the runtime and model remain provisional.
