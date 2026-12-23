@@ -44,6 +44,8 @@ class AndroidDeviceMonitor(
             .getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY)
             .takeIf { it in 0..PERCENT }
 
+    override fun charging(): Boolean = context.getSystemService(BatteryManager::class.java).isCharging
+
     override val memoryPressure: Flow<MemoryPressure> =
         memoryPressureFlow { onTrim ->
             val callbacks =

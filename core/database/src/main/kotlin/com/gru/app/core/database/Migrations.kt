@@ -145,3 +145,14 @@ internal val MIGRATION_7_8 =
     object : Migration(7, 8) {
         override fun migrate(connection: SQLiteConnection) = TO_VERSION_8.forEach(connection::execSQL)
     }
+
+/** What made each set of vectors (Part 3.5). */
+internal val MIGRATION_8_9 =
+    object : Migration(8, 9) {
+        override fun migrate(connection: SQLiteConnection) =
+            connection.execSQL(
+                "CREATE TABLE IF NOT EXISTS `embedding_set` (`model` TEXT NOT NULL, `modelId` TEXT NOT NULL, `version` " +
+                    "TEXT NOT NULL, `dimensions` INTEGER NOT NULL, `normalization` TEXT NOT NULL, `createdAt` INTEGER " +
+                    "NOT NULL, PRIMARY KEY(`model`))",
+            )
+    }

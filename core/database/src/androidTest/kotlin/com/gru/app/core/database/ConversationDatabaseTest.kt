@@ -11,6 +11,7 @@ import com.gru.app.core.model.DocumentChunk
 import com.gru.app.core.model.DocumentPage
 import com.gru.app.core.model.DocumentState
 import com.gru.app.core.model.ElementType
+import com.gru.app.core.model.EmbeddingSet
 import com.gru.app.core.model.ImportJob
 import com.gru.app.core.model.ImportStage
 import com.gru.app.core.model.Role
@@ -164,6 +165,32 @@ class ConversationDatabaseTest {
             close()
         }
     }
+
+    @Test
+    fun migratesFromVersion8AndRecordsWhatMadeEachSetOfVectors() =
+        runBlocking {
+            helper.createDatabase(8).close()
+            helper.runMigrationsAndValidate(9, listOf(MIGRATION_8_9)).close()
+            val database = GruDatabase.open(instrumentation.targetContext, file)
+            val documents = RoomDocumentStore(database.documents(), database.chunks())
+            val vectors = RoomVectorStore(database.embeddings())
+            documents.insert(Document("d", "Cells", "hash", 10, 1, DocumentState.READY))
+            documents.replaceChunks("d", listOf(DocumentChunk("d", 1, 0, null, "A cell.")))
+            val chunk = vectors.pending("m@1", 5).single()
+            val old = EmbeddingSet("m@1", "m", "1", 2, "l2,int8", 10)
+            val new = EmbeddingSet("m@2", "m", "2", 2, "l2,int8", 20)
+            vectors.record(old)
+            vectors.record(old.copy(createdAt = 99))
+            vectors.save(chunk.id, old.key, byteArrayOf(1, 2))
+            vectors.record(new)
+            assertEquals(listOf(old, new), vectors.sets())
+            vectors.save(chunk.id, new.key, byteArrayOf(3, 4))
+            vectors.keepOnly(new.key)
+            assertEquals(listOf(new), vectors.sets())
+            assertEquals(0, vectors.vectors(old.key, null).size)
+            assertEquals(1, vectors.vectors(new.key, null).size)
+            database.close()
+        }
 
     @Test
     fun chunkDetailsAreStoredAndTheTextAroundAChunkIsFound() =

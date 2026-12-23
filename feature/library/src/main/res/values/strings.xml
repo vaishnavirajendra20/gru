@@ -49,6 +49,7 @@
     <string name="library_no_hits">Nothing found.</string>
     <string name="library_hit_place">%1$s, page %2$d</string>
     <string name="library_index_working">Preparing search by meaning: %1$d of %2$d</string>
+    <string name="library_index_paused">Preparing search by meaning is paused to save battery or let the device cool: %1$d of %2$d. It continues later.</string>
     <string name="library_index_missing">Search matches words only. To also search by meaning, add the search model in AI models.</string>
     <string name="library_index_failed">Search by meaning is not working, so search matches words only.</string>
     <string name="library_open">Open</string>

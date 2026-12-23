@@ -59,3 +59,6 @@ Document structure reconstruction (D-038). Seed heading test in `docs/eval-resul
 
 ### 2026-12-23 - chunkingConfig 3.0.0, dbSchema 8.0.0
 Structure-aware chunking (D-039). Sweep in `docs/eval-results/stage3-chunking/`; migration tests and seed-retrieval pass.
+
+### 2026-12-23 - dbSchema 9.0.0
+Embedding scheduling, vector set metadata and rebuild (D-040). Measurements in `docs/eval-results/stage3-embedding/`; migration tests pass.

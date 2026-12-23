@@ -4,6 +4,9 @@ import androidx.room.Dao
 import androidx.room.Embedded
 import androidx.room.Entity
 import androidx.room.ForeignKey
+import androidx.room.Insert
+import androidx.room.OnConflictStrategy
+import androidx.room.PrimaryKey
 import androidx.room.Query
 
 /** One vector of a chunk for one model; rebuildable from the chunk text. */
@@ -16,6 +19,16 @@ internal class EmbeddingEntity(
     val chunkId: Long,
     val model: String,
     val vector: ByteArray,
+)
+
+@Entity(tableName = "embedding_set")
+internal data class EmbeddingSetEntity(
+    @PrimaryKey val model: String,
+    val modelId: String,
+    val version: String,
+    val dimensions: Int,
+    val normalization: String,
+    val createdAt: Long,
 )
 
 internal class PendingRow(
@@ -49,6 +62,19 @@ internal interface EmbeddingDao {
 
     @Query("SELECT COUNT(*) $PENDING")
     suspend fun pendingCount(model: String): Int
+
+    /** Keeps the first record, and with it when the set was begun. */
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun add(set: EmbeddingSetEntity)
+
+    @Query("SELECT * FROM embedding_set ORDER BY createdAt")
+    suspend fun sets(): List<EmbeddingSetEntity>
+
+    @Query("DELETE FROM chunk_embedding WHERE model != :model")
+    suspend fun deleteOtherVectors(model: String)
+
+    @Query("DELETE FROM embedding_set WHERE model != :model")
+    suspend fun deleteOtherSets(model: String)
 
     /** Writes nothing when the chunk was removed while its vector was being computed. */
     @Query(

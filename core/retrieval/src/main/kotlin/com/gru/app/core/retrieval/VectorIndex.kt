@@ -27,7 +27,8 @@ fun quantize(vector: FloatArray) = ByteArray(vector.size) { (vector[it] * SCALE)
 /** Compares the query with every stored vector: exact, and quick enough for a student's library (Part 1.7). */
 class FlatVectorIndex(
     private val store: VectorStore,
-    private val model: String,
+    /** Read at each search, as the installed model can change. */
+    private val model: () -> String,
 ) : VectorIndex {
     override suspend fun nearest(
         query: FloatArray,
@@ -35,7 +36,7 @@ class FlatVectorIndex(
         limit: Int,
     ): List<Neighbour> =
         store
-            .vectors(model, documentId)
+            .vectors(model(), documentId)
             .filter { it.vector.size == query.size }
             .map { Neighbour(it.chunkId, cosine(query, it.vector)) }
             .sortedWith(compareByDescending<Neighbour> { it.similarity }.thenBy { it.chunkId })

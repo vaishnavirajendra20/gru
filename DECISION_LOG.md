@@ -369,6 +369,20 @@ Result (EMULATOR-ONLY, `docs/eval-results/stage3-chunking/`): hybrid first-place
 Limits: the seed passages average about 40 tokens, so the set favours a size that holds one of them, and it cannot tell overlap settings apart. Textbook paragraphs are often longer and will be cut at 64 tokens. Re-tune on real textbooks.
 Consequences: db schema 8, chunking config 3.0.0. The model gets four smaller passages than before on real files; `GroundedAnswerTest` already used one seed passage per chunk, so its results are unaffected.
 
+## D-040 - Embedding in production: one model at a time, put off when hot or low, rebuilt on model change
+Date: 2026-12-23 | Status: accepted, DRAFT values | Part: 3.5
+Context: Part 2.13 already runs MiniLM offline (D-031). The plan adds batching, scheduling beside the language model, metadata, a rebuild plan, throughput and language behaviour.
+Decision:
+- Vectors are made 8 chunks to a turn and saved as they go, but one text per model run. A padded run of 8 was about 11% faster and gave different vectors (cosine to single as low as 0.989), because int8 ranges are worked out per tensor.
+- The embedding model waits while the language model loads or replies (`ScheduledEmbeddingProvider`). Both may be in memory; that they can run at once has not been measured on a device. It is released on memory pressure.
+- Indexing stops between batches when the device is severely hot, or when it is not charging and is in power saving or at 15% battery or less. WorkManager continues it when the battery is not low. Questions are still embedded.
+- `embedding_set` (db 9) records model id, version, dimensions, normalisation and first use per vector set. A vector's set is `id@version` of the installed file.
+- Rebuild on model change: every chunk lacks a vector under the new key, so all are made again; the old set is removed only when the new one is complete. Until then meaning search covers only what is done, and keyword search covers everything.
+Result (EMULATOR-ONLY, `docs/eval-results/stage3-embedding/`): about 85 to 90 chunks a second at 41 tokens, first use about half a second, offline.
+Language (D-004, English only): 4 questions each. French and Spanish found the right English document 4 of 4 but with low similarity (about 0.33, floor 0.25); Hindi 0 of 4, below the floor. Other languages stay unsupported.
+Consequences: a question can wait for one batch of indexing; indexing waits for a whole reply. Speed per device tier is not known (Q-033). The catalogue has one search model version, so a real model swap has only been tested with stand-ins.
+Links: `core/modelmanager/`, `core/retrieval/`.
+
 ## OPEN DECISIONS (to be resolved in the part shown)
 - Runtime, models, embedding, vector index, PDF/OCR, handwriting, speech, symbolic engine, math renderer - Parts 0.5, 1.5-1.7 and the parts listed in AI_BUILD_PLAN.md section 5.2
 

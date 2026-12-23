@@ -24,6 +24,7 @@
     <string name="chat_not_found">This file does not contain that.</string>
     <string name="chat_unverified">The reply could not be checked against your file, so it is not shown.</string>
     <string name="chat_closest">Closest pages to read:</string>
+    <string name="chat_index_paused">Preparing search is paused to save battery or let the device cool (%1$d/%2$d). Until it finishes, search mostly matches words.</string>
     <string name="chat_indexing">Preparing search (%1$d/%2$d). Until it finishes, search mostly matches words.</string>
     <string name="chat_keyword_only">Search by meaning is off. Only matching words are found.</string>
     <string name="chat_model_loading">Loading the model…</string>

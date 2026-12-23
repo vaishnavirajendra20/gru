@@ -1,5 +1,7 @@
 package com.gru.app.core.modelmanager
 
+import com.gru.app.core.aiapi.EmbedKind
+import com.gru.app.core.aiapi.EmbeddingProvider
 import com.gru.app.core.aiapi.FakeLanguageModelProvider
 import com.gru.app.core.common.AppResult
 import com.gru.app.core.device.DeviceMonitor
@@ -13,6 +15,7 @@ import com.gru.app.core.model.GenerationRequest
 import com.gru.app.core.model.LoadConfig
 import com.gru.app.core.model.ModelCatalogue
 import com.gru.app.core.model.Role
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -75,6 +78,38 @@ class ModelLifecycleTest {
 
     private suspend fun ModelLifecycle.ask(): List<GenerationEvent> =
         (createSession() as AppResult.Ok).value.use { it.generate(request).toList() }
+
+    @Test
+    fun embeddingWaitsUntilTheLanguageModelIsFree() =
+        runTest {
+            val model = lifecycle()
+            var embedded = 0
+            val inner =
+                object : EmbeddingProvider {
+                    override val modelId = "m"
+                    override val modelVersion = "1"
+                    override val dimensions = 1
+                    override val maxTokens = 8
+
+                    override fun countTokens(text: String) = text.length
+
+                    override suspend fun embed(
+                        texts: List<String>,
+                        kind: EmbedKind,
+                    ) = AppResult.Ok(texts.map { floatArrayOf(1f) }).also { embedded++ }
+                }
+            val provider = ScheduledEmbeddingProvider(inner, model)
+            val busy = CompletableDeferred<Unit>()
+            val language = async { model.alone { busy.await() } }
+            val vectors = async { provider.embed(listOf("a"), EmbedKind.PASSAGE) }
+            provider.embed(emptyList(), EmbedKind.PASSAGE)
+            runCurrent()
+            assertEquals(1, embedded)
+            busy.complete(Unit)
+            language.await()
+            vectors.await()
+            assertEquals(2, embedded)
+        }
 
     @Test
     fun memoryPressureUnloadsAndTheNextRequestLoadsAgain() =

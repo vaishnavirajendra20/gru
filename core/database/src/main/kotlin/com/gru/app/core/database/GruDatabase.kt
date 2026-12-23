@@ -20,11 +20,12 @@ import java.io.File
         DocumentPageEntity::class,
         ChunkEntity::class,
         EmbeddingEntity::class,
+        EmbeddingSetEntity::class,
         DocumentVersionEntity::class,
         IndexJobEntity::class,
         PageBlockEntity::class,
     ],
-    version = 8,
+    version = 9,
     exportSchema = true,
 )
 internal abstract class GruDatabase : RoomDatabase() {
@@ -59,8 +60,16 @@ internal abstract class GruDatabase : RoomDatabase() {
                 // Not WAL: there Room syncs lazily, and a power cut could bring deleted conversations back.
                 .setJournalMode(JournalMode.TRUNCATE)
                 .setQueryCoroutineContext(Dispatchers.IO)
-                .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8)
-                .addCallback(createChunkIndex)
+                .addMigrations(
+                    MIGRATION_1_2,
+                    MIGRATION_2_3,
+                    MIGRATION_3_4,
+                    MIGRATION_4_5,
+                    MIGRATION_5_6,
+                    MIGRATION_6_7,
+                    MIGRATION_7_8,
+                    MIGRATION_8_9,
+                ).addCallback(createChunkIndex)
                 .build()
         }
     }

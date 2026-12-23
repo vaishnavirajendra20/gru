@@ -13,6 +13,8 @@ import com.gru.app.core.database.ChunkContext
 import com.gru.app.core.database.DocumentStore
 import com.gru.app.core.database.ImportStore
 import com.gru.app.core.database.VectorStore
+import com.gru.app.core.device.DeviceMonitor
+import com.gru.app.core.device.postponeBackgroundWork
 import com.gru.app.core.ingestion.AndroidDerivedPdf
 import com.gru.app.core.ingestion.AndroidPageImages
 import com.gru.app.core.ingestion.Chunker
@@ -35,6 +37,7 @@ import com.gru.app.core.model.ModelCatalogue
 import com.gru.app.core.model.ModelPurpose
 import com.gru.app.core.modelmanager.ModelLifecycle
 import com.gru.app.core.modelmanager.ModelManager
+import com.gru.app.core.modelmanager.ScheduledEmbeddingProvider
 import com.gru.app.core.reliability.ReliabilityMetrics
 import com.gru.app.core.reliability.StructuredGenerator
 import com.gru.app.core.retrieval.EmbeddingIndexer
@@ -51,6 +54,8 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import javax.inject.Singleton
 
 @Module
@@ -79,25 +84,52 @@ object LibraryModule {
     fun embeddingProvider(
         @ApplicationContext context: Context,
         manager: ModelManager,
+        lifecycle: ModelLifecycle,
+        device: DeviceMonitor,
+        dispatchers: DispatcherProvider,
     ): EmbeddingProvider {
         val asset = ModelCatalogue.models.first { it.asset.purpose == ModelPurpose.SEARCH }.asset
-        return OnnxEmbeddingProvider(context, asset) { manager.installedFile(asset.id) }
+        val model =
+            OnnxEmbeddingProvider(
+                context,
+                asset,
+                // Versions are kept in folders named after them (D-027).
+                installedVersion = { manager.installedFile(asset.id)?.parentFile?.name ?: asset.version },
+            ) { manager.installedFile(asset.id) }
+        CoroutineScope(dispatchers.default).launch { device.memoryPressure.collect { model.release() } }
+        return ScheduledEmbeddingProvider(model, lifecycle)
     }
 
     @Provides
     @Singleton
     fun embeddingIndexer(
+        @ApplicationContext context: Context,
+        device: DeviceMonitor,
         store: VectorStore,
         provider: EmbeddingProvider,
         dispatchers: DispatcherProvider,
-    ): EmbeddingIndexer = EmbeddingIndexer(store, provider, CoroutineScope(SupervisorJob() + dispatchers.default))
+    ): EmbeddingIndexer =
+        EmbeddingIndexer(
+            store,
+            provider,
+            CoroutineScope(SupervisorJob() + dispatchers.default),
+            mayIndex = {
+                !postponeBackgroundWork(
+                    device.thermalStatus.first(),
+                    device.batteryPercent(),
+                    device.charging(),
+                    device.powerSave.first(),
+                )
+            },
+            onPaused = { IndexWorker.enqueue(context) },
+        )
 
     @Provides
     fun hybridRetriever(
         documents: DocumentStore,
         vectors: VectorStore,
         provider: EmbeddingProvider,
-    ): HybridRetriever = HybridRetriever(KeywordRetriever(documents), provider, FlatVectorIndex(vectors, provider.vectorKey), vectors)
+    ): HybridRetriever = HybridRetriever(KeywordRetriever(documents), provider, FlatVectorIndex(vectors, { provider.vectorKey }), vectors)
 
     @Provides
     fun groundedAnswerer(

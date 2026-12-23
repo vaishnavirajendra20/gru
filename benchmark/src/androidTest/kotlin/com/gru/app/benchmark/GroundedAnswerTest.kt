@@ -78,7 +78,7 @@ class GroundedAnswerTest {
                 HybridRetriever(
                     KeywordRetriever(documents),
                     embedder,
-                    FlatVectorIndex(vectors, embedder.vectorKey),
+                    FlatVectorIndex(vectors, { embedder.vectorKey }),
                     vectors,
                 )
             val metrics = ReliabilityMetrics()

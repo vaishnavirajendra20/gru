@@ -3,8 +3,8 @@
     "registry":  1,
     "entries":  {
                     "dbSchema":  {
-                                     "version":  "8.0.0",
-                                     "notes":  "Chunk details (D-039).",
+                                     "version":  "9.0.0",
+                                     "notes":  "What made each vector set (D-040).",
                                      "regression":  [
                                                         "migration-tests"
                                                     ]

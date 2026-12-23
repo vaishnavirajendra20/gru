@@ -37,10 +37,12 @@ class OnnxEmbeddingProvider(
     context: Context,
     asset: ModelAsset,
     private val dispatcher: CoroutineDispatcher = Dispatchers.Default,
+    /** The version of the file [modelFile] gives, which may be an older one than [asset]. */
+    private val installedVersion: () -> String = { asset.version },
     private val modelFile: () -> File?,
 ) : EmbeddingProvider {
     override val modelId = asset.id
-    override val modelVersion = asset.version
+    override val modelVersion get() = installedVersion()
     override val dimensions = DIMENSIONS
     override val maxTokens = MAX_TOKENS
 
@@ -48,6 +50,7 @@ class OnnxEmbeddingProvider(
     private val tokenizer by lazy { WordPieceTokenizer(assets.open(VOCABULARY).bufferedReader().readLines()) }
     private val lock = Mutex()
     private var session: OrtSession? = null
+    private var opened: File? = null
 
     override fun countTokens(text: String) = tokenizer.encode(text, Int.MAX_VALUE).size - MARKERS
 
@@ -74,7 +77,12 @@ class OnnxEmbeddingProvider(
         texts: List<String>,
     ): AppResult<List<FloatArray>> =
         try {
-            val open = session ?: open(file).also { session = it }
+            if (file != opened) close()
+            val open =
+                session ?: open(file).also {
+                    session = it
+                    opened = file
+                }
             AppResult.Ok(
                 texts.map {
                     currentCoroutineContext().ensureActive()
@@ -133,5 +141,6 @@ class OnnxEmbeddingProvider(
     private fun close() {
         session?.close()
         session = null
+        opened = null
     }
 }

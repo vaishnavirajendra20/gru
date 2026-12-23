@@ -1,0 +1,11 @@
+# Embedding measurements, x86_64 emulator, airplane mode (EMULATOR-ONLY). Non-English questions are agent translations, UNREVIEWED, four per language. The batch=8 line is from a one-off padded-run probe that called ONNX Runtime directly; it was removed afterwards because runtime code belongs in ai/*.
+EMBEDDING firstMs=417
+EMBEDDING single chunks=200 meanTokens=41 perSecond=90
+EMBEDDING thermal=NONE powerSave=false battery=100 charging=true
+EMBEDDING batch=8 perSecond=98 cosineToSingle min=0.9886807301120079 mean=0.993368254946724
+EMBEDDING language=fr rightDocument=4/4 meanTopSimilarity=0.33865195166515355
+EMBEDDING language=es rightDocument=4/4 meanTopSimilarity=0.3200740653043121
+EMBEDDING language=hi rightDocument=0/4 meanTopSimilarity=0.14807150927956234
+EMBEDDING language=en rightDocument=4/4 meanTopSimilarity=0.6922420794847496
+RETRIEVAL passages=50 indexMs=1198 pssKb=26944
+RETRIEVAL hybrid n=100 r1=0.98 r3=1.0 r5=1.0 mrr=0.99 ms=15.268031

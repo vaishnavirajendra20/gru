@@ -79,6 +79,10 @@ private fun Notices(
             LinearProgressIndicator(Modifier.fillMaxWidth())
         }
 
+        is IndexStatus.Paused -> {
+            Note(stringResource(R.string.chat_index_paused, status.done, status.total))
+        }
+
         is IndexStatus.Unavailable -> {
             Note(stringResource(R.string.chat_keyword_only))
         }

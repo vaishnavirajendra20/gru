@@ -47,6 +47,7 @@ There is no tablet, and the owner does not want to connect devices repeatedly. E
 | Q-030 | 2.16 | Usability session with 3 to 5 students on the slice: import, ask, follow a citation (kit from Part 1.2) | observe, record issues | every student gets a cited answer unaided; issues logged | students (HG-STUDENTS), tablet | PREP |
 | Q-031 | 3.1 | Import on a tablet: large real PDF with the app backgrounded and the screen off, restart the tablet mid-import, real Word and slide files, scan pages with the camera | My files | every import finishes or says why; scans straight and readable; memory recorded | real files; tablet with camera | PREP |
 | Q-032 | 3.2 | Reading real scans on a tablet: photographed textbook pages, a scanned PDF, pages with equations and tables | Scan pages, My files | character errors against hand-typed text; seconds per page; memory; whether flagged pages are the bad ones | real pages; tablet with camera | PREP |
+| Q-033 | 3.5 | Embedding on tablets: chunks per second, memory with the language model loaded, both running at once, pause and resume when hot and on low battery | `EmbeddingMeasureTest`, then a large import with a model loaded | speed per tier; whether the two may run together; indexing resumes by itself | tablet; search and language models | PREP |
 
 Entries for later parts are appended by the agent working on them.
 

@@ -207,6 +207,10 @@ private fun IndexNotice(index: IndexStatus) {
                 stringResource(R.string.library_index_working, index.done, index.total)
             }
 
+            is IndexStatus.Paused -> {
+                stringResource(R.string.library_index_paused, index.done, index.total)
+            }
+
             is IndexStatus.Unavailable -> {
                 if (index.reason == AppError.ModelMissing) {
                     stringResource(R.string.library_index_missing)

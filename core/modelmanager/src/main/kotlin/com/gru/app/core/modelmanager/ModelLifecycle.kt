@@ -98,6 +98,9 @@ class ModelLifecycle(
 
     override suspend fun countTokens(text: String): AppResult<Int> = runtime.countTokens(text)
 
+    /** Runs [work] while no model is being loaded, replying or unloaded. It must not ask this model for anything. */
+    suspend fun <T> alone(work: suspend () -> T): T = lock.withLock { work() }
+
     /** Starts reacting to memory pressure, heat and power saving. Call once. */
     fun watch() {
         scope.launch { device.memoryPressure.collect { evict(UnloadReason.MEMORY) } }

@@ -2,6 +2,7 @@ package com.gru.app.core.database
 
 import android.content.Context
 import com.gru.app.core.model.DocumentChunk
+import com.gru.app.core.model.EmbeddingSet
 
 /** A chunk that still needs a vector. */
 data class PendingChunk(
@@ -23,6 +24,14 @@ data class StoredChunk(
 
 /** Chunk vectors, keyed by the model that made them; removed with their chunks. */
 interface VectorStore {
+    /** Records what made a set of vectors, unless it is already recorded. */
+    suspend fun record(set: EmbeddingSet)
+
+    suspend fun sets(): List<EmbeddingSet>
+
+    /** Removes the vectors and records of every set but [model]'s. */
+    suspend fun keepOnly(model: String)
+
     /** Chunks of ready documents without a vector from [model], in reading order. */
     suspend fun pending(
         model: String,
@@ -53,6 +62,17 @@ interface VectorStore {
 internal class RoomVectorStore(
     private val dao: EmbeddingDao,
 ) : VectorStore {
+    override suspend fun record(set: EmbeddingSet) =
+        with(set) { dao.add(EmbeddingSetEntity(key, modelId, modelVersion, dimensions, normalization, createdAt)) }
+
+    override suspend fun sets() =
+        dao.sets().map { EmbeddingSet(it.model, it.modelId, it.version, it.dimensions, it.normalization, it.createdAt) }
+
+    override suspend fun keepOnly(model: String) {
+        dao.deleteOtherVectors(model)
+        dao.deleteOtherSets(model)
+    }
+
     override suspend fun pending(
         model: String,
         limit: Int,

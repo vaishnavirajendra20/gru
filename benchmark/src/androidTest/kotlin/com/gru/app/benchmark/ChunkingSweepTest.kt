@@ -82,7 +82,7 @@ class ChunkingSweepTest {
                 EmbeddingIndexer(vectors, provider, CoroutineScope(Dispatchers.Default)).update().join()
 
                 val keyword = KeywordRetriever(documents)
-                val hybrid = HybridRetriever(keyword, provider, FlatVectorIndex(vectors, provider.vectorKey), vectors)
+                val hybrid = HybridRetriever(keyword, provider, FlatVectorIndex(vectors, { provider.vectorKey }), vectors)
                 val systems: Map<String, suspend (String) -> List<SearchHit>> =
                     mapOf("keyword" to { q -> keyword.search(q, limit = 10) }, "hybrid" to { q -> hybrid.search(q, limit = 10) })
                 val tokens = chunks.map { provider.countTokens(it.text) }

@@ -64,7 +64,7 @@ class RetrievalComparisonTest {
             val pssLoaded = Debug.getPss()
 
             val keyword = KeywordRetriever(documents)
-            val hybrid = HybridRetriever(keyword, provider, FlatVectorIndex(vectors, provider.vectorKey), vectors)
+            val hybrid = HybridRetriever(keyword, provider, FlatVectorIndex(vectors, { provider.vectorKey }), vectors)
             val systems: Map<String, suspend (String) -> List<SearchHit>> =
                 mapOf(
                     "keyword" to { q -> keyword.search(q, limit = 10) },
