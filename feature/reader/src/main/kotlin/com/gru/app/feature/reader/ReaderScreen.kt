@@ -4,6 +4,7 @@ import android.os.SystemClock
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.background
+import androidx.compose.foundation.focusable
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.draggable
 import androidx.compose.foundation.gestures.rememberDraggableState
@@ -30,10 +31,19 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.isCtrlPressed
+import androidx.compose.ui.input.key.isShiftPressed
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -46,6 +56,7 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.gru.app.core.model.DocumentSection
+import com.gru.app.core.model.StudyAction
 
 // Widths and shares from the UX spec, sections 2 and 5.3.
 private val SIDE_BY_SIDE = 600.dp
@@ -69,52 +80,136 @@ fun ReaderScreen(
     viewModel: ReaderViewModel = hiltViewModel(),
 ) {
     LaunchedEffect(viewModel) { viewModel.open.collect(onOpen) }
-    val file by viewModel.file.collectAsStateWithLifecycle()
-    var chatOpen by rememberSaveable { mutableStateOf(true) }
     var paged by rememberSaveable { mutableStateOf(false) }
     var panel by rememberSaveable { mutableStateOf(Panel.NONE) }
+    val open = rememberSaveable { mutableStateOf(true) }
+    val sheet = rememberSaveable { mutableStateOf(SheetHeight.PEEK) }
     ScreenEffects(viewModel)
     Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         BoxWithConstraints(modifier = Modifier.safeDrawingPadding()) {
-            val wide = maxWidth >= SIDE_BY_SIDE
-            val total = with(LocalDensity.current) { maxWidth.toPx() }
-            val startShare = if (maxWidth >= EXPANDED) EXPANDED_SHARE else MEDIUM_SHARE
-            var share by rememberSaveable { mutableFloatStateOf(startShare) }
-            // On a narrow window the chat covers the reader, so Back returns to the page first.
-            BackHandler(enabled = !wide && chatOpen) { chatOpen = false }
+            val chat = ChatPlace(maxWidth >= SIDE_BY_SIDE, open, sheet)
+            // On a narrow window the chat is a sheet over the page, so Back lowers it first.
+            BackHandler(enabled = !chat.wide && chat.shown) { chat.uncover() }
             // Arriving from a library search, the hit is what was asked for, so the chat must not cover it.
             val searching =
                 viewModel.find.state
                     .collectAsStateWithLifecycle()
                     .value.open
-            LaunchedEffect(searching) { if (searching && !wide) chatOpen = false }
-            Column(modifier = Modifier.fillMaxSize()) {
-                // A narrow window has no room for the chat, the pages and the tools together.
-                val uncover = { if (!wide) chatOpen = false }
-                Header(file.title, wide, onBack) {
-                    Actions(viewModel, file.sections, chatOpen, uncover, { panel = it }) { chatOpen = !chatOpen }
-                }
+            LaunchedEffect(searching) { if (searching) chat.uncover() }
+            Column(modifier = Modifier.fillMaxSize().shortcuts(viewModel, chat)) {
+                val file by viewModel.file.collectAsStateWithLifecycle()
+                Header(file.title, chat.wide, onBack) { Actions(viewModel, file.sections, chat) { panel = it } }
                 FindBar(viewModel)
-                Box(modifier = Modifier.weight(1f)) {
-                    Row(modifier = Modifier.fillMaxSize()) {
-                        if (wide || !chatOpen) {
-                            val modifier = if (wide && chatOpen) Modifier.fillMaxWidth(share) else Modifier.fillMaxWidth()
-                            PageList(viewModel, paged, modifier.fillMaxHeight())
-                        }
-                        if (chatOpen) {
-                            if (wide) Divider { dragged -> share = (share + dragged / total).coerceIn(LEAST_SHARE, MOST_SHARE) }
-                            // A citation on a narrow window has to uncover the page it opens.
-                            ChatPanel(viewModel, onOpenModels, Modifier.weight(1f).fillMaxHeight(), uncover)
-                        }
-                    }
-                    // Over the page, not above it: moving the page would move the words from under the finger.
-                    SelectionBar(viewModel, Modifier.align(Alignment.BottomCenter))
+                val startShare = if (this@BoxWithConstraints.maxWidth >= EXPANDED) EXPANDED_SHARE else MEDIUM_SHARE
+                Reading(viewModel, chat, paged, startShare, onOpenModels, Modifier.weight(1f))
+            }
+            AnnotationDialog(viewModel, chat::show)
+        }
+        Panels(viewModel, panel, paged, { paged = it }) { panel = Panel.NONE }
+    }
+}
+
+/** The pages and the chat: side by side on a wide window, the chat a sheet under the page on a narrow one. */
+@Composable
+private fun Reading(
+    viewModel: ReaderViewModel,
+    place: ChatPlace,
+    paged: Boolean,
+    startShare: Float,
+    onOpenModels: () -> Unit,
+    modifier: Modifier,
+) {
+    var share by rememberSaveable { mutableFloatStateOf(startShare) }
+    val pages = @Composable { area: Modifier -> PageList(viewModel, paged, area) { study(viewModel, place, it) } }
+    // A citation on a narrow window has to uncover the page it opens.
+    val chat = @Composable { area: Modifier ->
+        ChatPanel(viewModel, onOpenModels, area) { if (!place.wide) place.beside() }
+    }
+    if (place.wide) {
+        BoxWithConstraints(modifier) {
+            val total = with(LocalDensity.current) { maxWidth.toPx() }
+            Row(Modifier.fillMaxSize()) {
+                pages((if (place.shown) Modifier.fillMaxWidth(share) else Modifier.fillMaxWidth()).fillMaxHeight())
+                if (place.shown) {
+                    Divider { dragged -> share = (share + dragged / total).coerceIn(LEAST_SHARE, MOST_SHARE) }
+                    chat(Modifier.weight(1f).fillMaxHeight())
                 }
             }
         }
-        Panels(viewModel, panel, paged, { paged = it }) { panel = Panel.NONE }
-        AnnotationDialog(viewModel) { chatOpen = true }
+    } else {
+        Column(modifier) {
+            if (place.sheet != SheetHeight.FULL) pages(Modifier.weight(1f).fillMaxWidth())
+            val height = if (place.sheet == SheetHeight.PEEK) Modifier else Modifier.weight(1f)
+            ChatSheet(place.sheet, place::resize, height, chat)
+        }
     }
+}
+
+/** Sends the chosen action for the selected words; false when there are none. */
+private fun study(
+    viewModel: ReaderViewModel,
+    place: ChatPlace,
+    action: StudyAction,
+): Boolean {
+    val chosen = viewModel.selection.state.value ?: return false
+    viewModel.actions.dispatch(actionRequest(action, chosen, viewModel.file.value.sections))
+    place.beside()
+    // The words stay in sight while the reply is read (finding W-05).
+    viewModel.showBoxes(chosen.page, chosen.boxes, drawn = true)
+    viewModel.selection.clear()
+    return true
+}
+
+/** Takes key presses for the whole reader, whichever part of it has the cursor (UX spec 6.3). */
+@Composable
+private fun Modifier.shortcuts(
+    viewModel: ReaderViewModel,
+    chat: ChatPlace,
+): Modifier {
+    val focus = remember { FocusRequester() }
+    val selected =
+        viewModel.selection.state
+            .collectAsStateWithLifecycle()
+            .value != null
+    // Keys go to what has the cursor, so the reader takes it when it opens and when words are picked.
+    LaunchedEffect(selected) { focus.requestFocus() }
+    return onPreviewKeyEvent { event ->
+        val pressed = shortcut(event.key, event.isCtrlPressed, event.isShiftPressed)
+        event.type == KeyEventType.KeyDown && pressed != null && press(pressed, viewModel, chat)
+    }.focusRequester(focus)
+        .focusable()
+}
+
+private fun press(
+    pressed: Shortcut,
+    viewModel: ReaderViewModel,
+    chat: ChatPlace,
+): Boolean {
+    when (pressed) {
+        is Shortcut.Study -> {
+            // Ask works without a selection too: it puts the cursor in the question.
+            if (!study(viewModel, chat, pressed.action)) {
+                if (pressed.action != StudyAction.ASK) return false
+                chat.show()
+                viewModel.chat.wantQuestion()
+            }
+        }
+
+        Shortcut.Find -> {
+            chat.uncover()
+            viewModel.find.open()
+        }
+
+        Shortcut.ToggleChat -> {
+            chat.toggle()
+        }
+
+        Shortcut.Close -> {
+            if (viewModel.selection.state.value == null) return false
+            viewModel.selection.clear()
+        }
+    }
+    return true
 }
 
 @Composable
@@ -165,29 +260,27 @@ private fun Header(
 private fun Actions(
     viewModel: ReaderViewModel,
     sections: List<DocumentSection>,
-    chatOpen: Boolean,
-    uncover: () -> Unit,
+    chat: ChatPlace,
     onPanel: (Panel) -> Unit,
-    onToggleChat: () -> Unit,
 ) {
     TextButton(onClick = {
-        uncover()
+        chat.uncover()
         viewModel.find.open()
     }) { Text(stringResource(R.string.reader_find)) }
     TextButton(onClick = {
-        uncover()
+        chat.uncover()
         onPanel(Panel.PAGES)
     }) { Text(stringResource(R.string.reader_pages)) }
     TextButton(onClick = {
-        uncover()
+        chat.uncover()
         onPanel(Panel.MARKS)
     }) { Text(stringResource(R.string.mark_list_open)) }
     Contents(sections) {
-        uncover()
+        chat.uncover()
         viewModel.goTo(it)
     }
-    TextButton(onClick = onToggleChat) {
-        Text(stringResource(if (chatOpen) R.string.reader_hide_chat else R.string.reader_show_chat))
+    TextButton(onClick = chat::toggle) {
+        Text(stringResource(if (chat.shown) R.string.reader_hide_chat else R.string.reader_show_chat))
     }
 }
 

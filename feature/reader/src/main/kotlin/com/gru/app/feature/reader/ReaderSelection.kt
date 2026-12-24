@@ -22,6 +22,8 @@ data class Selection(
     /** What is around the words, to find them again in a changed file. */
     val before: String = "",
     val after: String = "",
+    /** More of the page on both sides, sent with a request about the words. */
+    val surrounding: String = "",
 ) {
     val page: Int get() = source.page
     val boxes: List<PageBox> get() = source.boxes
@@ -114,6 +116,6 @@ class ReaderSelection internal constructor(
                 TextMatches.locate(open.storedText(page), words, text.occurrence(range)),
                 boxes,
             )
-        selected.value = Selection(words, source, text.before(range), text.after(range))
+        selected.value = Selection(words, source, text.before(range), text.after(range), text.surrounding(range))
     }
 }

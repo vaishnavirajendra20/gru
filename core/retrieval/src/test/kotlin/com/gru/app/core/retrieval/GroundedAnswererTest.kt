@@ -138,6 +138,9 @@ class GroundedAnswererTest {
             assertTrue(result is GroundedResult.Answered)
             assertEquals("Why?\nmitochondrion on page 9", searched)
             assertTrue(prompts.single().contains("about these words from the file: mitochondrion on page 9"))
+            // An instruction says nothing about where to look, so only the words are searched for.
+            answerer.answer("Explain this.", about = "mitochondrion", search = "mitochondrion")
+            assertEquals("mitochondrion", searched)
         }
 
     @Test

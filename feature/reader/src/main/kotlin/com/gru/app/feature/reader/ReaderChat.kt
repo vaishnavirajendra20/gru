@@ -1,5 +1,9 @@
 package com.gru.app.feature.reader
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import com.gru.app.core.model.StudyAction
 import com.gru.app.core.retrieval.GroundedResult
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -16,8 +20,14 @@ data class ChatTurn(
     val stopped: Boolean = false,
     /** Words of the file the question is about. */
     val about: String? = null,
+    /** Set when the turn came from the selection toolbar; [question] is then what the model is told to do. */
+    val action: StudyAction? = null,
+    /** Only the start of the words was short enough to use. */
+    val cut: Boolean = false,
+    /** Nothing can do [action] yet. */
+    val unavailable: Boolean = false,
 ) {
-    val running get() = result == null && !stopped
+    val running get() = result == null && !stopped && !unavailable
 }
 
 // A longer highlight would leave the model no room for the passages that answer.
@@ -26,7 +36,7 @@ private const val MOST_ABOUT = 300
 /** Each question is answered on its own from the open file; earlier turns are not sent to the model. */
 class ReaderChat(
     private val scope: CoroutineScope,
-    private val answer: suspend (question: String, about: String?) -> GroundedResult,
+    private val answer: suspend (ChatTurn) -> GroundedResult,
 ) {
     private val mutable = MutableStateFlow(emptyList<ChatTurn>())
     val turns: StateFlow<List<ChatTurn>> = mutable.asStateFlow()
@@ -45,14 +55,45 @@ class ReaderChat(
         attached.value = null
     }
 
+    /** The question being typed; kept here so that lowering the chat sheet does not lose it. */
+    var draft by mutableStateOf("")
+
+    private val asking = MutableStateFlow(false)
+
+    /** True while the student wants to type a question and the field has not yet taken the cursor. */
+    val wantsQuestion: StateFlow<Boolean> = asking.asStateFlow()
+
+    /** [wanted] is false once the field has the cursor. */
+    fun wantQuestion(wanted: Boolean = true) {
+        asking.value = wanted
+    }
+
     private val running get() = mutable.value.lastOrNull()?.running == true
 
     fun ask(question: String) {
         if (question.isBlank() || running) return
         val words = attached.value
         detach()
-        mutable.update { it + ChatTurn(question.trim(), about = words) }
-        run(question.trim(), words)
+        begin(ChatTurn(question.trim(), about = words))
+    }
+
+    /** An action on selected words. It takes the place of a reply still being made. */
+    fun act(
+        action: StudyAction,
+        instruction: String,
+        words: String,
+    ) {
+        stop()
+        begin(ChatTurn(instruction, about = words.take(MOST_ABOUT), action = action, cut = words.length > MOST_ABOUT))
+    }
+
+    /** Shows that [action] cannot be done yet. */
+    fun unavailable(
+        action: StudyAction,
+        words: String,
+    ) {
+        stop()
+        mutable.update { it + ChatTurn("", about = words.take(MOST_ABOUT), action = action, unavailable = true) }
     }
 
     fun stop() {
@@ -64,21 +105,23 @@ class ReaderChat(
     /** Asks the last question again. */
     fun retry() {
         val last = mutable.value.lastOrNull() ?: return
-        if (last.running) return
-        change { ChatTurn(it.question, about = it.about) }
-        run(last.question, last.about)
+        if (last.running || last.unavailable) return
+        change { it.copy(result = null, stopped = false) }
+        run(last.copy(result = null, stopped = false))
     }
 
-    private fun run(
-        question: String,
-        about: String?,
-    ) {
+    private fun begin(turn: ChatTurn) {
+        mutable.update { it + turn }
+        run(turn)
+    }
+
+    private fun run(turn: ChatTurn) {
         val previous = job
         job =
             scope.launch {
                 // A stopped reply must have let go of the model first.
                 previous?.join()
-                val result = answer(question, about)
+                val result = answer(turn)
                 change { it.copy(result = result) }
             }
     }

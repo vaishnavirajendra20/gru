@@ -178,7 +178,7 @@ internal fun AnnotationList(
                         val found = annotation.version >= file.version
                         Entry(annotation, found, {
                             // One that was not found has no place to go to, so it is opened instead.
-                            if (found) viewModel.showAnnotation(annotation) else viewModel.annotations.open(annotation)
+                            if (found) viewModel.showBoxes(annotation.page, annotation.boxes) else viewModel.annotations.open(annotation)
                             onClose()
                         }) {
                             viewModel.annotations.open(annotation)

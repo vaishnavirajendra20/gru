@@ -24,17 +24,25 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.gru.app.core.model.PageBox
+import com.gru.app.core.model.StudyAction
 import kotlinx.coroutines.flow.drop
 
 // The marked line is scrolled to a third of the way down.
@@ -49,12 +57,18 @@ internal fun PageList(
     viewModel: ReaderViewModel,
     paged: Boolean,
     modifier: Modifier = Modifier,
+    onStudy: (StudyAction) -> Unit,
 ) {
     val file by viewModel.file.collectAsStateWithLifecycle()
     val mark by viewModel.mark.collectAsStateWithLifecycle()
     var zoom by rememberSaveable { mutableFloatStateOf(MIN_ZOOM) }
     // The tap already scrolled to, so that turning the device keeps the student's place.
     var shown by rememberSaveable { mutableIntStateOf(0) }
+    // Where the selected words are in the window, and where the reading area is.
+    var words by remember { mutableStateOf<Rect?>(null) }
+    var area by remember { mutableStateOf(Offset.Zero) }
+    val selection by viewModel.selection.state.collectAsStateWithLifecycle()
+    if (selection == null) words = null
     Column(modifier = modifier) {
         when {
             file.opening -> CircularProgressIndicator(Modifier.align(Alignment.CenterHorizontally).padding(24.dp))
@@ -67,7 +81,13 @@ internal fun PageList(
                 modifier = Modifier.padding(8.dp),
             )
         }
-        BoxWithConstraints(Modifier.weight(1f).pinchToZoom { zoom = (zoom * it).coerceIn(MIN_ZOOM, MAX_ZOOM) }) {
+        val reading =
+            Modifier
+                .weight(1f)
+                .clipToBounds()
+                .onGloballyPositioned { area = it.positionInWindow() }
+                .pinchToZoom { zoom = (zoom * it).coerceIn(MIN_ZOOM, MAX_ZOOM) }
+        BoxWithConstraints(reading) {
             if (file.pageCount == 0) return@BoxWithConstraints
             val density = LocalDensity.current
             val view =
@@ -76,6 +96,7 @@ internal fun PageList(
                     height = constraints.maxHeight,
                     zoom = zoom,
                     target = mark?.takeIf { !it.searching && it.request != shown },
+                    onWords = { words = it },
                 )
             val toggle = { zoom = if (zoom > MIN_ZOOM) MIN_ZOOM else TAP_ZOOM }
             val wide = with(density) { view.contentWidth.toDp() }
@@ -84,6 +105,7 @@ internal fun PageList(
             } else {
                 Continuous(viewModel, view, Modifier.width(wide), toggle) { shown = it }
             }
+            SelectionOverlay(viewModel, { words?.translate(-area) }, onStudy)
         }
     }
 }
@@ -94,6 +116,8 @@ private data class View(
     val height: Int,
     val zoom: Float,
     val target: Mark?,
+    /** Told where in the window the selected words are. */
+    val onWords: (Rect) -> Unit,
 ) {
     val contentWidth: Int get() = (width * zoom).toInt()
 }
@@ -201,7 +225,7 @@ private fun PageWithMarks(
     }
     PageView(
         viewModel,
-        PageSetup(index, minOf(view.width, MOST_BASE), view.zoom > MIN_ZOOM, page in file.doubtful),
+        PageSetup(index, minOf(view.width, MOST_BASE), view.zoom > MIN_ZOOM, page in file.doubtful, view.onWords),
         Overlay(
             marked = mark?.takeIf { it.page == page && it.drawn }?.boxes.orEmpty(),
             found = found,

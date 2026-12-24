@@ -21,6 +21,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -67,6 +68,7 @@ internal data class PageSetup(
     val baseWidth: Int,
     val zoomed: Boolean,
     val doubtful: Boolean,
+    val onWords: (Rect) -> Unit,
 )
 
 @Composable
@@ -87,6 +89,8 @@ internal fun PageView(
         val shape = viewModel.pages.shapes.getOrElse(index) { ReaderPages.A4_HEIGHT }
         var visible by remember { mutableStateOf(Rect.Zero) }
         var size by remember { mutableStateOf(IntSize.Zero) }
+        var origin by remember { mutableStateOf(Offset.Zero) }
+        if (overlay.selected.isNotEmpty()) Locate(overlay.selected, { origin to size }, setup.onWords)
         Box(
             Modifier
                 .fillMaxWidth()
@@ -94,6 +98,7 @@ internal fun PageView(
                 .onGloballyPositioned {
                     visible = it.boundsInWindow().translate(-it.positionInWindow())
                     size = it.size
+                    origin = it.positionInWindow()
                 }.selectable(viewModel, index + 1, onDoubleTap),
         ) {
             val drawn = bitmap
@@ -122,6 +127,27 @@ private fun DrawScope.mark(
         Offset(it.left * size.width, it.top * size.height),
         Size((it.right - it.left) * size.width, (it.bottom - it.top) * size.height),
     )
+}
+
+/** Keeps [onWords] told where the selected words are as the page scrolls and zooms. */
+@Composable
+private fun Locate(
+    boxes: List<PageBox>,
+    page: () -> Pair<Offset, IntSize>,
+    onWords: (Rect) -> Unit,
+) {
+    LaunchedEffect(boxes) {
+        snapshotFlow(page).collect { (origin, size) ->
+            onWords(
+                Rect(
+                    origin.x + boxes.minOf { it.left } * size.width,
+                    origin.y + boxes.minOf { it.top } * size.height,
+                    origin.x + boxes.maxOf { it.right } * size.width,
+                    origin.y + boxes.maxOf { it.bottom } * size.height,
+                ),
+            )
+        }
+    }
 }
 
 /** A highlight is washed over, an underline drawn under the line, and a written note has a dot after its words. */

@@ -12,10 +12,10 @@ import com.gru.app.core.database.LibraryStore
 import com.gru.app.core.ingestion.DocumentImporter
 import com.gru.app.core.ingestion.Structures
 import com.gru.app.core.ingestion.readerPdf
+import com.gru.app.core.model.ActionDispatcher
 import com.gru.app.core.model.Document
 import com.gru.app.core.model.DocumentSection
 import com.gru.app.core.model.ModelPurpose
-import com.gru.app.core.model.PageAnnotation
 import com.gru.app.core.model.PageBox
 import com.gru.app.core.model.ReadingProgress
 import com.gru.app.core.model.RetrievalScope
@@ -150,13 +150,23 @@ class ReaderViewModel
         /** Documents to open because an answer pointed into them. */
         val open: Flow<String> = elsewhere.receiveAsFlow()
 
-        val chat = ReaderChat(viewModelScope) { question, about -> answerer.answer(question, scope(), about) }
+        val chat =
+            ReaderChat(viewModelScope) { turn ->
+                // An action looks for the words themselves; a typed question looks for both.
+                answerer.answer(turn.question, scope(), turn.about, search = turn.about?.takeIf { turn.action != null })
+            }
 
-        /** Scrolls to an annotation's words; the colour they already have marks them. */
-        fun showAnnotation(annotation: PageAnnotation) {
+        val actions: ActionDispatcher = ChatDispatcher(chat)
+
+        /** Scrolls to words that need no marking of their own: an annotation has its colour, a selection its blue. */
+        fun showBoxes(
+            page: Int,
+            boxes: List<PageBox>,
+            drawn: Boolean = false,
+        ) {
             marking?.cancel()
             val request = (marked.value?.request ?: 0) + 1
-            marked.value = Mark(annotation.page, annotation.boxes, searching = false, request = request, jump = true, drawn = false)
+            marked.value = Mark(page, boxes, searching = false, request = request, jump = true, drawn = drawn)
         }
 
         fun useAllFiles(use: Boolean) {

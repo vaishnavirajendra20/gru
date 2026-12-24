@@ -113,17 +113,21 @@ class GroundedAnswerer(
     private val assembler: ContextAssembler = ContextAssembler(),
     private val retrieveAbout: suspend (text: String, scope: RetrievalScope) -> Retrieval = retrieve,
 ) {
-    /** [about] is words of the file the question is about, such as a highlight the student picked (plan T4.4.4). */
+    /**
+     * [about] is words of the file the question is about, such as a highlight the student picked (plan T4.4.4).
+     * [search] is what is looked for then; an instruction such as "explain this" says nothing about where to look.
+     */
     suspend fun answer(
         question: String,
         scope: RetrievalScope = RetrievalScope.LIBRARY,
         about: String? = null,
+        search: String? = null,
     ): GroundedResult {
         val found =
             if (about == null) {
                 retrieve(question, scope)
             } else {
-                val found = retrieveAbout("$question\n$about", scope)
+                val found = retrieveAbout(search ?: "$question\n$about", scope)
                 found.copy(ask = "$question (about these words from the file: $about)")
             }
         if (found.route == Route.HISTORY) return GroundedResult.NoHistory

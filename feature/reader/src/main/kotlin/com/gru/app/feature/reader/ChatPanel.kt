@@ -26,9 +26,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -59,12 +62,15 @@ internal fun ChatPanel(
     // Follow the newest text as it arrives.
     LaunchedEffect(turns.size, last?.result) { scroll.animateScrollTo(scroll.maxValue) }
     Column(modifier = modifier.imePadding().padding(horizontal = 16.dp, vertical = 8.dp)) {
-        Notices(viewModel, onOpenModels)
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            FilterChip(!allFiles, { viewModel.useAllFiles(false) }, { Text(stringResource(R.string.chat_this_file)) })
-            FilterChip(allFiles, { viewModel.useAllFiles(true) }, { Text(stringResource(R.string.chat_chosen_files)) })
-        }
+        // Everything above the question scrolls, so that a half-height sheet still has room for it.
         Column(modifier = Modifier.weight(1f).verticalScroll(scroll), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            Column {
+                Notices(viewModel, onOpenModels)
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FilterChip(!allFiles, { viewModel.useAllFiles(false) }, { Text(stringResource(R.string.chat_this_file)) })
+                    FilterChip(allFiles, { viewModel.useAllFiles(true) }, { Text(stringResource(R.string.chat_chosen_files)) })
+                }
+            }
             if (turns.isEmpty()) Text(stringResource(R.string.chat_empty))
             turns.forEach { turn ->
                 Turn(turn) { hit ->
@@ -134,12 +140,15 @@ private fun Turn(
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(stringResource(R.string.chat_you), style = MaterialTheme.typography.labelMedium)
         turn.about?.let { Text(stringResource(R.string.chat_about, it), style = MaterialTheme.typography.bodySmall, maxLines = 2) }
-        Text(turn.question)
+        if (turn.cut) Text(stringResource(R.string.chat_cut), style = MaterialTheme.typography.bodySmall)
+        val action = turn.action?.let { stringResource(it.label) }
+        Text(action ?: turn.question)
         Column(
             modifier = Modifier.padding(top = 8.dp).semantics { liveRegion = LiveRegionMode.Polite },
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             when {
+                turn.unavailable -> Text(stringResource(R.string.chat_not_built, action.orEmpty()))
                 turn.stopped -> Text(stringResource(R.string.chat_stopped), style = MaterialTheme.typography.labelLarge)
                 turn.result == null -> Working()
                 else -> Result(turn.result, onShow)
@@ -243,7 +252,14 @@ private fun Composer(
     last: ChatTurn?,
 ) {
     val about by chat.about.collectAsStateWithLifecycle()
-    var question by rememberSaveable { mutableStateOf("") }
+    val wanted by chat.wantsQuestion.collectAsStateWithLifecycle()
+    val field = remember { FocusRequester() }
+    LaunchedEffect(wanted) {
+        if (wanted) {
+            field.requestFocus()
+            chat.wantQuestion(false)
+        }
+    }
     about?.let { words ->
         InputChip(
             selected = true,
@@ -253,10 +269,10 @@ private fun Composer(
         )
     }
     OutlinedTextField(
-        value = question,
-        onValueChange = { question = it },
+        value = chat.draft,
+        onValueChange = { chat.draft = it },
         label = { Text(stringResource(R.string.chat_question)) },
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().focusRequester(field),
         maxLines = 4,
     )
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -265,10 +281,10 @@ private fun Composer(
         } else {
             Button(
                 onClick = {
-                    chat.ask(question)
-                    question = ""
+                    chat.ask(chat.draft)
+                    chat.draft = ""
                 },
-                enabled = question.isNotBlank(),
+                enabled = chat.draft.isNotBlank(),
             ) { Text(stringResource(R.string.chat_send)) }
             if (last != null && (last.stopped || last.result is GroundedResult.Failed)) {
                 OutlinedButton(onClick = chat::retry) { Text(stringResource(R.string.chat_retry)) }

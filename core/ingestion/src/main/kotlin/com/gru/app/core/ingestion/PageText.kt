@@ -13,6 +13,9 @@ private const val REACH = 0.02f
 // How much of the text around some words is kept to find them again.
 private const val AROUND = 32
 
+// How far to each side of some words the text given with a request about them reaches, in characters.
+private const val SURROUNDING = 400
+
 /**
  * The characters of one page and where each is printed, for selecting and finding (plan T4.3.2, T4.3.3). PDF text,
  * documents drawn as PDF and recognised scans all become this, so selection works the same on all of them.
@@ -68,6 +71,13 @@ class PageText(
             .slice(range)
             .joinToString("") { it.text }
             .trim()
+
+    /** [range] with whole words of the page text on both sides of it, for a request about those words. */
+    fun surrounding(range: IntRange): String {
+        val from = wordAt((range.first - SURROUNDING).coerceAtLeast(0)).first
+        val to = wordAt((range.last + SURROUNDING).coerceAtMost(chars.lastIndex)).last
+        return text(from..to)
+    }
 
     /** How many times the text of [range] is printed earlier on the page, so that the right one is found again. */
     fun occurrence(range: IntRange): Int {

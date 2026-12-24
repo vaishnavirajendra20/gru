@@ -69,7 +69,6 @@
     <string name="reader_bookmark_add">Bookmark page %1$d</string>
     <string name="reader_bookmark_remove">Remove bookmark from page %1$d</string>
     <string name="reader_bookmark">Page %1$d</string>
-    <string name="reader_selected">Page %1$d: %2$s</string>
     <string name="reader_copy">Copy</string>
     <string name="reader_clear">Clear</string>
     <string name="reader_no_text">This page has no text that can be selected. A scan added before text selection existed has to be added again.</string>
@@ -98,4 +97,16 @@
     <string name="mark_not_found">Not found in this version of the file. The page number is from before.</string>
     <string name="chat_about">About: “%1$s”</string>
     <string name="chat_about_remove">Remove</string>
+    <string name="action_explain">Explain</string>
+    <string name="action_expand">Expand</string>
+    <string name="action_shorten">Shorten</string>
+    <string name="action_ask">Ask AI</string>
+    <string name="action_test">Test</string>
+    <string name="action_visualize">Visualize</string>
+    <string name="action_more">More</string>
+    <string name="chat_cut">Only the start of what you selected was used.</string>
+    <string name="chat_not_built">%1$s is not built yet.</string>
+    <string name="sheet_title">Chat</string>
+    <string name="sheet_raise">Taller</string>
+    <string name="sheet_lower">Shorter</string>
 </resources>
