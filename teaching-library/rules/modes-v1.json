@@ -1,0 +1,55 @@
+{
+  "version": "1.0.0",
+  "status": "draft",
+  "basis": "docs/teaching/SPEC.md (design choices, to be measured)",
+  "modes": [
+    {
+      "id": "learn-with-me",
+      "hintFirst": true,
+      "reveal": "on-request",
+      "revealAtLevel": 6,
+      "checkAfter": true,
+      "guidance": ""
+    },
+    {
+      "id": "explain-clearly",
+      "hintFirst": false,
+      "reveal": "immediately",
+      "revealAtLevel": 0,
+      "checkAfter": true,
+      "guidance": ""
+    },
+    {
+      "id": "practice",
+      "hintFirst": true,
+      "reveal": "after-attempt",
+      "revealAtLevel": 5,
+      "checkAfter": true,
+      "guidance": ""
+    },
+    {
+      "id": "exam-practice",
+      "hintFirst": true,
+      "reveal": "after-submission",
+      "revealAtLevel": 7,
+      "checkAfter": false,
+      "guidance": ""
+    },
+    {
+      "id": "quick-answer",
+      "hintFirst": false,
+      "reveal": "immediately",
+      "revealAtLevel": 0,
+      "checkAfter": false,
+      "guidance": "Answer in one short sentence."
+    },
+    {
+      "id": "deep-dive",
+      "hintFirst": false,
+      "reveal": "immediately",
+      "revealAtLevel": 0,
+      "checkAfter": false,
+      "guidance": "Give the reasons, the conditions and the limits."
+    }
+  ]
+}

@@ -599,3 +599,12 @@ Date: 2026-12-24 | Part: 5.1 | Status: accepted
 - Regenerating at another depth has its field (`ActionRequest.depth`); 5.3 gives it an effect. Memory lines stay empty until 5.9.
 Limits: the Tutor tab still asks the answerer itself; only the reader goes through the dispatcher. Progress of a long summary is not shown, only the finished answer. The grounded check does not catch a sentence that reverses its source (ac-09).
 Links: `core/teaching`, `app/di/TeachingModule.kt`, `tools/eval_tutor.py`, `datasets/seed-tutor`.
+
+## D-058 - How to teach is decided by rules
+Date: 2026-12-24 | Part: 5.2 | Status: accepted
+- `TaskClassifier` and `PolicyEngine` are fixed rules; the same input gives the same `PolicyDecision` (plan 8.4). The model writes the words and decides nothing. The optional small-model assist (T5.2.1) is not built: a second request would about double the wait, and there is no measurement showing the rules need it.
+- Order: an explicit request for the answer, then the mode, then the kind of task, then the level.
+- Modes are data in `teaching-library/rules/modes-v1.json` (teachingStrategies 1.1.0). The default is Explain Clearly, which adds nothing to the request, so answers without a chosen mode are as before.
+- The distress check (`core/safety`, safety rules 1.0.0) runs before the dispatcher's handlers and before the Tutor tab asks the model. A match shows the built-in message; the words are not logged, and in the Tutor tab not stored. The reader's chat keeps them on screen only. The rest of the safety behaviour is Part 5.7.
+- The reason for a decision is kept with the answer on screen and shown by "Why this answer?". It is not written to the database.
+Links: `core/teaching/PolicyEngine.kt`, `core/safety/DistressCheck.kt`.

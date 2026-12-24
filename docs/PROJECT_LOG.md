@@ -23,6 +23,10 @@ Chronological, one line per stage gate or major event. Decisions have their own 
 ## Milestone reviews
 Milestone 1 (Stages 0-6), Milestone 2 (Stages 7-9), Milestone 3 (Stages 10-11): not reached.
 
+## Version changes, 2026-12-24
+
+teachingStrategies 1.0.0 to 1.1.0 (mode rules, D-058). tutoring-scenarios has no runner against the policy engine yet (Part 5.10).
+
 ## Stage gates
 
 ### Stage 4 - 2026-12-24 - PASSED-WITH-LIMITS

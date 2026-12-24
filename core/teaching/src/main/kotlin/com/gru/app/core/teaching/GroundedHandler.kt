@@ -1,6 +1,7 @@
 package com.gru.app.core.teaching
 
 import com.gru.app.core.model.StudyAction
+import com.gru.app.core.retrieval.AnswerStyle
 import com.gru.app.core.retrieval.GroundedAnswerer
 import com.gru.app.core.retrieval.GroundedResult
 import kotlinx.coroutines.flow.flow
@@ -34,7 +35,11 @@ class GroundedHandler(
             }
             // An instruction says nothing about where to look, so the words are searched for, under their heading.
             val search = words?.takeIf { typed == null }?.let { listOfNotNull(request.section, it).joinToString("\n") }
-            val result = answerer.answer(instruction, context.scope, words, search)
+            val task = TaskClassifier.classify(request.action, typed)
+            val decision = PolicyEngine.decide(task, context.mode, typed, context.signals)
+            val style = AnswerStyle(guidance = decision.guidance)
+            val answer = answerer.answer(instruction, context.scope, words, search, style)
+            val result = (answer as? GroundedResult.Answered)?.copy(why = decision.reason) ?: answer
             emit(ActionEvent.Done(result, followUps(request.action, result)))
         }
 

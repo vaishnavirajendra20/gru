@@ -4,6 +4,7 @@ import com.gru.app.core.model.ActionRequest
 import com.gru.app.core.model.RetrievalScope
 import com.gru.app.core.model.StudyAction
 import com.gru.app.core.retrieval.GroundedResult
+import com.gru.app.core.safety.DistressCheck
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.last
@@ -18,7 +19,10 @@ data class ActionContext(
     /** The files the answer may be taken from. */
     val scope: RetrievalScope,
     val memory: List<String> = emptyList(),
-)
+    val signals: Signals = Signals(),
+) {
+    val mode get() = TeachingMode.of(request.teachingMode)
+}
 
 /** What comes of an action, in order; a flow ends with [Done] or [NotAvailable]. */
 sealed interface ActionEvent {
@@ -79,6 +83,10 @@ class ActionDispatcher(
     fun handles(action: StudyAction) = action in handlers
 
     fun dispatch(context: ActionContext): Flow<ActionEvent> {
+        // Before any teaching: a student in distress gets the built-in message and no lesson (plan T5.2.4).
+        if (DistressCheck.matches(context.request.question.orEmpty())) {
+            return flow { emit(ActionEvent.Done(GroundedResult.Support)) }
+        }
         val action = route(context.request)
         val handler = handlers[action] ?: return flow { emit(ActionEvent.NotAvailable(action)) }
         return flow {

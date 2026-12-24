@@ -59,8 +59,8 @@
                                                          ]
                                       },
                     "teachingStrategies":  {
-                                               "version":  "1.0.0",
-                                               "notes":  "Draft strategies and explainer rules (Part 1.9), no educator review.",
+                                               "version":  "1.1.0",
+                                               "notes":  "Mode rules added (D-058); draft, no educator review.",
                                                "regression":  [
                                                                   "tutoring-scenarios"
                                                               ]

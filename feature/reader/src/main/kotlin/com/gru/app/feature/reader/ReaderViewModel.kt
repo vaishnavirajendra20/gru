@@ -33,6 +33,7 @@ import com.gru.app.core.retrieval.EmbeddingIndexer
 import com.gru.app.core.storage.FileStore
 import com.gru.app.core.teaching.ActionContext
 import com.gru.app.core.teaching.ActionDispatcher
+import com.gru.app.core.teaching.TeachingSettings
 import com.gru.app.core.teaching.result
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineScope
@@ -102,6 +103,7 @@ class ReaderViewModel
         chunks: ChunkContext,
         lifecycle: ModelLifecycle,
         dispatcher: ActionDispatcher,
+        val teaching: TeachingSettings,
         annotationStore: AnnotationStore,
         ids: IdGenerator,
         notebooks: NotebookStore,
@@ -173,7 +175,7 @@ class ReaderViewModel
                     surrounding = "",
                     question = turn.question,
                 )
-            return ActionContext(request, scope())
+            return ActionContext(request.copy(teachingMode = teaching.mode.value.id), scope())
         }
 
         /** Scrolls to words that need no marking of their own: an annotation has its colour, a selection its blue. */

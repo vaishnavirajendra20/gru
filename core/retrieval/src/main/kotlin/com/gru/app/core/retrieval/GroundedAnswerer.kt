@@ -73,6 +73,8 @@ sealed interface GroundedResult {
         val citations: List<AnswerCitation>,
         val passages: List<SearchHit> = emptyList(),
         val partial: Boolean = false,
+        /** Why it was taught this way, in a sentence for the student; empty when nothing was decided. */
+        val why: String = "",
     ) : GroundedResult
 
     /** Two passages say different things about what was asked; both are shown and neither is picked. */
@@ -102,6 +104,9 @@ sealed interface GroundedResult {
         val what: Counting,
         val number: Int,
     ) : GroundedResult
+
+    /** The student wrote of distress or self-harm: the built-in message is shown instead of a lesson. */
+    data object Support : GroundedResult
 
     /** The question is about the student's own work, which is not recorded yet. */
     data object NoHistory : GroundedResult

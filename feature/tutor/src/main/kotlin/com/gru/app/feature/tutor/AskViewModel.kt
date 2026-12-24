@@ -15,6 +15,7 @@ import com.gru.app.core.reliability.PromptRunner
 import com.gru.app.core.reliability.PromptSpec
 import com.gru.app.core.reliability.Prompts
 import com.gru.app.core.reliability.batchTokens
+import com.gru.app.core.safety.DistressCheck
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
@@ -38,6 +39,8 @@ data class AskState(
     val answer: String = "",
     val error: AppError? = null,
     val cutOff: Boolean = false,
+    /** The last question was one of distress: the built-in message is shown and the model was not asked. */
+    val support: Boolean = false,
 ) {
     val running get() = phase == AskPhase.THINKING || phase == AskPhase.ANSWERING
 
@@ -69,8 +72,13 @@ class AskViewModel
 
         fun send(question: String) {
             if (question.isBlank() || mutable.value.running) return
+            // Neither stored nor sent to the model (safety rules, section 3).
+            if (DistressCheck.matches(question)) {
+                mutable.update { it.copy(phase = AskPhase.DONE, support = true, error = null) }
+                return
+            }
             val previous = job
-            mutable.update { it.copy(phase = AskPhase.THINKING, error = null, cutOff = false) }
+            mutable.update { it.copy(phase = AskPhase.THINKING, error = null, cutOff = false, support = false) }
             job =
                 viewModelScope.launch {
                     previous?.join()

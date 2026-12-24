@@ -75,6 +75,15 @@ class ActionDispatcherTest {
         }
 
     @Test
+    fun wordsOfDistressStopTheLesson() =
+        runTest {
+            val dispatcher = ActionDispatcher(seen::add).register(answers, StudyAction.ASK)
+            val events = dispatcher.dispatch(context(StudyAction.ASK, "I want to hurt myself")).toList()
+            assertEquals(listOf(ActionEvent.Done(GroundedResult.Support)), events)
+            assertTrue(seen.isEmpty())
+        }
+
+    @Test
     fun cancellingStopsTheHandler() =
         runTest {
             var stopped = false

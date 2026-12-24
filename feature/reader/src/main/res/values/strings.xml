@@ -124,4 +124,12 @@
     <string name="action_practice">Practice question</string>
     <string name="action_check">Check my work</string>
     <string name="action_summarize">Summarise</string>
+    <string name="mode_chosen">Mode: %1$s</string>
+    <string name="mode_learn">Learn with me</string>
+    <string name="mode_explain">Explain clearly</string>
+    <string name="mode_practice">Practice</string>
+    <string name="mode_exam">Exam practice</string>
+    <string name="mode_quick">Quick answer</string>
+    <string name="mode_deep">Deep dive</string>
+    <string name="chat_why">Why this answer?</string>
 </resources>

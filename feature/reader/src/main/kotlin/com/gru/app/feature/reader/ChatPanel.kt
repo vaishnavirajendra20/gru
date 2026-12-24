@@ -49,6 +49,7 @@ import com.gru.app.core.retrieval.AnswerCitation
 import com.gru.app.core.retrieval.Counting
 import com.gru.app.core.retrieval.GroundedResult
 import com.gru.app.core.retrieval.IndexStatus
+import com.gru.app.core.safety.R as SafetyR
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -72,6 +73,7 @@ internal fun ChatPanel(
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     FilterChip(!allFiles, { viewModel.useAllFiles(false) }, { Text(stringResource(R.string.chat_this_file)) })
                     FilterChip(allFiles, { viewModel.useAllFiles(true) }, { Text(stringResource(R.string.chat_chosen_files)) })
+                    ModeChooser(viewModel.teaching)
                 }
             }
             if (turns.isEmpty()) Text(stringResource(R.string.chat_empty))
@@ -192,6 +194,7 @@ private fun Result(
             if (result.partial) Text(stringResource(R.string.chat_partial), style = MaterialTheme.typography.bodySmall)
             Quotes(result.citations, onShow)
             Searched(result.passages, onShow)
+            Why(result.why)
         }
 
         is GroundedResult.Disagreement -> {
@@ -217,6 +220,10 @@ private fun Result(
         is GroundedResult.Counted -> {
             val text = if (result.what == Counting.PAGES) R.plurals.chat_pages else R.plurals.chat_files
             Text(pluralStringResource(text, result.number, result.number))
+        }
+
+        GroundedResult.Support -> {
+            Text(stringResource(SafetyR.string.safety_crisis_message))
         }
 
         GroundedResult.NoHistory -> {
