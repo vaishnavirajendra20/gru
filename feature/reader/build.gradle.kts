@@ -15,6 +15,7 @@ dependencies {
     implementation(project(":core:ingestion"))
     implementation(project(":core:modelmanager"))
     implementation(project(":core:retrieval"))
+    implementation(project(":core:teaching"))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.hilt.navigation.compose)
     implementation(libs.androidx.lifecycle.runtime.compose)

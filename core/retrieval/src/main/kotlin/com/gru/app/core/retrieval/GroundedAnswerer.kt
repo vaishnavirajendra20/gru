@@ -14,6 +14,7 @@ import com.gru.app.core.reliability.Claim
 import com.gru.app.core.reliability.MetricKey
 import com.gru.app.core.reliability.Outcome
 import com.gru.app.core.reliability.PromptGuard
+import com.gru.app.core.reliability.PromptRef
 import com.gru.app.core.reliability.PromptSpec
 import com.gru.app.core.reliability.Prompts
 import com.gru.app.core.reliability.ReliabilityMetrics
@@ -43,6 +44,14 @@ private const val SCHEMA =
         """"answer":{"type":"string","maxLength":1500},"notFound":{"type":"boolean"},""" +
         """"citations":{"type":"array","maxItems":4,"items":{"type":"object","additionalProperties":false,""" +
         """"required":["citationId"],"properties":{"citationId":{"type":"string"},"quote":{"type":"string"}}}}}}"""
+
+private fun notFound(value: JsonObject) = value.getValue("notFound").jsonPrimitive.booleanOrNull == true
+
+private fun text(value: JsonObject) =
+    value
+        .getValue("answer")
+        .jsonPrimitive.content
+        .trim()
 
 /**
  * A source the answer cites: [id] as the model saw it, where it is in the student's files, and in [quote] the file's
@@ -98,6 +107,18 @@ sealed interface GroundedResult {
     data object NoHistory : GroundedResult
 }
 
+/**
+ * How an answer is asked for: the system prompt, which must ask for the same reply shape as [Prompts.GROUNDED_ANSWER],
+ * and [guidance] on how to say it. Neither changes what counts as supported.
+ */
+data class AnswerStyle(
+    val prompt: PromptRef = Prompts.GROUNDED_ANSWER,
+    val guidance: String = "",
+) {
+    /** The question as the model reads it. */
+    fun asked(question: String) = listOf(question, guidance).filter(String::isNotBlank).joinToString(" ")
+}
+
 /** A passage as the model is given it: [hit] is where it was found, [text] may hold the sentences around it too. */
 private class Source(
     val hit: SearchHit,
@@ -122,6 +143,7 @@ class GroundedAnswerer(
         scope: RetrievalScope = RetrievalScope.LIBRARY,
         about: String? = null,
         search: String? = null,
+        style: AnswerStyle = AnswerStyle(),
     ): GroundedResult {
         val found =
             if (about == null) {
@@ -134,17 +156,25 @@ class GroundedAnswerer(
         found.counting?.let { return GroundedResult.Counted(it, found.count) }
         // Nothing close enough: the model is not asked, so it cannot fill the gap from memory.
         if (found.hits.isEmpty()) return GroundedResult.NotInFiles(byModel = false, passages = found.hits)
-        return ask(found.ask ?: question, found.hits)
+        return ask(found.ask ?: question, found.hits, style)
     }
+
+    /** Answers from [passages] the caller has chosen, with the same checks; nothing is searched for. */
+    suspend fun over(
+        question: String,
+        passages: List<SearchHit>,
+        style: AnswerStyle = AnswerStyle(),
+    ): GroundedResult = if (passages.isEmpty()) GroundedResult.NotInFiles(byModel = false, passages) else ask(question, passages, style)
 
     private suspend fun ask(
         question: String,
         found: List<SearchHit>,
+        style: AnswerStyle,
     ): GroundedResult {
-        val sources = sourcesFor(question, found)
+        val sources = sourcesFor(question, found, style)
         // Only a question too long to leave room for any passage gets here.
         if (sources.isEmpty()) return GroundedResult.Failed(AppError.PromptTooLong)
-        return disagreement(question, sources) ?: answerFrom(question, sources)
+        return disagreement(question, sources) ?: answerFrom(question, sources, style)
     }
 
     private fun disagreement(
@@ -162,12 +192,13 @@ class GroundedAnswerer(
     private suspend fun answerFrom(
         question: String,
         sources: Map<String, Source>,
+        style: AnswerStyle,
     ): GroundedResult {
         val hits = sources.values.map(Source::hit)
-        val reply = generator.generate(specFor(question, sources)) { problems(it, sources) }
+        val reply = generator.generate(specFor(question, sources, style)) { problems(it, sources) }
         return when (reply) {
             is Structured.Ok -> {
-                checked(question, reply.value, sources)
+                checked(question, reply.value, sources, style.prompt)
             }
 
             is Structured.Fallback -> {
@@ -184,8 +215,10 @@ class GroundedAnswerer(
     private suspend fun sourcesFor(
         question: String,
         hits: List<SearchHit>,
+        style: AnswerStyle,
     ): Map<String, Source> {
-        val fixed = assembler.count(Prompts.text(Prompts.GROUNDED_ANSWER)) + assembler.count(question) + FRAME_TOKENS
+        val fixed =
+            assembler.count(Prompts.text(style.prompt)) + assembler.count(style.asked(question)) + FRAME_TOKENS
         val spend = Spend(fixed, MAX_ANSWER_TOKENS + RETRY_TOKENS)
         val made = assembler.assemble(question, hits.map { Candidate(it) }, spend)
         return made.evidence.associate { evidence ->
@@ -197,11 +230,12 @@ class GroundedAnswerer(
     private fun specFor(
         question: String,
         sources: Map<String, Source>,
+        style: AnswerStyle,
     ): PromptSpec {
         val blocks = sources.entries.joinToString("\n") { PromptGuard.block(it.key, UntrustedText(it.value.text)) }
         return PromptSpec(
-            systemPrompt = Prompts.GROUNDED_ANSWER,
-            turns = listOf(ChatMessage(Role.USER, "$blocks\n\nQuestion: $question")),
+            systemPrompt = style.prompt,
+            turns = listOf(ChatMessage(Role.USER, "$blocks\n\nQuestion: ${style.asked(question)}")),
             maxTokens = MAX_ANSWER_TOKENS,
             preset = SamplingPreset.PRECISE,
             outputSchema = SCHEMA,
@@ -226,9 +260,10 @@ class GroundedAnswerer(
         question: String,
         value: JsonObject,
         sources: Map<String, Source>,
+        prompt: PromptRef,
     ): GroundedResult {
         val hits = sources.values.map(Source::hit)
-        val key = MetricKey(modelId().orEmpty(), Prompts.GROUNDED_ANSWER)
+        val key = MetricKey(modelId().orEmpty(), prompt)
         if (notFound(value)) {
             metrics.record(key, Outcome.ABSTAINED)
             return GroundedResult.NotInFiles(byModel = true, passages = hits)
@@ -253,14 +288,6 @@ class GroundedAnswerer(
             }
         return GroundedResult.Answered(kept.text, citations, hits, kept.dropped)
     }
-
-    private fun notFound(value: JsonObject) = value.getValue("notFound").jsonPrimitive.booleanOrNull == true
-
-    private fun text(value: JsonObject) =
-        value
-            .getValue("answer")
-            .jsonPrimitive.content
-            .trim()
 
     /** The ids the reply lists or writes into its answer; one that names no passage is left out (plan T3.9.2). */
     private fun cited(

@@ -1,0 +1,132 @@
+package com.gru.app.benchmark
+
+import androidx.test.platform.app.InstrumentationRegistry
+import com.gru.app.ai.litert.LiteRtLanguageModelProvider
+import com.gru.app.core.common.AndroidDispatchers
+import com.gru.app.core.common.AppResult
+import com.gru.app.core.model.ActionRequest
+import com.gru.app.core.model.DocumentChunk
+import com.gru.app.core.model.LoadConfig
+import com.gru.app.core.model.ModelCatalogue
+import com.gru.app.core.model.ModelPurpose
+import com.gru.app.core.model.RetrievalScope
+import com.gru.app.core.model.SearchHit
+import com.gru.app.core.model.SourceRef
+import com.gru.app.core.model.StudyAction
+import com.gru.app.core.reliability.PromptRunner
+import com.gru.app.core.reliability.ReliabilityMetrics
+import com.gru.app.core.reliability.StructuredGenerator
+import com.gru.app.core.retrieval.ContextAssembler
+import com.gru.app.core.retrieval.GroundedAnswerer
+import com.gru.app.core.retrieval.GroundedResult
+import com.gru.app.core.retrieval.Retrieval
+import com.gru.app.core.retrieval.Route
+import com.gru.app.core.teaching.ActionContext
+import com.gru.app.core.teaching.ActionDispatcher
+import com.gru.app.core.teaching.ActionEvent
+import com.gru.app.core.teaching.GroundedHandler
+import com.gru.app.core.teaching.SummaryHandler
+import kotlinx.coroutines.flow.toList
+import kotlinx.coroutines.runBlocking
+import org.json.JSONObject
+import org.junit.Assume.assumeTrue
+import org.junit.Test
+import java.io.File
+
+private const val TAG = "TUTOR"
+private const val WINDOW = 2048
+
+/**
+ * Stage 5: the tutor's own code with the real model on the cases of `datasets/seed-tutor`, each on a passage of the
+ * seed book and its neighbours. Retrieval is left out, which `EvaluationSuiteTest` measures. Run by
+ * `tools/eval_tutor.py`; skipped without the model under /data/local/tmp.
+ */
+class TutorSuiteTest {
+    private val instrumentation = InstrumentationRegistry.getInstrumentation()
+    private val language = File("/data/local/tmp/gru-model.litertlm")
+    private val passages = lines("seed-docs/v1/passages.jsonl")
+    private val provider = LiteRtLanguageModelProvider(instrumentation.targetContext.cacheDir, AndroidDispatchers())
+    private val metrics = ReliabilityMetrics()
+
+    /** What retrieval would find for the case in hand. */
+    private var found = emptyList<SearchHit>()
+
+    private val answerer =
+        GroundedAnswerer(
+            { _, _ -> Retrieval(Route.CONCEPT, found) },
+            StructuredGenerator(PromptRunner(provider), metrics),
+            { provider.capabilities()?.modelId },
+            metrics,
+            ContextAssembler(window = { WINDOW }) { (provider.countTokens(it) as AppResult.Ok).value },
+        )
+
+    private fun hit(id: String): SearchHit {
+        val at = passages.indexOfFirst { it.getString("id") == id }
+        val passage = passages[at]
+        val chunk = DocumentChunk(passage.getString("docId"), at + 1, at, null, passage.getString("text"))
+        return SearchHit(passage.getString("title"), chunk, "", 1.0)
+    }
+
+    private fun load() =
+        runBlocking {
+            assumeTrue("model not pushed", language.canRead())
+            val asset = ModelCatalogue.models.map { it.asset }.first { it.purpose == ModelPurpose.LANGUAGE }
+            check(provider.load(asset, language, LoadConfig(contextLength = WINDOW)) is AppResult.Ok)
+        }
+
+    @Test
+    fun actions() {
+        load()
+        runBlocking {
+            val dispatcher =
+                ActionDispatcher()
+                    .register(
+                        GroundedHandler(answerer),
+                        StudyAction.ASK,
+                        StudyAction.EXPLAIN,
+                        StudyAction.EXPAND,
+                        StudyAction.SHORTEN,
+                    ).register(
+                        SummaryHandler({ found }) { question, part -> answerer.over(question, part) },
+                        StudyAction.SUMMARIZE,
+                    )
+            for (case in lines("seed-tutor/v1/actions.jsonl")) {
+                val main = hit(case.getString("passageId"))
+                val question = case.optString("question").ifBlank { null }
+                val book = passages.filter { it.getString("docId") == main.chunk.documentId }.map { hit(it.getString("id")) }
+                found = if (question?.startsWith("Summarise") == true) book else listOf(main)
+                val action = StudyAction.valueOf(case.getString("action"))
+                val words = if (question == null) main.chunk.text else ""
+                val source = SourceRef(main.chunk.documentId, main.documentTitle, main.chunk.page, emptyList())
+                val request = ActionRequest(action, source, words, "", question = question)
+                val begin = System.currentTimeMillis()
+                val events = dispatcher.dispatch(ActionContext(request, RetrievalScope.LIBRARY)).toList()
+                report(case, events.last(), System.currentTimeMillis() - begin)
+            }
+            provider.unload()
+        }
+    }
+
+    private fun report(
+        case: JSONObject,
+        event: ActionEvent,
+        millis: Long,
+    ) {
+        val result = (event as? ActionEvent.Done)?.result
+        val out =
+            JSONObject()
+                .put("id", case.getString("id"))
+                .put("outcome", (result ?: event).javaClass.simpleName)
+                .put("ms", millis)
+        if (result is GroundedResult.Answered) out.put("text", result.text).put("citations", result.citations.size)
+        println("$TAG $out")
+    }
+
+    private fun lines(path: String): List<JSONObject> =
+        instrumentation.context.assets
+            .open(path)
+            .bufferedReader()
+            .readLines()
+            .filter { it.isNotBlank() }
+            .map(::JSONObject)
+}

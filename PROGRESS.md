@@ -108,7 +108,7 @@ Gate status: NOT PASSED
 
 | Part | Title | Status | Notes / blockers / human gates |
 |---|---|---|---|
-| 5.1 | Central AI action dispatcher | TODO | |
+| 5.1 | Central AI action dispatcher | DONE-WITH-LIMITS | `core/teaching` `ActionDispatcher` with registry, context, cancel and content-free trace; the reader goes through it; summaries are made in parts with citations (D-057). Real model on 11 cases (`docs/eval-results/stage5/actions.jsonl`, EMULATOR-ONLY): 10 answered, Test reported as not built. Seen: one answer contradicts itself (ac-09, energy "can be created or destroyed"), and a summary took 94 s with weak wording. |
 | 5.2 | Teaching policy engine | TODO | |
 | 5.3 | Explain | TODO | |
 | 5.4 | Expand and Shorten | TODO | |

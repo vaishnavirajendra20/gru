@@ -1,0 +1,20 @@
+{
+  "name": "seed-tutor",
+  "version": 1,
+  "description": "Cases for the tutor's actions, explanations, shortening, hints and misconception diagnosis, on the passages of seed-docs v1.",
+  "language": "en",
+  "licence": "CC0-1.0 (written for this project; no third-party material)",
+  "taskType": "tutor",
+  "schemaVersion": 1,
+  "author": "agent:hand-written",
+  "synthetic": true,
+  "reviewStatus": "UNREVIEWED",
+  "files": [
+    {
+      "path": "actions.jsonl",
+      "sha256": "0554e084902f848d400a76d72155d57cae686a9ecb90d042691aea2fcff425e4"
+    }
+  ],
+  "checksum": "f5f63001b1f0055a1c7acab11955d4bd7f1af0333101f43a84aa4e973c7b1a12",
+  "corpus": "seed-docs/v1"
+}

@@ -14,7 +14,7 @@ import com.gru.app.core.database.NotebookStore
 import com.gru.app.core.ingestion.DocumentImporter
 import com.gru.app.core.ingestion.Structures
 import com.gru.app.core.ingestion.readerPdf
-import com.gru.app.core.model.ActionDispatcher
+import com.gru.app.core.model.ActionRequest
 import com.gru.app.core.model.Document
 import com.gru.app.core.model.DocumentSection
 import com.gru.app.core.model.ModelPurpose
@@ -22,14 +22,18 @@ import com.gru.app.core.model.PageBox
 import com.gru.app.core.model.ReadingProgress
 import com.gru.app.core.model.RetrievalScope
 import com.gru.app.core.model.SearchHit
+import com.gru.app.core.model.SourceRef
+import com.gru.app.core.model.StudyAction
 import com.gru.app.core.model.included
 import com.gru.app.core.modelmanager.LifecycleState
 import com.gru.app.core.modelmanager.ModelLifecycle
 import com.gru.app.core.modelmanager.ModelManager
 import com.gru.app.core.modelmanager.ModelState
 import com.gru.app.core.retrieval.EmbeddingIndexer
-import com.gru.app.core.retrieval.GroundedAnswerer
 import com.gru.app.core.storage.FileStore
+import com.gru.app.core.teaching.ActionContext
+import com.gru.app.core.teaching.ActionDispatcher
+import com.gru.app.core.teaching.result
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -97,7 +101,7 @@ class ReaderViewModel
         private val library: LibraryStore,
         chunks: ChunkContext,
         lifecycle: ModelLifecycle,
-        answerer: GroundedAnswerer,
+        dispatcher: ActionDispatcher,
         annotationStore: AnnotationStore,
         ids: IdGenerator,
         notebooks: NotebookStore,
@@ -155,13 +159,22 @@ class ReaderViewModel
         /** Documents to open because an answer pointed into them. */
         val open: Flow<String> = elsewhere.receiveAsFlow()
 
-        val chat =
-            ReaderChat(viewModelScope) { turn ->
-                // An action looks for the words themselves; a typed question looks for both.
-                answerer.answer(turn.question, scope(), turn.about, search = turn.about?.takeIf { turn.action != null })
-            }
+        val chat = ReaderChat(viewModelScope) { turn -> dispatcher.result(contextFor(turn)) }
 
-        val actions: ActionDispatcher = ChatDispatcher(chat)
+        val actions = ChatDispatcher(chat, dispatcher::handles)
+
+        /** A typed question is a request too; one about marked words carries them. */
+        private suspend fun contextFor(turn: ChatTurn): ActionContext {
+            val request =
+                turn.request ?: ActionRequest(
+                    StudyAction.ASK,
+                    SourceRef(documentId, opened.value.title, place.current.page, emptyList()),
+                    turn.about.orEmpty(),
+                    surrounding = "",
+                    question = turn.question,
+                )
+            return ActionContext(request, scope())
+        }
 
         /** Scrolls to words that need no marking of their own: an annotation has its colour, a selection its blue. */
         fun showBoxes(

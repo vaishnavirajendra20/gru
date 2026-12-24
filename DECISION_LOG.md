@@ -589,3 +589,13 @@ Date: 2026-12-24 | Part: Stage 4 gate | Status: accepted (owner)
 - seed-retrieval is below its stored baseline on the second PC (citation 26/27, unanswerable refused 19/20). The owner moved this check to the end of Stage 5, so Stage 4 passes with limits and Stage 5 starts.
 - The Stage 5 gate does not pass until `python tools/eval_full.py` passes on the first PC, or the gap is explained and the owner accepts it. The baseline is not changed meanwhile.
 - Risk taken: Stage 5 changes how the tutor answers, so a later drop may be harder to tell apart from this gap. The result files from this run are kept for comparison (`docs/eval-results/stage4-suite/`).
+
+## D-057 - One dispatcher for every AI action
+Date: 2026-12-24 | Part: 5.1 | Status: accepted
+- `core/teaching/ActionDispatcher` takes an `ActionContext` (the request, the files in scope, memory lines) and returns a flow of events. Handlers are registered by action, so later stages add theirs without changing it. It replaces the reader's stand-in interface.
+- Explain, Expand, Shorten and Ask use the grounded answerer. A typed "summarise this document" takes the broad path (D-035): up to 6 parts, 4 passages each, one request per part, every part cited. There is no second pass that merges the parts, to spare the small model.
+- Test, Visualize, Practice question and Check my work are known actions with no handler yet and say so.
+- The surrounding page text travels in the request but is not sent to the model; the search uses the selected words under their heading.
+- Regenerating at another depth has its field (`ActionRequest.depth`); 5.3 gives it an effect. Memory lines stay empty until 5.9.
+Limits: the Tutor tab still asks the answerer itself; only the reader goes through the dispatcher. Progress of a long summary is not shown, only the finished answer. The grounded check does not catch a sentence that reverses its source (ac-09).
+Links: `core/teaching`, `app/di/TeachingModule.kt`, `tools/eval_tutor.py`, `datasets/seed-tutor`.

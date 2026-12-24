@@ -121,4 +121,7 @@
     <string name="reader_more_tools">Tools</string>
     <string name="reader_fewer_tools">Hide tools</string>
     <string name="reader_open_note">Open: %1$s</string>
+    <string name="action_practice">Practice question</string>
+    <string name="action_check">Check my work</string>
+    <string name="action_summarize">Summarise</string>
 </resources>

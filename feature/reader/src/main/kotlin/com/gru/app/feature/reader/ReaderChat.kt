@@ -3,8 +3,10 @@ package com.gru.app.feature.reader
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import com.gru.app.core.model.ActionRequest
 import com.gru.app.core.model.StudyAction
 import com.gru.app.core.retrieval.GroundedResult
+import com.gru.app.core.teaching.MOST_WORDS
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -24,14 +26,13 @@ data class ChatTurn(
     val action: StudyAction? = null,
     /** Only the start of the words was short enough to use. */
     val cut: Boolean = false,
+    /** The whole request of an action chosen on the page; null for a typed question. */
+    val request: ActionRequest? = null,
     /** Nothing can do [action] yet. */
     val unavailable: Boolean = false,
 ) {
     val running get() = result == null && !stopped && !unavailable
 }
-
-// A longer highlight would leave the model no room for the passages that answer.
-private const val MOST_ABOUT = 300
 
 /** Each question is answered on its own from the open file; earlier turns are not sent to the model. */
 class ReaderChat(
@@ -48,7 +49,7 @@ class ReaderChat(
     val about: StateFlow<String?> = attached.asStateFlow()
 
     fun attach(words: String) {
-        attached.value = words.take(MOST_ABOUT)
+        attached.value = words.take(MOST_WORDS)
     }
 
     fun detach() {
@@ -79,12 +80,14 @@ class ReaderChat(
 
     /** An action on selected words. It takes the place of a reply still being made. */
     fun act(
-        action: StudyAction,
+        request: ActionRequest,
         instruction: String,
-        words: String,
     ) {
         stop()
-        begin(ChatTurn(instruction, about = words.take(MOST_ABOUT), action = action, cut = words.length > MOST_ABOUT))
+        val words = request.text
+        val cut = words.length > MOST_WORDS
+        val about = words.take(MOST_WORDS)
+        begin(ChatTurn(instruction, about = about, action = request.action, cut = cut, request = request))
     }
 
     /** Shows that [action] cannot be done yet. */
@@ -93,7 +96,7 @@ class ReaderChat(
         words: String,
     ) {
         stop()
-        mutable.update { it + ChatTurn("", about = words.take(MOST_ABOUT), action = action, unavailable = true) }
+        mutable.update { it + ChatTurn("", about = words.take(MOST_WORDS), action = action, unavailable = true) }
     }
 
     fun stop() {

@@ -25,6 +25,7 @@ dependencies {
     androidTestImplementation(project(":core:model"))
     androidTestImplementation(project(":core:memory"))
     androidTestImplementation(project(":core:reliability"))
+    androidTestImplementation(project(":core:teaching"))
     androidTestImplementation(libs.androidx.test.ext.junit)
     androidTestImplementation(libs.androidx.test.runner)
 }

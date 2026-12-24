@@ -51,6 +51,7 @@ dependencies {
     implementation(project(":core:storage"))
     implementation(project(":core:ingestion"))
     implementation(project(":core:retrieval"))
+    implementation(project(":core:teaching"))
     implementation(project(":ai:embedding"))
     implementation(project(":feature:dashboard"))
     implementation(project(":feature:library"))

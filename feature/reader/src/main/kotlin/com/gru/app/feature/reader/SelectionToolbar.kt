@@ -67,6 +67,17 @@ internal sealed interface Choice {
     data object Clear : Choice
 }
 
+// The other actions are reached elsewhere: a summary by asking for one, the rest when their stages build them.
+private val TOOLBAR =
+    listOf(
+        StudyAction.EXPLAIN,
+        StudyAction.EXPAND,
+        StudyAction.SHORTEN,
+        StudyAction.ASK,
+        StudyAction.TEST,
+        StudyAction.VISUALIZE,
+    )
+
 internal val StudyAction.label: Int
     @StringRes get() =
         when (this) {
@@ -76,6 +87,9 @@ internal val StudyAction.label: Int
             StudyAction.ASK -> R.string.action_ask
             StudyAction.TEST -> R.string.action_test
             StudyAction.VISUALIZE -> R.string.action_visualize
+            StudyAction.PRACTICE_QUESTION -> R.string.action_practice
+            StudyAction.CHECK_WORK -> R.string.action_check
+            StudyAction.SUMMARIZE -> R.string.action_summarize
         }
 
 /**
@@ -179,14 +193,14 @@ internal fun SelectionToolbar(
     drag: (() -> DragAndDropTransferData)? = null,
     onChoose: (Choice) -> Unit,
 ) {
-    val shown = if (compact) StudyAction.entries.take(FIRST_ACTIONS) else StudyAction.entries
+    val shown = if (compact) TOOLBAR.take(FIRST_ACTIONS) else TOOLBAR
     Surface(shape = MaterialTheme.shapes.medium, tonalElevation = 3.dp, shadowElevation = 6.dp) {
         // Wraps rather than cuts off when the text is very large.
         FlowRow(Modifier.padding(horizontal = 4.dp)) {
             shown.forEach { action ->
                 TextButton(onClick = { onChoose(Choice.Study(action)) }) { Text(stringResource(action.label)) }
             }
-            More(StudyAction.entries - shown.toSet(), onChoose)
+            More(TOOLBAR - shown.toSet(), onChoose)
             drag?.let { words ->
                 Text(
                     stringResource(R.string.reader_drag),

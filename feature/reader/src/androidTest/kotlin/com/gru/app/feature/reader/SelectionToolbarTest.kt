@@ -26,7 +26,7 @@ class SelectionToolbarTest {
     fun aWideBarShowsEveryActionAndKeepsMarkingUnderMore() {
         show(compact = false)
         listOf("Explain", "Expand", "Shorten", "Ask AI", "Test", "Visualize").forEach(::press)
-        assertEquals(StudyAction.entries.map(Choice::Study), chosen)
+        assertEquals(StudyAction.entries.take(6).map(Choice::Study), chosen)
         chosen.clear()
         press("More")
         press("Highlight in Green")
