@@ -7,4 +7,5 @@ class DashboardActions(
     val ask: () -> Unit = {},
     val models: () -> Unit = {},
     val retry: () -> Unit = {},
+    val notebooks: () -> Unit = {},
 )

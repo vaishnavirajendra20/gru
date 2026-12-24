@@ -40,8 +40,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.gru.app.core.model.AnnotationType
+import com.gru.app.core.model.BlockKind
 import com.gru.app.core.model.HighlightColour
 import com.gru.app.core.model.PageAnnotation
+import com.gru.app.core.model.SourceLink
 
 private const val MOST_NOTE = 2000
 
@@ -133,6 +135,13 @@ internal fun AnnotationDialog(
                         }) {
                             Text(stringResource(if (sure) R.string.mark_delete_sure else R.string.mark_delete))
                         }
+                    }
+                    TextButton(onClick = {
+                        viewModel.annotations.save(note, colour)
+                        val link = SourceLink(annotation.documentId, annotation.page, annotation.id)
+                        viewModel.notes.offer(Saving(BlockKind.EXCERPT, annotation.text, link, note))
+                    }) {
+                        Text(stringResource(R.string.save_to_notebook))
                     }
                 }
             }

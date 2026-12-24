@@ -90,3 +90,9 @@ Folders, filing, export, clean deletion and a choice of files for questions (D-0
 
 ### 2026-12-24 - Part 4.4 highlights and notes, dbSchema 14.0.0
 Highlights, underlines and notes stored apart from the file and moved to a new version of it by their words (D-049). Migration tests re-run. Emulator only.
+
+### 2026-12-24 - Part 4.5 contextual action toolbar
+Floating selection toolbar, study actions through `ActionDispatcher`, chat sheet on narrow windows, keyboard shortcuts (D-050). Emulator only.
+
+### 2026-12-24 - Part 4.6 notebook management
+Notebooks with pages, paper, text, pictures, excerpts and labelled AI notes; journalled autosave and page versions; search; PDF and data export; "Save to notebook" in the reader (D-051). Twenty force-stops during typing on the emulator lost nothing. In a 500-page notebook of 10,000 blocks, reading a page took 1 ms and a search 11 ms (EMULATOR-ONLY).

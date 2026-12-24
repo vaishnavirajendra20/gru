@@ -226,3 +226,31 @@ internal val MIGRATION_13_14 =
     object : Migration(13, 14) {
         override fun migrate(connection: SQLiteConnection) = TO_VERSION_14.forEach(connection::execSQL)
     }
+
+private val TO_VERSION_15 =
+    listOf(
+        "CREATE TABLE IF NOT EXISTS `notebook` (`id` TEXT NOT NULL, `name` TEXT NOT NULL, `folderId` " +
+            "TEXT, PRIMARY KEY(`id`))",
+        "CREATE TABLE IF NOT EXISTS `note_page` (`id` TEXT NOT NULL, `notebookId` TEXT NOT NULL, " +
+            "`position` INTEGER NOT NULL, `title` TEXT NOT NULL, `template` TEXT NOT NULL, PRIMARY " +
+            "KEY(`id`), FOREIGN KEY(`notebookId`) REFERENCES `notebook`(`id`) ON UPDATE NO ACTION ON DELETE " +
+            "CASCADE )",
+        "CREATE INDEX IF NOT EXISTS `index_note_page_notebookId` ON `note_page` (`notebookId`)",
+        "CREATE TABLE IF NOT EXISTS `note_block` (`id` TEXT NOT NULL, `pageId` TEXT NOT NULL, " +
+            "`position` INTEGER NOT NULL, `kind` TEXT NOT NULL, `text` TEXT NOT NULL, `image` TEXT, " +
+            "`documentId` TEXT, `sourcePage` INTEGER, `annotationId` TEXT, PRIMARY KEY(`id`), FOREIGN " +
+            "KEY(`pageId`) REFERENCES `note_page`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN " +
+            "KEY(`documentId`) REFERENCES `document`(`id`) ON UPDATE NO ACTION ON DELETE SET NULL )",
+        "CREATE INDEX IF NOT EXISTS `index_note_block_pageId` ON `note_block` (`pageId`)",
+        "CREATE INDEX IF NOT EXISTS `index_note_block_documentId` ON `note_block` (`documentId`)",
+        "CREATE TABLE IF NOT EXISTS `note_snapshot` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
+            "`pageId` TEXT NOT NULL, `takenAt` INTEGER NOT NULL, `content` TEXT NOT NULL, FOREIGN " +
+            "KEY(`pageId`) REFERENCES `note_page`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "CREATE INDEX IF NOT EXISTS `index_note_snapshot_pageId` ON `note_snapshot` (`pageId`)",
+    )
+
+/** Notebooks, their pages, what is on them and earlier versions (Part 4.6). */
+internal val MIGRATION_14_15 =
+    object : Migration(14, 15) {
+        override fun migrate(connection: SQLiteConnection) = TO_VERSION_15.forEach(connection::execSQL)
+    }

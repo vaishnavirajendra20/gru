@@ -104,6 +104,7 @@ fun ReaderScreen(
                 Reading(viewModel, chat, paged, startShare, onOpenModels, Modifier.weight(1f))
             }
             AnnotationDialog(viewModel, chat::show)
+            SaveDialog(viewModel.notes)
         }
         Panels(viewModel, panel, paged, { paged = it }) { panel = Panel.NONE }
     }

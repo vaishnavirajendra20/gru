@@ -109,4 +109,8 @@
     <string name="sheet_title">Chat</string>
     <string name="sheet_raise">Taller</string>
     <string name="sheet_lower">Shorter</string>
+    <string name="save_to_notebook">Save to notebook</string>
+    <string name="save_new_name">New notebook name</string>
+    <string name="save_new">Save to new</string>
+    <string name="save_done">Saved to %1$s.</string>
 </resources>

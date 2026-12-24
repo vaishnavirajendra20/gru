@@ -17,6 +17,8 @@ import com.gru.app.core.database.ImportStore
 import com.gru.app.core.database.IndexStore
 import com.gru.app.core.database.LibraryFeed
 import com.gru.app.core.database.LibraryStore
+import com.gru.app.core.database.NoteBlockStore
+import com.gru.app.core.database.NotebookStore
 import com.gru.app.core.database.VectorStore
 import com.gru.app.core.device.DeviceMonitor
 import com.gru.app.core.device.postponeBackgroundWork
@@ -57,6 +59,9 @@ import com.gru.app.core.retrieval.KeywordRetriever
 import com.gru.app.core.retrieval.RoutedRetriever
 import com.gru.app.core.retrieval.vectorKey
 import com.gru.app.core.storage.FileStore
+import com.gru.app.core.storage.NoteJournal
+import com.gru.app.core.storage.StorageArea
+import com.gru.app.feature.notebook.Autosave
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -103,6 +108,32 @@ object LibraryModule {
     fun annotationStore(
         @ApplicationContext context: Context,
     ): AnnotationStore = AnnotationStore.open(context)
+
+    @Provides
+    @Singleton
+    fun notebookStore(
+        @ApplicationContext context: Context,
+    ): NotebookStore = NotebookStore.open(context)
+
+    @Provides
+    @Singleton
+    fun noteBlockStore(
+        @ApplicationContext context: Context,
+    ): NoteBlockStore = NoteBlockStore.open(context)
+
+    @Provides
+    @Singleton
+    fun autosave(
+        files: FileStore,
+        blocks: NoteBlockStore,
+        dispatchers: DispatcherProvider,
+    ): Autosave =
+        Autosave(
+            NoteJournal(files.resolve(StorageArea.NOTEBOOKS, "journal")),
+            CoroutineScope(SupervisorJob() + dispatchers.io),
+            blocks::setText,
+            blocks::setTitle,
+        )
 
     @Provides
     @Singleton

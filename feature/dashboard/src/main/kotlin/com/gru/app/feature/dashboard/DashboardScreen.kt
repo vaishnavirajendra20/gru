@@ -39,7 +39,10 @@ fun DashboardScreen(
     viewModel: DashboardViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    DashboardContent(state, DashboardActions(actions.open, actions.library, actions.ask, actions.models, viewModel::retry))
+    DashboardContent(
+        state,
+        DashboardActions(actions.open, actions.library, actions.ask, actions.models, viewModel::retry, actions.notebooks),
+    )
 }
 
 @Composable
@@ -104,6 +107,7 @@ private fun Header(actions: DashboardActions) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Button(onClick = actions.library) { Text(stringResource(R.string.dashboard_library)) }
             OutlinedButton(onClick = actions.ask) { Text(stringResource(R.string.dashboard_ask)) }
+            OutlinedButton(onClick = actions.notebooks) { Text(stringResource(R.string.dashboard_notebooks)) }
         }
     }
 }

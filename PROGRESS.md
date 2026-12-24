@@ -3,7 +3,7 @@
 Live tracker for `AI_BUILD_PLAN.md`. Update after every task. Status codes: TODO | IN_PROGRESS | BLOCKED-HUMAN | BLOCKED-DEP | DONE | DONE-WITH-LIMITS | DONE-DEVICE-PENDING (done on host/emulator; real-device checks queued in `docs/device-queue.md`, decision D-010).
 A part is DONE only when all tasks are done, Accept criteria pass, tests pass and notes are recorded. Do not start a stage until the previous stage gate is PASSED.
 
-**Current position:** Stage 3 gate passed with limits; Stage 4. Next: Part 4.5 (Parts 1.1 to 4.4 done; the evaluation gap seen in 4.3, D-048, did not show in the 4.4 run; Stage 0 gate passed with limits; device checks queued, see `docs/device-queue.md`; no device needed until the final round, D-010).
+**Current position:** Stage 3 gate passed with limits; Stage 4. Now: finishing Part 4.6, then 4.7. Read `docs/HANDOVER-4.6.md` first (Parts 1.1 to 4.5 done; device checks queued, see `docs/device-queue.md`; no device needed until the final round, D-010).
 
 ## Before Part 2.15: constrained decoding fix (DONE-WITH-LIMITS, 2026-12-23)
 - The app no longer constrains this model; the conversation summary puts its shape in the prompt (D-032). `check.ps1` passes.
@@ -96,8 +96,8 @@ Gate status: NOT PASSED
 | 4.2 | Library and folder management | DONE | Folders, tags, archive, search, filters, export, chosen files for questions (D-047). Database, retrieval and 1,500-file paging tests pass on the emulator. A cross-file question with a model was not tried in the app. |
 | 4.3 | Document reader | DONE-DEVICE-PENDING | Scroll and one-page modes, zoom, thumbnails, page jump, find, bookmarks, resume, text selection (D-048). Tests pass on the emulator. Not tried: pinch, split screen, selecting on a real scan. All checks pass except the model evaluation: on this PC it is below the stored baseline, with and without this part (D-048). Owner marked the part done on 2026-12-24 and left that for later: baseline unchanged, run it on the first PC. Q-037. |
 | 4.4 | Highlighting and annotations | DONE-WITH-LIMITS | Highlights in four colours, underlines, notes, list with jump, kept across restarts and moved to new versions of a file; "Ask about this"; export (D-049). Build, lint, unit and emulator tests pass (EMULATOR-ONLY). All `check.ps1` steps pass, including the full model evaluation against the stored baseline on this PC (run step by step, not as one script run). Links to notebook pages (T4.4.4) carried to 4.6, where notebooks are made. Not tried: pinch, stylus, scans, rotated pages, a real model. Q-038. |
-| 4.5 | Contextual action toolbar | TODO | |
-| 4.6 | Notebook management | TODO | |
+| 4.5 | Contextual action toolbar | DONE-WITH-LIMITS | Floating toolbar, requests through `ActionDispatcher`, chat sheet on narrow windows, shortcuts (D-050). Build, lint, unit and emulator tests pass (EMULATOR-ONLY). Full model evaluation passes against the baseline on all three sets. "Save to notebook" carried to 4.6; Test and Visualize wait for Stages 7 and 9. Q-039. |
+| 4.6 | Notebook management | IN_PROGRESS | Notebooks, pages, autosave with journal, versions, search, export, "Save to notebook" (D-051). Build, lint, unit and emulator tests pass; 20 force-stops mid-typing lost nothing (EMULATOR-ONLY). Full model evaluation running. Q-040. |
 | 4.7 | Stylus canvas | TODO | |
 | 4.8 | Split-screen study | TODO | |
 | 4.9 | Navigation and accessibility | TODO | |

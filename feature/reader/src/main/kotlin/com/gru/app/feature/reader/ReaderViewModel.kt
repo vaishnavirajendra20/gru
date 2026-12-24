@@ -9,6 +9,8 @@ import com.gru.app.core.database.ChunkContext
 import com.gru.app.core.database.DocumentStore
 import com.gru.app.core.database.LibraryFeed
 import com.gru.app.core.database.LibraryStore
+import com.gru.app.core.database.NoteBlockStore
+import com.gru.app.core.database.NotebookStore
 import com.gru.app.core.ingestion.DocumentImporter
 import com.gru.app.core.ingestion.Structures
 import com.gru.app.core.ingestion.readerPdf
@@ -98,6 +100,8 @@ class ReaderViewModel
         answerer: GroundedAnswerer,
         annotationStore: AnnotationStore,
         ids: IdGenerator,
+        notebooks: NotebookStore,
+        noteBlocks: NoteBlockStore,
     ) : ViewModel() {
         private val documentId: String = checkNotNull(saved[DOCUMENT_ID])
         internal val pages = ReaderPages(store)
@@ -110,6 +114,7 @@ class ReaderViewModel
             ReaderSelection(viewModelScope, chunks) {
                 document?.let { open -> Selectable(open.id, open.title, { storedText(it) }, pages::text) }
             }
+        val notes = ReaderNotes(notebooks, noteBlocks, viewModelScope, ids::newId)
         val find = ReaderFind(viewModelScope, { store.pages(documentId) }, ::showHit)
 
         private val opened = MutableStateFlow(OpenFile())

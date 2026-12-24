@@ -42,7 +42,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.gru.app.core.model.AppError
+import com.gru.app.core.model.BlockKind
 import com.gru.app.core.model.SearchHit
+import com.gru.app.core.model.SourceLink
 import com.gru.app.core.retrieval.AnswerCitation
 import com.gru.app.core.retrieval.Counting
 import com.gru.app.core.retrieval.GroundedResult
@@ -73,7 +75,7 @@ internal fun ChatPanel(
             }
             if (turns.isEmpty()) Text(stringResource(R.string.chat_empty))
             turns.forEach { turn ->
-                Turn(turn) { hit ->
+                Turn(turn, viewModel.notes::offer) { hit ->
                     if (viewModel.show(hit)) onShown()
                 }
             }
@@ -135,6 +137,7 @@ private fun Note(text: String) {
 @Composable
 private fun Turn(
     turn: ChatTurn,
+    onSave: (Saving) -> Unit,
     onShow: (SearchHit) -> Unit,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -152,6 +155,18 @@ private fun Turn(
                 turn.stopped -> Text(stringResource(R.string.chat_stopped), style = MaterialTheme.typography.labelLarge)
                 turn.result == null -> Working()
                 else -> Result(turn.result, onShow)
+            }
+            val answered = turn.result as? GroundedResult.Answered
+            val source =
+                answered
+                    ?.citations
+                    ?.firstOrNull()
+                    ?.hit
+                    ?.chunk
+            if (answered != null && source != null) {
+                TextButton(onClick = { onSave(Saving(BlockKind.AI, answered.text, SourceLink(source.documentId, source.page))) }) {
+                    Text(stringResource(R.string.save_to_notebook))
+                }
             }
         }
     }

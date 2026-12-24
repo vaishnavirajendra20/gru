@@ -30,10 +30,16 @@ import java.io.File
         FilingEntity::class,
         TagEntity::class,
         AnnotationEntity::class,
+        NotebookEntity::class,
+        NotePageEntity::class,
+        NoteBlockEntity::class,
+        NoteSnapshotEntity::class,
     ],
-    version = 14,
+    version = 15,
     exportSchema = true,
 )
+// One accessor for each DAO is all this class holds.
+@Suppress("TooManyFunctions")
 internal abstract class GruDatabase : RoomDatabase() {
     abstract fun conversations(): ConversationDao
 
@@ -54,6 +60,12 @@ internal abstract class GruDatabase : RoomDatabase() {
     abstract fun filing(): FilingDao
 
     abstract fun annotations(): AnnotationDao
+
+    abstract fun notebooks(): NotebookDao
+
+    abstract fun noteBlocks(): NoteBlockDao
+
+    abstract fun noteSnapshots(): NoteSnapshotDao
 
     companion object {
         /** Inside the app-private `database` folder of `core/storage`. */
@@ -90,6 +102,7 @@ internal abstract class GruDatabase : RoomDatabase() {
                     MIGRATION_11_12,
                     MIGRATION_12_13,
                     MIGRATION_13_14,
+                    MIGRATION_14_15,
                 ).addCallback(createChunkIndex)
                 .build()
         }

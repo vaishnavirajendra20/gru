@@ -31,7 +31,9 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.gru.app.core.model.AnnotationType
+import com.gru.app.core.model.BlockKind
 import com.gru.app.core.model.HighlightColour
+import com.gru.app.core.model.SourceLink
 import com.gru.app.core.model.StudyAction
 
 // Under this width only the first actions are on the bar and the rest are behind "More" (finding W-04).
@@ -53,6 +55,8 @@ internal sealed interface Choice {
     ) : Choice
 
     data object Note : Choice
+
+    data object Save : Choice
 
     data object Copy : Choice
 
@@ -130,6 +134,11 @@ internal fun BoxWithConstraintsScope.SelectionOverlay(
                     viewModel.selection.clear()
                 }
 
+                Choice.Save -> {
+                    viewModel.notes.offer(Saving(BlockKind.EXCERPT, chosen.text, SourceLink(chosen.source.documentId, chosen.page)))
+                    viewModel.selection.clear()
+                }
+
                 Choice.Copy -> {
                     context.getSystemService(ClipboardManager::class.java)?.setPrimaryClip(ClipData.newPlainText(null, chosen.text))
                 }
@@ -189,6 +198,7 @@ private fun More(
                 { choose(Choice.Paint(AnnotationType.UNDERLINE, HighlightColour.BLUE)) },
             )
             DropdownMenuItem({ Text(stringResource(R.string.mark_add_note)) }, { choose(Choice.Note) })
+            DropdownMenuItem({ Text(stringResource(R.string.save_to_notebook)) }, { choose(Choice.Save) })
             DropdownMenuItem({ Text(stringResource(R.string.reader_copy)) }, { choose(Choice.Copy) })
             DropdownMenuItem({ Text(stringResource(R.string.reader_clear)) }, { choose(Choice.Clear) })
         }

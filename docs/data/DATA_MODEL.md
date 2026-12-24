@@ -44,7 +44,7 @@ Reading place (page, scroll, seconds read) and Bookmark (document, page) were ad
 
 Annotation (document, version, page, type, colour, line boxes as page fractions, words, surrounding text, note) was added in Part 4.4 (D-049).
 
-Notebooks and strokes (not in the master list) are added in Parts 4.6 and 4.7: Notebook, Note, InkPage, InkStroke(points with time and pressure), RecognizedText(strokeRefs, text, confidence, recogniserVersion), Flashcard, Diagram(graph JSON per plan 8.7).
+Notebooks and strokes (not in the master list) are added in Parts 4.6 and 4.7. Built in 4.6 (D-051): Notebook, NotePage, NoteBlock, NoteSnapshot. Still to come: InkPage, InkStroke(points with time and pressure), RecognizedText(strokeRefs, text, confidence, recogniserVersion), Flashcard, Diagram(graph JSON per plan 8.7).
 
 ## DocumentChunk
 `id, documentId, documentVersionId, sectionId, pageStart, pageEnd, sectionPath, blockType, text, confidence, prevChunkId, nextChunkId, parentChunkId, order, embeddingModelId, embeddingModelVersion, parserVersion, chunkingVersion, indexVersion, contentHash`.

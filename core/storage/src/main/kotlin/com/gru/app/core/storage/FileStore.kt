@@ -22,6 +22,7 @@ enum class StorageArea(
     SESSIONS("sessions"),
     MODELS("models"),
     EXPORTS("exports"),
+    NOTEBOOKS("notebooks"),
 }
 
 data class StoredFile(

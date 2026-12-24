@@ -2,6 +2,6 @@
 
 **Purpose:** Notebook pages and stylus canvas.
 
-**Public API:** none yet (empty module created in Part 0.2).
+**Public API:** `NotebooksScreen`, `NotePageScreen`, `Autosave` (D-051).
 
-**Invariants:** Depends on core modules only.
+**Invariants:** Depends on core modules only. Typed text is journalled before anything else happens to it. Excerpts and AI notes cannot be edited.

@@ -55,6 +55,7 @@ dependencies {
     implementation(project(":feature:dashboard"))
     implementation(project(":feature:library"))
     implementation(project(":feature:reader"))
+    implementation(project(":feature:notebook"))
     implementation(project(":core:modelmanager"))
     implementation(project(":core:reliability"))
     implementation(project(":core:memory"))

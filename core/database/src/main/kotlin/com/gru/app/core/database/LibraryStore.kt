@@ -139,6 +139,9 @@ internal interface FilingDao {
     @Query("UPDATE filing SET folderId = (SELECT parentId FROM folder WHERE id = :id) WHERE folderId = :id")
     suspend fun raiseDocuments(id: String)
 
+    @Query("UPDATE notebook SET folderId = (SELECT parentId FROM folder WHERE id = :id) WHERE folderId = :id")
+    suspend fun raiseNotebooks(id: String)
+
     @Query("DELETE FROM folder WHERE id = :id")
     suspend fun delete(id: String)
 
@@ -147,6 +150,7 @@ internal interface FilingDao {
     suspend fun removeFolder(id: String) {
         raiseFolders(id)
         raiseDocuments(id)
+        raiseNotebooks(id)
         delete(id)
     }
 }

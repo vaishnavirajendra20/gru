@@ -1,6 +1,8 @@
 package com.gru.app.navigation
 
 import android.net.Uri
+import com.gru.app.feature.notebook.NOTEBOOK_ID
+import com.gru.app.feature.notebook.PAGE_ID
 import com.gru.app.feature.reader.DOCUMENT_ID
 import com.gru.app.feature.reader.FIND
 
@@ -9,6 +11,14 @@ object Routes {
     const val MODELS = "models"
     const val ASK = "ask"
     const val LIBRARY = "library"
+    const val NOTEBOOKS = "notebooks"
+    const val NOTEBOOK = "notebook/{$NOTEBOOK_ID}?$PAGE_ID={$PAGE_ID}"
+
+    fun notebook(
+        notebookId: String,
+        pageId: String?,
+    ) = "notebook/$notebookId" + pageId?.let { "?$PAGE_ID=$it" }.orEmpty()
+
     const val READER = "reader/{$DOCUMENT_ID}?$FIND={$FIND}"
 
     fun reader(

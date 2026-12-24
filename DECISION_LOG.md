@@ -512,6 +512,32 @@ Limits: selection, so also a highlight, stays within one page. Bookmarks keep th
 Evaluation (EMULATOR-ONLY, this PC): all three sets pass the stored baseline (seed-grounded: citation 1.0, abstention 0.90; seed-retrieval: unanswerable refused 1.0). The gap recorded in D-048 did not show; why was not investigated. The baseline numbers were not changed.
 Links: `core/ingestion/Reanchoring.kt`, `core/database/Annotations.kt`, `feature/reader/ReaderAnnotations.kt`.
 
+## D-050 - Selection toolbar, study actions and the chat sheet
+Date: 2026-12-24 | Part: 4.5 | Status: accepted
+- The toolbar floats above the selected words, below them when there is no room, without moving the page (UX spec 5.1). Explain, Expand, Shorten, Ask AI, Test, Visualize; marking, copying and clearing are under "More". Under 600 dp of reading width only the first three actions are on the bar.
+- Choosing an action makes an `ActionRequest` (words, source, up to 400 characters of the page on each side, heading, teaching mode, language, preferences) and hands it to `ActionDispatcher`. Until Part 5.1 the reader's `ChatDispatcher` uses its chat: Explain, Expand and Shorten ask the model about the words, searching for the words alone; Ask AI attaches them to a typed question.
+- Test and Visualize make their request but answer "not built yet": their services are Stages 7 and 9, and the model is not asked to improvise them.
+- Teaching mode is empty and preferences are none until Stage 5 offers them.
+- A narrow window has the chat as a sheet under the page with three heights (title line, half, full), by drag or button. An action opens it at half and scrolls to the words.
+- Keyboard: the shortcuts of UX spec 6.3 that the reader has (Ctrl+E, Ctrl+Shift+E, Ctrl+Shift+S, Ctrl+K, Ctrl+T, Ctrl+F, Ctrl+B, Esc).
+Not done here: "save to notebook" (T4.5.3) waits for notebooks (4.6). Replies are not streamed: nothing is shown before it is checked (D-044).
+Limits: only the first 300 characters of a selection are sent, and the turn says so. A selection stays within one page. The toolbar was not tried on a real scan or with a physical keyboard.
+Tried with Qwen3 0.6B (EMULATOR-ONLY, one run, three made-up passages, UNREVIEWED): 17 of 18 Explain, Expand and Shorten requests were answered and one was withheld as unverified. Expand often added little or nothing, Shorten sometimes returned the passage unchanged, and shortening "F = ma" returned it. Better instructions belong to Part 5.
+Links: `core/model/ActionRequest.kt`, `feature/reader/ReaderActions.kt`, `SelectionToolbar.kt`, `ChatSheet.kt`.
+
+## D-051 - Notebooks: storage, autosave and what may be typed into
+Date: 2026-12-24 | Part: 4.6 | Status: accepted
+- Database version 15: `notebook`, `note_page`, `note_block`, `note_snapshot`. Notebooks are filed in the library's folders; removing a folder moves its notebooks up.
+- A page is a list of blocks: the student's text and pictures, excerpts from a file, and AI notes. Excerpts and AI notes are titled boxes that cannot be typed into. Ink (4.7) and diagrams (Stage 9) add kinds.
+- A link from a block holds the file, page and annotation. Removing the file keeps the block and shows "Source removed" (docs/data/DELETION.md).
+- Autosave: each keystroke goes at once to a small journal file in `core/storage` (atomic replace, not synced); the database is written after one quiet second and on pause or stop; what is left in the journal is written when notebooks are next opened. A killed app loses nothing; a power cut may lose what was typed since the last database write.
+- Versions: a page is kept as it was when opened, before a block is removed and before a restore. The last ten distinct ones are kept.
+- Export: a PDF, or a zip of `notebook.json` and the pictures. PNG and stroke export come with ink (T4.7.5).
+- "Save to notebook" (T4.5.3) is on selected words, highlights and checked chat answers; it adds to the notebook's last page.
+- Search matches page titles and block text as typed (ignoring case for English letters only). Handwriting is searched once it is recognised (Stage 8).
+Limits: versions cover blocks, not the title or paper; reopening a changed page often can push older versions out; removing a picture block keeps its file until the notebook is deleted; a link opens the file at the page without marking the words; "Export all" in the library does not include notebooks.
+Links: `core/database/Notebooks.kt`, `NoteBlocks.kt`, `core/storage/NoteJournal.kt`, `feature/notebook`.
+
 ## OPEN DECISIONS (to be resolved in the part shown)
 - Runtime, models, embedding, vector index, PDF/OCR, handwriting, speech, symbolic engine, math renderer - Parts 0.5, 1.5-1.7 and the parts listed in AI_BUILD_PLAN.md section 5.2
 

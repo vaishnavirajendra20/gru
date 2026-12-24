@@ -7,6 +7,8 @@ import androidx.navigation.compose.rememberNavController
 import com.gru.app.feature.dashboard.DashboardActions
 import com.gru.app.feature.dashboard.DashboardScreen
 import com.gru.app.feature.library.LibraryScreen
+import com.gru.app.feature.notebook.NotePageScreen
+import com.gru.app.feature.notebook.NotebooksScreen
 import com.gru.app.feature.reader.ReaderScreen
 import com.gru.app.feature.settings.ModelsScreen
 import com.gru.app.feature.tutor.AskScreen
@@ -23,6 +25,7 @@ fun AppNavHost() {
                     library = { navController.navigate(Routes.LIBRARY) },
                     ask = { navController.navigate(Routes.ASK) },
                     models = { navController.navigate(Routes.MODELS) },
+                    notebooks = { navController.navigate(Routes.NOTEBOOKS) },
                 ),
             )
         }
@@ -42,6 +45,15 @@ fun AppNavHost() {
                 onOpenModels = { navController.navigate(Routes.MODELS) },
                 onOpen = { navController.navigate(Routes.reader(it)) },
             )
+        }
+        composable(Routes.NOTEBOOKS) {
+            NotebooksScreen(
+                onBack = { navController.popBackStack() },
+                onOpen = { id, page -> navController.navigate(Routes.notebook(id, page)) },
+            )
+        }
+        composable(Routes.NOTEBOOK) {
+            NotePageScreen(onBack = { navController.popBackStack() }, onOpenFile = { navController.navigate(Routes.reader(it)) })
         }
         composable(Routes.MODELS) { ModelsScreen(onBack = { navController.popBackStack() }) }
     }
