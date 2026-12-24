@@ -45,6 +45,7 @@ import com.gru.app.core.model.AppError
 import com.gru.app.core.model.BlockKind
 import com.gru.app.core.model.SearchHit
 import com.gru.app.core.model.SourceLink
+import com.gru.app.core.model.StudyAction
 import com.gru.app.core.retrieval.AnswerCitation
 import com.gru.app.core.retrieval.Counting
 import com.gru.app.core.retrieval.GroundedResult
@@ -160,7 +161,7 @@ private fun Turn(
                 turn.unavailable -> Text(stringResource(R.string.chat_not_built, action.orEmpty()))
                 turn.stopped -> Text(stringResource(R.string.chat_stopped), style = MaterialTheme.typography.labelLarge)
                 turn.result == null -> Working()
-                else -> Result(turn.result, onShow)
+                else -> Result(turn.result, turn.action, onShow)
             }
             val answered = turn.result as? GroundedResult.Answered
             if (answered != null && onAgain != null) Again(onAgain)
@@ -189,17 +190,12 @@ private fun Working() {
 @Composable
 private fun Result(
     result: GroundedResult,
+    action: StudyAction?,
     onShow: (SearchHit) -> Unit,
 ) {
     when (result) {
         is GroundedResult.Answered -> {
-            Text(stringResource(R.string.chat_explanation), style = MaterialTheme.typography.labelMedium)
-            SelectionContainer { Text(result.text) }
-            if (result.partial) Text(stringResource(R.string.chat_partial), style = MaterialTheme.typography.bodySmall)
-            Quotes(result.citations, onShow)
-            Searched(result.passages, onShow)
-            if (result.check) Text(stringResource(R.string.chat_check))
-            Why(result.why)
+            Explanation(result, action, onShow)
         }
 
         is GroundedResult.Disagreement -> {
@@ -235,6 +231,33 @@ private fun Result(
             Text(stringResource(R.string.chat_no_history))
         }
     }
+}
+
+/** The model's words, apart from the file's, which are quoted under them. */
+@Composable
+private fun Explanation(
+    result: GroundedResult.Answered,
+    action: StudyAction?,
+    onShow: (SearchHit) -> Unit,
+) {
+    val heading =
+        when {
+            result.literal -> R.string.chat_literal
+            action == StudyAction.SHORTEN -> R.string.chat_ai_shortened
+            action == StudyAction.EXPAND -> R.string.chat_ai_added
+            else -> R.string.chat_explanation
+        }
+    Text(stringResource(heading), style = MaterialTheme.typography.labelMedium)
+    if (action == StudyAction.SHORTEN) {
+        Shortened(result.text)
+    } else {
+        SelectionContainer { Text(result.text) }
+    }
+    if (result.partial) Text(stringResource(R.string.chat_partial), style = MaterialTheme.typography.bodySmall)
+    Quotes(result.citations, onShow)
+    Searched(result.passages, onShow)
+    if (result.check) Text(stringResource(R.string.chat_check))
+    Why(result.why)
 }
 
 /** The file and page a passage is on: an answer may come from several files. */

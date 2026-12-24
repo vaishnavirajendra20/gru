@@ -3,6 +3,7 @@ package com.gru.app.feature.reader
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilterChip
@@ -98,6 +99,20 @@ internal fun LevelChooser(settings: TeachingSettings) {
         }
     }
 }
+
+/** A shortened text, as a paragraph or one line for each sentence (plan T5.4.2). */
+@Composable
+internal fun Shortened(text: String) {
+    var bullets by rememberSaveable { mutableStateOf(false) }
+    SelectionContainer { Text(if (bullets) bulleted(text) else text) }
+    TextButton(onClick = { bullets = !bullets }) {
+        Text(stringResource(if (bullets) R.string.chat_paragraph else R.string.chat_bullets))
+    }
+}
+
+private val SENTENCE_END = Regex("""(?<=[.!?])\s+""")
+
+internal fun bulleted(text: String) = text.trim().split(SENTENCE_END).joinToString("\n") { "• $it" }
 
 /** "Why this response?" (plan T5.2.5). */
 @Composable

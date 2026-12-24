@@ -28,7 +28,7 @@ class GroundedHandler(
     override fun handle(context: ActionContext) =
         flow {
             val request = context.request
-            val words = request.text.take(MOST_WORDS).ifBlank { null }
+            val words = request.text.take(mostWords(request.action)).ifBlank { null }
             val typed = request.question
             val instruction = typed ?: request.action.instruction
             if (instruction == null) {

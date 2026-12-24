@@ -15,10 +15,18 @@
       "sha256": "96dc5bc2959c8a5b35170fa943bda511ba06f506a323abd874dfccd6a56cfa74"
     },
     {
+      "path": "expand.jsonl",
+      "sha256": "7ae38c439c0efbc1bf6cc50e87f8956d7e717172cceadf99b68d2314b6d31a45"
+    },
+    {
       "path": "explain.jsonl",
       "sha256": "34c4a1175fdfa9523483a3b8c0056533d01ea934bea84ee91b518b8a5f57abfd"
+    },
+    {
+      "path": "shorten.jsonl",
+      "sha256": "2f5928d39ee011595ca3528a8efb8e4822f9c145f5be741181176a632a2f98f7"
     }
   ],
-  "checksum": "56ee0851aa19a138660a73e7cf69d8dbdebe48a431c4dbabaf337e928ab7c9b5",
+  "checksum": "8279eec2714b5ad20c4e14c31bff35d6d046896c9992d5571f85d5098bfd183b",
   "corpus": "seed-docs/v1"
 }

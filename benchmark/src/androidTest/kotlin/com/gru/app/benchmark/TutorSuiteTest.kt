@@ -26,7 +26,9 @@ import com.gru.app.core.teaching.ActionContext
 import com.gru.app.core.teaching.ActionDispatcher
 import com.gru.app.core.teaching.ActionEvent
 import com.gru.app.core.teaching.GroundedHandler
+import com.gru.app.core.teaching.RewriteHandler
 import com.gru.app.core.teaching.SummaryHandler
+import com.gru.app.core.teaching.instruction
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.runBlocking
 import org.json.JSONObject
@@ -81,6 +83,12 @@ class TutorSuiteTest {
     @Test
     fun explain() = dispatch("explain")
 
+    @Test
+    fun shorten() = dispatch("shorten")
+
+    @Test
+    fun expand() = dispatch("expand")
+
     private fun dispatch(file: String) {
         load()
         runBlocking {
@@ -90,6 +98,10 @@ class TutorSuiteTest {
                         GroundedHandler(answerer),
                         StudyAction.ASK,
                         StudyAction.EXPLAIN,
+                    ).register(
+                        RewriteHandler(answerer) { _, words, style ->
+                            answerer.answer(StudyAction.EXPAND.instruction.orEmpty(), about = words, style = style)
+                        },
                         StudyAction.EXPAND,
                         StudyAction.SHORTEN,
                     ).register(
@@ -125,7 +137,9 @@ class TutorSuiteTest {
                 .put("id", case.getString("id"))
                 .put("outcome", (result ?: event).javaClass.simpleName)
                 .put("ms", millis)
-        if (result is GroundedResult.Answered) out.put("text", result.text).put("citations", result.citations.size)
+        if (result is GroundedResult.Answered) {
+            out.put("text", result.text).put("citations", result.citations.size).put("literal", result.literal)
+        }
         println("$TAG $out")
     }
 

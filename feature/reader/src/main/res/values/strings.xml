@@ -142,4 +142,9 @@
     <string name="level_advanced">Advanced</string>
     <string name="level_exam">Exam preparation</string>
     <string name="level_revision">Revision</string>
+    <string name="chat_literal">Left as your file has it: a shorter wording would have lost something.</string>
+    <string name="chat_ai_shortened">Shortened by AI. Compare it with your words before relying on it.</string>
+    <string name="chat_ai_added">Written by AI from your files</string>
+    <string name="chat_bullets">As points</string>
+    <string name="chat_paragraph">As a paragraph</string>
 </resources>

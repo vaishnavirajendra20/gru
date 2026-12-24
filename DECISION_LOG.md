@@ -617,3 +617,11 @@ Date: 2026-12-25 | Part: 5.3 | Status: accepted
 - The check-for-understanding is a fixed sentence under the answer, not written by the model, and no reply to it is graded yet.
 - Response language is English only, the current language scope; quotes are the file's own words.
 Links: `core/teaching/GroundedHandler.kt`, `LevelEstimator.kt`, `tools/score_tutor.py`.
+
+## D-060 - A shortening that fails its check shows the original
+Date: 2026-12-25 | Part: 5.4 | Status: accepted
+- Expand and Shorten use only the selected words as their subject, up to 1200 characters. Shorten has its own prompt (`shorten@1`) and the selection is its only source; Expand may also use retrieved passages.
+- A shortening is shown only if it is shorter, keeps every number, formula and condition word, keeps a "not", keeps at least half of the longer words, and does not reverse a sentence (`Fidelity.kt`).
+- When it fails, the original text is shown with a note. The first fallback tried, keeping only sentences with numbers or conditions, was measured and dropped facts, so it was removed: with it 6 of 12 shown results kept every listed fact, with the original 9 of 12.
+- The check is weak: it sees surface features, not meaning. The label says the text is AI-written and to compare it. Part 5.10 should set a target and measure against it; none was set in the plan.
+Links: `core/teaching/Fidelity.kt`, `RewriteHandler.kt`, `datasets/seed-tutor`.

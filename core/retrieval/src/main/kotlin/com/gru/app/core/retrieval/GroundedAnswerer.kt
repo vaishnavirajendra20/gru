@@ -77,6 +77,8 @@ sealed interface GroundedResult {
         val why: String = "",
         /** True when the student is to be asked to say it back (plan T5.3.2). */
         val check: Boolean = false,
+        /** True when [text] is the source itself, because a rewording lost something. */
+        val literal: Boolean = false,
     ) : GroundedResult
 
     /** Two passages say different things about what was asked; both are shown and neither is picked. */

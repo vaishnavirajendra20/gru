@@ -9,8 +9,10 @@ import com.gru.app.core.retrieval.GroundedAnswerer
 import com.gru.app.core.teaching.ActionDispatcher
 import com.gru.app.core.teaching.GroundedHandler
 import com.gru.app.core.teaching.MOST_SUMMARY_PASSAGES
+import com.gru.app.core.teaching.RewriteHandler
 import com.gru.app.core.teaching.SummaryHandler
 import com.gru.app.core.teaching.TeachingSettings
+import com.gru.app.core.teaching.instruction
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -45,6 +47,11 @@ object TeachingModule {
                 GroundedHandler(answerer),
                 StudyAction.ASK,
                 StudyAction.EXPLAIN,
+            ).register(
+                RewriteHandler(answerer) { context, words, style ->
+                    val instruction = StudyAction.EXPAND.instruction.orEmpty()
+                    answerer.answer(instruction, context.scope, words, words, style)
+                },
                 StudyAction.EXPAND,
                 StudyAction.SHORTEN,
             ).register(

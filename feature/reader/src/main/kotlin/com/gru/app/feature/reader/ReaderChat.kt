@@ -8,6 +8,7 @@ import com.gru.app.core.model.Depth
 import com.gru.app.core.model.StudyAction
 import com.gru.app.core.retrieval.GroundedResult
 import com.gru.app.core.teaching.MOST_WORDS
+import com.gru.app.core.teaching.mostWords
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -88,7 +89,7 @@ class ReaderChat(
     ) {
         stop()
         val words = request.text
-        val cut = words.length > MOST_WORDS
+        val cut = words.length > mostWords(request.action)
         val about = words.take(MOST_WORDS)
         begin(ChatTurn(instruction, about = about, action = request.action, cut = cut, request = request))
     }

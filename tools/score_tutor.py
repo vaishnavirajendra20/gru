@@ -46,6 +46,12 @@ def main():
                      f" no number of its own {sum(numbers)}/{len(numbers)},"
                      f" words a sentence {statistics.mean(lengths):.1f},"
                      f" median {statistics.median(r['ms'] for _, r in answered) / 1000:.1f} s")
+        if "mustKeep" in group[0][0] and answered:
+            kept = [all(k.lower() in r["text"].lower() for k in c["mustKeep"]) for c, r in answered]
+            ratio = [len(r["text"]) / len(passages[c["passageId"]]) for c, r in answered]
+            literal = sum(r.get("literal", False) for _, r in answered)
+            line += (f", every must-keep fact kept {sum(kept)}/{len(kept)}, the file's own sentences {literal},"
+                     f" length against the source {statistics.mean(ratio):.2f}")
         print(line)
 
 
