@@ -535,7 +535,7 @@ Date: 2026-12-24 | Part: 4.6 | Status: accepted
 - Export: a PDF, or a zip of `notebook.json` and the pictures. PNG and stroke export come with ink (T4.7.5).
 - "Save to notebook" (T4.5.3) is on selected words, highlights and checked chat answers; it adds to the notebook's last page.
 - Search matches page titles and block text as typed (ignoring case for English letters only). Handwriting is searched once it is recognised (Stage 8).
-Limits: versions cover blocks, not the title or paper; reopening a changed page often can push older versions out; removing a picture block keeps its file until the notebook is deleted; a link opens the file at the page without marking the words; "Export all" in the library does not include notebooks.
+Limits: versions cover blocks, not the title or paper; reopening a changed page often can push older versions out; removing a picture block keeps its file until the notebook is deleted; a link opens the file at the page without marking the words; "Export all" in the library includes notebooks (their text, pictures and source page), an export of chosen files does not.
 Links: `core/database/Notebooks.kt`, `NoteBlocks.kt`, `core/storage/NoteJournal.kt`, `feature/notebook`.
 
 ## OPEN DECISIONS (to be resolved in the part shown)

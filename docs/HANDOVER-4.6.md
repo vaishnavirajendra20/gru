@@ -1,32 +1,15 @@
 # Part 4.6 handover (2026-12-24)
 
 ## Where things stand
-- Parts 4.4 (`1e62853`) and 4.5 (`d62bf32`) are committed. **Part 4.6 is written but not committed.**
-- 4.6 passes build, ktlint, detekt, lint, unit and architecture tests, and its emulator tests (EMULATOR-ONLY).
-- `PROGRESS.md` still says 4.6 `IN_PROGRESS`, only because its full model evaluation had not finished when this was written.
+- Part 4.6 is committed (`3134b96`) and marked `DONE-WITH-LIMITS`. The follow-up fixes of 2026-12-24 (notebooks in
+  "Export all", letter boxes on scans, Home buttons on narrow screens, CI, three new tests) wait for the owner to commit.
 
-## Remaining for 4.6, in this order
-1. **Full model evaluation.** It was started and left running on the first PC. To see whether it finished:
-   ```
-   python tools/eval_fingerprint.py
-   ```
-   - "Evaluation baseline matches the code": it finished. It only records that after all three sets pass.
-   - "out of date": it did not finish or did not pass. Run `python tools/eval_full.py` (about 20-25 minutes; needs
-     the models in `~/gru-models`). Do not edit `core/ingestion`, `core/database`, `core/retrieval`,
-     `core/reliability` or `ai/embedding` while it runs: the fingerprint is taken from the source when it ends.
-2. **Rest of `tools/check.ps1`.** Build, permissions and teaching checks passed. The host retrieval baseline was not
-   rerun for 4.6; running the script covers it. If the licence step rewrites `docs/licences/dependencies.md` with only
-   line-ending changes, restore it.
-3. **Record it.** In `PROGRESS.md` set 4.6 to `DONE-WITH-LIMITS`, drop "Full model evaluation running", and set
-   "Current position" to Part 4.7.
-4. **Commit (owner only).** Include `docs/eval-results/`: the three 4.5 result files are still untracked, as well as
-   anything the 4.6 run adds.
-
-## Not tried
-- Saving a chat answer to a notebook (the app on the emulator had no model installed).
-- By hand: adding a picture, renaming, moving, deleting, restoring a version, "Export data". Restore, export
-  contents and folder removal have tests; adding a picture has none.
-- A real tablet or phone: queued as Q-039 (4.5) and Q-040 (4.6).
+## Left open
+- **Full model evaluation.** On the second PC it is below the stored baseline, with the same 140 answers as the code
+  from before 4.3. Run `python tools/eval_full.py` on the first PC (about 20-25 minutes) and commit
+  `docs/eval-results/` if it passes. Until then `tools/check.ps1` fails at that step on the second PC.
+- **CI.** Check the first GitHub run after the push; it has never got past starting the build.
+- A real tablet or phone: `docs/device-queue.md`.
 
 ## Next: Part 4.7, stylus canvas
 - Read the Part 4.7 section of `AI_BUILD_PLAN.md`. It needs an ADR for the ink API and has a device gate (deferred by D-010).

@@ -10,7 +10,7 @@ import kotlin.math.cos
 import kotlin.math.sin
 
 class PageTextTest {
-    // Two lines of ten equal letters' width each.
+    // Two lines of ten characters each.
     private val page =
         PageText.ofLines(
             listOf(
@@ -45,8 +45,17 @@ class PageTextTest {
     @Test
     fun aBoxCoversExactlyTheChosenLetters() {
         val box = page.boxes(page.wordAt(page.indexAt(0.32f, 0.11f)!!)).single()
-        assertEquals(0.3f, box.left, 0.001f)
+        // "The " takes 16 of the line's 35 shares of width, and "The cell" 28.
+        assertEquals(0.1f + 0.5f * 16 / 35, box.left, 0.001f)
         assertEquals(0.5f, box.right, 0.001f)
+    }
+
+    @Test
+    fun narrowLettersTakeLessOfTheirLineThanWideOnes() {
+        val uneven = PageText.ofLines(listOf(line("ill mmm", 0f, 0.1f, 1f, 0.12f)))
+        val narrow = uneven.boxes(0..2).single()
+        val wide = uneven.boxes(4..6).single()
+        assertEquals(3f, (wide.right - wide.left) / (narrow.right - narrow.left), 0.001f)
     }
 
     @Test

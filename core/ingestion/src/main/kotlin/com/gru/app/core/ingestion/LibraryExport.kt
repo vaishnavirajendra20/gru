@@ -22,9 +22,6 @@ import java.io.OutputStream
 import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
 
-private const val NAME_CHARS = 60
-private val UNSAFE = Regex("""[^\p{L}\p{N} ._()-]+""")
-
 /**
  * Copies documents out as one zip (plan T4.2.4): for each, the original file or pictures, the text read from it,
  * what was worked out about it, and how it was filed. Nothing in the app is changed. Calls block.
@@ -35,8 +32,12 @@ class LibraryExport(
     private val library: LibraryStore,
     private val feed: LibraryFeed,
     private val annotations: AnnotationStore,
+    private val notes: NotesExport,
 ) {
-    /** A null [ids] means every document. Returns how many were written; [out] is closed. */
+    /**
+     * A null [ids] means every document, and then the notebooks go too. Returns how many documents were written;
+     * [out] is closed.
+     */
     suspend fun write(
         ids: Set<String>?,
         out: OutputStream,
@@ -47,15 +48,10 @@ class LibraryExport(
         val used = mutableSetOf<String>()
         ZipOutputStream(out).use { zip ->
             chosen.forEach { document ->
-                val base =
-                    document.title
-                        .replace(UNSAFE, "_")
-                        .trim(' ', '.')
-                        .take(NAME_CHARS)
-                        .ifEmpty { "file" }
-                val name = generateSequence(1) { it + 1 }.map { if (it == 1) base else "$base ($it)" }.first { used.add(it.lowercase()) }
+                val name = entryName(document.title, "file", used)
                 write(zip, name, document, filings[document.id] ?: Filing(document.id), folders)
             }
+            if (ids == null) notes.write(zip, folders)
         }
         return chosen.size
     }

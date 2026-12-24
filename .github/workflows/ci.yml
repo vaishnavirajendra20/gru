@@ -1,5 +1,4 @@
-# CI for the gru project. Enable it by adding a GitHub remote (human gate HG-ACCOUNT).
-# UNVERIFIED: this workflow has not been run yet; no remote exists.
+# CI for the gru project: the parts of tools/check.ps1 that need no device or model files.
 name: ci
 
 on:
@@ -24,6 +23,10 @@ jobs:
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.1" "build-tools;36.0.0"
       - name: Build, lint, detekt, tests, architecture rules
-        run: ./gradlew assembleDebug assembleDebugAndroidTest check exportDependencies --console=plain
+        run: bash ./gradlew assembleDebug assembleDebugAndroidTest check exportDependencies --console=plain
+      - name: Permission allow-list (fully offline, D-018)
+        run: python tools/check_permissions.py
+      - name: Teaching library schema
+        run: python tools/check_teaching.py
       - name: Licence report (fails on denylisted or unverified licences)
         run: python tools/gen_licence_report.py

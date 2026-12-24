@@ -123,15 +123,37 @@ class PageText(
         private const val LINE_WEIGHT = 4f
         private const val TIE = 0.1f
 
-        /** Recognised lines carry no place for each letter, so each gets an equal share of its line's width. */
+        /**
+         * Recognised lines carry no place for each letter, so each gets a share of its line's width by how wide
+         * such a letter is usually printed.
+         */
         fun ofLines(lines: List<PageBlock>): PageText =
             PageText(
                 lines.flatMap { line ->
-                    val each = (line.right - line.left) / line.text.length.coerceAtLeast(1)
-                    line.text.mapIndexed { i, c ->
-                        PageChar(c.toString(), PageBox(line.left + each * i, line.top, line.left + each * (i + 1), line.bottom))
+                    val each = (line.right - line.left) / line.text.sumOf(::share).coerceAtLeast(1)
+                    var used = 0
+                    line.text.map { c ->
+                        val left = line.left + each * used
+                        used += share(c)
+                        PageChar(c.toString(), PageBox(left, line.top, line.left + each * used, line.bottom))
                     } + PageChar("\n", NO_BOX)
                 },
             )
+
+        // Rough widths of a proportional font, in quarters of a usual lower-case letter.
+        private fun share(c: Char): Int =
+            when {
+                c in "ijlI.,:;'!|" -> NARROW
+                c in "ftr ()[]-" -> SLIM
+                c in "mwMW%@" -> WIDE
+                c.isUpperCase() -> CAPITAL
+                else -> LETTER
+            }
+
+        private const val NARROW = 2
+        private const val SLIM = 3
+        private const val LETTER = 4
+        private const val CAPITAL = 5
+        private const val WIDE = 6
     }
 }

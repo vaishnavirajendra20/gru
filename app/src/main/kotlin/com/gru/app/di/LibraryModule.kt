@@ -32,6 +32,7 @@ import com.gru.app.core.ingestion.ImportPipeline
 import com.gru.app.core.ingestion.ImportServices
 import com.gru.app.core.ingestion.ImportSources
 import com.gru.app.core.ingestion.LibraryExport
+import com.gru.app.core.ingestion.NotesExport
 import com.gru.app.core.ingestion.PageReader
 import com.gru.app.core.ingestion.PdfBoxOutliner
 import com.gru.app.core.ingestion.PdfBoxTextExtractor
@@ -101,7 +102,9 @@ object LibraryModule {
         library: LibraryStore,
         feed: LibraryFeed,
         annotations: AnnotationStore,
-    ): LibraryExport = LibraryExport(files, store, library, feed, annotations)
+        notebooks: NotebookStore,
+        blocks: NoteBlockStore,
+    ): LibraryExport = LibraryExport(files, store, library, feed, annotations, NotesExport(files, notebooks, blocks, store))
 
     @Provides
     @Singleton
