@@ -154,4 +154,6 @@
     <string name="chat_hint_level">Hint %1$d of 6</string>
     <string name="chat_hint_solution">Worked solution, written by AI and not checked by calculation</string>
     <string name="chat_hint_practice">Try a similar one: %1$s</string>
+    <string name="chat_mistake">Look again at: %1$s</string>
+    <string name="chat_mistake_maybe">This may not match your file (judged by AI): %1$s</string>
 </resources>

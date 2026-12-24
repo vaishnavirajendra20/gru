@@ -1,0 +1,18 @@
+{"id": "dg-01", "passageId": "mechanics-p04", "statement": "I think an object needs a force to keep moving at constant velocity", "label": "false_assumption", "author": "agent:hand-written"}
+{"id": "dg-02", "passageId": "mechanics-p04", "statement": "I think an object stays at rest unless a resultant force acts on it", "label": "correct", "author": "agent:hand-written"}
+{"id": "dg-03", "passageId": "mechanics-p08", "statement": "I think friction helps the relative motion of two surfaces", "label": "false_assumption", "author": "agent:hand-written"}
+{"id": "dg-04", "passageId": "mechanics-p08", "statement": "I think friction opposes the relative motion of two surfaces", "label": "correct", "author": "agent:hand-written"}
+{"id": "dg-05", "passageId": "energy-electricity-p03", "statement": "So energy is destroyed when an object falls", "label": "false_assumption", "author": "agent:hand-written"}
+{"id": "dg-06", "passageId": "energy-electricity-p03", "statement": "So energy is only transferred from one form to another", "label": "correct", "author": "agent:hand-written"}
+{"id": "dg-07", "passageId": "energy-electricity-p07", "statement": "I think current is different through every component in a series circuit", "label": "false_assumption", "author": "agent:hand-written"}
+{"id": "dg-08", "passageId": "energy-electricity-p07", "statement": "I think current is the same through every component in a series circuit", "label": "correct", "author": "agent:hand-written"}
+{"id": "dg-09", "passageId": "atoms-bonding-p03", "statement": "I think isotopes have different numbers of protons", "label": "false_assumption", "author": "agent:hand-written"}
+{"id": "dg-10", "passageId": "atoms-bonding-p03", "statement": "I think isotopes have different numbers of neutrons", "label": "correct", "author": "agent:hand-written"}
+{"id": "dg-11", "passageId": "atoms-bonding-p07", "statement": "Is it true that a covalent bond transfers electrons from one atom to another", "label": "terminology", "author": "agent:hand-written"}
+{"id": "dg-12", "passageId": "atoms-bonding-p07", "statement": "Is it true that a covalent bond shares a pair of electrons", "label": "correct", "author": "agent:hand-written"}
+{"id": "dg-13", "passageId": "geometry-trigonometry-p04", "statement": "I think the area of a triangle is the base multiplied by the height", "label": "wrong_formula", "author": "agent:hand-written"}
+{"id": "dg-14", "passageId": "geometry-trigonometry-p04", "statement": "I think the area of a triangle is half the base times the height", "label": "correct", "author": "agent:hand-written"}
+{"id": "dg-15", "passageId": "algebra-basics-p05", "statement": "I think a negative discriminant means two real roots", "label": "false_assumption", "author": "agent:hand-written"}
+{"id": "dg-16", "passageId": "algebra-basics-p05", "statement": "I think a negative discriminant means there are no real roots", "label": "correct", "author": "agent:hand-written"}
+{"id": "dg-17", "passageId": "reactions-moles-p07", "statement": "So an acid and a base react to form only a salt", "label": "incomplete", "author": "agent:hand-written"}
+{"id": "dg-18", "passageId": "reactions-moles-p07", "statement": "So an acid and a base react to form a salt and water", "label": "correct", "author": "agent:hand-written"}

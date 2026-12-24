@@ -636,3 +636,18 @@ Date: 2026-12-25 | Part: 5.5 | Status: accepted
 - Fading is only the offer of a similar problem (constants doubled).
 Versions: dbSchema 16.0.0, systemPrompts 1.4.0 (explain@1, shorten@1, hint@1).
 Links: `core/teaching/TutorHandler.kt`, `HintLadder.kt`, `LeakCheck.kt`, `core/database/Attempts.kt`.
+
+## D-062 - A mistake is stated only when it can be checked
+Date: 2026-12-25 | Part: 5.6 | Status: accepted
+- What can be calculated (sums, products, a first-degree equation in x) is judged by calculation and is not sent to the model. A line that only partly reads, such as "x^2 = 9", is left alone.
+- Otherwise the model replies to a schema. A mistake is shown only if its confidence is at least 0.75, the quoted words are in the student's statement and not in the file, and the evidence is in the file; it is labelled as judged by AI. Anything less becomes a question to the student.
+- On Qwen3 0.6B this rarely states anything (1 of 9 wrong statements). That is preferred to telling a student that right work is wrong.
+- The taxonomy is `ErrorType`; finer subject rules are Part 6. `MisconceptionRecorder` is where Part 5.9 keeps findings; it now only logs the kind, without any text.
+Versions: systemPrompts 1.5.0.
+Links: `core/teaching/WorkingCheck.kt`, `Diagnoser.kt`, `MisconceptionHandler.kt`.
+
+## D-063 - Full evaluation after Parts 5.1 to 5.6
+Date: 2026-12-25 | Part: 5.6 | Status: open, owed at the Stage 5 gate (D-056)
+- seed-library and seed-grounded pass. seed-retrieval fails: abstention 0.90 (baseline 0.94), citation correctness and coverage 0.963 (1.0), unanswerable refused 18 of 20 (20 of 20).
+- Against the Stage 4 run on this PC one item differs: rq-unanswerable-15, refused then, answered now from an unrelated mechanics passage ("...mitochondrion"). The typed-question prompt and passage assembly did not change, and the dropping of repeated sentences cannot turn a refusal into an answer, so this is most likely the model replying differently between runs. That is a reading of the code, not a measurement; a repeat run would show it.
+- It also shows the word check is weak: two common words were enough to pass a wrong source. The baseline is not changed (D-045).

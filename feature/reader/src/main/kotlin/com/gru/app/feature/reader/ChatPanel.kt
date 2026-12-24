@@ -211,6 +211,10 @@ private fun Result(
             Guided(result, onShow)
         }
 
+        is GroundedResult.Diagnosed -> {
+            Diagnosed(result, onShow)
+        }
+
         is GroundedResult.Disagreement -> {
             Text(stringResource(R.string.chat_disagree))
             Quotes(listOf(result.first, result.second), onShow)

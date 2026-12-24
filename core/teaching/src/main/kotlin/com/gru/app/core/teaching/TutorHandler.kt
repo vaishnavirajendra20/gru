@@ -24,6 +24,18 @@ private const val METHOD_ONLY = "Your files give the method, but it could not be
 
 private val SPACE = Regex("""\s+""")
 
+/** A sentence of the file to think about, never one that works the problem. */
+private fun recall(
+    hits: List<SearchHit>,
+    problem: String,
+): Pair<String, List<AnswerCitation>> {
+    for (hit in hits) {
+        val sentence = sentencesOf(hit.chunk.text).firstOrNull { !addsResults(it, problem) }
+        if (sentence != null) return HintLadder.recall(sentence) to listOf(AnswerCitation("C1", hit, sentence))
+    }
+    return HintLadder.recall(null) to emptyList()
+}
+
 private fun bare(text: String) = text.lowercase().filter(Char::isLetterOrDigit)
 
 /**
@@ -35,6 +47,7 @@ class TutorHandler(
     private val answerer: GroundedAnswerer,
     private val attempts: AttemptStore,
     private val find: suspend (ActionContext, problem: String) -> List<SearchHit>,
+    private val recorder: MisconceptionRecorder = MisconceptionRecorder { _, _ -> },
     private val now: () -> Long = System::currentTimeMillis,
 ) : ActionHandler {
     override fun handle(context: ActionContext) =
@@ -43,7 +56,16 @@ class TutorHandler(
             if (attempt == null) {
                 emitAll(direct.handle(context))
             } else {
-                emit(ActionEvent.Done(step(context, attempt)))
+                val asked = context.request
+                val show = PolicyEngine.askedOutright(asked.question)
+                val move = asked.help ?: if (show) HelpMove.SHOW else HelpMove.NEXT
+                val result =
+                    if (move == HelpMove.CHECK) {
+                        check(context, attempt)
+                    } else {
+                        advance(context, attempt, move == HelpMove.SHOW, "")
+                    }
+                emit(ActionEvent.Done(result))
             }
         }
 
@@ -69,24 +91,45 @@ class TutorHandler(
         return known?.takeUnless { it.finished && request.help == null } ?: StudentAttempt(document, question)
     }
 
-    private suspend fun step(
-        context: ActionContext,
-        attempt: StudentAttempt,
-    ): GroundedResult {
-        val move =
-            context.request.help
-                ?: if (PolicyEngine.askedOutright(context.request.question)) HelpMove.SHOW else HelpMove.NEXT
-        if (move == HelpMove.CHECK) return check(context, attempt)
-        return advance(context, attempt, move == HelpMove.SHOW, "")
-    }
-
     private suspend fun check(
         context: ActionContext,
         attempt: StudentAttempt,
     ): GroundedResult {
+        val tried = context.request.tried.orEmpty()
+        // Calculation first: where it can speak it is exact, and the model is not asked.
+        return calculated(attempt, WorkingCheck.check(attempt.problem, tried)) ?: compared(context, attempt, tried)
+    }
+
+    private suspend fun calculated(
+        attempt: StudentAttempt,
+        verdict: Verdict,
+    ): GroundedResult? =
+        when (verdict) {
+            is Verdict.Right -> {
+                save(attempt.copy(finished = true))
+                val text = "That is right. ${verdict.evidence}"
+                GroundedResult.Guided(text, attempt.level, practice = HintLadder.similar(attempt.problem))
+            }
+
+            is Verdict.Wrong -> {
+                save(attempt.copy(failed = attempt.failed + 1))
+                recorder.record(attempt.documentId, verdict.finding)
+                GroundedResult.Diagnosed(verdict.finding)
+            }
+
+            Verdict.Unknown -> {
+                null
+            }
+        }
+
+    /** What cannot be calculated is compared with the model's own working, and said to be so. */
+    private suspend fun compared(
+        context: ActionContext,
+        attempt: StudentAttempt,
+        tried: String,
+    ): GroundedResult {
         val solved = solve(context, attempt.problem)
         val value = (solved as? GroundedResult.Answered)?.let { finalValue(attempt.problem, it.text) }
-        val tried = context.request.tried.orEmpty()
         if (value == null) {
             val text = "I cannot check this against your files. Look for the rule it uses, or ask for another hint."
             return GroundedResult.Guided(text, attempt.level)
@@ -163,7 +206,7 @@ class TutorHandler(
             }
 
             RECALL -> {
-                recall(context, problem)
+                recall(find(context, problem), problem)
             }
 
             STRATEGY -> {
@@ -181,18 +224,6 @@ class TutorHandler(
                 text to solved?.citations.orEmpty()
             }
         }
-
-    /** A sentence of the file to think about, never one that works the problem. */
-    private suspend fun recall(
-        context: ActionContext,
-        problem: String,
-    ): Pair<String, List<AnswerCitation>> {
-        for (hit in find(context, problem)) {
-            val sentence = sentencesOf(hit.chunk.text).firstOrNull { !addsResults(it, problem) }
-            if (sentence != null) return HintLadder.recall(sentence) to listOf(AnswerCitation("C1", hit, sentence))
-        }
-        return HintLadder.recall(null) to emptyList()
-    }
 
     private suspend fun strategy(
         context: ActionContext,

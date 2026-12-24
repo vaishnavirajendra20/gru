@@ -25,6 +25,8 @@ Milestone 1 (Stages 0-6), Milestone 2 (Stages 7-9), Milestone 3 (Stages 10-11): 
 
 ## Version changes, 2026-12-24
 
+systemPrompts 1.4.0 to 1.5.0 (diagnose@1, 2026-12-25, D-062).
+
 dbSchema 15.0.0 to 16.0.0 and systemPrompts 1.3.0 to 1.4.0 (2026-12-25, D-061).
 
 teachingStrategies 1.0.0 to 1.1.0 (mode rules, D-058). tutoring-scenarios has no runner against the policy engine yet (Part 5.10).

@@ -28,6 +28,8 @@ import com.gru.app.core.retrieval.Route
 import com.gru.app.core.teaching.ActionContext
 import com.gru.app.core.teaching.ActionDispatcher
 import com.gru.app.core.teaching.ActionEvent
+import com.gru.app.core.teaching.Diagnoser
+import com.gru.app.core.teaching.Diagnosis
 import com.gru.app.core.teaching.GroundedHandler
 import com.gru.app.core.teaching.RewriteHandler
 import com.gru.app.core.teaching.SummaryHandler
@@ -92,6 +94,28 @@ class TutorSuiteTest {
 
     @Test
     fun expand() = dispatch("expand")
+
+    @Test
+    fun misconception() {
+        load()
+        runBlocking {
+            val diagnoser = Diagnoser(StructuredGenerator(PromptRunner(provider), metrics))
+            for (case in lines("seed-tutor/v1/misconception.jsonl")) {
+                val main = hit(case.getString("passageId"))
+                val made = diagnoser.diagnose(case.getString("statement"), listOf(main))
+                val out = JSONObject().put("id", case.getString("id")).put("outcome", made.javaClass.simpleName)
+                if (made is Diagnosis.Found) {
+                    out.put(
+                        "type",
+                        made.finding.type.name
+                            .lowercase(),
+                    )
+                }
+                println("$TAG $out")
+            }
+            provider.unload()
+        }
+    }
 
     @Test
     fun ladder() {

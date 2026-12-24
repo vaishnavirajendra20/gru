@@ -33,7 +33,23 @@ def ladder():
           f" problems {len(cases)}, solution shown {len(solutions)}, reaching the answer {sum(bool(says(r)) for r in solutions)}")
 
 
+def misconception():
+    """How often a right statement is called wrong, and how many wrong ones are found."""
+    cases = {c["id"]: c for c in rows(ROOT / "datasets/seed-tutor/v1/misconception.jsonl")}
+    made = rows(ROOT / "docs/eval-results/stage5/misconception.jsonl")
+    for correct in (True, False):
+        group = [r for r in made if (cases[r["id"]]["label"] == "correct") == correct]
+        count = lambda outcome: sum(r["outcome"] == outcome for r in group)
+        line = (f"{'right' if correct else 'wrong'} statements {len(group)}: stated wrong {count('Found')},"
+                f" asked back {count('Unsure')}, nothing wrong {count('NothingWrong')}")
+        if not correct:
+            line += f", kind right {sum(r.get('type') == cases[r['id']]['label'] for r in group)}"
+        print(line)
+
+
 def main():
+    if sys.argv[1:] == ["misconception"]:
+        return misconception()
     if sys.argv[1:] == ["ladder"]:
         return ladder()
     sys.stdout.reconfigure(encoding="utf-8")

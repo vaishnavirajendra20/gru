@@ -1,0 +1,86 @@
+{
+    "resultSchema": 1,
+    "timestamp": "2026-12-24T20:00:55.866020400Z",
+    "component": "device-replay",
+    "componentVersion": "1",
+    "environment": "EMULATOR-ONLY",
+    "seed": 20260101,
+    "dataset": {
+        "name": "seed-grounded",
+        "version": 1,
+        "checksum": "af40e604e8ef8265ec6dd68f990c84d97bf09a57bc3427bfa0ae67791f923f83",
+        "synthetic": true,
+        "sampleSize": 10
+    },
+    "versions": {
+        "environment": "EMULATOR-ONLY",
+        "model": "see versions.json",
+        "prompt": "see versions.json"
+    },
+    "sampleGuidance": "n=10: too small for conclusions; indicative only",
+    "metrics": {
+        "abstention_accuracy": {
+            "mean": 0.9,
+            "ci95": 0.196,
+            "n": 10
+        },
+        "answered_rate": {
+            "mean": 0.9,
+            "ci95": 0.196,
+            "n": 10
+        },
+        "citation_correctness": {
+            "mean": 1.0,
+            "ci95": 0.0,
+            "n": 9
+        },
+        "citation_coverage": {
+            "mean": 1.0,
+            "ci95": 0.0,
+            "n": 9
+        },
+        "groundedness": {
+            "mean": 1.0,
+            "ci95": 0.0,
+            "n": 9
+        },
+        "recall@5": {
+            "mean": 1.0,
+            "ci95": 0.0,
+            "n": 10
+        },
+        "precision@5": {
+            "mean": 0.19999999999999998,
+            "ci95": 1.8133642735544226E-17,
+            "n": 10
+        },
+        "mrr": {
+            "mean": 0.8166666666666667,
+            "ci95": 0.18511111111111114,
+            "n": 10
+        },
+        "ndcg@10": {
+            "mean": 0.8630929753571458,
+            "ci95": 0.13840454766533553,
+            "n": 10
+        }
+    },
+    "humanReviewSample": [
+        "gr-01",
+        "gr-02",
+        "gr-03",
+        "gr-04",
+        "gr-05",
+        "gr-06",
+        "gr-07",
+        "gr-08",
+        "gr-09",
+        "gr-10"
+    ],
+    "comparison": {
+        "baselineFile": "docs\\eval-results\\baseline\\seed-grounded-v1-device-replay.json",
+        "tolerance": 0.02,
+        "regressions": [],
+        "status": "PASS"
+    }
+}

@@ -43,6 +43,21 @@ internal fun Guided(
     result.why?.let { Why(it) }
 }
 
+/** A mistake pointed out with its ground, or a question where none is sure. */
+@Composable
+internal fun Diagnosed(
+    result: GroundedResult.Diagnosed,
+    onShow: (SearchHit) -> Unit,
+) {
+    result.finding?.let { finding ->
+        val heading = if (result.citation == null) R.string.chat_mistake else R.string.chat_mistake_maybe
+        Text(stringResource(heading, finding.location), style = MaterialTheme.typography.labelMedium)
+        if (result.citation == null) Text(finding.evidence)
+    }
+    result.citation?.let { Quotes(listOf(it), onShow) }
+    Text(result.question)
+}
+
 /** What the student can do next with the problem; "Check what I typed" sends the text in the question field. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable

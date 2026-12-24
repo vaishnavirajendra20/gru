@@ -2,6 +2,7 @@ package com.gru.app.core.retrieval
 
 import com.gru.app.core.model.AppError
 import com.gru.app.core.model.ChatMessage
+import com.gru.app.core.model.MisconceptionFinding
 import com.gru.app.core.model.RetrievalScope
 import com.gru.app.core.model.Role
 import com.gru.app.core.model.SearchHit
@@ -122,6 +123,16 @@ sealed interface GroundedResult {
         val citations: List<AnswerCitation> = emptyList(),
         val practice: String? = null,
         val why: String? = null,
+    ) : GroundedResult
+
+    /**
+     * A look for a mistake (plan Part 5.6). With no [finding], [question] is asked of the student instead of a mistake
+     * being claimed; [citation] is the file's own words a finding rests on, absent when it was calculated.
+     */
+    data class Diagnosed(
+        val finding: MisconceptionFinding?,
+        val citation: AnswerCitation? = null,
+        val question: String = finding?.suggestedQuestion.orEmpty(),
     ) : GroundedResult
 
     /** The question is about the student's own work, which is not recorded yet. */
