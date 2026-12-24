@@ -1,6 +1,7 @@
 package com.gru.app.feature.notebook
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -39,7 +40,13 @@ fun NotePageScreen(
     LaunchedEffect(viewModel) { viewModel.openFile.collect(onOpenFile) }
     LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) { viewModel.words.saveNow() }
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) { viewModel.words.saveNow() }
+    val drawing by viewModel.drawings.open.collectAsStateWithLifecycle()
+    val saveFailed by viewModel.drawings.saveFailed.collectAsStateWithLifecycle()
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+        drawing?.let {
+            Box(Modifier.safeDrawingPadding()) { InkScreen(it, saveFailed, viewModel.drawings::close) }
+            return@Surface
+        }
         Column(Modifier.safeDrawingPadding().imePadding().padding(horizontal = 16.dp)) {
             val page = open.page
             Bar(open, viewModel, onBack)

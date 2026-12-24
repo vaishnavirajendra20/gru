@@ -3,8 +3,8 @@
     "registry":  1,
     "entries":  {
                     "dbSchema":  {
-                                     "version":  "14.0.0",
-                                     "notes":  "Highlights, underlines and notes on pages (D-049).",
+                                     "version":  "15.0.0",
+                                     "notes":  "Notebooks: notebook, note_page, note_block, note_snapshot (D-051).",
                                      "regression":  [
                                                         "migration-tests"
                                                     ]

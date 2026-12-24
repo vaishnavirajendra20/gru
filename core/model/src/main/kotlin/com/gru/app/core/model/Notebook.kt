@@ -4,11 +4,11 @@ package com.gru.app.core.model
 enum class PageTemplate { BLANK, LINED, GRID }
 
 /**
- * What a part of a page is. [TEXT] and [IMAGE] are the student's own; [EXCERPT] is copied from one of their files and
- * [AI] was written by the model, and both are shown as such and cannot be edited (plan T4.6.2). Ink (Part 4.7) and
- * diagrams (Stage 9) add kinds of their own.
+ * What a part of a page is. [TEXT], [IMAGE] and [INK] (a drawing, see [InkSheet]) are the student's own; [EXCERPT] is
+ * copied from one of their files and [AI] was written by the model, and both are shown as such and cannot be edited
+ * (plan T4.6.2). Diagrams (Stage 9) add a kind of their own.
  */
-enum class BlockKind { TEXT, IMAGE, EXCERPT, AI }
+enum class BlockKind { TEXT, IMAGE, EXCERPT, AI, INK }
 
 /** Where in the library a block came from. [documentId] is null once that file has been removed. */
 data class SourceLink(
@@ -38,7 +38,7 @@ data class NoteBlock(
     val position: Int,
     val kind: BlockKind,
     val text: String = "",
-    /** The file holding the picture of an [BlockKind.IMAGE] block, inside the notebooks folder. */
+    /** The file of an [BlockKind.IMAGE] picture or [BlockKind.INK] drawing, inside the notebooks folder. */
     val image: String? = null,
     val link: SourceLink? = null,
 )

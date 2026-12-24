@@ -11,12 +11,16 @@ import android.text.StaticLayout
 import android.text.TextPaint
 import androidx.core.graphics.withTranslation
 import com.gru.app.core.model.BlockKind
+import com.gru.app.core.model.InkFile
+import com.gru.app.core.model.InkSheet
+import com.gru.app.core.model.InkSvg
 import com.gru.app.core.model.NoteBlock
 import com.gru.app.core.model.NotePage
 import com.gru.app.core.model.Notebook
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
+import java.io.IOException
 import java.io.OutputStream
 import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
@@ -56,7 +60,7 @@ class NotebookExport(
                 if (entry.page.title.isNotBlank()) sheet.text(entry.page.title, HEADING)
                 entry.blocks.forEach { block ->
                     labels[block.kind]?.let { sheet.text(it, TEXT, bold = true) }
-                    block.image?.let { name -> decode(picture(name), LARGEST_PICTURE)?.let(sheet::picture) }
+                    block.image?.let { put(sheet, block.kind, picture(it)) }
                     if (block.text.isNotEmpty()) sheet.text(block.text, TEXT)
                     entry.sources[block.id]?.let { sheet.text(it, TEXT) }
                     sheet.space()
@@ -66,6 +70,18 @@ class NotebookExport(
             pdf.writeTo(out)
         } finally {
             pdf.close()
+        }
+    }
+
+    private fun put(
+        sheet: Sheet,
+        kind: BlockKind,
+        file: File,
+    ) {
+        if (kind == BlockKind.INK) {
+            ink(file)?.let(sheet::drawing)
+        } else {
+            decode(file, LARGEST_PICTURE)?.let(sheet::picture)
         }
     }
 
@@ -82,15 +98,22 @@ class NotebookExport(
                             block.image?.let { name ->
                                 val file = picture(name)
                                 if (file.isFile) {
-                                    zip.putNextEntry(ZipEntry("pictures/${block.id}"))
+                                    zip.putNextEntry(ZipEntry(held(block)))
                                     file.inputStream().use { it.copyTo(zip) }
                                     zip.closeEntry()
+                                }
+                                if (block.kind == BlockKind.INK) {
+                                    ink(file)?.let { sheet ->
+                                        zip.putNextEntry(ZipEntry("${held(block)}.svg"))
+                                        zip.write(InkSvg.write(sheet).toByteArray())
+                                        zip.closeEntry()
+                                    }
                                 }
                             }
                             JSONObject()
                                 .put("kind", block.kind.name)
                                 .put("text", block.text)
-                                .putOpt("picture", block.image?.let { "pictures/${block.id}" })
+                                .putOpt(if (block.kind == BlockKind.INK) "drawing" else "picture", block.image?.let { held(block) })
                                 .putOpt("source", entry.sources[block.id])
                         }
                     JSONObject()
@@ -110,6 +133,16 @@ class NotebookExport(
         }
     }
 }
+
+/** Where a block's file is in the zip. */
+private fun held(block: NoteBlock) = if (block.kind == BlockKind.INK) "drawings/${block.id}" else "pictures/${block.id}"
+
+private fun ink(file: File): InkSheet? =
+    try {
+        file.inputStream().use(InkFile::read)
+    } catch (ignored: IOException) {
+        null
+    }
 
 /** Puts things down the sheets of a PDF, starting another when one is full. */
 private class Sheet(
@@ -158,6 +191,29 @@ private class Sheet(
                 layout.draw(this)
             }
             y += height
+        }
+    }
+
+    /** As lines, not as a picture, and over as many sheets as it needs. */
+    fun drawing(ink: InkSheet) {
+        val scale = (WIDTH - 2 * MARGIN) / InkSheet.WIDTH
+        val height = usedHeight(ink) * scale
+        var done = 0f
+        while (done < height) {
+            val room = HEIGHT - MARGIN - y
+            // A drawing that fits on a fresh sheet is not cut in two.
+            if (room < minOf(height - done, HEIGHT - 2 * MARGIN)) {
+                turn()
+                continue
+            }
+            val part = minOf(room, height - done)
+            canvas().withTranslation(MARGIN, y - done) {
+                clipRect(0f, done, WIDTH - 2 * MARGIN, done + part)
+                scale(scale, scale)
+                drawInk(ink.strokes)
+            }
+            y += part
+            done += part
         }
     }
 

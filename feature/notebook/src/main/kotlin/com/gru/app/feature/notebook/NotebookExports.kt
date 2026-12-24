@@ -26,6 +26,7 @@ class NotebookExports
         private val documents: DocumentStore,
         private val files: FileStore,
         private val autosave: Autosave,
+        private val ink: InkStore,
     ) {
         /** False if the file could not be written. */
         suspend fun write(
@@ -35,6 +36,7 @@ class NotebookExports
         ): Boolean =
             withContext(Dispatchers.IO) {
                 autosave.flush()
+                ink.flush()
                 val titles = documents.documents().associate { it.id to it.title }
                 val pages =
                     notebooks.pages(notebook.id).first().map { page ->

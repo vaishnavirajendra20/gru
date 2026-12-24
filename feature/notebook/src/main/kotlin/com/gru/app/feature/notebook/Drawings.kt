@@ -1,0 +1,79 @@
+package com.gru.app.feature.notebook
+
+import com.gru.app.core.database.NoteBlockStore
+import com.gru.app.core.database.append
+import com.gru.app.core.model.BlockKind
+import com.gru.app.core.model.InkSheet
+import com.gru.app.core.model.NoteBlock
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+
+/** A drawing that is open. */
+class Drawing(
+    val session: InkSession,
+    fingerDraws: Boolean,
+) {
+    val viewport = InkViewport()
+    val touch = InkTouch(session, viewport).also { it.fingerDraws = fingerDraws }
+}
+
+/**
+ * Starting, opening and closing drawings. The first change of a sitting goes to a new file, so that earlier versions
+ * of the page keep the ink they had.
+ */
+class Drawings(
+    private val notebookId: String,
+    private val store: NoteBlockStore,
+    private val ink: InkStore,
+    private val newId: () -> String,
+    private val now: () -> Long,
+) {
+    private val shown = MutableStateFlow<Drawing?>(null)
+
+    val open: StateFlow<Drawing?> = shown
+    val saveFailed get() = ink.failed
+
+    suspend fun add(
+        pageId: String,
+        fingerDraws: Boolean,
+    ) {
+        val id = newId()
+        val block = NoteBlock(id, pageId, 0, BlockKind.INK, image = "$notebookId/$id")
+        ink.save(checkNotNull(block.image), InkSheet()) {
+            store.append(pageId, listOf(block))
+        }
+        ink.flush()
+        start(store.of(pageId).firstOrNull { it.id == id } ?: return, fingerDraws)
+    }
+
+    /** False if the drawing's file cannot be read; it is left as it is. */
+    suspend fun start(
+        block: NoteBlock,
+        fingerDraws: Boolean,
+    ): Boolean {
+        val sheet = block.image?.let { ink.load(it) } ?: return false
+        var name: String? = null
+        val session =
+            InkSession(sheet, now) { changed ->
+                val known = name
+                if (known != null) {
+                    ink.save(known, changed)
+                } else {
+                    val new = "$notebookId/${newId()}"
+                    name = new
+                    ink.save(new, changed) {
+                        store.snapshot(block.pageId, now())
+                        store.save(listOf(block.copy(image = new)))
+                    }
+                }
+            }
+        shown.value = Drawing(session, fingerDraws)
+        return true
+    }
+
+    fun close() {
+        shown.value = null
+    }
+
+    suspend fun read(name: String): InkSheet? = ink.load(name)
+}

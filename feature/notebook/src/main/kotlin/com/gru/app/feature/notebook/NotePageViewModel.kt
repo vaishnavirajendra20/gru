@@ -65,6 +65,7 @@ class NotePageViewModel
         ids: IdGenerator,
         clock: Clock,
         blocks: NoteBlockStore,
+        ink: InkStore,
     ) : ViewModel() {
         private val notebookId: String = checkNotNull(saved[NOTEBOOK_ID])
         private val wanted = MutableStateFlow<String?>(saved[PAGE_ID])
@@ -90,6 +91,8 @@ class NotePageViewModel
         val words get() = typed
 
         val content = PageContent(notebookId, blocks, files, ids::newId, clock::nowMillis)
+
+        val drawings = Drawings(notebookId, blocks, ink, ids::newId, clock::nowMillis)
 
         /** The titles of the library's files, for the links on the page. */
         val titles: StateFlow<Map<String, String>> =

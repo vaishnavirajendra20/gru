@@ -538,6 +538,16 @@ Date: 2026-12-24 | Part: 4.6 | Status: accepted
 Limits: versions cover blocks, not the title or paper; reopening a changed page often can push older versions out; removing a picture block keeps its file until the notebook is deleted; a link opens the file at the page without marking the words; "Export all" in the library includes notebooks (their text, pictures and source page), an export of chosen files does not.
 Links: `core/database/Notebooks.kt`, `NoteBlocks.kt`, `core/storage/NoteJournal.kt`, `feature/notebook`.
 
+## D-052 - Handwriting: a drawing block, its own stroke file, and no ink library
+Date: 2026-12-24 | Part: 4.7 | Status: accepted
+- Handwriting is a block on a notebook page (`INK`): a sheet 1000 units wide, an A4 height to start and longer on request (at most 20). It opens full screen. Ink therefore never drifts when text above it changes. No database change: the block row indexes the file.
+- Drawn with a Compose canvas and `MotionEvent`s with unbuffered dispatch. Not used: Jetpack Ink and front-buffer rendering. Both add a dependency and their gain cannot be measured without a stylus tablet; SPIKE-C (Q-004) decides whether to change. The stroke file is ours either way.
+- Stroke file, version 1 (`core/model/Ink.kt`): each stroke has tool, colour, width, start time and points with x, y, pressure, tilt and time, as exact floats. Written whole and atomically after every change, one write at a time.
+- The first change of a sitting goes to a new file and the page is snapshotted first, so earlier page versions keep their ink. Old files stay until the notebook is deleted.
+- A pen always writes; fingers move and zoom unless "Finger writes" is on (on by default only where no stylus is reported). While the pen is down other touches are ignored, and a touch the system marks as accidental is dropped. The pen's eraser end or held button erases.
+- Export: PNG and SVG of one drawing; the notebook PDF draws the lines as lines; data exports hold the stroke file (and SVG from the notebook screen).
+Limits: latency, writing feel, palm rejection and tilt were not tried on hardware; tilt is stored and not drawn. No hover cursor or double-tap toggle. Selection takes whole strokes, to move or delete. Undo lasts one sitting. Handwriting is not searched or read (Stage 8); strokes are only grouped into lines. Very large drawings were not measured.
+
 ## OPEN DECISIONS (to be resolved in the part shown)
 - Runtime, models, embedding, vector index, PDF/OCR, handwriting, speech, symbolic engine, math renderer - Parts 0.5, 1.5-1.7 and the parts listed in AI_BUILD_PLAN.md section 5.2
 

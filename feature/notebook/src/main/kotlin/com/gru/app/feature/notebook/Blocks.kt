@@ -5,10 +5,15 @@ import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -24,13 +29,22 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
+import androidx.compose.ui.graphics.drawscope.withTransform
+import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.gru.app.core.model.BlockKind
+import com.gru.app.core.model.InkSheet
 import com.gru.app.core.model.NoteBlock
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -66,6 +80,10 @@ internal fun Block(
 
             BlockKind.AI -> {
                 Copied(R.string.note_ai, block.text)
+            }
+
+            BlockKind.INK -> {
+                Handwriting(block, viewModel)
             }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -119,6 +137,42 @@ private fun Picture(
     }
 }
 
+/** A drawing as it is on the page; tapping it opens it to be written on. */
+@Composable
+private fun Handwriting(
+    block: NoteBlock,
+    viewModel: NotePageViewModel,
+) {
+    val name = block.image ?: return
+    val scope = rememberCoroutineScope()
+    val read by produceState<Result<InkSheet?>?>(null, name) { value = runCatching { viewModel.drawings.read(name) } }
+    val sheet = read?.getOrNull()
+    if (sheet != null) {
+        val height = usedHeight(sheet)
+        val description = stringResource(R.string.note_drawing)
+        Canvas(
+            Modifier
+                .fillMaxWidth()
+                .aspectRatio(InkSheet.WIDTH / height)
+                .background(Color.White)
+                .clipToBounds()
+                .clickable(onClickLabel = stringResource(R.string.ink_draw)) {
+                    scope.launch { viewModel.drawings.start(block, !hasStylus()) }
+                }.semantics { contentDescription = description },
+        ) {
+            val scale = size.width / InkSheet.WIDTH
+            withTransform({ scale(scale, scale, Offset.Zero) }) {
+                drawIntoCanvas { it.nativeCanvas.drawInk(sheet.strokes) }
+            }
+        }
+        TextButton(onClick = { scope.launch { viewModel.drawings.start(block, !hasStylus()) } }) {
+            Text(stringResource(R.string.ink_draw))
+        }
+    } else if (read != null) {
+        Text(stringResource(R.string.note_drawing_missing))
+    }
+}
+
 @Composable
 internal fun Adding(
     pageId: String,
@@ -135,9 +189,12 @@ internal fun Adding(
                 }
             }
         }
-    Row(Modifier.padding(vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    FlowRow(Modifier.padding(vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         OutlinedButton(onClick = { scope.launch { viewModel.content.addText(pageId) } }) {
             Text(stringResource(R.string.note_add_text))
+        }
+        OutlinedButton(onClick = { scope.launch { viewModel.drawings.add(pageId, !hasStylus()) } }) {
+            Text(stringResource(R.string.note_add_drawing))
         }
         OutlinedButton(onClick = {
             pick.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))

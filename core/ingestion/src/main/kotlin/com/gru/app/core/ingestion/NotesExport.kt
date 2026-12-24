@@ -3,7 +3,9 @@ package com.gru.app.core.ingestion
 import com.gru.app.core.database.DocumentStore
 import com.gru.app.core.database.NoteBlockStore
 import com.gru.app.core.database.NotebookStore
+import com.gru.app.core.model.BlockKind
 import com.gru.app.core.model.Folder
+import com.gru.app.core.model.NoteBlock
 import com.gru.app.core.model.Notebook
 import com.gru.app.core.model.lineage
 import com.gru.app.core.storage.FileStore
@@ -34,6 +36,9 @@ internal fun entryName(
     return generateSequence(1) { it + 1 }.map { if (it == 1) base else "$base ($it)" }.first { used.add(it.lowercase()) }
 }
 
+/** Where a block's file is in the zip: drawings are stroke files, not pictures. */
+private fun held(block: NoteBlock) = if (block.kind == BlockKind.INK) "drawings/${block.id}" else "pictures/${block.id}"
+
 /** The student's notebooks in the export of everything (plan T4.2.4): a folder each, with its pages and pictures. */
 class NotesExport(
     private val files: FileStore,
@@ -61,7 +66,7 @@ class NotesExport(
         pages.flatMap { it.second }.forEach { block ->
             val picture = block.image?.let { files.resolve(StorageArea.NOTEBOOKS, it) }
             if (picture?.isFile == true) {
-                zip.putNextEntry(ZipEntry("$folder/pictures/${block.id}"))
+                zip.putNextEntry(ZipEntry("$folder/${held(block)}"))
                 picture.inputStream().use { it.copyTo(zip) }
                 zip.closeEntry()
             }
@@ -80,7 +85,7 @@ class NotesExport(
                                     addJsonObject {
                                         put("kind", block.kind.name)
                                         put("text", block.text)
-                                        block.image?.let { put("picture", "pictures/${block.id}") }
+                                        block.image?.let { put(if (block.kind == BlockKind.INK) "drawing" else "picture", held(block)) }
                                         block.link?.let { link ->
                                             put("sourceFile", titles[link.documentId] ?: "removed")
                                             put("sourcePage", link.page)
