@@ -575,3 +575,17 @@ Limits: see `docs/accessibility/CHECKLIST.md`.
 Proposals to change the master plan (`AI_Local_Learning_Environment_Master_Plan.txt`, read-only) are listed here for the owner. Format: `MP-XXX | date | section | proposed change | reason | status`.
 
 (none yet)
+
+## D-055 - A full disk must not close or freeze the app
+Date: 2026-12-24 | Part: 4.10 | Status: accepted
+Found on the emulator with no free space: a notebook button that writes to the database closed the app, and once that was caught the screen stayed frozen, because the failure had cancelled the screen's own coroutine scope.
+- `app/FullDisk.kt` survives an uncaught "database or disk is full" failure that comes from a coroutine or a background thread, and says the last change was not saved. Every other failure behaves as before. The release build keeps the coroutine marker's name (`proguard-rules.pro`).
+- Page actions run in the view model, not the screen's scope. A failed journal replay or version copy no longer stops a page opening. The ink writer keeps going after a failed job and points at the file when a later write succeeds.
+Not covered: screens other than the notebook page were not each tried with a full disk; a failed change elsewhere shows the message but that screen may need to be left and opened again.
+Links: `app/FullDisk.kt`, `app/FullDiskTest.kt`, `feature/notebook`.
+
+## D-056 - The evaluation gap is carried to the Stage 5 gate
+Date: 2026-12-24 | Part: Stage 4 gate | Status: accepted (owner)
+- seed-retrieval is below its stored baseline on the second PC (citation 26/27, unanswerable refused 19/20). The owner moved this check to the end of Stage 5, so Stage 4 passes with limits and Stage 5 starts.
+- The Stage 5 gate does not pass until `python tools/eval_full.py` passes on the first PC, or the gap is explained and the owner accepts it. The baseline is not changed meanwhile.
+- Risk taken: Stage 5 changes how the tutor answers, so a later drop may be harder to tell apart from this gap. The result files from this run are kept for comparison (`docs/eval-results/stage4-suite/`).

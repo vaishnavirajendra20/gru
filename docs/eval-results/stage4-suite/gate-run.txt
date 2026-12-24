@@ -1,0 +1,17 @@
+Stage 4 gate run, 2026-12-24, sdk emulator, Android 17 (EMULATOR-ONLY)
+
+Functional: build (debug and release), ktlint, detekt, lint, unit and architecture tests, permission check,
+teaching schema, licence report (214 components, 0 problems) and instrumented tests of all modules: pass.
+Offline: offline-run.txt, 8 of 8 steps pass in airplane mode, no crash.
+Full disk, kill, rotate, background (scripts by hand, not kept in the repo):
+  200 MB reserve: import refused with "Not enough free space on this device."; typed notes kept.
+  0 KB free: first found a crash and a frozen notebook page, both fixed (D-055); after the fix no crash, the app
+  restarts, a file opens, earlier notes are intact and handwriting can be added once space is freed.
+  Force-stop straight after typing: 5 of 5 kept. Force-stop during an import: two finished on the next start,
+  one offered a retry. Rotate: text kept. Background then process killed: last words kept.
+Performance: cold start 1.6 to 1.7 s (three runs); offline step times in offline-run.txt include test waiting.
+  Evaluation resources in resources.json.
+AI quality: tools/eval_full.py. seed-library and seed-grounded pass the stored baseline. seed-retrieval FAILS:
+  citation_correctness 0.963 (baseline 1.0), citation_coverage 0.963, unanswerable_refused 0.95 (baseline 1.0).
+  Same figures as D-048. No model or retrieval code changed since Part 4.6. The same code has passed and failed
+  on this PC; the cause is not known. Baseline unchanged.

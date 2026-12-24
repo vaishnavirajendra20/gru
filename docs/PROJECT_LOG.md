@@ -25,6 +25,11 @@ Milestone 1 (Stages 0-6), Milestone 2 (Stages 7-9), Milestone 3 (Stages 10-11): 
 
 ## Stage gates
 
+### Stage 4 - 2026-12-24 - PASSED-WITH-LIMITS
+Evidence: deliverables present (workspace, reader and library, notebook and stylus, contextual toolbar, split-screen); functional checks and the airplane-mode script pass; full-disk, kill, rotate and background checks pass after the D-055 fix (`docs/eval-results/stage4-suite/`).
+Carried to the Stage 5 gate by the owner (D-056): AI quality is not green. seed-retrieval is below its stored baseline (citation 26/27, unanswerable refused 19/20); the other two sets pass.
+Known limits otherwise: EMULATOR-ONLY (no tablet, stylus or student, D-010, Q-037 to Q-044); usability round 2 not run; folders were checked by hand in 4.6, not by the offline script; screens other than the notebook page were not each tried on a full disk.
+
 ### Stage 3 - 2026-12-24 - PASSED-WITH-LIMITS
 Evidence: deliverables present (PDF and image import, structure and chunk storage, FTS and vector search, hybrid retrieval, page-aware citations, evaluation suite); `tools\check.ps1` green and the full evaluation at baseline (Part 3.10). With the emulator in airplane mode a 50-page PDF was imported through the app's pipeline and asked 10 questions: 8 of 8 answers cited the right page, 2 of 2 questions the book does not hold were refused, and the app started (`docs/eval-results/stage3-suite/gate-run.txt`).
 Limits: EMULATOR-ONLY on a small synthetic book; no tablet or student (D-010, Q-036); the import and questions ran from an instrumented test, not by tapping the screens, and the chat screen with citations has not been viewed (Q-035); one answer was incomplete ("salt" for salt and water); two-file questions are mostly half answered (D-045); instrumented tests of `app`, `core/database`, `core/ingestion` and `core/retrieval` last ran at Part 3.9.

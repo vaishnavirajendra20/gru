@@ -15,7 +15,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -23,7 +22,6 @@ import androidx.compose.ui.res.stringResource
 import com.gru.app.core.model.NotePage
 import com.gru.app.core.model.NoteSnapshot
 import com.gru.app.core.model.PageTemplate
-import kotlinx.coroutines.launch
 import java.util.Date
 
 private val PageTemplate.label
@@ -77,7 +75,6 @@ private fun Versions(
     viewModel: NotePageViewModel,
     onClose: () -> Unit,
 ) {
-    val scope = rememberCoroutineScope()
     val kept by produceState<List<NoteSnapshot>?>(null, pageId) { value = viewModel.content.versions(pageId) }
     val format = DateFormat.getTimeFormat(LocalContext.current)
     val date = DateFormat.getMediumDateFormat(LocalContext.current)
@@ -95,7 +92,7 @@ private fun Versions(
                             ?.text
                             .orEmpty()
                     TextButton(onClick = {
-                        scope.launch {
+                        viewModel.act {
                             viewModel.words.settle()
                             viewModel.content.restore(pageId, version)
                             onClose()

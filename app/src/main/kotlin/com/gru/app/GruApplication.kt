@@ -31,6 +31,7 @@ class GruApplication :
 
     override fun onCreate() {
         super.onCreate()
+        guardAgainstFullDisk(this)
         // Six mkdirs and a sweep of leftover temp files; cheap enough to finish before anything else writes.
         fileStore.ensureLayout()
         importer.refresh()

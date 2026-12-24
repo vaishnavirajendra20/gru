@@ -60,7 +60,6 @@ internal fun Block(
     block: NoteBlock,
     viewModel: NotePageViewModel,
 ) {
-    val scope = rememberCoroutineScope()
     Column(Modifier.fillMaxWidth()) {
         when (block.kind) {
             BlockKind.TEXT -> {
@@ -90,7 +89,7 @@ internal fun Block(
         }
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Source(block, viewModel)
-            TextButton(onClick = { scope.launch { viewModel.content.remove(block) } }) {
+            TextButton(onClick = { viewModel.act { viewModel.content.remove(block) } }) {
                 Text(stringResource(R.string.note_remove_block))
             }
         }
@@ -181,21 +180,26 @@ internal fun Adding(
     viewModel: NotePageViewModel,
 ) {
     val context = LocalContext.current
-    val scope = rememberCoroutineScope()
     val pick =
         rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
             if (uri == null) return@rememberLauncherForActivityResult
-            scope.launch {
+            viewModel.act {
                 if (!viewModel.content.addPicture(pageId) { context.contentResolver.openInputStream(uri) }) {
                     Toast.makeText(context, R.string.note_failed, Toast.LENGTH_SHORT).show()
                 }
             }
         }
     FlowRow(Modifier.padding(vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        OutlinedButton(onClick = { scope.launch { viewModel.content.addText(pageId) } }) {
+        OutlinedButton(onClick = { viewModel.act { viewModel.content.addText(pageId) } }) {
             Text(stringResource(R.string.note_add_text))
         }
-        OutlinedButton(onClick = { scope.launch { viewModel.drawings.add(pageId, !hasStylus()) } }) {
+        OutlinedButton(onClick = {
+            viewModel.act {
+                if (!viewModel.drawings.add(pageId, !hasStylus())) {
+                    Toast.makeText(context, R.string.note_drawing_no_room, Toast.LENGTH_LONG).show()
+                }
+            }
+        }) {
             Text(stringResource(R.string.note_add_drawing))
         }
         OutlinedButton(onClick = {

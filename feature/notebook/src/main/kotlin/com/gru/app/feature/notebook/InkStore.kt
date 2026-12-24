@@ -35,10 +35,16 @@ class InkStore
         // One queue with one reader: writes happen in the order they were asked for.
         private val queue = Channel<suspend () -> Unit>(Channel.UNLIMITED)
         private val latest = ConcurrentHashMap<String, InkSheet>()
+
+        // What still has to point at a file, kept until it has been done. Only the queue's reader touches it.
+        private val pointing = mutableMapOf<String, suspend () -> Unit>()
         private val unwritten = MutableStateFlow(false)
 
         init {
-            scope.launch { for (job in queue) job() }
+            // A job that fails, as on a full disk, must not stop the ones behind it.
+            scope.launch {
+                for (job in queue) runCatching { job() }.onFailure { unwritten.value = true }
+            }
         }
 
         /** True while the newest strokes could not be written, as when storage is full. */
@@ -54,9 +60,13 @@ class InkStore
             queue.trySend {
                 // A newer sheet is already waiting; only that one needs writing.
                 if (then != null || latest[name] === sheet) {
+                    then?.let { pointing[name] = it }
                     val written = write(name, latest.getValue(name))
                     unwritten.value = !written
-                    if (written) then?.invoke()
+                    if (written) {
+                        pointing[name]?.invoke()
+                        pointing.remove(name)
+                    }
                 }
             }
         }

@@ -33,17 +33,18 @@ class Drawings(
     val open: StateFlow<Drawing?> = shown
     val saveFailed get() = ink.failed
 
+    /** False if the drawing could not be made, as when storage is full. */
     suspend fun add(
         pageId: String,
         fingerDraws: Boolean,
-    ) {
+    ): Boolean {
         val id = newId()
         val block = NoteBlock(id, pageId, 0, BlockKind.INK, image = "$notebookId/$id")
         ink.save(checkNotNull(block.image), InkSheet()) {
             store.append(pageId, listOf(block))
         }
         ink.flush()
-        start(store.of(pageId).firstOrNull { it.id == id } ?: return, fingerDraws)
+        return start(store.of(pageId).firstOrNull { it.id == id } ?: return false, fingerDraws)
     }
 
     /** False if the drawing's file cannot be read; it is left as it is. */

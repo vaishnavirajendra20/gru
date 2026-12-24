@@ -3,7 +3,7 @@
 Live tracker for `AI_BUILD_PLAN.md`. Update after every task. Status codes: TODO | IN_PROGRESS | BLOCKED-HUMAN | BLOCKED-DEP | DONE | DONE-WITH-LIMITS | DONE-DEVICE-PENDING (done on host/emulator; real-device checks queued in `docs/device-queue.md`, decision D-010).
 A part is DONE only when all tasks are done, Accept criteria pass, tests pass and notes are recorded. Do not start a stage until the previous stage gate is PASSED.
 
-**Current position:** Stage 3 gate passed with limits; Stage 4. Parts 1.1 to 4.9 done with the limits and queued device checks in their rows; next is the Stage 4 gate (its usability test is deferred, D-010). The full model evaluation is out of date and does not pass on the second PC (see row 4.6). No device needed until the final round (D-010).
+**Current position:** Stage 4 gate passed with limits; next is Stage 5. Parts 4.1 to 4.10 done with the limits and queued device checks in their rows. Owed at the Stage 5 gate (D-056): seed-retrieval in the full model evaluation, below its stored baseline on the second PC, must pass or be explained. No device needed until the final round (D-010).
 
 ## Before Part 2.15: constrained decoding fix (DONE-WITH-LIMITS, 2026-12-23)
 - The app no longer constrains this model; the conversation summary puts its shape in the prompt (D-032). `check.ps1` passes.
@@ -101,7 +101,7 @@ Gate status: NOT PASSED
 | 4.7 | Stylus canvas | DONE-DEVICE-PENDING | Handwriting blocks: pen, highlighter, stroke and area eraser, select to move or delete, undo and redo, finger pan and zoom, palm ignored while the pen writes, PNG, SVG and PDF export (D-052). Build, lint, unit and emulator tests pass; drawing, force-stop recovery and exports tried with simulated pen input (EMULATOR-ONLY). No stylus was used: latency, feel and palm rejection are unmeasured. Q-041. |
 | 4.8 | Split-screen study | DONE-DEVICE-PENDING | Reader beside tutor, notes or a diagram placeholder; notebook beside tutor; stacked on narrow windows; state kept across resizing; drag words into notes; answer to page; rail or bottom bar (D-053). Build, lint, unit and emulator tests pass; layouts, drag and resizing tried at tablet and phone sizes (EMULATOR-ONLY). Android split-screen, a foldable and "Add to page" with a model untried; no screenshot tests. Q-042. |
 | 4.9 | Navigation and accessibility | DONE-DEVICE-PENDING | Settings (theme, high contrast, spacing, OpenDyslexic, less on screen, break suggestion), keyboard shortcuts and focus ring, screen-reader words for pages, checklist and tests (D-054). Build, lint, unit and emulator tests pass. TalkBack, a hardware keyboard on every screen and the break suggestion untried; read aloud is a hook until Stage 9. Q-043. |
-| 4.10 | Offline workspace test | TODO | |
+| 4.10 | Offline workspace test | DONE-DEVICE-PENDING | Airplane-mode script `tools/offline_workspace.py`: 8 of 8 steps pass. Full-disk, kill, rotate and background checks; a crash and a frozen page on a completely full disk were found and fixed (D-055). Usability round 2 kit written, not run (`docs/research/usability-2`). EMULATOR-ONLY. Q-044. |
 
 ## Stage 5 - CONTEXTUAL AI TUTOR AND BUILT-IN TEACHING ENGINE
 Gate status: NOT PASSED

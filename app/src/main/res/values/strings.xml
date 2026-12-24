@@ -14,4 +14,5 @@
         <item quantity="other">You have been studying for %1$d minutes.</item>
     </plurals>
     <string name="break_ok">OK</string>
+    <string name="storage_full">No free space on this device. The last change was not saved.</string>
 </resources>

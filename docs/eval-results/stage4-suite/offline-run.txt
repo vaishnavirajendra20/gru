@@ -1,0 +1,11 @@
+Offline workspace run, 2026-12-24 22:34, sdk_gphone16k_x86_64, Android 17
+PASS airplane mode on (4 s)
+PASS import a file (27 s)
+PASS open and read it (9 s)
+PASS highlight a word (22 s)
+PASS notebook with typed text and handwriting (49 s)
+PASS search files and notes (33 s)
+PASS move between the screens (32 s)
+PASS restart and find it all again (48 s)
+crash log lines naming the app: 0
+RESULT: PASS

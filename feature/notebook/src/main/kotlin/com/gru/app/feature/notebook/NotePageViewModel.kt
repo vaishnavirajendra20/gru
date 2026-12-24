@@ -76,13 +76,21 @@ class NotePageViewModel
 
         @OptIn(ExperimentalCoroutinesApi::class)
         val open: StateFlow<OpenPage> =
-            combine(flow { autosave.flush().also { emitAll(notebooks.pages(notebookId)) } }, wanted) { pages, id ->
+            combine(
+                flow {
+                    // With no room left, the words stay in the journal and the page still opens.
+                    runCatching { autosave.flush() }
+                    emitAll(notebooks.pages(notebookId))
+                },
+                wanted,
+            ) { pages, id ->
                 pages to (pages.indexOfFirst { it.id == id }.takeIf { it >= 0 } ?: 0)
             }.flatMapLatest { (pages, at) ->
                 val page = pages.getOrNull(at) ?: return@flatMapLatest flow { emit(OpenPage()) }
                 flow {
                     // The page as it was on opening can be brought back.
-                    if (keptPage != page.id) blocks.snapshot(page.id, clock.nowMillis())
+                    // With no room for the copy the page still opens.
+                    if (keptPage != page.id) runCatching { blocks.snapshot(page.id, clock.nowMillis()) }
                     keptPage = page.id
                     blocks.blocks(page.id).collect { emit(OpenPage(page, at + 1, pages.size, it, pages)) }
                 }
@@ -153,6 +161,14 @@ class NotePageViewModel
         ) {
             val page = open.value.page ?: return
             viewModelScope.launch { content.add(page.id, kind, text, link) }
+        }
+
+        /**
+         * Runs a change to the page. Not in the screen's own scope: there, one failed save (a full disk) would cancel
+         * the whole screen and leave it frozen.
+         */
+        fun act(work: suspend () -> Unit) {
+            viewModelScope.launch { work() }
         }
 
         fun change(page: NotePage) {
