@@ -1,0 +1,53 @@
+#!/usr/bin/env python3
+"""Figures from a tutor run (tools/eval_tutor.py), judged against the passage each case is about.
+
+  python tools/score_tutor.py explain
+"""
+import json
+import pathlib
+import re
+import statistics
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+TOKEN = re.compile(r"\d+(?:[.,]\d+)*|[^\W\d_]+")
+
+
+def rows(path):
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+
+
+def words(text):
+    return TOKEN.findall(text.lower())
+
+
+def main():
+    sys.stdout.reconfigure(encoding="utf-8")
+    suite = sys.argv[1]
+    cases = {case["id"]: case for case in rows(ROOT / f"datasets/seed-tutor/v1/{suite}.jsonl")}
+    passages = {p["id"]: p["text"] for p in rows(ROOT / "datasets/seed-docs/v1/passages.jsonl")}
+    groups = {}
+    for result in rows(ROOT / f"docs/eval-results/stage5/{suite}.jsonl"):
+        case = cases[result["id"]]
+        groups.setdefault(case.get("depth") or case["action"], []).append((case, result))
+    for name, group in sorted(groups.items()):
+        answered = [(c, r) for c, r in group if r["outcome"] == "Answered"]
+        line = f"{name}: answered {len(answered)}/{len(group)}"
+        if answered:
+            shared, numbers, lengths = [], [], []
+            for case, result in answered:
+                source = set(words(passages[case["passageId"]]))
+                said = [w for w in words(result["text"]) if len(w) >= 4 or w.isdigit()]
+                shared.append(sum(w in source for w in said) / max(1, len(said)))
+                numbers.append(all(w in source for w in words(result["text"]) if w.isdigit()))
+                sentences = [s for s in re.split(r"(?<=[.!?])\s+", result["text"]) if s]
+                lengths.append(len(words(result["text"])) / len(sentences))
+            line += (f", words shared with the passage {statistics.mean(shared):.2f},"
+                     f" no number of its own {sum(numbers)}/{len(numbers)},"
+                     f" words a sentence {statistics.mean(lengths):.1f},"
+                     f" median {statistics.median(r['ms'] for _, r in answered) / 1000:.1f} s")
+        print(line)
+
+
+if __name__ == "__main__":
+    main()

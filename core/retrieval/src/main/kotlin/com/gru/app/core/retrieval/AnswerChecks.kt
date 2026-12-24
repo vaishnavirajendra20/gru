@@ -32,7 +32,8 @@ internal fun supported(
 ): Supported? {
     val source = tokens(cited.joinToString(" ")).toSet()
     val asked = tokens(question).filter { it.isNumber() }.toSet()
-    val all = sentences(answer)
+    // A small model can go round in circles; a sentence said again adds nothing.
+    val all = sentences(answer).distinctBy { tokens(it) }
     val kept =
         all.filter { sentence ->
             val plain = sentence.replace(TAG, " ")

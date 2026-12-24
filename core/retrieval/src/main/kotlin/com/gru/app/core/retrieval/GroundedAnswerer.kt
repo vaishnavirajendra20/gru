@@ -75,6 +75,8 @@ sealed interface GroundedResult {
         val partial: Boolean = false,
         /** Why it was taught this way, in a sentence for the student; empty when nothing was decided. */
         val why: String = "",
+        /** True when the student is to be asked to say it back (plan T5.3.2). */
+        val check: Boolean = false,
     ) : GroundedResult
 
     /** Two passages say different things about what was asked; both are shown and neither is picked. */

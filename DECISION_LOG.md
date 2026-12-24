@@ -608,3 +608,12 @@ Date: 2026-12-24 | Part: 5.2 | Status: accepted
 - The distress check (`core/safety`, safety rules 1.0.0) runs before the dispatcher's handlers and before the Tutor tab asks the model. A match shows the built-in message; the words are not logged, and in the Tutor tab not stored. The reader's chat keeps them on screen only. The rest of the safety behaviour is Part 5.7.
 - The reason for a decision is kept with the answer on screen and shown by "Why this answer?". It is not written to the database.
 Links: `core/teaching/PolicyEngine.kt`, `core/safety/DistressCheck.kt`.
+
+## D-059 - What Explain is allowed to say, and which prompt it uses
+Date: 2026-12-25 | Part: 5.3 | Status: accepted
+- Explain keeps the source check: a sentence the passages do not support is removed. So analogies, outside examples and definitions from the model's own memory do not get through (T5.3.1 asks for them). A wrong explanation that looks right is the worse risk.
+- Measured on 10 passages a level (EMULATOR-ONLY): `explain@1` answered 7 of 10 at the middle level and `grounded-answer@1` 9 of 10; for beginner 6 against 7 with shorter sentences (15 words against 20); advanced 10 against 8. So `grounded-answer@1` is used at the middle level and `explain@1` at the others. The samples are small; Part 5.10 should measure again.
+- Depth wording is added only when the level is not the middle one. The level is the student's choice, else leans with their "simpler" and "deeper" requests. Age and identity play no part.
+- The check-for-understanding is a fixed sentence under the answer, not written by the model, and no reply to it is graded yet.
+- Response language is English only, the current language scope; quotes are the file's own words.
+Links: `core/teaching/GroundedHandler.kt`, `LevelEstimator.kt`, `tools/score_tutor.py`.

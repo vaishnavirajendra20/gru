@@ -1,6 +1,8 @@
 package com.gru.app.core.teaching
 
+import com.gru.app.core.model.Depth
 import com.gru.app.core.model.StudyAction
+import com.gru.app.core.reliability.Prompts
 import com.gru.app.core.retrieval.AnswerStyle
 import com.gru.app.core.retrieval.GroundedAnswerer
 import com.gru.app.core.retrieval.GroundedResult
@@ -36,10 +38,17 @@ class GroundedHandler(
             // An instruction says nothing about where to look, so the words are searched for, under their heading.
             val search = words?.takeIf { typed == null }?.let { listOfNotNull(request.section, it).joinToString("\n") }
             val task = TaskClassifier.classify(request.action, typed)
-            val decision = PolicyEngine.decide(task, context.mode, typed, context.signals)
-            val style = AnswerStyle(guidance = decision.guidance)
+            val signals = request.depth?.let { context.signals.copy(level = it) } ?: context.signals
+            val decision = PolicyEngine.decide(task, context.mode, typed, signals)
+            val explaining = request.action == StudyAction.EXPLAIN
+            // At the middle level the plain prompt answered more often than the explaining one (D-059).
+            val prompt = if (explaining && decision.responseDepth != Depth.INTERMEDIATE) Prompts.EXPLAIN else Prompts.GROUNDED_ANSWER
+            val style = AnswerStyle(prompt, decision.guidance)
             val answer = answerer.answer(instruction, context.scope, words, search, style)
-            val result = (answer as? GroundedResult.Answered)?.copy(why = decision.reason) ?: answer
+            val result =
+                (answer as? GroundedResult.Answered)
+                    ?.copy(why = decision.reason, check = explaining && decision.askFollowUp)
+                    ?: answer
             emit(ActionEvent.Done(result, followUps(request.action, result)))
         }
 

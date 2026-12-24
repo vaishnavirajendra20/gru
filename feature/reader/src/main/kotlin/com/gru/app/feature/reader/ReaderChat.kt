@@ -4,6 +4,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.gru.app.core.model.ActionRequest
+import com.gru.app.core.model.Depth
 import com.gru.app.core.model.StudyAction
 import com.gru.app.core.retrieval.GroundedResult
 import com.gru.app.core.teaching.MOST_WORDS
@@ -28,6 +29,8 @@ data class ChatTurn(
     val cut: Boolean = false,
     /** The whole request of an action chosen on the page; null for a typed question. */
     val request: ActionRequest? = null,
+    /** Set when the answer was asked for again, simpler or deeper. */
+    val depth: Depth? = null,
     /** Nothing can do [action] yet. */
     val unavailable: Boolean = false,
 ) {
@@ -105,12 +108,17 @@ class ReaderChat(
         change { it.copy(stopped = true) }
     }
 
-    /** Asks the last question again. */
-    fun retry() {
+    /**
+     * Asks the last question again. With a [depth] the new answer is added below the old one (plan T5.1.3); without,
+     * it takes the place of a reply that was stopped or failed.
+     */
+    fun retry(depth: Depth? = null) {
         val last = mutable.value.lastOrNull() ?: return
         if (last.running || last.unavailable) return
-        change { it.copy(result = null, stopped = false) }
-        run(last.copy(result = null, stopped = false))
+        val next = last.copy(result = null, stopped = false, depth = depth ?: last.depth)
+        if (depth != null) return begin(next)
+        change { next }
+        run(next)
     }
 
     private fun begin(turn: ChatTurn) {

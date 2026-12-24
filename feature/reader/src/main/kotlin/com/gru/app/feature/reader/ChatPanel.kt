@@ -74,11 +74,12 @@ internal fun ChatPanel(
                     FilterChip(!allFiles, { viewModel.useAllFiles(false) }, { Text(stringResource(R.string.chat_this_file)) })
                     FilterChip(allFiles, { viewModel.useAllFiles(true) }, { Text(stringResource(R.string.chat_chosen_files)) })
                     ModeChooser(viewModel.teaching)
+                    LevelChooser(viewModel.teaching)
                 }
             }
             if (turns.isEmpty()) Text(stringResource(R.string.chat_empty))
             turns.forEach { turn ->
-                Turn(turn, viewModel.notes::offer) { hit ->
+                Turn(turn, viewModel.notes::offer, viewModel::answerAgain.takeIf { turn === last }) { hit ->
                     if (viewModel.show(hit)) onShown()
                 }
             }
@@ -141,6 +142,8 @@ private fun Note(text: String) {
 private fun Turn(
     turn: ChatTurn,
     onSave: (Saving) -> Unit,
+    /** Null for all but the last turn. */
+    onAgain: ((deeper: Boolean) -> Unit)?,
     onShow: (SearchHit) -> Unit,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -160,6 +163,7 @@ private fun Turn(
                 else -> Result(turn.result, onShow)
             }
             val answered = turn.result as? GroundedResult.Answered
+            if (answered != null && onAgain != null) Again(onAgain)
             val source =
                 answered
                     ?.citations
@@ -194,6 +198,7 @@ private fun Result(
             if (result.partial) Text(stringResource(R.string.chat_partial), style = MaterialTheme.typography.bodySmall)
             Quotes(result.citations, onShow)
             Searched(result.passages, onShow)
+            if (result.check) Text(stringResource(R.string.chat_check))
             Why(result.why)
         }
 

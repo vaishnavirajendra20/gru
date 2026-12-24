@@ -131,7 +131,7 @@ class GroundedAnswerTest {
                         line.put("error", result.error.name)
                     }
 
-                    is GroundedResult.Unverified, is GroundedResult.Counted, is GroundedResult.Disagreement, GroundedResult.NoHistory -> {}
+                    else -> {}
                 }
                 println("$TAG $line")
             }

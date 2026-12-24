@@ -5,6 +5,7 @@ import com.gru.app.ai.litert.LiteRtLanguageModelProvider
 import com.gru.app.core.common.AndroidDispatchers
 import com.gru.app.core.common.AppResult
 import com.gru.app.core.model.ActionRequest
+import com.gru.app.core.model.Depth
 import com.gru.app.core.model.DocumentChunk
 import com.gru.app.core.model.LoadConfig
 import com.gru.app.core.model.ModelCatalogue
@@ -75,7 +76,12 @@ class TutorSuiteTest {
         }
 
     @Test
-    fun actions() {
+    fun actions() = dispatch("actions")
+
+    @Test
+    fun explain() = dispatch("explain")
+
+    private fun dispatch(file: String) {
         load()
         runBlocking {
             val dispatcher =
@@ -90,7 +96,7 @@ class TutorSuiteTest {
                         SummaryHandler({ found }) { question, part -> answerer.over(question, part) },
                         StudyAction.SUMMARIZE,
                     )
-            for (case in lines("seed-tutor/v1/actions.jsonl")) {
+            for (case in lines("seed-tutor/v1/$file.jsonl")) {
                 val main = hit(case.getString("passageId"))
                 val question = case.optString("question").ifBlank { null }
                 val book = passages.filter { it.getString("docId") == main.chunk.documentId }.map { hit(it.getString("id")) }
@@ -98,7 +104,8 @@ class TutorSuiteTest {
                 val action = StudyAction.valueOf(case.getString("action"))
                 val words = if (question == null) main.chunk.text else ""
                 val source = SourceRef(main.chunk.documentId, main.documentTitle, main.chunk.page, emptyList())
-                val request = ActionRequest(action, source, words, "", question = question)
+                val depth = case.optString("depth").ifBlank { null }?.let(Depth::valueOf)
+                val request = ActionRequest(action, source, words, "", question = question, depth = depth)
                 val begin = System.currentTimeMillis()
                 val events = dispatcher.dispatch(ActionContext(request, RetrievalScope.LIBRARY)).toList()
                 report(case, events.last(), System.currentTimeMillis() - begin)

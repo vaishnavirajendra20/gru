@@ -110,7 +110,7 @@ Gate status: NOT PASSED
 |---|---|---|---|
 | 5.1 | Central AI action dispatcher | DONE-WITH-LIMITS | `core/teaching` `ActionDispatcher` with registry, context, cancel and content-free trace; the reader goes through it; summaries are made in parts with citations (D-057). Real model on 11 cases (`docs/eval-results/stage5/actions.jsonl`, EMULATOR-ONLY): 10 answered, Test reported as not built. Seen: one answer contradicts itself (ac-09, energy "can be created or destroyed"), and a summary took 94 s with weak wording. |
 | 5.2 | Teaching policy engine | DONE-WITH-LIMITS | Task classifier and `PolicyEngine` (rules only), six modes as data with a chooser in the reader chat, "Why this answer?", and a distress check before any teaching (D-058). Table and property tests pass. Not done: the optional small-model assist; hint levels act from 5.5; modes change only the wording request so far; classifier and distress words are unreviewed and tried only on written examples. |
-| 5.3 | Explain | TODO | |
+| 5.3 | Explain | DONE-WITH-LIMITS | `explain@1`, depth levels with chooser, "Simpler" and "Go deeper", a check-yourself prompt, level from the student's own requests, repeated sentences dropped (D-059). Real model, 10 passages a level (`docs/eval-results/stage5/explain.jsonl`, EMULATOR-ONLY, agent-written cases): answered 9/10 at the middle level, 6/10 beginner, 10/10 advanced; no number of its own in any answer. Not met: no human has judged helpfulness, beginner wording is barely simpler, and analogies cannot pass the source check. English only. |
 | 5.4 | Expand and Shorten | TODO | |
 | 5.5 | Hint ladder and guided solving | TODO | |
 | 5.6 | Misconception diagnosis | TODO | |

@@ -71,6 +71,7 @@ object PolicyEngine {
         val outright = askedOutright(question)
         val hint = hintLevel(task, mode, rules, outright, signals)
         val level = signals.level ?: Depth.INTERMEDIATE
+        val guidance = listOf(rules.guidance, wording(level)).filter(String::isNotEmpty).joinToString(" ")
         val strategy = strategy(task, mode, hint)
         return PolicyDecision(
             taskType = task,
@@ -84,7 +85,7 @@ object PolicyEngine {
             createPracticeQuestion = hint == FULL_SOLUTION && mode != TeachingMode.QUICK_ANSWER,
             confidence = if (task == TaskType.CONCEPT) CONCEPT_CONFIDENCE else RULE_CONFIDENCE,
             reason = reason(mode, outright, hint),
-            guidance = rules.guidance,
+            guidance = guidance,
         )
     }
 
@@ -119,6 +120,16 @@ object PolicyEngine {
             task == TaskType.REVISION -> "retrieval-practice"
             task == TaskType.META_LEARNING -> "goal-and-predict"
             else -> "direct-explanation"
+        }
+
+    /** Nothing is added for the middle level, so the usual answer is as before. */
+    private fun wording(level: Depth) =
+        when (level) {
+            Depth.BEGINNER -> "Use short sentences and everyday words."
+            Depth.INTERMEDIATE -> ""
+            Depth.ADVANCED -> "Include the conditions and assumptions."
+            Depth.EXAM -> "Use the exact terms an examiner expects."
+            Depth.REVISION -> "Give only the key points."
         }
 
     private fun objective(task: TaskType) =

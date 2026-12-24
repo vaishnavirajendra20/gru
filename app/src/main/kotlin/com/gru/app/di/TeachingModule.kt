@@ -28,10 +28,8 @@ object TeachingModule {
         @ApplicationContext context: Context,
     ): TeachingSettings {
         val kept = context.getSharedPreferences("teaching", Context.MODE_PRIVATE)
-        return TeachingSettings(kept.getString(MODE, null)) { kept.edit { putString(MODE, it) } }
+        return TeachingSettings({ kept.getString(it, null) }) { key, value -> kept.edit { putString(key, value) } }
     }
-
-    private const val MODE = "mode"
 
     @Provides
     fun actionDispatcher(

@@ -1,5 +1,6 @@
 package com.gru.app.core.teaching
 
+import com.gru.app.core.model.Depth
 import com.gru.app.core.model.StudyAction
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -59,6 +60,32 @@ class PolicyEngineTest {
         val stuck = Signals(hintLevel = 2, failedAttempts = 1)
         assertEquals(3, PolicyEngine.decide(TaskType.PROBLEM_SOLVING, TeachingMode.LEARN_WITH_ME, "Solve", stuck).hintLevel)
         assertEquals(2, PolicyEngine.decide(TaskType.PROBLEM_SOLVING, TeachingMode.EXAM_PRACTICE, "Solve", stuck).hintLevel)
+    }
+
+    @Test
+    fun theLevelChangesTheWordingAndIsTheStudentsChoiceFirst() {
+        fun guidance(level: Depth?) =
+            PolicyEngine.decide(TaskType.CONCEPT, TeachingMode.EXPLAIN_CLEARLY, null, Signals(level = level)).guidance
+        assertEquals("", guidance(null))
+        assertEquals("Use short sentences and everyday words.", guidance(Depth.BEGINNER))
+        assertEquals(Depth.EXAM, estimatedLevel(Depth.EXAM, lean = -3))
+        assertEquals(Depth.BEGINNER, estimatedLevel(null, lean = -2))
+        assertEquals(Depth.INTERMEDIATE, estimatedLevel(null, lean = 1))
+        assertEquals(Depth.ADVANCED, estimatedLevel(null, lean = 2))
+        assertEquals(Depth.BEGINNER, stepped(Depth.INTERMEDIATE, deeper = false))
+    }
+
+    @Test
+    fun theSettingsAreKept() {
+        val kept = mutableMapOf<String, String>()
+        TeachingSettings(kept::get, kept::set).run {
+            choose(TeachingMode.DEEP_DIVE)
+            asked(deeper = false)
+            asked(deeper = false)
+        }
+        val again = TeachingSettings(kept::get, kept::set)
+        assertEquals(TeachingMode.DEEP_DIVE, again.mode.value)
+        assertEquals(Depth.BEGINNER, again.estimate)
     }
 
     @Test

@@ -132,4 +132,14 @@
     <string name="mode_quick">Quick answer</string>
     <string name="mode_deep">Deep dive</string>
     <string name="chat_why">Why this answer?</string>
+    <string name="chat_simpler">Simpler</string>
+    <string name="chat_deeper">Go deeper</string>
+    <string name="chat_check">Check yourself: without looking, say the main idea in your own words. Then compare it with the quote.</string>
+    <string name="level_chosen">Level: %1$s</string>
+    <string name="level_auto">Automatic</string>
+    <string name="level_beginner">Beginner</string>
+    <string name="level_intermediate">Intermediate</string>
+    <string name="level_advanced">Advanced</string>
+    <string name="level_exam">Exam preparation</string>
+    <string name="level_revision">Revision</string>
 </resources>

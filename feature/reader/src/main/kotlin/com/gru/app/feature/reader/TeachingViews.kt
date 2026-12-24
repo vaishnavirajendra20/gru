@@ -1,6 +1,8 @@
 package com.gru.app.feature.reader
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilterChip
@@ -14,8 +16,10 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.gru.app.core.model.Depth
 import com.gru.app.core.teaching.TeachingMode
 import com.gru.app.core.teaching.TeachingSettings
+import com.gru.app.core.teaching.stepped
 
 private val TeachingMode.label: Int
     get() =
@@ -39,6 +43,55 @@ internal fun ModeChooser(settings: TeachingSettings) {
             TeachingMode.entries.forEach {
                 DropdownMenuItem({ Text(stringResource(it.label)) }, {
                     settings.choose(it)
+                    open = false
+                })
+            }
+        }
+    }
+}
+
+/** The last answer again, one step simpler or deeper; asking says something about the level wanted. */
+internal fun ReaderViewModel.answerAgain(deeper: Boolean) {
+    val from =
+        chat.turns.value
+            .lastOrNull()
+            ?.depth ?: teaching.estimate
+    teaching.asked(deeper)
+    chat.retry(stepped(from, deeper))
+}
+
+/** The same answer, one step simpler or deeper. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+internal fun Again(onAgain: (deeper: Boolean) -> Unit) {
+    FlowRow {
+        TextButton(onClick = { onAgain(false) }) { Text(stringResource(R.string.chat_simpler)) }
+        TextButton(onClick = { onAgain(true) }) { Text(stringResource(R.string.chat_deeper)) }
+    }
+}
+
+private val Depth?.label: Int
+    get() =
+        when (this) {
+            null -> R.string.level_auto
+            Depth.BEGINNER -> R.string.level_beginner
+            Depth.INTERMEDIATE -> R.string.level_intermediate
+            Depth.ADVANCED -> R.string.level_advanced
+            Depth.EXAM -> R.string.level_exam
+            Depth.REVISION -> R.string.level_revision
+        }
+
+/** The level to explain at; "automatic" follows what the student asks for. */
+@Composable
+internal fun LevelChooser(settings: TeachingSettings) {
+    val level by settings.level.collectAsStateWithLifecycle()
+    var open by rememberSaveable { mutableStateOf(false) }
+    Box {
+        FilterChip(false, { open = true }, { Text(stringResource(R.string.level_chosen, stringResource(level.label))) })
+        DropdownMenu(open, { open = false }) {
+            (listOf(null) + Depth.entries).forEach {
+                DropdownMenuItem({ Text(stringResource(it.label)) }, {
+                    settings.chooseLevel(it)
                     open = false
                 })
             }
