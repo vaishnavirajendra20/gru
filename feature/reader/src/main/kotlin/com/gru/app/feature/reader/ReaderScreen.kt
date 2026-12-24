@@ -1,11 +1,13 @@
 package com.gru.app.feature.reader
 
+import android.os.SystemClock
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.draggable
 import androidx.compose.foundation.gestures.rememberDraggableState
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -16,6 +18,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.MaterialTheme
@@ -40,6 +43,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.gru.app.core.model.DocumentSection
 
@@ -64,11 +68,9 @@ fun ReaderScreen(
     LaunchedEffect(viewModel) { viewModel.open.collect(onOpen) }
     val file by viewModel.file.collectAsStateWithLifecycle()
     var chatOpen by rememberSaveable { mutableStateOf(true) }
-    val activity = LocalActivity.current
-    // Going to the background stops the model; turning the device does not.
-    LifecycleEventEffect(Lifecycle.Event.ON_STOP) {
-        if (activity?.isChangingConfigurations != true) viewModel.chat.stop()
-    }
+    var paged by rememberSaveable { mutableStateOf(false) }
+    var panel by rememberSaveable { mutableStateOf(false) }
+    ScreenEffects(viewModel)
     Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         BoxWithConstraints(modifier = Modifier.safeDrawingPadding()) {
             val wide = maxWidth >= SIDE_BY_SIDE
@@ -77,50 +79,101 @@ fun ReaderScreen(
             var share by rememberSaveable { mutableFloatStateOf(startShare) }
             // On a narrow window the chat covers the reader, so Back returns to the page first.
             BackHandler(enabled = !wide && chatOpen) { chatOpen = false }
+            // Arriving from a library search, the hit is what was asked for, so the chat must not cover it.
+            val searching =
+                viewModel.find.state
+                    .collectAsStateWithLifecycle()
+                    .value.open
+            LaunchedEffect(searching) { if (searching && !wide) chatOpen = false }
             Column(modifier = Modifier.fillMaxSize()) {
-                Header(file.title, chatOpen, onBack, { chatOpen = !chatOpen }) {
-                    Contents(file.sections) {
-                        if (!wide) chatOpen = false
-                        viewModel.goTo(it)
-                    }
+                // A narrow window has no room for the chat, the pages and the tools together.
+                val uncover = { if (!wide) chatOpen = false }
+                Header(file.title, wide, onBack) {
+                    Actions(viewModel, file.sections, chatOpen, uncover, { panel = true }) { chatOpen = !chatOpen }
                 }
-                Row(modifier = Modifier.weight(1f)) {
-                    if (wide || !chatOpen) {
-                        val modifier = if (wide && chatOpen) Modifier.fillMaxWidth(share) else Modifier.fillMaxWidth()
-                        PageList(viewModel, modifier.fillMaxHeight())
+                FindBar(viewModel)
+                Box(modifier = Modifier.weight(1f)) {
+                    Row(modifier = Modifier.fillMaxSize()) {
+                        if (wide || !chatOpen) {
+                            val modifier = if (wide && chatOpen) Modifier.fillMaxWidth(share) else Modifier.fillMaxWidth()
+                            PageList(viewModel, paged, modifier.fillMaxHeight())
+                        }
+                        if (chatOpen) {
+                            if (wide) Divider { dragged -> share = (share + dragged / total).coerceIn(LEAST_SHARE, MOST_SHARE) }
+                            // A citation on a narrow window has to uncover the page it opens.
+                            ChatPanel(viewModel, onOpenModels, Modifier.weight(1f).fillMaxHeight(), uncover)
+                        }
                     }
-                    if (chatOpen) {
-                        if (wide) Divider { dragged -> share = (share + dragged / total).coerceIn(LEAST_SHARE, MOST_SHARE) }
-                        // A citation on a narrow window has to uncover the page it opens.
-                        ChatPanel(viewModel, onOpenModels, Modifier.weight(1f).fillMaxHeight()) { if (!wide) chatOpen = false }
-                    }
+                    // Over the page, not above it: moving the page would move the words from under the finger.
+                    SelectionBar(viewModel, Modifier.align(Alignment.BottomCenter))
                 }
             }
         }
+        if (panel) PagesPanel(viewModel, paged, { paged = it }) { panel = false }
     }
 }
 
 @Composable
 private fun Header(
     title: String,
-    chatOpen: Boolean,
+    wide: Boolean,
     onBack: () -> Unit,
-    onToggleChat: () -> Unit,
     actions: @Composable () -> Unit,
 ) {
-    Row(modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-        TextButton(onClick = onBack) { Text(stringResource(R.string.reader_back)) }
-        Text(
-            title,
-            style = MaterialTheme.typography.titleMedium,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(1f),
-        )
-        actions()
-        TextButton(onClick = onToggleChat) {
-            Text(stringResource(if (chatOpen) R.string.reader_hide_chat else R.string.reader_show_chat))
+    Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            TextButton(onClick = onBack) { Text(stringResource(R.string.reader_back)) }
+            Text(
+                title,
+                style = MaterialTheme.typography.titleMedium,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f),
+            )
+            if (wide) actions()
         }
+        if (!wide) Row(Modifier.horizontalScroll(rememberScrollState())) { actions() }
+    }
+}
+
+@Composable
+private fun Actions(
+    viewModel: ReaderViewModel,
+    sections: List<DocumentSection>,
+    chatOpen: Boolean,
+    uncover: () -> Unit,
+    onPages: () -> Unit,
+    onToggleChat: () -> Unit,
+) {
+    TextButton(onClick = {
+        uncover()
+        viewModel.find.open()
+    }) { Text(stringResource(R.string.reader_find)) }
+    TextButton(onClick = {
+        uncover()
+        onPages()
+    }) { Text(stringResource(R.string.reader_pages)) }
+    Contents(sections) {
+        uncover()
+        viewModel.goTo(it)
+    }
+    TextButton(onClick = onToggleChat) {
+        Text(stringResource(if (chatOpen) R.string.reader_hide_chat else R.string.reader_show_chat))
+    }
+}
+
+/** What happens as the screen is left or covered. */
+@Composable
+private fun ScreenEffects(viewModel: ReaderViewModel) {
+    // Time on screen is counted from each return to it.
+    LifecycleResumeEffect(viewModel) {
+        val since = SystemClock.elapsedRealtime()
+        onPauseOrDispose { viewModel.place.leave(SystemClock.elapsedRealtime() - since) }
+    }
+    val activity = LocalActivity.current
+    // Going to the background stops the model; turning the device does not.
+    LifecycleEventEffect(Lifecycle.Event.ON_STOP) {
+        if (activity?.isChangingConfigurations != true) viewModel.chat.stop()
     }
 }
 

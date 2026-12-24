@@ -1,5 +1,6 @@
 package com.gru.app.core.ingestion
 
+import com.gru.app.core.model.PageBox
 import org.junit.Assert.assertEquals
 import org.junit.Test
 

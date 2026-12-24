@@ -3,7 +3,9 @@ package com.gru.app.core.database
 import android.util.Log
 import androidx.room.testing.MigrationTestHelper
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
+import androidx.sqlite.execSQL
 import androidx.test.platform.app.InstrumentationRegistry
+import com.gru.app.core.model.Bookmark
 import com.gru.app.core.model.Document
 import com.gru.app.core.model.DocumentChunk
 import com.gru.app.core.model.DocumentPage
@@ -69,6 +71,46 @@ class LibraryStoreTest {
         helper.createDatabase(11).close()
         helper.runMigrationsAndValidate(12, listOf(MIGRATION_11_12)).close()
     }
+
+    @Test
+    fun migratesFromVersion12KeepingThePlace() {
+        helper.createDatabase(12).apply {
+            execSQL(
+                "INSERT INTO document (id, title, sha256, sizeBytes, createdAt, updatedAt, state, pageCount, textPages, type, " +
+                    "version, doubtfulPages) VALUES ('d', 't', 'h', 7, 1, 1, 'READY', 1, 1, 'PDF', 1, 0)",
+            )
+            execSQL("INSERT INTO reading_progress (documentId, page, openedAt) VALUES ('d', 4, 9)")
+            close()
+        }
+        helper.runMigrationsAndValidate(13, listOf(MIGRATION_12_13)).apply {
+            prepare("SELECT page, scroll, seconds FROM reading_progress").use {
+                assertTrue(it.step())
+                assertEquals(4L to 0L, it.getLong(0) to it.getLong(2))
+            }
+            close()
+        }
+    }
+
+    @Test
+    fun savingAPlaceKeepsTheTimeReadAndBookmarksGoWithTheDocument() =
+        runBlocking {
+            start()
+            add("d")
+            val feed = RoomLibraryFeed(database.feed())
+            feed.save(ReadingProgress("d", 1, 1))
+            feed.addTime("d", 20)
+            feed.addTime("d", 5)
+            feed.save(ReadingProgress("d", 3, 2, 0.5f))
+            assertEquals(ReadingProgress("d", 3, 2, 0.5f, 25), feed.progressOf("d"))
+            listOf(5, 2, 2).forEach { feed.setBookmark(Bookmark("d", it, 1), true) }
+            assertEquals(listOf(2, 5), feed.bookmarks("d").first().map { it.page })
+            feed.setBookmark(Bookmark("d", 5, 1), false)
+            assertEquals(listOf(2), feed.bookmarks("d").first().map { it.page })
+
+            documents.delete("d")
+
+            assertEquals(emptyList<Bookmark>(), feed.bookmarks("d").first())
+        }
 
     @Test
     fun removingADocumentLeavesNothingOfItBehind() =

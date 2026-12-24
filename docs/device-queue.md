@@ -51,6 +51,7 @@ There is no tablet, and the owner does not want to connect devices repeatedly. E
 | Q-034 | 3.7 | Retrieval time per route and time to a page or summary answer on each tier | `RoutedComparisonTest`; `GroundedAnswerTest#answerQuestionsAboutAPageAndTheFile` | search under 0.5 s; answer time per tier | tablet; search and language models | PREP |
 | Q-035 | 3.9 | Chat on a tablet: the quoted sentence is marked on its page; the passage list and a disagreement read well; waiting without a draft is acceptable | Ask questions of an imported textbook | the marked text is the quoted sentence | tablet; search and language models; textbook | PREP |
 | Q-036 | 3.10 | The evaluation suite on a real tablet: same scores as the emulator; search and answer time, memory per tier | `python tools\\eval_full.py` with the tablet connected | no metric below baseline by more than 0.02 | tablet; search, reading and language models | PREP |
+| Q-037 | 4.3 | Reader on a tablet: pinch zoom, smooth scrolling, selecting with a finger on a PDF and on a scan, split screen and rotation, page jumps | Read a long PDF and a scanned page in the app; `ReaderPagesTest` | page jump p95 under 200 ms; no visible stutter; the chosen words are the ones touched | mid tablet | QUEUED |
 
 Entries for later parts are appended by the agent working on them.
 

@@ -195,3 +195,18 @@ internal val MIGRATION_11_12 =
     object : Migration(11, 12) {
         override fun migrate(connection: SQLiteConnection) = TO_VERSION_12.forEach(connection::execSQL)
     }
+
+private val TO_VERSION_13 =
+    listOf(
+        "ALTER TABLE `reading_progress` ADD COLUMN `scroll` REAL NOT NULL DEFAULT 0",
+        "ALTER TABLE `reading_progress` ADD COLUMN `seconds` INTEGER NOT NULL DEFAULT 0",
+        "CREATE TABLE IF NOT EXISTS `bookmark` (`documentId` TEXT NOT NULL, `page` INTEGER NOT NULL, `createdAt` " +
+            "INTEGER NOT NULL, PRIMARY KEY(`documentId`, `page`), FOREIGN KEY(`documentId`) REFERENCES `document`(`id`) " +
+            "ON UPDATE NO ACTION ON DELETE CASCADE )",
+    )
+
+/** Scroll position, reading time and bookmarks (Part 4.3). */
+internal val MIGRATION_12_13 =
+    object : Migration(12, 13) {
+        override fun migrate(connection: SQLiteConnection) = TO_VERSION_13.forEach(connection::execSQL)
+    }

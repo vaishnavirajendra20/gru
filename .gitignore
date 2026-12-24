@@ -37,6 +37,8 @@ secrets.*
 # Private or downloaded datasets/documents (commit manifests, not private content)
 datasets/**/private/
 datasets/**/*.pdf
+# The made-up test sets are part of the project, PDFs included.
+!datasets/seed-*/**/*.pdf
 docs/spikes/data/
 *.private.*
 

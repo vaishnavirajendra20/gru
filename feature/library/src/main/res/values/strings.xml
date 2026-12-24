@@ -81,6 +81,6 @@
     <string name="library_exported">Exported.</string>
     <string name="library_export_failed">The export could not be written.</string>
     <string name="library_not_in_questions">Not used in questions</string>
-    <string name="library_remove_counts">Deleted with it: the stored copy, %1$d pages of text, %2$d passages, %3$d search vectors, its contents list and summary.</string>
+    <string name="library_remove_counts">Deleted with it: the stored copy, its text (pages: %1$d), passages: %2$d, search vectors: %3$d, its contents list and summary.</string>
     <string name="library_remove_kept">Your conversations are not deleted. Files you exported stay where you saved them.</string>
 </resources>

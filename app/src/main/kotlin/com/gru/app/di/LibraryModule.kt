@@ -92,7 +92,8 @@ object LibraryModule {
         files: FileStore,
         store: DocumentStore,
         library: LibraryStore,
-    ): LibraryExport = LibraryExport(files, store, library)
+        feed: LibraryFeed,
+    ): LibraryExport = LibraryExport(files, store, library, feed)
 
     @Provides
     @Singleton

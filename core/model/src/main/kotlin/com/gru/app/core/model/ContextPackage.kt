@@ -9,6 +9,10 @@ data class SourceRef(
     val documentTitle: String,
     val page: Int,
     val positions: List<Int>,
+    /** Where in the page's stored text a selected passage is; null for whole chunks or when it cannot be lined up. */
+    val chars: IntRange? = null,
+    /** Where the passage is printed, one box for each line. */
+    val boxes: List<PageBox> = emptyList(),
 )
 
 data class ContextEvidence(

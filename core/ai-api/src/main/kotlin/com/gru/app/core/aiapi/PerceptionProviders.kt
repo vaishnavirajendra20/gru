@@ -42,6 +42,8 @@ data class ImageRef(
     val path: String,
     val width: Int,
     val height: Int,
+    /** Degrees, clockwise, the page was turned to straighten it before recognition. */
+    val turned: Float = 0f,
 )
 
 /** Pixels of the image or page it came from. */

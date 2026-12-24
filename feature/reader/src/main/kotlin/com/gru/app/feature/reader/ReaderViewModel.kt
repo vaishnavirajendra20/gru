@@ -1,21 +1,19 @@
 package com.gru.app.feature.reader
 
-import android.graphics.Bitmap
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.gru.app.core.database.ChunkContext
 import com.gru.app.core.database.DocumentStore
 import com.gru.app.core.database.LibraryFeed
 import com.gru.app.core.database.LibraryStore
 import com.gru.app.core.ingestion.DocumentImporter
-import com.gru.app.core.ingestion.PageBox
-import com.gru.app.core.ingestion.PdfPages
-import com.gru.app.core.ingestion.PdfPassageLocator
 import com.gru.app.core.ingestion.Structures
 import com.gru.app.core.ingestion.readerPdf
 import com.gru.app.core.model.Document
 import com.gru.app.core.model.DocumentSection
 import com.gru.app.core.model.ModelPurpose
+import com.gru.app.core.model.PageBox
 import com.gru.app.core.model.ReadingProgress
 import com.gru.app.core.model.RetrievalScope
 import com.gru.app.core.model.SearchHit
@@ -48,6 +46,9 @@ import javax.inject.Inject
 /** The route argument naming the file to open. */
 const val DOCUMENT_ID = "documentId"
 
+/** The optional route argument: words to search the file for, with the page to start from saved as the place. */
+const val FIND = "find"
+
 /** What stands between the student and a reply from the model. */
 enum class ModelNote { NONE, NOT_INSTALLED, NOT_LOADED, LOADING, FAILED }
 
@@ -68,7 +69,7 @@ data class Mark(
     val searching: Boolean = true,
     /** Counts taps, so that tapping the same citation again scrolls back to it. */
     val request: Int = 0,
-    /** A jump from the contents, with no passage to mark. */
+    /** A jump to a page or a search hit; nothing is wrong if [boxes] is empty. */
     val jump: Boolean = false,
 )
 
@@ -85,12 +86,20 @@ class ReaderViewModel
         private val models: ModelManager,
         private val feed: LibraryFeed,
         private val library: LibraryStore,
+        chunks: ChunkContext,
         lifecycle: ModelLifecycle,
         answerer: GroundedAnswerer,
     ) : ViewModel() {
         private val documentId: String = checkNotNull(saved[DOCUMENT_ID])
-        private var pages: PdfPages? = null
+        internal val pages = ReaderPages(store)
         private var document: Document? = null
+
+        val place = ReaderPlace(documentId, feed, viewModelScope)
+        val selection =
+            ReaderSelection(viewModelScope, chunks) {
+                document?.let { open -> Selectable(open.id, open.title, { storedText(it) }, pages::text) }
+            }
+        val find = ReaderFind(viewModelScope, { store.pages(documentId) }, ::showHit)
 
         private val opened = MutableStateFlow(OpenFile())
         val file: StateFlow<OpenFile> = opened.asStateFlow()
@@ -151,39 +160,28 @@ class ReaderViewModel
                 importer.refresh().join()
                 val found = importer.documents.value.firstOrNull { it.id == documentId }
                 document = found
-                pages = withContext(Dispatchers.IO) { found?.let { PdfPages.open(files.readerPdf(it)) } }
+                found?.let { pages.open(it, files.readerPdf(it)) }
+                if (found != null) place.restore()
                 val doubtful =
                     store
                         .pages(documentId)
                         .filter { it.doubtful }
                         .map { it.number }
                         .toSet()
-                opened.value = OpenFile(found?.title.orEmpty(), pages?.count ?: 0, opening = false, doubtful)
-                if (found != null) resume()
+                opened.value = OpenFile(found?.title.orEmpty(), pages.count, opening = false, doubtful)
+                saved.get<String>(FIND)?.takeIf(String::isNotBlank)?.let { find.search(it, place.current.page) }
                 // The pages show at once; an older file may need its contents worked out first.
                 val sections = found?.let { withContext(Dispatchers.IO) { structures.of(it).sections } }.orEmpty()
                 opened.value = opened.value.copy(sections = sections)
             }
         }
 
-        /** Goes back to the page the student left, unless they have already asked for another one. */
-        private suspend fun resume() {
-            val page = feed.progressOf(documentId)?.page ?: 1
-            if (page > 1 && marked.value == null) goTo(page)
-            seen(page)
-        }
-
-        /** [page] is at the top of the screen. */
-        fun seen(page: Int) {
-            viewModelScope.launch {
-                if (document != null) feed.save(ReadingProgress(documentId, page, System.currentTimeMillis()))
-            }
-        }
-
-        suspend fun render(
-            index: Int,
-            width: Int,
-        ): Bitmap? = withContext(Dispatchers.Default) { pages?.render(index, width) }
+        private suspend fun storedText(page: Int) =
+            store
+                .pages(documentId)
+                .firstOrNull { it.number == page }
+                ?.text
+                .orEmpty()
 
         /** True when [hit] is in this file; otherwise its file is opened at its page. */
         fun show(hit: SearchHit): Boolean {
@@ -200,18 +198,35 @@ class ReaderViewModel
             marked.value = Mark(page, request = request)
             marking =
                 viewModelScope.launch {
-                    val boxes =
-                        withContext(Dispatchers.IO) {
-                            document?.let { PdfPassageLocator.locate(files.readerPdf(it), page, hit.chunk.text) }.orEmpty()
-                        }
-                    marked.value = Mark(page, boxes, searching = false, request = request)
+                    marked.value = Mark(page, passageBoxes(page, hit.chunk.text), searching = false, request = request)
                 }
             return true
         }
 
+        /** A scanned page has no text in the file, so the passage is looked for in its recognised lines. */
+        private suspend fun passageBoxes(
+            page: Int,
+            passage: String,
+        ): List<PageBox> {
+            val text = pages.text(page)
+            return text.find(passage).firstOrNull()?.let(text::boxes) ?: emptyList()
+        }
+
+        private suspend fun showHit(
+            hit: FindHit,
+            query: String,
+        ) {
+            marking?.cancel()
+            val text = pages.text(hit.page)
+            val places = text.find(query)
+            val boxes = (places.getOrNull(hit.nth) ?: places.firstOrNull())?.let(text::boxes).orEmpty()
+            marked.value = Mark(hit.page, boxes, searching = false, request = (marked.value?.request ?: 0) + 1, jump = true)
+        }
+
         fun goTo(page: Int) {
             marking?.cancel()
-            marked.value = Mark(page, searching = false, request = (marked.value?.request ?: 0) + 1, jump = true)
+            val within = page.coerceIn(1, maxOf(1, file.value.pageCount))
+            marked.value = Mark(within, searching = false, request = (marked.value?.request ?: 0) + 1, jump = true)
         }
 
         fun loadModel() {
@@ -223,7 +238,7 @@ class ReaderViewModel
         }
 
         override fun onCleared() {
-            pages?.close()
+            pages.close()
             // viewModelScope is already cancelled here.
             CoroutineScope(Dispatchers.Default).launch { indexer.release() }
         }

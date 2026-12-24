@@ -54,7 +54,7 @@ object PageLayout {
         var plain = mutableListOf<TextLine>()
 
         fun flush() {
-            ordered(plain).forEach { text.appendLine(it) }
+            ordered(plain).forEach { row -> text.appendLine(row.joinToString(" ") { it.text }) }
             plain = mutableListOf()
         }
         var i = 0
@@ -78,6 +78,9 @@ object PageLayout {
             .forEach { blocks += block(BlockType.FORMULA, listOf(it), it.text) }
         return Layout(text.toString().trim(), blocks)
     }
+
+    /** The lines in the order they are read, tables aside. */
+    fun readingOrder(lines: List<TextLine>): List<TextLine> = ordered(lines).flatten()
 
     /** Joins the characters of a PDF page into runs, split where the gap is wider than words are apart. */
     fun lines(glyphs: List<Glyph>): List<TextLine> {
@@ -154,20 +157,20 @@ object PageLayout {
     ) = a.size >= 2 && a.size == b.size && a.indices.all { abs(a[it].left - b[it].left) <= ALIGNED }
 
     /** Text outside tables. Lines across the middle of the page end a pair of columns. */
-    private fun ordered(lines: List<TextLine>): List<String> {
-        val out = mutableListOf<String>()
+    private fun ordered(lines: List<TextLine>): List<List<TextLine>> {
+        val out = mutableListOf<List<TextLine>>()
         var band = mutableListOf<TextLine>()
 
         fun flush() {
             val (left, right) = band.partition { (it.left + it.right) / 2 < MIDDLE }
             val columns = if (left.size >= MIN_COLUMN_LINES && right.size >= MIN_COLUMN_LINES) listOf(left, right) else listOf(band)
-            columns.forEach { column -> rows(column).forEach { row -> out.add(row.joinToString(" ") { it.text }) } }
+            columns.forEach { column -> out.addAll(rows(column)) }
             band = mutableListOf()
         }
         for (line in lines.sortedBy { it.top }) {
             if (line.left < MIDDLE - OVER_MIDDLE && line.right > MIDDLE + OVER_MIDDLE) {
                 flush()
-                out.add(line.text)
+                out.add(listOf(line))
             } else {
                 band.add(line)
             }

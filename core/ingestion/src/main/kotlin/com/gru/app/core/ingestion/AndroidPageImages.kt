@@ -47,7 +47,10 @@ class AndroidPageImages(
                 } else {
                     originals.getOrNull(number - 1)?.let { decodeImage(it) }
                 }
-            raw?.let { save(documentId, prepare(it)) }
+            raw?.let { bitmap ->
+                val (straight, turned) = prepare(bitmap)
+                save(documentId, straight)?.copy(turned = turned)
+            }
         }.getOrNull()
 
     override fun discard(image: ImageRef) {
@@ -71,7 +74,7 @@ class AndroidPageImages(
             }
         }
 
-    private fun prepare(page: Bitmap): Bitmap {
+    private fun prepare(page: Bitmap): Pair<Bitmap, Float> {
         val shrink = minOf(1f, SKEW_SIDE.toFloat() / maxOf(page.width, page.height))
         val small =
             page.scale(maxOf(1, (page.width * shrink).toInt()), maxOf(1, (page.height * shrink).toInt()))
@@ -90,7 +93,7 @@ class AndroidPageImages(
         val paint = Paint(Paint.FILTER_BITMAP_FLAG)
         ImagePrep.levels(grey)?.let { (black, white) -> paint.colorFilter = stretch(black, white) }
         Canvas(out).drawBitmap(page, matrix, paint)
-        return out
+        return out to turn
     }
 
     private fun stretch(

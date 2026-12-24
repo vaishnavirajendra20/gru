@@ -25,11 +25,12 @@ import java.io.File
         IndexJobEntity::class,
         PageBlockEntity::class,
         ReadingProgressEntity::class,
+        BookmarkEntity::class,
         FolderEntity::class,
         FilingEntity::class,
         TagEntity::class,
     ],
-    version = 12,
+    version = 13,
     exportSchema = true,
 )
 internal abstract class GruDatabase : RoomDatabase() {
@@ -84,6 +85,7 @@ internal abstract class GruDatabase : RoomDatabase() {
                     MIGRATION_9_10,
                     MIGRATION_10_11,
                     MIGRATION_11_12,
+                    MIGRATION_12_13,
                 ).addCallback(createChunkIndex)
                 .build()
         }

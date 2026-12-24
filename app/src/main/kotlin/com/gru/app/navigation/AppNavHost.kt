@@ -33,6 +33,7 @@ fun AppNavHost() {
             LibraryScreen(
                 onBack = { navController.popBackStack() },
                 onOpen = { navController.navigate(Routes.reader(it)) },
+                onFind = { id, words -> navController.navigate(Routes.reader(id, words)) },
             )
         }
         composable(Routes.READER) {

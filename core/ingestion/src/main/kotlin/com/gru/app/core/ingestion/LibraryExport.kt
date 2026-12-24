@@ -1,6 +1,7 @@
 package com.gru.app.core.ingestion
 
 import com.gru.app.core.database.DocumentStore
+import com.gru.app.core.database.LibraryFeed
 import com.gru.app.core.database.LibraryStore
 import com.gru.app.core.model.Document
 import com.gru.app.core.model.DocumentType
@@ -30,6 +31,7 @@ class LibraryExport(
     private val files: FileStore,
     private val store: DocumentStore,
     private val library: LibraryStore,
+    private val feed: LibraryFeed,
 ) {
     /** A null [ids] means every document. Returns how many were written; [out] is closed. */
     suspend fun write(
@@ -71,6 +73,7 @@ class LibraryExport(
         zip.entry("$folder/text.txt") { zip.write(text.toByteArray()) }
         val structure = files.resolve(StorageArea.DOCUMENTS, DocumentFiles.structure(document.id, document.version))
         if (structure.isFile) zip.entry("$folder/structure.json") { structure.inputStream().use { it.copyTo(zip) } }
+        val marked = feed.bookmarks(document.id).first()
         val details =
             buildJsonObject {
                 put("title", document.title)
@@ -80,6 +83,7 @@ class LibraryExport(
                 put("subject", filing.subject)
                 put("archived", filing.archived)
                 putJsonArray("tags") { filing.tags.forEach { add(JsonPrimitive(it)) } }
+                putJsonArray("bookmarks") { marked.forEach { add(JsonPrimitive(it.page)) } }
             }
         zip.entry("$folder/details.json") { zip.write(details.toString().toByteArray()) }
     }

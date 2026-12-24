@@ -4,9 +4,11 @@ import com.gru.app.core.aiapi.ImageRef
 import com.gru.app.core.aiapi.OcrProvider
 import com.gru.app.core.aiapi.TextBlock
 import com.gru.app.core.common.AppResult
+import com.gru.app.core.model.BlockType
 import com.gru.app.core.model.DocumentPage
 import com.gru.app.core.model.DocumentType
 import com.gru.app.core.model.PageBlock
+import com.gru.app.core.model.PageBox
 import com.gru.app.core.model.PageSource
 import java.io.File
 
@@ -65,12 +67,21 @@ class PageReader(
         val blank = type == DocumentType.PDF && text.isBlank() && parsed.pictures == 0f
         val unread = ReadPage(embedded.copy(source = if (blank) PageSource.EMBEDDED else PageSource.NONE), asIs.blocks)
         val found = recognise(documentId, type, originals, number) ?: return unread
-        val layout = PageLayout.analyse(found.map(::line))
+        val layout = PageLayout.analyse(found.first.map(::line))
         val recognised = TextCleanup.repair(layout.text)
         return when {
-            recognised.isBlank() -> if (text.isBlank()) unread else asIs
-            letters(recognised) <= letters(text) -> asIs
-            else -> ReadPage(DocumentPage(documentId, number, recognised, PageSource.OCR, confidence(found)), layout.blocks)
+            recognised.isBlank() -> {
+                if (text.isBlank()) unread else asIs
+            }
+
+            letters(recognised) <= letters(text) -> {
+                asIs
+            }
+
+            else -> {
+                val page = DocumentPage(documentId, number, recognised, PageSource.OCR, confidence(found.first))
+                ReadPage(page, layout.blocks + selectable(found.first, found.second))
+            }
         }
     }
 
@@ -91,10 +102,10 @@ class PageReader(
         type: DocumentType,
         originals: List<File>,
         number: Int,
-    ): List<TextBlock>? {
+    ): Pair<List<TextBlock>, ImageRef>? {
         val image = images.page(documentId, type, originals, number) ?: return null
         return try {
-            (ocr.recognize(image, setOf("en")) as? AppResult.Ok)?.value?.let { blocks -> scale(blocks, image) }
+            (ocr.recognize(image, setOf("en")) as? AppResult.Ok)?.value?.let { blocks -> scale(blocks, image) to image }
         } finally {
             images.discard(image)
         }
@@ -121,6 +132,16 @@ class PageReader(
         val box = block.box
         return TextLine(block.text.raw, box?.left ?: 0f, box?.top ?: 0f, box?.right ?: 1f, box?.bottom ?: 1f, block.confidence)
     }
+
+    /** The recognised lines, placed on the page as printed. */
+    private fun selectable(
+        blocks: List<TextBlock>,
+        image: ImageRef,
+    ): List<PageBlock> =
+        PageLayout.readingOrder(blocks.map(::line)).map {
+            val box = Straighten.undo(PageBox(it.left, it.top, it.right, it.bottom), image.width, image.height, image.turned)
+            PageBlock(BlockType.LINE, TextCleanup.repair(it.text), box.left, box.top, box.right, box.bottom)
+        }
 
     /** Longer lines count for more. */
     private fun confidence(blocks: List<TextBlock>): Float {

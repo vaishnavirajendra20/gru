@@ -62,6 +62,7 @@ import java.io.File
 fun LibraryScreen(
     onBack: () -> Unit,
     onOpen: (String) -> Unit,
+    onFind: (String, String) -> Unit,
     viewModel: LibraryViewModel = hiltViewModel(),
     scanner: ScanViewModel = hiltViewModel(),
     browse: BrowseViewModel = hiltViewModel(),
@@ -109,7 +110,7 @@ fun LibraryScreen(
                 }
             }
             folderItems(state, browse)
-            items(state.hits) { hit -> HitCard(hit) { viewModel.openAt(hit, onOpen) } }
+            items(state.hits) { hit -> HitCard(hit) { viewModel.openAt(hit) { onFind(it, state.browse.search) } } }
             items(state.documents, key = { it.id }) { document ->
                 val actions = actionsFor(document.id, viewModel, onOpen, add, export)
                 DocumentCard(document, jobs[document.id], actions, state, browse)

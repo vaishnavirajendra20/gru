@@ -487,6 +487,20 @@ Decision:
 - The list reads 50 documents at a time.
 Limits: no conversation history, notes or flashcards exist yet, so the parts of docs/data/DELETION.md about them are not built. Archived files still show in search when "Archived" is on.
 
+## D-048 - Reader: selection model, scans, zoom and place
+Date: 2026-12-24 | Status: accepted | Part: 4.3
+Context: the plan asks for selection with exact source coordinates on PDFs, scans, pictures and text files, sharp zoom in bounded memory, and resume. The platform renderer draws pictures only and nothing kept where recognised words were.
+Decision:
+- Every file type is read through its reader PDF, so there is one selection model (`PageText`): characters with boxes. PDF text comes from PdfBox when needed. Recognised pages keep their lines and boxes as `LINE` page blocks, turned back from the straightened copy to the page as printed. Letters on a recognised line get equal shares of its width, so a word box on a scan is an estimate.
+- A selection is a `SourceRef` with page, character range in the stored page text (null when it cannot be lined up), one box per line and the chunk positions.
+- Zoom draws 512 px tiles of what is on screen over the fit-width picture; pictures and tiles share a cache of at most 48 MB. No new library.
+- dbSchema 13.0.0 adds scroll position and reading time to the reading place, and bookmarks. Bookmarks go into the export.
+- In-document search counts matches in stored page text; a library search hit opens the file with the same search.
+Limits: scans imported before this part have no saved lines and must be added again to be selectable. Selection stays within one page. Pages with a /Rotate entry were not tested.
+Measured (emulator, EMULATOR-ONLY): 300 text pages drawn at 1600 px, two runs gave p50 37 and 38 ms, p95 44 and 90 ms, max 56 and 129 ms; memory grew 24 MB across 100 jumps and 40 tiles. This times drawing the page, not the screen update.
+Evaluation (EMULATOR-ONLY, this PC): the suite is below the stored baseline both for the last commit without this part (citation 26/27, unanswerable refused 18/20, abstention 0.90) and with it (26/27, 19/20); answers differ in one unanswerable question only, plus a few ranked lists. The stored baseline was left as it was, and the owner chose to mark the part done and look at the gap later. `mechanics.pdf` had never been committed (`.gitignore`); it is regenerated, matches the manifest checksum and is now allowed.
+Links: `feature/reader/`, `core/ingestion/PageText.kt`, `core/ingestion/Straighten.kt`.
+
 ## OPEN DECISIONS (to be resolved in the part shown)
 - Runtime, models, embedding, vector index, PDF/OCR, handwriting, speech, symbolic engine, math renderer - Parts 0.5, 1.5-1.7 and the parts listed in AI_BUILD_PLAN.md section 5.2
 

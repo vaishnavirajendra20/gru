@@ -1,5 +1,6 @@
 package com.gru.app.core.ingestion
 
+import com.gru.app.core.model.PageBox
 import com.tom_roush.pdfbox.io.MemoryUsageSetting
 import com.tom_roush.pdfbox.pdmodel.PDDocument
 import com.tom_roush.pdfbox.text.PDFTextStripper
@@ -16,15 +17,21 @@ private const val BELOW = 0.5f
 /** Where a passage is printed, read with the same text reader that made the chunks, so the order matches. */
 object PdfPassageLocator {
     /** [page] starts at 1. Empty when the file cannot be read or the passage is not found. Call off the main thread. */
-    @Suppress("TooGenericExceptionCaught") // a damaged file makes the parser throw all kinds of runtime errors
     fun locate(
         file: File,
         page: Int,
         passage: String,
-    ): List<PageBox> =
+    ): List<PageBox> = PassageMatch.boxes(chars(file, page), passage)
+
+    /** The page's characters in reading order, with unprinted spaces and line breaks marked [NO_BOX]. */
+    @Suppress("TooGenericExceptionCaught") // a damaged file makes the parser throw all kinds of runtime errors
+    fun chars(
+        file: File,
+        page: Int,
+    ): List<PageChar> =
         try {
             PDDocument.load(file, MemoryUsageSetting.setupMixed(MEMORY_BYTES)).use {
-                PassageMatch.boxes(Reader().read(it, page), passage)
+                Reader().read(it, page)
             }
         } catch (ignored: IOException) {
             emptyList()
@@ -43,6 +50,14 @@ object PdfPassageLocator {
             endPage = page
             getText(document)
             return chars
+        }
+
+        override fun writeWordSeparator() {
+            chars += PageChar(" ", NO_BOX)
+        }
+
+        override fun writeLineSeparator() {
+            chars += PageChar("\n", NO_BOX)
         }
 
         override fun writeString(

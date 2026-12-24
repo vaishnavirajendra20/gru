@@ -1,0 +1,120 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R] /Count 9 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 222 >>
+stream
+BT /F1 12 Tf 14 TL 72 760 Td (Mechanics) Tj T* () Tj T* (Speed is the distance travelled divided by the time taken. Velocity is) Tj T* (speed in a given direction, so it is a vector, while speed is a) Tj T* (scalar.) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 251 >>
+stream
+BT /F1 12 Tf 14 TL 72 760 Td (Acceleration is the rate of change of velocity, measured in metres per) Tj T* (second squared. A car that goes from 0 to 20 metres per second in 5) Tj T* (seconds has an acceleration of 4 metres per second squared.) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 245 >>
+stream
+BT /F1 12 Tf 14 TL 72 760 Td (The equation of motion v = u + at links final velocity v, initial) Tj T* (velocity u, acceleration a and time t for constant acceleration.) Tj T* (Another is s = ut + \(1/2\)at^2, where s is the displacement.) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 11 0 R >>
+endobj
+11 0 obj
+<< /Length 228 >>
+stream
+BT /F1 12 Tf 14 TL 72 760 Td (Newton's first law says an object stays at rest or moves at constant) Tj T* (velocity unless a resultant force acts on it. This tendency to resist) Tj T* (changes in motion is called inertia.) Tj ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 13 0 R >>
+endobj
+13 0 obj
+<< /Length 244 >>
+stream
+BT /F1 12 Tf 14 TL 72 760 Td (Newton's second law states that the resultant force equals mass times) Tj T* (acceleration, F = ma. A force of 10 newtons on a 2 kilogram mass) Tj T* (produces an acceleration of 5 metres per second squared.) Tj ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 15 0 R >>
+endobj
+15 0 obj
+<< /Length 247 >>
+stream
+BT /F1 12 Tf 14 TL 72 760 Td (Newton's third law says that when body A exerts a force on body B,) Tj T* (body B exerts an equal and opposite force on body A. These two forces) Tj T* (act on different bodies, so they never cancel each other.) Tj ET
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 17 0 R >>
+endobj
+17 0 obj
+<< /Length 218 >>
+stream
+BT /F1 12 Tf 14 TL 72 760 Td (Weight is the force of gravity on an object and equals mass times) Tj T* (gravitational field strength, W = mg. Near the Earth's surface g is) Tj T* (about 9.8 newtons per kilogram.) Tj ET
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 19 0 R >>
+endobj
+19 0 obj
+<< /Length 232 >>
+stream
+BT /F1 12 Tf 14 TL 72 760 Td (Friction is a force that opposes the relative motion of two surfaces) Tj T* (in contact. The maximum friction force is the coefficient of friction) Tj T* (multiplied by the normal reaction force.) Tj ET
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 21 0 R >>
+endobj
+21 0 obj
+<< /Length 209 >>
+stream
+BT /F1 12 Tf 14 TL 72 760 Td (Momentum is mass times velocity, p = mv, and it is measured in) Tj T* (kilogram metres per second. In a closed system the total momentum is) Tj T* (conserved in collisions.) Tj ET
+endstream
+endobj
+xref
+0 22
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000169 00000 n 
+0000000266 00000 n 
+0000000392 00000 n 
+0000000665 00000 n 
+0000000791 00000 n 
+0000001093 00000 n 
+0000001219 00000 n 
+0000001515 00000 n 
+0000001643 00000 n 
+0000001923 00000 n 
+0000002051 00000 n 
+0000002347 00000 n 
+0000002475 00000 n 
+0000002774 00000 n 
+0000002902 00000 n 
+0000003172 00000 n 
+0000003300 00000 n 
+0000003584 00000 n 
+0000003712 00000 n 
+trailer
+<< /Size 22 /Root 1 0 R >>
+startxref
+3973
+%%EOF

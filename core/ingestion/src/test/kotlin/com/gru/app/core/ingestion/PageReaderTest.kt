@@ -5,6 +5,7 @@ import com.gru.app.core.aiapi.OcrProvider
 import com.gru.app.core.aiapi.TextBlock
 import com.gru.app.core.common.AppResult
 import com.gru.app.core.model.AppError
+import com.gru.app.core.model.BlockType
 import com.gru.app.core.model.DocumentType
 import com.gru.app.core.model.PageSource
 import com.gru.app.core.model.UntrustedText
@@ -51,6 +52,13 @@ class PageReaderTest {
         confidence: Float,
     ) {
         recognised = AppResult.Ok(listOf(TextBlock(UntrustedText(text), null, confidence)))
+    }
+
+    @Test
+    fun aScanKeepsItsLinesSoThatTheyCanBeSelected() {
+        says("Recognised words from the scan.", 0.95f)
+        val found = runBlocking { reader.read("d", DocumentType.PDF, emptyList(), 1, ParsedPage("", pictures = 1f)) }
+        assertEquals(listOf("Recognised words from the scan."), found.blocks.filter { it.type == BlockType.LINE }.map { it.text })
     }
 
     private val typed = "A page that already carries enough of its own text."

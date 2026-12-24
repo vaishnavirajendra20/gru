@@ -75,7 +75,8 @@ data class DocumentPage(
     val doubtful: Boolean get() = source == PageSource.NONE || (confidence ?: 1f) < DOUBTFUL_CONFIDENCE
 }
 
-enum class BlockType { FORMULA, TABLE }
+/** [LINE] is one recognised line of a scanned page, kept in reading order so that its text can be selected. */
+enum class BlockType { FORMULA, TABLE, LINE }
 
 /**
  * A part of a page that plain text does not carry well (plan T3.2.5, T3.2.6). [text] is a best effort; a table has

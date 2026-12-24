@@ -1,0 +1,112 @@
+package com.gru.app.core.ingestion
+
+import com.gru.app.core.model.PageBlock
+import com.gru.app.core.model.PageBox
+import kotlin.math.abs
+
+/** Stands for a space or line break that is not printed: it has no place on the page. */
+val NO_BOX = PageBox(0f, 0f, 0f, 0f)
+
+// How far outside a character, in fractions of the page, a touch still picks it.
+private const val REACH = 0.02f
+
+/**
+ * The characters of one page and where each is printed, for selecting and finding (plan T4.3.2, T4.3.3). PDF text,
+ * documents drawn as PDF and recognised scans all become this, so selection works the same on all of them.
+ */
+class PageText(
+    private val chars: List<PageChar>,
+) {
+    val isEmpty: Boolean get() = chars.all { it.box == NO_BOX }
+
+    /** The character at a point of the page, or the nearest on the same line; null away from any text. */
+    fun indexAt(
+        x: Float,
+        y: Float,
+    ): Int? {
+        var best: Int? = null
+        var distance = Float.MAX_VALUE
+        chars.forEachIndexed { i, char ->
+            val box = char.box
+            if (box == NO_BOX || char.text.isBlank()) return@forEachIndexed
+            val across = maxOf(box.left - x, x - box.right, 0f)
+            val down = maxOf(box.top - y, y - box.bottom, 0f)
+            // Lines are close together, so missing a line counts for more than missing a letter.
+            val far = across + down * LINE_WEIGHT + abs((box.top + box.bottom) / 2 - y) * TIE
+            if (across <= REACH && down <= REACH && far < distance) {
+                best = i
+                distance = far
+            }
+        }
+        return best
+    }
+
+    /** The word around [index]. */
+    fun wordAt(index: Int): IntRange {
+        var start = index
+        var end = index
+        while (start > 0 && !chars[start - 1].text.isBlank()) start--
+        while (end < chars.lastIndex && !chars[end + 1].text.isBlank()) end++
+        return start..end
+    }
+
+    /** Whole words from the word at [anchor] to the word at [focus], whichever comes first. */
+    fun between(
+        anchor: Int,
+        focus: Int,
+    ): IntRange {
+        val first = wordAt(minOf(anchor, focus))
+        val last = wordAt(maxOf(anchor, focus))
+        return first.first..last.last
+    }
+
+    fun text(range: IntRange): String =
+        chars
+            .slice(range)
+            .joinToString("") { it.text }
+            .trim()
+
+    /** How many times the text of [range] is printed earlier on the page, so that the right one is found again. */
+    fun occurrence(range: IntRange): Int {
+        fun plain(part: List<PageChar>) = part.joinToString("") { it.text }.filterNot(Char::isWhitespace)
+        val before = plain(chars.subList(0, range.first)).length
+        val wanted = plain(chars.slice(range))
+        val all = plain(chars)
+        return generateSequence(all.indexOf(wanted)) { all.indexOf(wanted, it + 1) }
+            .takeWhile { it in 0 until before }
+            .count()
+    }
+
+    /** One box for each printed line of [range]. */
+    fun boxes(range: IntRange): List<PageBox> =
+        PassageMatch.lines(chars.slice(range).filter { it.box != NO_BOX && !it.text.isBlank() }.map { it.box })
+
+    /** Every place [query] is printed, in reading order. Case, and how spaces are printed, do not matter. */
+    fun find(query: String): List<IntRange> {
+        val text = StringBuilder()
+        val owner = mutableListOf<Int>()
+        chars.forEachIndexed { i, char ->
+            char.text.forEach {
+                TextMatches.append(text, it)
+                while (owner.size < text.length) owner += i
+            }
+        }
+        return TextMatches.of(text.toString(), query).map { owner[it.first]..owner[it.last] }
+    }
+
+    companion object {
+        private const val LINE_WEIGHT = 4f
+        private const val TIE = 0.1f
+
+        /** Recognised lines carry no place for each letter, so each gets an equal share of its line's width. */
+        fun ofLines(lines: List<PageBlock>): PageText =
+            PageText(
+                lines.flatMap { line ->
+                    val each = (line.right - line.left) / line.text.length.coerceAtLeast(1)
+                    line.text.mapIndexed { i, c ->
+                        PageChar(c.toString(), PageBox(line.left + each * i, line.top, line.left + each * (i + 1), line.bottom))
+                    } + PageChar("\n", NO_BOX)
+                },
+            )
+    }
+}

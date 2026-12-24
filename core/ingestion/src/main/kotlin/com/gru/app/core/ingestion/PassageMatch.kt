@@ -1,14 +1,7 @@
 package com.gru.app.core.ingestion
 
+import com.gru.app.core.model.PageBox
 import java.text.Normalizer
-
-/** A rectangle on a page, each side as a fraction of the page's width or height, from the top left. */
-data class PageBox(
-    val left: Float,
-    val top: Float,
-    val right: Float,
-    val bottom: Float,
-)
 
 /** One character of a page's text and where it is printed. */
 data class PageChar(
@@ -41,7 +34,7 @@ object PassageMatch {
     /** Ligatures and other compatibility forms become plain letters on both sides. */
     private fun plain(text: String) = Normalizer.normalize(text, Normalizer.Form.NFKC).filterNot(Char::isWhitespace)
 
-    private fun lines(boxes: List<PageBox>): List<PageBox> {
+    internal fun lines(boxes: List<PageBox>): List<PageBox> {
         val lines = mutableListOf<PageBox>()
         for (box in boxes) {
             val line = lines.lastOrNull()
