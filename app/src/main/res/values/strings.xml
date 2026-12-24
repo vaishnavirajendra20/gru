@@ -1,4 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Gru</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_library">Library</string>
+    <string name="nav_notebooks">Notes</string>
+    <string name="nav_tutor">Tutor</string>
+    <string name="nav_settings">Models</string>
+    <string name="pane_divider">Resize the two panels</string>
+    <string name="ask_beside_notes">Ask AI</string>
 </resources>

@@ -47,7 +47,7 @@ private enum class Naming { NOTEBOOK, FOLDER }
 /** Plan Part 4.6: the notebooks, by folder, with a search through everything written in them. */
 @Composable
 fun NotebooksScreen(
-    onBack: () -> Unit,
+    onBack: (() -> Unit)?,
     onOpen: (notebookId: String, pageId: String?) -> Unit,
     viewModel: NotebooksViewModel = hiltViewModel(),
 ) {
@@ -59,7 +59,7 @@ fun NotebooksScreen(
         LazyColumn(Modifier.safeDrawingPadding().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    TextButton(onClick = onBack) { Text(stringResource(R.string.notes_back)) }
+                    onBack?.let { TextButton(onClick = it) { Text(stringResource(R.string.notes_back)) } }
                     Text(stringResource(R.string.notes_title), style = MaterialTheme.typography.headlineMedium)
                     OutlinedTextField(
                         query,

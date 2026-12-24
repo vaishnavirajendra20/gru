@@ -40,6 +40,7 @@ fun AskScreen(
     onBack: () -> Unit,
     onOpenModels: () -> Unit,
     viewModel: AskViewModel = hiltViewModel(),
+    onKeep: ((String) -> Unit)? = null,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val activity = LocalActivity.current
@@ -60,7 +61,7 @@ fun AskScreen(
                 Text(stringResource(R.string.ask_title), style = MaterialTheme.typography.headlineMedium)
                 Text(stringResource(R.string.ask_note), style = MaterialTheme.typography.bodySmall)
                 SessionMenu(state, viewModel)
-                Transcript(state)
+                Transcript(state, onKeep)
                 Reply(state)
             }
             Composer(state, viewModel, onOpenModels)
@@ -106,7 +107,10 @@ private fun Composer(
 
 /** Every message kept; the model may see only the newest of them. */
 @Composable
-private fun Transcript(state: AskState) {
+private fun Transcript(
+    state: AskState,
+    onKeep: ((String) -> Unit)?,
+) {
     state.earlier?.let {
         val note = if (it.byModel) R.string.ask_summarised else R.string.ask_left_out
         Text(stringResource(note), style = MaterialTheme.typography.bodySmall)
@@ -118,6 +122,9 @@ private fun Transcript(state: AskState) {
                     val who = if (message.role == Role.USER) R.string.ask_you else R.string.ask_model
                     Text(stringResource(who), style = MaterialTheme.typography.labelMedium)
                     Text(message.text)
+                    if (onKeep != null && message.role != Role.USER) {
+                        TextButton(onClick = { onKeep(message.text) }) { Text(stringResource(R.string.ask_add_to_page)) }
+                    }
                 }
             }
         }

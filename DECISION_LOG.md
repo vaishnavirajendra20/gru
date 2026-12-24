@@ -548,6 +548,16 @@ Date: 2026-12-24 | Part: 4.7 | Status: accepted
 - Export: PNG and SVG of one drawing; the notebook PDF draws the lines as lines; data exports hold the stroke file (and SVG from the notebook screen).
 Limits: latency, writing feel, palm rejection and tilt were not tried on hardware; tilt is stored and not drawn. No hover cursor or double-tap toggle. Selection takes whole strokes, to move or delete. Undo lasts one sitting. Handwriting is not searched or read (Stage 8); strokes are only grouped into lines. Very large drawings were not measured.
 
+## D-053 - Split screen: the app joins the screens, and layout follows window width
+Date: 2026-12-24 | Part: 4.8 | Status: accepted
+- From 600 dp wide: reader beside a panel (tutor, notes, or the place kept for diagrams) with a draggable divider; a notebook page beside the tutor. Narrower: the panel is a sheet under the page, the tutor under the notebook page.
+- Feature modules still do not depend on each other: the reader takes the notes panel from the app, which runs the notebook screens in a navigation graph of their own. The notebook and tutor are joined in the app.
+- Panels are movable content, so what is in them survives a change between side by side and stacked.
+- A rail from 600 dp; below it a bottom bar on the top-level screens. Only destinations that exist are listed (Home, Library, Notes, Tutor, Models); Testbook and Progress come with their parts.
+- Words are dragged with "Hold to drag" on the selection bar, shown while notes are open; they arrive as an excerpt linked to the page. Text from other apps arrives as typed text. A tutor answer goes to the page as an AI block.
+- On a folding screen the reader's divider starts at a vertical fold.
+Limits: resizing was tried by changing the emulator's screen size, not with Android split-screen, a real rotation or a foldable. No screenshot tests (they need another library). "Add to page" was not tried with a model. The divider of the notebook layout ignores the fold.
+
 ## OPEN DECISIONS (to be resolved in the part shown)
 - Runtime, models, embedding, vector index, PDF/OCR, handwriting, speech, symbolic engine, math renderer - Parts 0.5, 1.5-1.7 and the parts listed in AI_BUILD_PLAN.md section 5.2
 

@@ -25,6 +25,15 @@ import androidx.compose.ui.unit.dp
 // A drag of this many pixels moves the sheet one height.
 private const val DRAG_STEP = 60f
 
+/** What the panel beside the pages can hold (plan T4.8.1). */
+internal enum class Side(
+    val label: Int,
+) {
+    TUTOR(R.string.side_tutor),
+    NOTES(R.string.side_notes),
+    DIAGRAM(R.string.side_diagram),
+}
+
 /** How much of a narrow window the chat takes from the bottom; [PEEK] is only its title line. */
 internal enum class SheetHeight {
     PEEK,
@@ -43,11 +52,25 @@ internal class ChatPlace(
     val wide: Boolean,
     private val open: MutableState<Boolean>,
     private val height: MutableState<SheetHeight>,
+    private val panel: MutableState<Side>,
 ) {
     val sheet: SheetHeight get() = height.value
     val shown: Boolean get() = if (wide) open.value else sheet != SheetHeight.PEEK
 
+    /** What the panel holds. */
+    var side: Side
+        get() = panel.value
+        set(value) {
+            panel.value = value
+        }
+
+    /** Brings the tutor into view. */
     fun show() {
+        side = Side.TUTOR
+        uncoverPanel()
+    }
+
+    private fun uncoverPanel() {
         if (wide) {
             open.value = true
         } else if (sheet == SheetHeight.PEEK) {
@@ -57,11 +80,20 @@ internal class ChatPlace(
 
     fun toggle() {
         if (!shown) {
-            show()
+            uncoverPanel()
         } else if (wide) {
             open.value = false
         } else {
             height.value = SheetHeight.PEEK
+        }
+    }
+
+    /** Opens in the new width what was open in the old one. */
+    fun follow() {
+        if (wide && sheet != SheetHeight.PEEK) {
+            open.value = true
+        } else if (!wide && open.value && sheet == SheetHeight.PEEK) {
+            height.value = SheetHeight.HALF
         }
     }
 
@@ -72,6 +104,7 @@ internal class ChatPlace(
 
     /** Shows the chat with the page still in sight above it. */
     fun beside() {
+        side = Side.TUTOR
         if (wide) open.value = true else height.value = SheetHeight.HALF
     }
 

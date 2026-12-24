@@ -27,11 +27,14 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.movableContentOf
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -44,6 +47,8 @@ import androidx.compose.ui.input.key.isShiftPressed
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -78,16 +83,20 @@ fun ReaderScreen(
     onOpenModels: () -> Unit,
     onOpen: (String) -> Unit,
     viewModel: ReaderViewModel = hiltViewModel(),
+    notes: (@Composable (Modifier) -> Unit)? = null,
+    hinge: Int? = null,
 ) {
     LaunchedEffect(viewModel) { viewModel.open.collect(onOpen) }
     var paged by rememberSaveable { mutableStateOf(false) }
     var panel by rememberSaveable { mutableStateOf(Panel.NONE) }
     val open = rememberSaveable { mutableStateOf(true) }
     val sheet = rememberSaveable { mutableStateOf(SheetHeight.PEEK) }
+    val side = rememberSaveable { mutableStateOf(Side.TUTOR) }
     ScreenEffects(viewModel)
     Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         BoxWithConstraints(modifier = Modifier.safeDrawingPadding()) {
-            val chat = ChatPlace(maxWidth >= SIDE_BY_SIDE, open, sheet)
+            val chat = ChatPlace(maxWidth >= SIDE_BY_SIDE, open, sheet, side)
+            KeepOpen(chat)
             // On a narrow window the chat is a sheet over the page, so Back lowers it first.
             BackHandler(enabled = !chat.wide && chat.shown) { chat.uncover() }
             // Arriving from a library search, the hit is what was asked for, so the chat must not cover it.
@@ -101,7 +110,8 @@ fun ReaderScreen(
                 Header(file.title, chat.wide, onBack) { Actions(viewModel, file.sections, chat) { panel = it } }
                 FindBar(viewModel)
                 val startShare = if (this@BoxWithConstraints.maxWidth >= EXPANDED) EXPANDED_SHARE else MEDIUM_SHARE
-                Reading(viewModel, chat, paged, startShare, onOpenModels, Modifier.weight(1f))
+                val split = Split(startShare, hinge, notes)
+                Reading(viewModel, chat, paged, split, onOpenModels, Modifier.weight(1f))
             }
             AnnotationDialog(viewModel, chat::show)
             SaveDialog(viewModel.notes)
@@ -110,38 +120,85 @@ fun ReaderScreen(
     }
 }
 
-/** The pages and the chat: side by side on a wide window, the chat a sheet under the page on a narrow one. */
+/** A panel in use stays open when the window becomes wider or narrower (plan T4.8.2). */
+@Composable
+private fun KeepOpen(place: ChatPlace) {
+    var wasWide by rememberSaveable { mutableStateOf(place.wide) }
+    LaunchedEffect(place.wide) {
+        if (wasWide != place.wide) place.follow()
+        wasWide = place.wide
+    }
+}
+
+/** How the area is divided: where the divider starts, where a fold is, and what else the panel can hold. */
+private class Split(
+    val start: Float,
+    val hinge: Int?,
+    val notes: (@Composable (Modifier) -> Unit)?,
+)
+
+/** The pages and the panel: side by side on a wide window, the panel a sheet under the page on a narrow one. */
 @Composable
 private fun Reading(
     viewModel: ReaderViewModel,
     place: ChatPlace,
     paged: Boolean,
-    startShare: Float,
+    split: Split,
     onOpenModels: () -> Unit,
     modifier: Modifier,
 ) {
-    var share by rememberSaveable { mutableFloatStateOf(startShare) }
-    val pages = @Composable { area: Modifier -> PageList(viewModel, paged, area) { study(viewModel, place, it) } }
-    // A citation on a narrow window has to uncover the page it opens.
-    val chat = @Composable { area: Modifier ->
-        ChatPanel(viewModel, onOpenModels, area) { if (!place.wide) place.beside() }
+    val notesShown = place.shown && place.side == Side.NOTES
+    val pages = @Composable { area: Modifier ->
+        CompositionLocalProvider(LocalNotesShown provides notesShown) {
+            PageList(viewModel, paged, area) { study(viewModel, place, it) }
+        }
     }
-    if (place.wide) {
-        BoxWithConstraints(modifier) {
-            val total = with(LocalDensity.current) { maxWidth.toPx() }
-            Row(Modifier.fillMaxSize()) {
-                pages((if (place.shown) Modifier.fillMaxWidth(share) else Modifier.fillMaxWidth()).fillMaxHeight())
-                if (place.shown) {
-                    Divider { dragged -> share = (share + dragged / total).coerceIn(LEAST_SHARE, MOST_SHARE) }
-                    chat(Modifier.weight(1f).fillMaxHeight())
+    val now by rememberUpdatedState(place)
+    val notes by rememberUpdatedState(split.notes)
+    // Movable, so that what is in the panel survives its move between beside the page and under it.
+    val panel =
+        remember {
+            movableContentOf { area: Modifier ->
+                SidePanel(now.side, { now.side = it }, notes, area) { inside ->
+                    // A citation on a narrow window has to uncover the page it opens.
+                    ChatPanel(viewModel, onOpenModels, inside) { if (!now.wide) now.beside() }
                 }
             }
         }
+    if (place.wide) {
+        SideBySide(place.shown, split, modifier, pages, panel)
     } else {
         Column(modifier) {
             if (place.sheet != SheetHeight.FULL) pages(Modifier.weight(1f).fillMaxWidth())
             val height = if (place.sheet == SheetHeight.PEEK) Modifier else Modifier.weight(1f)
-            ChatSheet(place.sheet, place::resize, height, chat)
+            ChatSheet(place.sheet, place::resize, height, panel)
+        }
+    }
+}
+
+@Composable
+private fun SideBySide(
+    shown: Boolean,
+    split: Split,
+    modifier: Modifier,
+    pages: @Composable (Modifier) -> Unit,
+    panel: @Composable (Modifier) -> Unit,
+) {
+    var share by rememberSaveable { mutableFloatStateOf(split.start) }
+    var left by remember { mutableStateOf<Float?>(null) }
+    BoxWithConstraints(modifier.onGloballyPositioned { left = it.positionInWindow().x }) {
+        val total = with(LocalDensity.current) { maxWidth.toPx() }
+        // On a folding screen the divider starts at the fold; it can still be dragged.
+        LaunchedEffect(split.hinge, left != null, total) {
+            val at = left ?: return@LaunchedEffect
+            split.hinge?.let { hingeShare(it, at, total, LEAST_SHARE..MOST_SHARE) }?.let { share = it }
+        }
+        Row(Modifier.fillMaxSize()) {
+            pages((if (shown) Modifier.fillMaxWidth(share) else Modifier.fillMaxWidth()).fillMaxHeight())
+            if (shown) {
+                Divider { dragged -> share = (share + dragged / total).coerceIn(LEAST_SHARE, MOST_SHARE) }
+                panel(Modifier.weight(1f).fillMaxHeight())
+            }
         }
     }
 }

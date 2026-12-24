@@ -17,6 +17,12 @@ data class SourceLink(
     val annotationId: String? = null,
 )
 
+/** The names under which words dragged out of a document say where they are from (plan T4.8.2). */
+object NoteDrag {
+    const val DOCUMENT = "com.gru.app.documentId"
+    const val PAGE = "com.gru.app.page"
+}
+
 /** [folderId] is a folder of the library, which holds notebooks as well as files. */
 data class Notebook(
     val id: String,

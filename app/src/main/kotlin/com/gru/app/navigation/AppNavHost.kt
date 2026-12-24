@@ -1,13 +1,43 @@
 package com.gru.app.navigation
 
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.only
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBarDefaults
+import androidx.compose.material3.NavigationRailDefaults
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi
+import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.gru.app.R
 import com.gru.app.feature.dashboard.DashboardActions
 import com.gru.app.feature.dashboard.DashboardScreen
 import com.gru.app.feature.library.LibraryScreen
 import com.gru.app.feature.notebook.NotePageScreen
+import com.gru.app.feature.notebook.NotePageViewModel
 import com.gru.app.feature.notebook.NotebooksScreen
 import com.gru.app.feature.reader.ReaderScreen
 import com.gru.app.feature.settings.ModelsScreen
@@ -17,7 +47,59 @@ import com.gru.app.feature.tutor.AskScreen
 @Composable
 fun AppNavHost() {
     val navController = rememberNavController()
-    NavHost(navController = navController, startDestination = Routes.HOME) {
+    val route =
+        navController
+            .currentBackStackEntryAsState()
+            .value
+            ?.destination
+            ?.route
+    val go = { to: Destination ->
+        navController.navigate(to.route) {
+            popUpTo(Routes.HOME) { saveState = true }
+            launchSingleTop = true
+            restoreState = true
+        }
+    }
+    Frame(route, go) { modifier -> Screens(navController, modifier) }
+}
+
+/** A rail beside the screens on a wide window; on a narrow one a bar under the top-level screens (UX spec 2). */
+@Composable
+private fun Frame(
+    route: String?,
+    onGo: (Destination) -> Unit,
+    content: @Composable (Modifier) -> Unit,
+) {
+    Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+        BoxWithConstraints {
+            val rail = maxWidth >= WIDE
+            val typing = WindowInsets.ime.getBottom(LocalDensity.current) > 0
+            val bar = !rail && !typing && Destination.entries.any { it.route == route }
+            Row(Modifier.fillMaxSize()) {
+                if (rail) AppRail(route, onGo)
+                Column(Modifier.weight(1f).fillMaxHeight()) {
+                    // What the rail or bar already keeps clear of the system's edges is not kept clear twice.
+                    val taken =
+                        when {
+                            rail -> NavigationRailDefaults.windowInsets.only(WindowInsetsSides.Start)
+                            bar -> NavigationBarDefaults.windowInsets.only(WindowInsetsSides.Bottom)
+                            else -> WindowInsets(0)
+                        }
+                    content(Modifier.weight(1f).consumeWindowInsets(taken))
+                    if (bar) AppBottomBar(route, onGo)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun Screens(
+    navController: NavHostController,
+    modifier: Modifier,
+) {
+    val hinge = hinge()
+    NavHost(navController = navController, startDestination = Routes.HOME, modifier = modifier) {
         composable(Routes.HOME) {
             DashboardScreen(
                 DashboardActions(
@@ -44,6 +126,8 @@ fun AppNavHost() {
                 onBack = { navController.popBackStack() },
                 onOpenModels = { navController.navigate(Routes.MODELS) },
                 onOpen = { navController.navigate(Routes.reader(it)) },
+                notes = { modifier -> NotesPane({ navController.navigate(Routes.reader(it)) }, modifier) },
+                hinge = hinge,
             )
         }
         composable(Routes.NOTEBOOKS) {
@@ -52,9 +136,42 @@ fun AppNavHost() {
                 onOpen = { id, page -> navController.navigate(Routes.notebook(id, page)) },
             )
         }
-        composable(Routes.NOTEBOOK) {
-            NotePageScreen(onBack = { navController.popBackStack() }, onOpenFile = { navController.navigate(Routes.reader(it)) })
-        }
+        composable(Routes.NOTEBOOK) { NotebookWithTutor(navController) }
         composable(Routes.MODELS) { ModelsScreen(onBack = { navController.popBackStack() }) }
     }
 }
+
+/** A notebook page, with the tutor beside it when asked for (plan T4.8.1); its answers can be put on the page. */
+@Composable
+private fun NotebookWithTutor(navController: NavHostController) {
+    val notes: NotePageViewModel = hiltViewModel()
+    var asking by rememberSaveable { mutableStateOf(false) }
+    val tutor = @Composable {
+        AskScreen(
+            onBack = { asking = false },
+            onOpenModels = { navController.navigate(Routes.MODELS) },
+            onKeep = notes::keepAnswer,
+        )
+    }
+    SplitPane(side = tutor.takeIf { asking }) {
+        NotePageScreen(
+            onBack = { navController.popBackStack() },
+            onOpenFile = { navController.navigate(Routes.reader(it)) },
+            viewModel = notes,
+        ) {
+            TextButton(onClick = { asking = !asking }) { Text(stringResource(R.string.ask_beside_notes)) }
+        }
+    }
+}
+
+/** Where a folding screen's fold divides the window from top to bottom, in pixels; null on other screens. */
+@OptIn(ExperimentalMaterial3AdaptiveApi::class)
+@Composable
+private fun hinge(): Int? =
+    currentWindowAdaptiveInfoV2()
+        .windowPosture.hingeList
+        .firstOrNull { it.isVertical && it.isSeparating }
+        ?.bounds
+        ?.center
+        ?.x
+        ?.toInt()

@@ -2,7 +2,9 @@ package com.gru.app.feature.reader
 
 import android.content.ClipData
 import android.content.ClipboardManager
+import android.os.PersistableBundle
 import androidx.annotation.StringRes
+import androidx.compose.foundation.draganddrop.dragAndDropSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraintsScope
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -22,6 +24,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draganddrop.DragAndDropTransferData
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
@@ -33,6 +36,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.gru.app.core.model.AnnotationType
 import com.gru.app.core.model.BlockKind
 import com.gru.app.core.model.HighlightColour
+import com.gru.app.core.model.NoteDrag
 import com.gru.app.core.model.SourceLink
 import com.gru.app.core.model.StudyAction
 
@@ -93,6 +97,21 @@ internal fun barPosition(
     )
 }
 
+/** The chosen words as something to drop on a notebook page, which keeps where they are from. */
+private fun dragged(
+    words: String,
+    documentId: String,
+    page: Int,
+): DragAndDropTransferData {
+    val clip = ClipData.newPlainText(null, words)
+    clip.description.extras =
+        PersistableBundle().apply {
+            putString(NoteDrag.DOCUMENT, documentId)
+            putInt(NoteDrag.PAGE, page)
+        }
+    return DragAndDropTransferData(clip)
+}
+
 /** The toolbar by the selected words; [words] is where they are in the reading area. */
 @Composable
 internal fun BoxWithConstraintsScope.SelectionOverlay(
@@ -118,7 +137,8 @@ internal fun BoxWithConstraintsScope.SelectionOverlay(
             }
         }
     Box(place) {
-        SelectionToolbar(compact = this@SelectionOverlay.maxWidth < ALL_ACTIONS) { choice ->
+        val drag = { dragged(chosen.text, chosen.source.documentId, chosen.page) }.takeIf { LocalNotesShown.current }
+        SelectionToolbar(this@SelectionOverlay.maxWidth < ALL_ACTIONS, drag) { choice ->
             when (choice) {
                 is Choice.Study -> {
                     onStudy(choice.action)
@@ -156,6 +176,7 @@ internal fun BoxWithConstraintsScope.SelectionOverlay(
 @Composable
 internal fun SelectionToolbar(
     compact: Boolean,
+    drag: (() -> DragAndDropTransferData)? = null,
     onChoose: (Choice) -> Unit,
 ) {
     val shown = if (compact) StudyAction.entries.take(FIRST_ACTIONS) else StudyAction.entries
@@ -166,6 +187,14 @@ internal fun SelectionToolbar(
                 TextButton(onClick = { onChoose(Choice.Study(action)) }) { Text(stringResource(action.label)) }
             }
             More(StudyAction.entries - shown.toSet(), onChoose)
+            drag?.let { words ->
+                Text(
+                    stringResource(R.string.reader_drag),
+                    Modifier.dragAndDropSource { _ -> words() }.padding(horizontal = 12.dp, vertical = 14.dp),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+            }
         }
     }
 }

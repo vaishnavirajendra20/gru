@@ -35,6 +35,7 @@ fun NotePageScreen(
     onBack: () -> Unit,
     onOpenFile: (String) -> Unit,
     viewModel: NotePageViewModel = hiltViewModel(),
+    actions: @Composable () -> Unit = {},
 ) {
     val open by viewModel.open.collectAsStateWithLifecycle()
     LaunchedEffect(viewModel) { viewModel.openFile.collect(onOpenFile) }
@@ -49,10 +50,14 @@ fun NotePageScreen(
         }
         Column(Modifier.safeDrawingPadding().imePadding().padding(horizontal = 16.dp)) {
             val page = open.page
-            Bar(open, viewModel, onBack)
+            Bar(open, viewModel, onBack, actions)
             if (page != null) {
                 LazyColumn(
-                    Modifier.weight(1f).fillMaxWidth().paper(page.template),
+                    Modifier
+                        .weight(1f)
+                        .fillMaxWidth()
+                        .paper(page.template)
+                        .takesWords(viewModel::drop),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     item(key = "title-${page.id}") { Title(page, viewModel) }
@@ -70,6 +75,7 @@ private fun Bar(
     open: OpenPage,
     viewModel: NotePageViewModel,
     onBack: () -> Unit,
+    actions: @Composable () -> Unit,
 ) {
     FlowRow(Modifier.fillMaxWidth()) {
         TextButton(onClick = onBack) { Text(stringResource(R.string.notes_back)) }
@@ -82,6 +88,7 @@ private fun Bar(
         }
         TextButton(onClick = viewModel::addPage, enabled = open.page != null) { Text(stringResource(R.string.note_add_page)) }
         open.page?.let { PageMenu(open, it, viewModel) }
+        actions()
     }
 }
 

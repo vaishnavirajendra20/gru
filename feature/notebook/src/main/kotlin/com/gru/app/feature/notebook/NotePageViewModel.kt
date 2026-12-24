@@ -137,6 +137,24 @@ class NotePageViewModel
             viewModelScope.launch { notebooks.deletePage(page.id) }
         }
 
+        /** Puts an answer of the tutor on the page, labelled as AI-written (plan T4.8.2). */
+        fun keepAnswer(text: String) = append(BlockKind.AI, text, null)
+
+        /** Words dropped on the page: an excerpt if they say which file they are from, typed text if not. */
+        fun drop(
+            text: String,
+            link: SourceLink?,
+        ) = append(if (link == null) BlockKind.TEXT else BlockKind.EXCERPT, text, link)
+
+        private fun append(
+            kind: BlockKind,
+            text: String,
+            link: SourceLink?,
+        ) {
+            val page = open.value.page ?: return
+            viewModelScope.launch { content.add(page.id, kind, text, link) }
+        }
+
         fun change(page: NotePage) {
             viewModelScope.launch { notebooks.save(page.copy(title = typed.titles[page.id] ?: page.title)) }
         }
@@ -191,6 +209,13 @@ class PageContent(
     private val newId: () -> String,
     private val now: () -> Long,
 ) {
+    suspend fun add(
+        pageId: String,
+        kind: BlockKind,
+        text: String,
+        link: SourceLink?,
+    ) = store.append(pageId, listOf(NoteBlock(newId(), pageId, 0, kind, text, link = link)))
+
     suspend fun addText(pageId: String) = store.append(pageId, listOf(NoteBlock(newId(), pageId, 0, BlockKind.TEXT)))
 
     /** False if the picture could not be copied in. */
