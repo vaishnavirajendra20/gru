@@ -14,6 +14,8 @@ data class Signals(
     val attempted: Boolean = false,
     /** Chosen by the student, or worked out from what they have done. */
     val level: Depth? = null,
+    /** The student pressed for the whole solution. */
+    val outright: Boolean = false,
 )
 
 /** How one request is to be taught (plan section 8.4). [reason] is shown to the student who asks why. */
@@ -68,7 +70,7 @@ object PolicyEngine {
         signals: Signals = Signals(),
     ): PolicyDecision {
         val rules = TeachingLibrary.rules(mode)
-        val outright = askedOutright(question)
+        val outright = signals.outright || askedOutright(question)
         val hint = hintLevel(task, mode, rules, outright, signals)
         val level = signals.level ?: Depth.INTERMEDIATE
         val guidance = listOf(rules.guidance, wording(level)).filter(String::isNotEmpty).joinToString(" ")

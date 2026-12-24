@@ -175,6 +175,8 @@ class ReaderViewModel
                     turn.about.orEmpty(),
                     surrounding = "",
                     question = turn.question,
+                    help = turn.help,
+                    tried = turn.tried,
                 )
             return ActionContext(
                 request.copy(teachingMode = teaching.mode.value.id, depth = turn.depth),

@@ -5,6 +5,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.gru.app.core.model.ActionRequest
 import com.gru.app.core.model.Depth
+import com.gru.app.core.model.HelpMove
 import com.gru.app.core.model.StudyAction
 import com.gru.app.core.retrieval.GroundedResult
 import com.gru.app.core.teaching.MOST_WORDS
@@ -30,6 +31,9 @@ data class ChatTurn(
     val cut: Boolean = false,
     /** The whole request of an action chosen on the page; null for a typed question. */
     val request: ActionRequest? = null,
+    /** Set when the turn asks for more help with the problem in [question]. */
+    val help: HelpMove? = null,
+    val tried: String? = null,
     /** Set when the answer was asked for again, simpler or deeper. */
     val depth: Depth? = null,
     /** Nothing can do [action] yet. */
@@ -75,11 +79,16 @@ class ReaderChat(
 
     private val running get() = mutable.value.lastOrNull()?.running == true
 
-    fun ask(question: String) {
+    /** A typed question, or with [help] the next move on the problem it names. */
+    fun ask(
+        question: String,
+        help: HelpMove? = null,
+        tried: String? = null,
+    ) {
         if (question.isBlank() || running) return
         val words = attached.value
         detach()
-        begin(ChatTurn(question.trim(), about = words))
+        begin(ChatTurn(question.trim(), about = words, help = help, tried = tried))
     }
 
     /** An action on selected words. It takes the place of a reply still being made. */

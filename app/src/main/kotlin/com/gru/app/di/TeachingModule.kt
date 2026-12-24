@@ -3,15 +3,18 @@ package com.gru.app.di
 import android.content.Context
 import androidx.core.content.edit
 import com.gru.app.core.common.ContentFreeLogger
+import com.gru.app.core.database.AttemptStore
 import com.gru.app.core.database.ChunkContext
 import com.gru.app.core.model.StudyAction
 import com.gru.app.core.retrieval.GroundedAnswerer
+import com.gru.app.core.retrieval.RoutedRetriever
 import com.gru.app.core.teaching.ActionDispatcher
 import com.gru.app.core.teaching.GroundedHandler
 import com.gru.app.core.teaching.MOST_SUMMARY_PASSAGES
 import com.gru.app.core.teaching.RewriteHandler
 import com.gru.app.core.teaching.SummaryHandler
 import com.gru.app.core.teaching.TeachingSettings
+import com.gru.app.core.teaching.TutorHandler
 import com.gru.app.core.teaching.instruction
 import dagger.Module
 import dagger.Provides
@@ -38,14 +41,20 @@ object TeachingModule {
         answerer: GroundedAnswerer,
         chunks: ChunkContext,
         logger: ContentFreeLogger,
+        router: RoutedRetriever,
+        @ApplicationContext context: Context,
     ): ActionDispatcher =
         ActionDispatcher({ trace ->
             val id = "${trace.action.name.lowercase()}.${trace.outcome}"
             logger.event("action", id = id, numbers = mapOf("ms" to trace.millis))
         })
             .register(
-                GroundedHandler(answerer),
+                TutorHandler(GroundedHandler(answerer), answerer, AttemptStore.open(context), { action, problem ->
+                    router.retrieve(problem, action.scope).hits
+                }),
                 StudyAction.ASK,
+            ).register(
+                GroundedHandler(answerer),
                 StudyAction.EXPLAIN,
             ).register(
                 RewriteHandler(answerer) { context, words, style ->

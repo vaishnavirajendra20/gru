@@ -254,3 +254,17 @@ internal val MIGRATION_14_15 =
     object : Migration(14, 15) {
         override fun migrate(connection: SQLiteConnection) = TO_VERSION_15.forEach(connection::execSQL)
     }
+
+/** Problems being worked through (Part 5.5). */
+internal val MIGRATION_15_16 =
+    object : Migration(15, 16) {
+        override fun migrate(connection: SQLiteConnection) {
+            connection.execSQL(
+                "CREATE TABLE IF NOT EXISTS `student_attempt` (`documentId` TEXT NOT NULL, `problem` TEXT NOT NULL, " +
+                    "`level` INTEGER NOT NULL, `failed` INTEGER NOT NULL, `hints` TEXT NOT NULL, `finished` INTEGER NOT NULL, " +
+                    "`updatedAt` INTEGER NOT NULL, PRIMARY KEY(`documentId`, `problem`), FOREIGN KEY(`documentId`) " +
+                    "REFERENCES `document`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+            )
+            connection.execSQL("CREATE INDEX IF NOT EXISTS `index_student_attempt_documentId` ON `student_attempt` (`documentId`)")
+        }
+    }

@@ -84,6 +84,7 @@ internal fun ChatPanel(
                     if (viewModel.show(hit)) onShown()
                 }
             }
+            (last?.result as? GroundedResult.Guided)?.let { HelpButtons(viewModel.chat, last.question, it) }
         }
         Composer(viewModel.chat, last)
     }
@@ -153,6 +154,7 @@ private fun Turn(
         if (turn.cut) Text(stringResource(R.string.chat_cut), style = MaterialTheme.typography.bodySmall)
         val action = turn.action?.let { stringResource(it.label) }
         Text(action ?: turn.question)
+        Asked(turn)
         Column(
             modifier = Modifier.padding(top = 8.dp).semantics { liveRegion = LiveRegionMode.Polite },
             verticalArrangement = Arrangement.spacedBy(4.dp),
@@ -180,6 +182,13 @@ private fun Turn(
     }
 }
 
+/** What was pressed for more help, and what was typed with it. */
+@Composable
+private fun Asked(turn: ChatTurn) {
+    turn.help?.let { Text(stringResource(helpLabel(it)), style = MaterialTheme.typography.labelMedium) }
+    turn.tried?.let { Text(it) }
+}
+
 /** Nothing the model writes is shown before it has been checked: text that is then withdrawn misleads (D-044). */
 @Composable
 private fun Working() {
@@ -196,6 +205,10 @@ private fun Result(
     when (result) {
         is GroundedResult.Answered -> {
             Explanation(result, action, onShow)
+        }
+
+        is GroundedResult.Guided -> {
+            Guided(result, onShow)
         }
 
         is GroundedResult.Disagreement -> {
@@ -267,7 +280,7 @@ private fun place(hit: SearchHit): String =
 
 /** The file's own words, apart from what the model wrote (plan T3.9.1); a chip opens the page and marks them. */
 @Composable
-private fun Quotes(
+internal fun Quotes(
     citations: List<AnswerCitation>,
     onShow: (SearchHit) -> Unit,
 ) {

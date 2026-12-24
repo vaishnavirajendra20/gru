@@ -1,0 +1,210 @@
+package com.gru.app.core.teaching
+
+import com.gru.app.core.database.AttemptStore
+import com.gru.app.core.model.HelpMove
+import com.gru.app.core.model.SearchHit
+import com.gru.app.core.model.StudentAttempt
+import com.gru.app.core.model.StudyAction
+import com.gru.app.core.reliability.Prompts
+import com.gru.app.core.retrieval.AnswerCitation
+import com.gru.app.core.retrieval.AnswerStyle
+import com.gru.app.core.retrieval.GroundedAnswerer
+import com.gru.app.core.retrieval.GroundedResult
+import kotlinx.coroutines.flow.emitAll
+import kotlinx.coroutines.flow.flow
+
+private const val UNDERSTAND = 1
+private const val RECALL = 2
+private const val STRATEGY = 3
+private const val PARTIAL = 4
+private const val GUIDED = 5
+private const val FULL = 6
+private const val HINT_TRIES = 2
+private const val METHOD_ONLY = "Your files give the method, but it could not be worked out for these numbers. "
+
+private val SPACE = Regex("""\s+""")
+
+private fun bare(text: String) = text.lowercase().filter(Char::isLetterOrDigit)
+
+/**
+ * Typed problems in the modes that start with hints (plan Part 5.5); everything else goes to [direct]. The model words
+ * the third hint and the solution; rules decide how much of it is shown.
+ */
+class TutorHandler(
+    private val direct: ActionHandler,
+    private val answerer: GroundedAnswerer,
+    private val attempts: AttemptStore,
+    private val find: suspend (ActionContext, problem: String) -> List<SearchHit>,
+    private val now: () -> Long = System::currentTimeMillis,
+) : ActionHandler {
+    override fun handle(context: ActionContext) =
+        flow {
+            val attempt = attemptFor(context)
+            if (attempt == null) {
+                emitAll(direct.handle(context))
+            } else {
+                emit(ActionEvent.Done(step(context, attempt)))
+            }
+        }
+
+    /** The problem this request is about, or null when it is not one to help with in steps. */
+    private suspend fun attemptFor(context: ActionContext): StudentAttempt? {
+        val request = context.request
+        val question =
+            request.question
+                .orEmpty()
+                .trim()
+                .replace(SPACE, " ")
+        if (request.action != StudyAction.ASK || question.isEmpty()) return null
+        val document = request.source.documentId
+        val solvable = TaskClassifier.classify(request.action, question).solvable
+        // "Just tell me" after a hint means the problem in hand, not a new question.
+        if (request.help == null && !solvable && PolicyEngine.askedOutright(question)) {
+            return attempts.latest(document)?.takeUnless { it.finished }
+        }
+        val starts = solvable && TeachingLibrary.rules(context.mode).hintFirst
+        if (request.help == null && !starts) return null
+        val known = attempts.find(document, question)
+        // Asking a finished problem again starts it afresh.
+        return known?.takeUnless { it.finished && request.help == null } ?: StudentAttempt(document, question)
+    }
+
+    private suspend fun step(
+        context: ActionContext,
+        attempt: StudentAttempt,
+    ): GroundedResult {
+        val move =
+            context.request.help
+                ?: if (PolicyEngine.askedOutright(context.request.question)) HelpMove.SHOW else HelpMove.NEXT
+        if (move == HelpMove.CHECK) return check(context, attempt)
+        return advance(context, attempt, move == HelpMove.SHOW, "")
+    }
+
+    private suspend fun check(
+        context: ActionContext,
+        attempt: StudentAttempt,
+    ): GroundedResult {
+        val solved = solve(context, attempt.problem)
+        val value = (solved as? GroundedResult.Answered)?.let { finalValue(attempt.problem, it.text) }
+        val tried = context.request.tried.orEmpty()
+        if (value == null) {
+            val text = "I cannot check this against your files. Look for the rule it uses, or ask for another hint."
+            return GroundedResult.Guided(text, attempt.level)
+        }
+        if (!gives("x = $tried", value, attempt.problem) && !gives(tried, value, attempt.problem)) {
+            val differs = "That differs from the answer worked from your files, which is not checked by calculation. "
+            return advance(context, attempt.copy(failed = attempt.failed + 1), false, differs)
+        }
+        save(attempt.copy(finished = true))
+        return GroundedResult.Guided(
+            "That matches the answer worked from your files. It is not checked by calculation.",
+            attempt.level,
+            solved.citations,
+            HintLadder.similar(attempt.problem),
+        )
+    }
+
+    /** The next help, never the same words twice. */
+    private suspend fun advance(
+        context: ActionContext,
+        attempt: StudentAttempt,
+        outright: Boolean,
+        lead: String,
+    ): GroundedResult {
+        val signals = context.signals.copy(hintLevel = attempt.level, failedAttempts = minOf(attempt.level, 1), outright = outright)
+        val decision = PolicyEngine.decide(TaskType.PROBLEM_SOLVING, context.mode, null, signals)
+        var level = decision.hintLevel.coerceAtLeast(UNDERSTAND)
+        while (level < FULL) {
+            val (text, citations) = hint(context, attempt.problem, level)
+            if (text !in attempt.hints) {
+                save(attempt.copy(level = level, hints = attempt.hints + text))
+                return GroundedResult.Guided(lead + text, level, citations, why = decision.reason)
+            }
+            if (context.mode == TeachingMode.EXAM_PRACTICE && level >= RECALL) {
+                val text2 = "That is all the help exam practice gives before you try. Press Show the solution if you want it."
+                return GroundedResult.Guided(lead + text2, attempt.level)
+            }
+            level++
+        }
+        return full(context, attempt)
+    }
+
+    private suspend fun full(
+        context: ActionContext,
+        attempt: StudentAttempt,
+    ): GroundedResult {
+        val solved = solve(context, attempt.problem)
+        // A solution the files do not support is reported as such; it is not made up.
+        if (solved !is GroundedResult.Answered) return solved
+        save(attempt.copy(level = FULL, finished = true))
+        // Words with no value in them are the method, and are not passed off as this problem worked out.
+        val method = if (finalValue(attempt.problem, solved.text) == null) METHOD_ONLY else ""
+        return GroundedResult.Guided(method + solved.text, FULL, solved.citations, HintLadder.similar(attempt.problem))
+    }
+
+    /** Words that only say the problem again are no solution. */
+    private suspend fun solve(
+        context: ActionContext,
+        problem: String,
+    ): GroundedResult {
+        val made = answerer.answer("Solve this step by step: $problem", context.scope)
+        val restated = made is GroundedResult.Answered && bare(made.text) in bare(problem)
+        return if (restated) GroundedResult.Unverified(made.passages) else made
+    }
+
+    private suspend fun hint(
+        context: ActionContext,
+        problem: String,
+        level: Int,
+    ): Pair<String, List<AnswerCitation>> =
+        when (level) {
+            UNDERSTAND -> {
+                HintLadder.understand(problem) to emptyList()
+            }
+
+            RECALL -> {
+                recall(context, problem)
+            }
+
+            STRATEGY -> {
+                strategy(context, problem) to emptyList()
+            }
+
+            else -> {
+                val solved = solve(context, problem) as? GroundedResult.Answered
+                val text =
+                    when {
+                        solved == null -> if (level == PARTIAL) HintLadder.FIRST_STEP else HintLadder.GUIDED
+                        level == PARTIAL -> HintLadder.partial(problem, solved.text)
+                        else -> HintLadder.guided(problem, solved.text)
+                    }
+                text to solved?.citations.orEmpty()
+            }
+        }
+
+    /** A sentence of the file to think about, never one that works the problem. */
+    private suspend fun recall(
+        context: ActionContext,
+        problem: String,
+    ): Pair<String, List<AnswerCitation>> {
+        for (hit in find(context, problem)) {
+            val sentence = sentencesOf(hit.chunk.text).firstOrNull { !addsResults(it, problem) }
+            if (sentence != null) return HintLadder.recall(sentence) to listOf(AnswerCitation("C1", hit, sentence))
+        }
+        return HintLadder.recall(null) to emptyList()
+    }
+
+    private suspend fun strategy(
+        context: ActionContext,
+        problem: String,
+    ): String {
+        repeat(HINT_TRIES) {
+            val made = answerer.answer(problem, context.scope, style = AnswerStyle(Prompts.HINT))
+            val text = (made as? GroundedResult.Answered)?.text ?: return HintLadder.STRATEGY
+            if (text.endsWith("?") && !addsResults(text, problem)) return text
+        }
+        return HintLadder.STRATEGY
+    }
+
+    private suspend fun save(attempt: StudentAttempt) = attempts.save(attempt.copy(updatedAt = now()))
+}

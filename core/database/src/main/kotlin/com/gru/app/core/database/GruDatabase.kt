@@ -34,14 +34,17 @@ import java.io.File
         NotePageEntity::class,
         NoteBlockEntity::class,
         NoteSnapshotEntity::class,
+        AttemptEntity::class,
     ],
-    version = 15,
+    version = 16,
     exportSchema = true,
 )
 // One accessor for each DAO is all this class holds.
 @Suppress("TooManyFunctions")
 internal abstract class GruDatabase : RoomDatabase() {
     abstract fun conversations(): ConversationDao
+
+    abstract fun attempts(): AttemptDao
 
     abstract fun documents(): DocumentDao
 
@@ -103,6 +106,7 @@ internal abstract class GruDatabase : RoomDatabase() {
                     MIGRATION_12_13,
                     MIGRATION_13_14,
                     MIGRATION_14_15,
+                    MIGRATION_15_16,
                 ).addCallback(createChunkIndex)
                 .build()
         }

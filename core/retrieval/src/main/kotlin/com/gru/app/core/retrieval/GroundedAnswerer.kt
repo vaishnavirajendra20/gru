@@ -112,6 +112,18 @@ sealed interface GroundedResult {
     /** The student wrote of distress or self-harm: the built-in message is shown instead of a lesson. */
     data object Support : GroundedResult
 
+    /**
+     * One step of help with a problem (plan Part 5.5). [level] is 1 to 6; at 6 [text] is the whole solution.
+     * [citations] are the file's words it rests on, and [practice] a similar problem to try afterwards.
+     */
+    data class Guided(
+        val text: String,
+        val level: Int,
+        val citations: List<AnswerCitation> = emptyList(),
+        val practice: String? = null,
+        val why: String? = null,
+    ) : GroundedResult
+
     /** The question is about the student's own work, which is not recorded yet. */
     data object NoHistory : GroundedResult
 }

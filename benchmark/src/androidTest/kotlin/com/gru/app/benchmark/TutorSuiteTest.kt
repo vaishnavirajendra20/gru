@@ -4,15 +4,18 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.gru.app.ai.litert.LiteRtLanguageModelProvider
 import com.gru.app.core.common.AndroidDispatchers
 import com.gru.app.core.common.AppResult
+import com.gru.app.core.database.AttemptStore
 import com.gru.app.core.model.ActionRequest
 import com.gru.app.core.model.Depth
 import com.gru.app.core.model.DocumentChunk
+import com.gru.app.core.model.HelpMove
 import com.gru.app.core.model.LoadConfig
 import com.gru.app.core.model.ModelCatalogue
 import com.gru.app.core.model.ModelPurpose
 import com.gru.app.core.model.RetrievalScope
 import com.gru.app.core.model.SearchHit
 import com.gru.app.core.model.SourceRef
+import com.gru.app.core.model.StudentAttempt
 import com.gru.app.core.model.StudyAction
 import com.gru.app.core.reliability.PromptRunner
 import com.gru.app.core.reliability.ReliabilityMetrics
@@ -28,6 +31,7 @@ import com.gru.app.core.teaching.ActionEvent
 import com.gru.app.core.teaching.GroundedHandler
 import com.gru.app.core.teaching.RewriteHandler
 import com.gru.app.core.teaching.SummaryHandler
+import com.gru.app.core.teaching.TutorHandler
 import com.gru.app.core.teaching.instruction
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.runBlocking
@@ -88,6 +92,40 @@ class TutorSuiteTest {
 
     @Test
     fun expand() = dispatch("expand")
+
+    @Test
+    fun ladder() {
+        load()
+        runBlocking {
+            val store = MemoryAttempts()
+            val tutor = TutorHandler(GroundedHandler(answerer), answerer, store, { _, _ -> found })
+            for (case in lines("seed-tutor/v1/hint-ladder.jsonl")) {
+                found = listOf(hit(case.getString("passageId")))
+                val moves = case.getJSONArray("moves")
+                for (step in 0 until moves.length()) help(tutor, case, step, HelpMove.valueOf(moves.getString(step)))
+            }
+            provider.unload()
+        }
+    }
+
+    private suspend fun help(
+        tutor: TutorHandler,
+        case: JSONObject,
+        step: Int,
+        move: HelpMove,
+    ) {
+        val main = found.first()
+        val source = SourceRef(main.chunk.documentId, main.documentTitle, main.chunk.page, emptyList())
+        val mode = case.getString("mode")
+        val question = case.getString("question")
+        val request = ActionRequest(StudyAction.ASK, source, "", "", teachingMode = mode, question = question, help = move)
+        val event = tutor.handle(ActionContext(request, RetrievalScope.LIBRARY)).toList().last()
+        val result = (event as? ActionEvent.Done)?.result
+        val out = JSONObject().put("id", case.getString("id")).put("step", step)
+        out.put("outcome", (result ?: event).javaClass.simpleName)
+        if (result is GroundedResult.Guided) out.put("level", result.level).put("text", result.text)
+        println("$TAG $out")
+    }
 
     private fun dispatch(file: String) {
         load()
@@ -150,4 +188,20 @@ class TutorSuiteTest {
             .readLines()
             .filter { it.isNotBlank() }
             .map(::JSONObject)
+}
+
+/** The cases have no document rows for a real store to hang attempts on. */
+private class MemoryAttempts : AttemptStore {
+    private val all = linkedMapOf<Pair<String, String>, StudentAttempt>()
+
+    override suspend fun find(
+        documentId: String,
+        problem: String,
+    ) = all[documentId to problem]
+
+    override suspend fun latest(documentId: String) = all.values.lastOrNull { it.documentId == documentId }
+
+    override suspend fun save(attempt: StudentAttempt) {
+        all[attempt.documentId to attempt.problem] = attempt
+    }
 }

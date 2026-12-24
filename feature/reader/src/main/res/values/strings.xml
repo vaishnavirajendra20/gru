@@ -147,4 +147,11 @@
     <string name="chat_ai_added">Written by AI from your files</string>
     <string name="chat_bullets">As points</string>
     <string name="chat_paragraph">As a paragraph</string>
+    <string name="chat_hint_next">Another hint</string>
+    <string name="chat_hint_stuck">I\'m stuck</string>
+    <string name="chat_hint_show">Show the solution</string>
+    <string name="chat_hint_check">Check what I typed</string>
+    <string name="chat_hint_level">Hint %1$d of 6</string>
+    <string name="chat_hint_solution">Worked solution, written by AI and not checked by calculation</string>
+    <string name="chat_hint_practice">Try a similar one: %1$s</string>
 </resources>

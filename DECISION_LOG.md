@@ -625,3 +625,14 @@ Date: 2026-12-25 | Part: 5.4 | Status: accepted
 - When it fails, the original text is shown with a note. The first fallback tried, keeping only sentences with numbers or conditions, was measured and dropped facts, so it was removed: with it 6 of 12 shown results kept every listed fact, with the original 9 of 12.
 - The check is weak: it sees surface features, not meaning. The label says the text is AI-written and to compare it. Part 5.10 should set a target and measure against it; none was set in the plan.
 Links: `core/teaching/Fidelity.kt`, `RewriteHandler.kt`, `datasets/seed-tutor`.
+
+## D-061 - How the hint ladder keeps from giving the answer away
+Date: 2026-12-25 | Part: 5.5 | Status: accepted
+- The ladder applies to typed problems in Learn With Me, Practice and Exam Practice, or once the student asks for more help. Factual questions and the other modes are answered directly.
+- Levels 1 and 2 use no model: a question about what is given, then a sentence of the file that holds no new result. Level 3 is the model's one question, if it passes. Levels 4 and 5 are cut from the model's solution before the line that reaches the answer. Anything that fails is replaced by a fixed hint.
+- "Show the solution" or "just tell me" always goes to level 6, in every mode. Exam Practice gives two hints before that.
+- A solution that only repeats the problem is refused; one with no value in it is labelled as the method only; any other is labelled as not checked by calculation. On Qwen3 0.6B one run gave "x = 4" where the answer is 5 and it passed the source check, so the label matters until Part 6 checks arithmetic.
+- "Check what I typed" compares with that unchecked solution and says so; it does not say the student is wrong.
+- Fading is only the offer of a similar problem (constants doubled).
+Versions: dbSchema 16.0.0, systemPrompts 1.4.0 (explain@1, shorten@1, hint@1).
+Links: `core/teaching/TutorHandler.kt`, `HintLadder.kt`, `LeakCheck.kt`, `core/database/Attempts.kt`.

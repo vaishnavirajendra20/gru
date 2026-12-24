@@ -21,7 +21,21 @@ def words(text):
     return TOKEN.findall(text.lower())
 
 
+def ladder():
+    """Hints that gave the answer away before the solution, and whether the solutions shown reach it."""
+    cases = {c["id"]: c for c in rows(ROOT / "datasets/seed-tutor/v1/hint-ladder.jsonl")}
+    steps = rows(ROOT / "docs/eval-results/stage5/ladder.jsonl")
+    hints = [r for r in steps if r.get("level", 6) < 6]
+    solutions = [r for r in steps if r.get("level") == 6]
+    def says(r):
+        return re.search(rf"(?:[a-z]\s*=|\bis)\s*{re.escape(cases[r['id']]['answer'])}(?![\d.])", r["text"])
+    print(f"hints below the solution {len(hints)}, giving the answer {sum(bool(says(r)) for r in hints)};"
+          f" problems {len(cases)}, solution shown {len(solutions)}, reaching the answer {sum(bool(says(r)) for r in solutions)}")
+
+
 def main():
+    if sys.argv[1:] == ["ladder"]:
+        return ladder()
     sys.stdout.reconfigure(encoding="utf-8")
     suite = sys.argv[1]
     cases = {case["id"]: case for case in rows(ROOT / f"datasets/seed-tutor/v1/{suite}.jsonl")}
