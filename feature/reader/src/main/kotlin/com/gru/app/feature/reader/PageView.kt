@@ -38,6 +38,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
+import com.gru.app.core.model.AnnotationType
+import com.gru.app.core.model.PageAnnotation
 import com.gru.app.core.model.PageBox
 import kotlinx.coroutines.delay
 
@@ -48,12 +50,15 @@ private val OTHER_HIT = Color(0x33FFD54F)
 
 // A pinch changes the size on every frame; tiles are drawn once it rests.
 private const val REST_MS = 150L
+private val UNDERLINE = 2.dp
+private val DOT = 3.dp
 
 /** What is drawn over one page. */
 internal data class Overlay(
     val marked: List<PageBox> = emptyList(),
     val found: List<PageBox> = emptyList(),
     val selected: List<PageBox> = emptyList(),
+    val annotations: List<PageAnnotation> = emptyList(),
 )
 
 /** What a page needs to know about how it is shown. [baseWidth] is the width it has without zoom. */
@@ -89,7 +94,7 @@ internal fun PageView(
                 .onGloballyPositioned {
                     visible = it.boundsInWindow().translate(-it.positionInWindow())
                     size = it.size
-                }.selectable(viewModel.selection, index + 1, onDoubleTap),
+                }.selectable(viewModel, index + 1, onDoubleTap),
         ) {
             val drawn = bitmap
             if (drawn == null) {
@@ -98,6 +103,7 @@ internal fun PageView(
                 Image(drawn.asImageBitmap(), label, Modifier.matchParentSize(), contentScale = ContentScale.FillBounds)
                 if (setup.zoomed) Tiles(viewModel.pages, index, size, visible, Modifier.matchParentSize())
                 Canvas(Modifier.matchParentSize()) {
+                    overlay.annotations.forEach { annotate(it) }
                     mark(overlay.found, OTHER_HIT)
                     mark(overlay.marked, HIGHLIGHT)
                     mark(overlay.selected, SELECTION)
@@ -118,14 +124,35 @@ private fun DrawScope.mark(
     )
 }
 
+/** A highlight is washed over, an underline drawn under the line, and a written note has a dot after its words. */
+private fun DrawScope.annotate(annotation: PageAnnotation) {
+    if (annotation.type == AnnotationType.UNDERLINE) {
+        annotation.boxes.forEach {
+            val y = it.bottom * size.height
+            val from = Offset(it.left * size.width, y)
+            drawLine(annotation.colour.ink, from, Offset(it.right * size.width, y), UNDERLINE.toPx())
+        }
+    } else {
+        mark(annotation.boxes, annotation.colour.wash)
+    }
+    val last = annotation.boxes.lastOrNull() ?: return
+    if (annotation.note.isNotEmpty()) {
+        drawCircle(annotation.colour.ink, DOT.toPx(), Offset(last.right * size.width, last.top * size.height))
+    }
+}
+
 private fun Modifier.selectable(
-    selection: ReaderSelection,
+    viewModel: ReaderViewModel,
     page: Int,
     onDoubleTap: () -> Unit,
 ): Modifier =
     pointerInput(page) {
-        detectTapGestures(onDoubleTap = { onDoubleTap() }, onTap = { selection.clear() })
+        detectTapGestures(onDoubleTap = { onDoubleTap() }, onTap = {
+            viewModel.selection.clear()
+            viewModel.annotations.openAt(page, it.x / size.width, it.y / size.height)
+        })
     }.pointerInput(page) {
+        val selection = viewModel.selection
         detectDragGesturesAfterLongPress(
             onDragStart = { selection.start(page, it.x / size.width, it.y / size.height) },
             onDrag = { change, _ ->

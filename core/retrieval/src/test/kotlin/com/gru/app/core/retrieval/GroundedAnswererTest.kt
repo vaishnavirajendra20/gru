@@ -115,6 +115,32 @@ class GroundedAnswererTest {
     }
 
     @Test
+    fun aQuestionAboutPickedWordsSearchesWithThemAndTellsTheModel() =
+        runBlocking {
+            provider.load(ModelCatalogue.models.first().asset, File("unused"), LoadConfig(contextLength = 2048))
+            provider.reply = { request ->
+                prompts += request.messages.joinToString("\n") { it.text }
+                listOf(reply("The mitochondrion releases energy.", """[{"citationId":"C1"}]"""))
+            }
+            var searched = ""
+            val answerer =
+                GroundedAnswerer(
+                    { _, _ -> error("the words must not be routed") },
+                    StructuredGenerator(PromptRunner(provider)),
+                    { "fake" },
+                    ReliabilityMetrics(),
+                    retrieveAbout = { text, _ ->
+                        searched = text
+                        Retrieval(Route.CONCEPT, listOf(hit("The mitochondrion releases energy from glucose.")))
+                    },
+                )
+            val result = answerer.answer("Why?", about = "mitochondrion on page 9")
+            assertTrue(result is GroundedResult.Answered)
+            assertEquals("Why?\nmitochondrion on page 9", searched)
+            assertTrue(prompts.single().contains("about these words from the file: mitochondrion on page 9"))
+        }
+
+    @Test
     fun countsAndHistoryNeverReachTheModel() {
         found = Retrieval(Route.COUNT, counting = Counting.PAGES, count = 3)
         assertEquals(GroundedResult.Counted(Counting.PAGES, 3), ask("unused"))

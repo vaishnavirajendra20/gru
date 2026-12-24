@@ -29,8 +29,9 @@ import java.io.File
         FolderEntity::class,
         FilingEntity::class,
         TagEntity::class,
+        AnnotationEntity::class,
     ],
-    version = 13,
+    version = 14,
     exportSchema = true,
 )
 internal abstract class GruDatabase : RoomDatabase() {
@@ -51,6 +52,8 @@ internal abstract class GruDatabase : RoomDatabase() {
     abstract fun library(): LibraryDao
 
     abstract fun filing(): FilingDao
+
+    abstract fun annotations(): AnnotationDao
 
     companion object {
         /** Inside the app-private `database` folder of `core/storage`. */
@@ -86,6 +89,7 @@ internal abstract class GruDatabase : RoomDatabase() {
                     MIGRATION_10_11,
                     MIGRATION_11_12,
                     MIGRATION_12_13,
+                    MIGRATION_13_14,
                 ).addCallback(createChunkIndex)
                 .build()
         }

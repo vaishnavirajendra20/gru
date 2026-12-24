@@ -10,6 +10,7 @@ import com.gru.app.core.common.Clock
 import com.gru.app.core.common.ContentFreeLogger
 import com.gru.app.core.common.DispatcherProvider
 import com.gru.app.core.common.IdGenerator
+import com.gru.app.core.database.AnnotationStore
 import com.gru.app.core.database.ChunkContext
 import com.gru.app.core.database.DocumentStore
 import com.gru.app.core.database.ImportStore
@@ -33,6 +34,7 @@ import com.gru.app.core.ingestion.PageReader
 import com.gru.app.core.ingestion.PdfBoxOutliner
 import com.gru.app.core.ingestion.PdfBoxTextExtractor
 import com.gru.app.core.ingestion.PdfParser
+import com.gru.app.core.ingestion.Reanchoring
 import com.gru.app.core.ingestion.Scans
 import com.gru.app.core.ingestion.SlidesParser
 import com.gru.app.core.ingestion.Structures
@@ -93,7 +95,14 @@ object LibraryModule {
         store: DocumentStore,
         library: LibraryStore,
         feed: LibraryFeed,
-    ): LibraryExport = LibraryExport(files, store, library, feed)
+        annotations: AnnotationStore,
+    ): LibraryExport = LibraryExport(files, store, library, feed, annotations)
+
+    @Provides
+    @Singleton
+    fun annotationStore(
+        @ApplicationContext context: Context,
+    ): AnnotationStore = AnnotationStore.open(context)
 
     @Provides
     @Singleton
@@ -189,6 +198,7 @@ object LibraryModule {
             ContextAssembler({ id, at -> chunks.neighbours(id, at) }, {
                 lifecycle.capabilities()?.contextLength
             }) { text -> (lifecycle.countTokens(text) as? AppResult.Ok)?.value ?: text.length },
+            retrieveAbout = router::concept,
         )
 
     @Provides
@@ -240,6 +250,7 @@ object LibraryModule {
         ocr: OcrProvider,
         structures: Structures,
         embeddings: EmbeddingProvider,
+        annotations: AnnotationStore,
     ): ImportPipeline =
         ImportPipeline(
             store,
@@ -252,6 +263,7 @@ object LibraryModule {
             structures,
             Chunker(count = embeddings::countTokens),
             services,
+            Reanchoring(store, annotations, files)::run,
         )
 
     @Provides

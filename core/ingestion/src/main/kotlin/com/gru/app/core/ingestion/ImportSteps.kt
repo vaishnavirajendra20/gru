@@ -14,8 +14,10 @@ import com.gru.app.core.model.ImportStage
 import com.gru.app.core.storage.FileStore
 import com.gru.app.core.storage.StorageArea
 import com.gru.app.core.storage.WriteCheck
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.withContext
 import java.io.ByteArrayOutputStream
 import java.io.InputStream
 import java.security.MessageDigest
@@ -41,6 +43,7 @@ internal class ImportSteps(
     private val structures: Structures,
     private val chunking: Chunking,
     private val services: ImportServices,
+    private val reanchor: suspend (Document) -> Unit,
     private val hooks: () -> PipelineHooks,
 ) {
     suspend fun run(job: ImportJob): ImportJob =
@@ -196,7 +199,9 @@ internal class ImportSteps(
                 services.clock.nowMillis(),
             ),
         )
-        store.update(ready(document, job, pages))
+        val ready = ready(document, job, pages)
+        store.update(ready)
+        if (job.version > 1) moveAnnotations(ready)
         for (old in 1 until job.version) {
             store.clearPages(job.documentId, old)
             DocumentFiles.delete(files, job.documentId, old)
@@ -204,6 +209,20 @@ internal class ImportSteps(
         jobs.deleteJob(job.documentId)
         services.logger.event("import_done", id = job.documentId, numbers = mapOf("pages" to pages.size.toLong()))
     }
+
+    /**
+     * The student's highlights follow their words. The new version is in place by now, so neither a failure here nor a
+     * cancel may undo it: an annotation left behind is shown as not found.
+     */
+    @Suppress("TooGenericExceptionCaught")
+    private suspend fun moveAnnotations(document: Document) =
+        withContext(NonCancellable) {
+            try {
+                reanchor(document)
+            } catch (ignored: Exception) {
+                services.logger.event("reanchor_failed", id = document.id, error = AppError.Unknown)
+            }
+        }
 
     private suspend fun save(job: ImportJob): ImportJob = job.also { jobs.saveJob(it) }
 

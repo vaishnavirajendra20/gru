@@ -67,11 +67,14 @@ class ImportPipeline(
     structures: Structures,
     chunker: Chunker,
     private val services: ImportServices,
+    /** Run when a new version of a document has taken over, to move what the student marked on it. */
+    reanchor: suspend (Document) -> Unit = {},
 ) {
     private val lock = Mutex()
     var hooks = PipelineHooks()
     private val chunking = Chunking(store, jobs, structures, chunker)
-    private val steps = ImportSteps(store, jobs, files, sources, parsers, derived, reader, structures, chunking, services) { hooks }
+    private val steps =
+        ImportSteps(store, jobs, files, sources, parsers, derived, reader, structures, chunking, services, reanchor) { hooks }
 
     suspend fun run(documentId: String) =
         withContext(services.dispatchers.io) {

@@ -77,10 +77,14 @@ class RoutedRetriever(
         scope: RetrievalScope,
     ) = hybrid.search(query, limit = CANDIDATES, filter = scope.filter)
 
-    private suspend fun concept(
+    /**
+     * A search for [question] with no routing, for a question about words the student picked: a quoted phrase or a
+     * page number inside those words must not decide where to look.
+     */
+    suspend fun concept(
         question: String,
         scope: RetrievalScope,
-    ) = Retrieval(Route.CONCEPT, spread(search(question, scope), scope).take(SEARCH_PASSAGES))
+    ): Retrieval = Retrieval(Route.CONCEPT, spread(search(question, scope), scope).take(SEARCH_PASSAGES))
 
     private suspend fun exact(
         query: String,

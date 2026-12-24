@@ -3,6 +3,8 @@ package com.gru.app.feature.reader
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.gru.app.core.common.IdGenerator
+import com.gru.app.core.database.AnnotationStore
 import com.gru.app.core.database.ChunkContext
 import com.gru.app.core.database.DocumentStore
 import com.gru.app.core.database.LibraryFeed
@@ -13,6 +15,7 @@ import com.gru.app.core.ingestion.readerPdf
 import com.gru.app.core.model.Document
 import com.gru.app.core.model.DocumentSection
 import com.gru.app.core.model.ModelPurpose
+import com.gru.app.core.model.PageAnnotation
 import com.gru.app.core.model.PageBox
 import com.gru.app.core.model.ReadingProgress
 import com.gru.app.core.model.RetrievalScope
@@ -60,6 +63,8 @@ data class OpenFile(
     val doubtful: Set<Int> = emptySet(),
     /** Headings to jump to; empty when none were found. */
     val sections: List<DocumentSection> = emptyList(),
+    /** The version of the file on screen; annotations of an earlier one were not found in it. */
+    val version: Int = 1,
 )
 
 /** The passage marked in the reader. [boxes] is empty when it could not be found on the page. */
@@ -71,6 +76,8 @@ data class Mark(
     val request: Int = 0,
     /** A jump to a page or a search hit; nothing is wrong if [boxes] is empty. */
     val jump: Boolean = false,
+    /** False to scroll to [boxes] without colouring them, where they have a colour of their own. */
+    val drawn: Boolean = true,
 )
 
 @HiltViewModel
@@ -89,12 +96,16 @@ class ReaderViewModel
         chunks: ChunkContext,
         lifecycle: ModelLifecycle,
         answerer: GroundedAnswerer,
+        annotationStore: AnnotationStore,
+        ids: IdGenerator,
     ) : ViewModel() {
         private val documentId: String = checkNotNull(saved[DOCUMENT_ID])
         internal val pages = ReaderPages(store)
         private var document: Document? = null
 
         val place = ReaderPlace(documentId, feed, viewModelScope)
+        val annotations =
+            ReaderAnnotations(documentId, annotationStore, viewModelScope, ids::newId) { document?.version ?: 1 }
         val selection =
             ReaderSelection(viewModelScope, chunks) {
                 document?.let { open -> Selectable(open.id, open.title, { storedText(it) }, pages::text) }
@@ -139,7 +150,14 @@ class ReaderViewModel
         /** Documents to open because an answer pointed into them. */
         val open: Flow<String> = elsewhere.receiveAsFlow()
 
-        val chat = ReaderChat(viewModelScope) { question -> answerer.answer(question, scope()) }
+        val chat = ReaderChat(viewModelScope) { question, about -> answerer.answer(question, scope(), about) }
+
+        /** Scrolls to an annotation's words; the colour they already have marks them. */
+        fun showAnnotation(annotation: PageAnnotation) {
+            marking?.cancel()
+            val request = (marked.value?.request ?: 0) + 1
+            marked.value = Mark(annotation.page, annotation.boxes, searching = false, request = request, jump = true, drawn = false)
+        }
 
         fun useAllFiles(use: Boolean) {
             everyFile.value = use
@@ -168,7 +186,8 @@ class ReaderViewModel
                         .filter { it.doubtful }
                         .map { it.number }
                         .toSet()
-                opened.value = OpenFile(found?.title.orEmpty(), pages.count, opening = false, doubtful)
+                opened.value =
+                    OpenFile(found?.title.orEmpty(), pages.count, opening = false, doubtful, version = found?.version ?: 1)
                 saved.get<String>(FIND)?.takeIf(String::isNotBlank)?.let { find.search(it, place.current.page) }
                 // The pages show at once; an older file may need its contents worked out first.
                 val sections = found?.let { withContext(Dispatchers.IO) { structures.of(it).sections } }.orEmpty()

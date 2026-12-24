@@ -18,7 +18,7 @@ class ReaderChatTest {
     @Test
     fun aTurnRunsUntilItsResultArrives() =
         runTest {
-            val chat = ReaderChat(backgroundScope) { gate.await() }
+            val chat = ReaderChat(backgroundScope) { _, _ -> gate.await() }
             chat.ask("What is a cell?")
             runCurrent()
             assertTrue(
@@ -35,7 +35,7 @@ class ReaderChatTest {
     fun stopEndsTheTurnAndTryAgainAsksOnceMore() =
         runTest {
             val chat =
-                ReaderChat(backgroundScope) {
+                ReaderChat(backgroundScope) { _, _ ->
                     asked++
                     gate.await()
                 }
@@ -56,9 +56,27 @@ class ReaderChatTest {
         }
 
     @Test
+    fun theWordsAskedAboutAreSentAndKeptForTryAgain() =
+        runTest {
+            val sent = mutableListOf<String?>()
+            val chat =
+                ReaderChat(backgroundScope) { _, about ->
+                    sent += about
+                    notFound
+                }
+            chat.attach("cells divide")
+            chat.ask("Why?")
+            runCurrent()
+            assertEquals(null, chat.about.value)
+            chat.retry()
+            runCurrent()
+            assertEquals(listOf<String?>("cells divide", "cells divide"), sent)
+        }
+
+    @Test
     fun aSecondQuestionWaitsForTheFirst() =
         runTest {
-            val chat = ReaderChat(backgroundScope) { gate.await() }
+            val chat = ReaderChat(backgroundScope) { _, _ -> gate.await() }
             chat.ask("One")
             chat.ask("Two")
             chat.ask(" ")

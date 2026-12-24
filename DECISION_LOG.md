@@ -501,6 +501,17 @@ Measured (emulator, EMULATOR-ONLY): 300 text pages drawn at 1600 px, two runs ga
 Evaluation (EMULATOR-ONLY, this PC): the suite is below the stored baseline both for the last commit without this part (citation 26/27, unanswerable refused 18/20, abstention 0.90) and with it (26/27, 19/20); answers differ in one unanswerable question only, plus a few ranked lists. The stored baseline was left as it was, and the owner chose to mark the part done and look at the gap later. `mechanics.pdf` had never been committed (`.gitignore`); it is regenerated, matches the manifest checksum and is now allowed.
 Links: `feature/reader/`, `core/ingestion/PageText.kt`, `core/ingestion/Straighten.kt`.
 
+## D-049 - Highlights, notes and how they follow a new version of a file
+Date: 2026-12-24 | Part: 4.4 | Status: accepted
+- An annotation (highlight, underline or note) holds document, version, page, colour, one box per line as fractions of the page, the words, up to 32 characters either side, and the note. It is kept in the database (dbSchema 14.0.0); the PDF is never written to. Bookmarks stay in their own table.
+- When a file becomes a new version (replaced or read again), each annotation is looked for by its words; the best place is chosen by the text around it, then page, then position. It is accepted only if the surrounding text agrees or the words are long (24 non-space characters or more). Otherwise it is left as it was and listed as not found: its version stays behind the document's, so no separate flag is stored. Nothing is deleted or moved on a guess.
+- "Ask about this" attaches the marked words to one question: they are added to the search and named to the model.
+- The export lists annotations in `details.json`.
+Carried to 4.6: links from annotations to notebook pages (T4.4.4), because notebooks do not exist yet. Each annotation has a stable id for that.
+Limits: selection, so also a highlight, stays within one page. Bookmarks keep their page number and do not follow moved text. A short word whose surroundings were rewritten is reported as not found. Pages with a /Rotate entry were not tested. "Ask about this" was checked by unit tests and on screen up to sending, not with a model in the app.
+Evaluation (EMULATOR-ONLY, this PC): all three sets pass the stored baseline (seed-grounded: citation 1.0, abstention 0.90; seed-retrieval: unanswerable refused 1.0). The gap recorded in D-048 did not show; why was not investigated. The baseline numbers were not changed.
+Links: `core/ingestion/Reanchoring.kt`, `core/database/Annotations.kt`, `feature/reader/ReaderAnnotations.kt`.
+
 ## OPEN DECISIONS (to be resolved in the part shown)
 - Runtime, models, embedding, vector index, PDF/OCR, handwriting, speech, symbolic engine, math renderer - Parts 0.5, 1.5-1.7 and the parts listed in AI_BUILD_PLAN.md section 5.2
 

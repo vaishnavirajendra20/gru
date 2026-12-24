@@ -15,6 +15,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.InputChip
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -34,6 +35,7 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.gru.app.core.model.AppError
@@ -131,6 +133,7 @@ private fun Turn(
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(stringResource(R.string.chat_you), style = MaterialTheme.typography.labelMedium)
+        turn.about?.let { Text(stringResource(R.string.chat_about, it), style = MaterialTheme.typography.bodySmall, maxLines = 2) }
         Text(turn.question)
         Column(
             modifier = Modifier.padding(top = 8.dp).semantics { liveRegion = LiveRegionMode.Polite },
@@ -239,7 +242,16 @@ private fun Composer(
     chat: ReaderChat,
     last: ChatTurn?,
 ) {
+    val about by chat.about.collectAsStateWithLifecycle()
     var question by rememberSaveable { mutableStateOf("") }
+    about?.let { words ->
+        InputChip(
+            selected = true,
+            onClick = chat::detach,
+            label = { Text(stringResource(R.string.chat_about, words), maxLines = 1, overflow = TextOverflow.Ellipsis) },
+            trailingIcon = { Text(stringResource(R.string.chat_about_remove)) },
+        )
+    }
     OutlinedTextField(
         value = question,
         onValueChange = { question = it },

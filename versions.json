@@ -3,8 +3,8 @@
     "registry":  1,
     "entries":  {
                     "dbSchema":  {
-                                     "version":  "13.0.0",
-                                     "notes":  "Scroll position, reading time and bookmarks (D-048).",
+                                     "version":  "14.0.0",
+                                     "notes":  "Highlights, underlines and notes on pages (D-049).",
                                      "regression":  [
                                                         "migration-tests"
                                                     ]

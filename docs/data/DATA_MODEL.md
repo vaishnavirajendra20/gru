@@ -42,7 +42,9 @@ Room over bundled SQLite (FTS5 checked on the emulator). Draft: exact columns ar
 
 Reading place (page, scroll, seconds read) and Bookmark (document, page) were added in Part 4.3; a selection is a SourceRef with a character range and boxes.
 
-Notebooks, notes, highlights and strokes (not in the master list) are added in Parts 4.4 to 4.7: Notebook, Note, Highlight(SourceRef, colour), InkPage, InkStroke(points with time and pressure), RecognizedText(strokeRefs, text, confidence, recogniserVersion), Flashcard, Diagram(graph JSON per plan 8.7).
+Annotation (document, version, page, type, colour, line boxes as page fractions, words, surrounding text, note) was added in Part 4.4 (D-049).
+
+Notebooks and strokes (not in the master list) are added in Parts 4.6 and 4.7: Notebook, Note, InkPage, InkStroke(points with time and pressure), RecognizedText(strokeRefs, text, confidence, recogniserVersion), Flashcard, Diagram(graph JSON per plan 8.7).
 
 ## DocumentChunk
 `id, documentId, documentVersionId, sectionId, pageStart, pageEnd, sectionPath, blockType, text, confidence, prevChunkId, nextChunkId, parentChunkId, order, embeddingModelId, embeddingModelVersion, parserVersion, chunkingVersion, indexVersion, contentHash`.

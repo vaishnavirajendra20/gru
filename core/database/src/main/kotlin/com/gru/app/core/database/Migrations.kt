@@ -210,3 +210,19 @@ internal val MIGRATION_12_13 =
     object : Migration(12, 13) {
         override fun migrate(connection: SQLiteConnection) = TO_VERSION_13.forEach(connection::execSQL)
     }
+
+private val TO_VERSION_14 =
+    listOf(
+        "CREATE TABLE IF NOT EXISTS `annotation` (`id` TEXT NOT NULL, `documentId` TEXT NOT NULL, `version` INTEGER " +
+            "NOT NULL, `page` INTEGER NOT NULL, `type` TEXT NOT NULL, `colour` TEXT NOT NULL, `boxes` TEXT NOT NULL, " +
+            "`text` TEXT NOT NULL, `before` TEXT NOT NULL, `after` TEXT NOT NULL, `note` TEXT NOT NULL, `createdAt` " +
+            "INTEGER NOT NULL, `updatedAt` INTEGER NOT NULL, PRIMARY KEY(`id`), FOREIGN KEY(`documentId`) REFERENCES " +
+            "`document`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "CREATE INDEX IF NOT EXISTS `index_annotation_documentId` ON `annotation` (`documentId`)",
+    )
+
+/** Highlights and notes (Part 4.4). */
+internal val MIGRATION_13_14 =
+    object : Migration(13, 14) {
+        override fun migrate(connection: SQLiteConnection) = TO_VERSION_14.forEach(connection::execSQL)
+    }

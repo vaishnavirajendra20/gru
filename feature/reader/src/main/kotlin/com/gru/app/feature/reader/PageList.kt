@@ -193,6 +193,7 @@ private fun PageWithMarks(
     val mark by viewModel.mark.collectAsStateWithLifecycle()
     val selection by viewModel.selection.state.collectAsStateWithLifecycle()
     val find by viewModel.find.state.collectAsStateWithLifecycle()
+    val annotations by viewModel.annotations.all.collectAsStateWithLifecycle()
     val page = index + 1
     val query = find.query.takeIf { find.hits.any { it.page == page } }
     val found by produceState(emptyList<PageBox>(), page, query) {
@@ -202,9 +203,11 @@ private fun PageWithMarks(
         viewModel,
         PageSetup(index, minOf(view.width, MOST_BASE), view.zoom > MIN_ZOOM, page in file.doubtful),
         Overlay(
-            marked = mark?.takeIf { it.page == page }?.boxes.orEmpty(),
+            marked = mark?.takeIf { it.page == page && it.drawn }?.boxes.orEmpty(),
             found = found,
             selected = selection?.takeIf { it.page == page }?.boxes.orEmpty(),
+            // One made on an earlier version and not found in this one has no true place on the page.
+            annotations = annotations.filter { it.page == page && it.version == file.version },
         ),
         onDoubleTap,
     )

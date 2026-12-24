@@ -111,12 +111,21 @@ class GroundedAnswerer(
     private val modelId: () -> String?,
     private val metrics: ReliabilityMetrics,
     private val assembler: ContextAssembler = ContextAssembler(),
+    private val retrieveAbout: suspend (text: String, scope: RetrievalScope) -> Retrieval = retrieve,
 ) {
+    /** [about] is words of the file the question is about, such as a highlight the student picked (plan T4.4.4). */
     suspend fun answer(
         question: String,
         scope: RetrievalScope = RetrievalScope.LIBRARY,
+        about: String? = null,
     ): GroundedResult {
-        val found = retrieve(question, scope)
+        val found =
+            if (about == null) {
+                retrieve(question, scope)
+            } else {
+                val found = retrieveAbout("$question\n$about", scope)
+                found.copy(ask = "$question (about these words from the file: $about)")
+            }
         if (found.route == Route.HISTORY) return GroundedResult.NoHistory
         found.counting?.let { return GroundedResult.Counted(it, found.count) }
         // Nothing close enough: the model is not asked, so it cannot fill the gap from memory.

@@ -87,3 +87,6 @@ New home screen; reading place stored per document (D-046). Migration tests and 
 
 ### 2026-12-24 - Part 4.2 library and folders, dbSchema 12.0.0
 Folders, filing, export, clean deletion and a choice of files for questions (D-047). First page of 1,500 documents read in under 10 ms on the emulator (EMULATOR-ONLY).
+
+### 2026-12-24 - Part 4.4 highlights and notes, dbSchema 14.0.0
+Highlights, underlines and notes stored apart from the file and moved to a new version of it by their words (D-049). Migration tests re-run. Emulator only.

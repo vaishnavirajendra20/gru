@@ -5,6 +5,7 @@ import androidx.room.testing.MigrationTestHelper
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import androidx.sqlite.execSQL
 import androidx.test.platform.app.InstrumentationRegistry
+import com.gru.app.core.model.AnnotationType
 import com.gru.app.core.model.Bookmark
 import com.gru.app.core.model.Document
 import com.gru.app.core.model.DocumentChunk
@@ -13,8 +14,11 @@ import com.gru.app.core.model.DocumentState
 import com.gru.app.core.model.Filing
 import com.gru.app.core.model.Folder
 import com.gru.app.core.model.Footprint
+import com.gru.app.core.model.HighlightColour
 import com.gru.app.core.model.LibraryQuery
 import com.gru.app.core.model.LibrarySort
+import com.gru.app.core.model.PageAnnotation
+import com.gru.app.core.model.PageBox
 import com.gru.app.core.model.PageSource
 import com.gru.app.core.model.ReadingProgress
 import com.gru.app.core.model.SearchFilter
@@ -110,6 +114,36 @@ class LibraryStoreTest {
             documents.delete("d")
 
             assertEquals(emptyList<Bookmark>(), feed.bookmarks("d").first())
+        }
+
+    @Test
+    fun migratesFromVersion13() {
+        helper.createDatabase(13).close()
+        helper.runMigrationsAndValidate(14, listOf(MIGRATION_13_14)).close()
+    }
+
+    @Test
+    fun annotationsAreKeptAsWrittenAndGoWithTheDocument() =
+        runBlocking {
+            start()
+            add("d")
+            val store = RoomAnnotationStore(database.annotations())
+            val boxes = listOf(PageBox(0.1f, 0.2f, 0.33333f, 0.25f), PageBox(0.1f, 0.26f, 0.9f, 0.3f))
+            val mark =
+                PageAnnotation("a", "d", 1, 2, AnnotationType.HIGHLIGHT, HighlightColour.PINK, boxes, "cells divide", "when", ".", "", 5)
+            store.save(mark)
+            store.save(mark.copy(id = "b", page = 1, type = AnnotationType.NOTE, note = "ask; why, \"this\"?"))
+            store.save(mark.copy(colour = HighlightColour.BLUE, updatedAt = 9))
+
+            val saved = store.annotations("d").first()
+            assertEquals(listOf("b", "a"), saved.map { it.id })
+            assertEquals(mark.copy(colour = HighlightColour.BLUE, updatedAt = 9), saved.last())
+            store.delete("b")
+            assertEquals(listOf("a"), store.of("d").map { it.id })
+
+            documents.delete("d")
+
+            assertEquals(emptyList<PageAnnotation>(), store.of("d"))
         }
 
     @Test

@@ -7,11 +7,15 @@ import com.gru.app.core.aiapi.TextBlock
 import com.gru.app.core.common.AppResult
 import com.gru.app.core.common.ContentFreeLogger
 import com.gru.app.core.common.DispatcherProvider
+import com.gru.app.core.model.AnnotationType
 import com.gru.app.core.model.AppError
 import com.gru.app.core.model.Document
 import com.gru.app.core.model.DocumentState
 import com.gru.app.core.model.DocumentType
+import com.gru.app.core.model.HighlightColour
 import com.gru.app.core.model.ImportStage
+import com.gru.app.core.model.PageAnnotation
+import com.gru.app.core.model.PageBox
 import com.gru.app.core.model.UntrustedText
 import com.gru.app.core.storage.FileStore
 import com.gru.app.core.storage.StorageArea
@@ -100,6 +104,14 @@ class ImportPipelineTest {
     private val files by lazy { FileStore(folder.root, reserveBytes = 10).also { it.ensureLayout() } }
     private val services = ImportServices(inline, { 1L }, { "d${++ids}" }, ContentFreeLogger {})
 
+    private val marks = MemoryAnnotations()
+
+    /** The stored page text laid out on one line, standing for what would be read from the reader PDF. */
+    private fun printed(
+        document: Document,
+        page: Int,
+    ) = printedChars(runBlocking { store.pages(document.id, document.version) }.first { it.number == page }.text)
+
     private fun pipeline(entering: (ImportStage) -> Unit = {}) =
         ImportPipeline(
             store,
@@ -112,6 +124,7 @@ class ImportPipelineTest {
             Structures(store, files) { PdfLayout() },
             Chunker(),
             services,
+            Reanchoring(store, marks, files) { _, page -> printed(store.saved.values.single(), page) }::run,
         ).also { it.hooks = PipelineHooks(notice = { notice -> notices += notice }, entering = entering) }
 
     private val scheduler =
@@ -285,6 +298,46 @@ class ImportPipelineTest {
         assertEquals(false, file("$id/original.pdf").exists())
         assertEquals(2, runBlocking { store.versions(id).size })
     }
+
+    @Test
+    fun highlightsFollowTheirWordsIntoANewVersionAndAreKeptWhenTheyAreGone() {
+        val id = add("Notes.pdf", "%PDF-Plants make glucose in daylight.")
+        run(id)
+        val kept = mark(id, "kept", 2, "glucose", before = "plantsmake", after = "indaylight.")
+        val gone = mark(id, "gone", 2, "daylight", before = "glucosein", after = ".")
+        val elsewhere = mark(id, "moved", 1, "small", before = "cellsare", after = ".")
+        listOf(kept, gone, elsewhere).forEach { runBlocking { marks.save(it) } }
+        contents["content://new"] = "%PDF-In the sun, plants make glucose indoors."
+        runBlocking { importer().replace(id, ImportRequest("Notes.pdf", listOf("content://new"))).join() }
+        run(id)
+
+        val after = runBlocking { marks.of(id) }.associateBy { it.id }
+        assertEquals(2 to 2, after.getValue("kept").let { it.version to it.page })
+        assertEquals("insun,plantsmake".takeLast(10), after.getValue("kept").before.takeLast(10))
+        assertEquals(2, after.getValue("moved").version)
+        // The words are not in the new file, so it stays as it was, to be shown as not found.
+        assertEquals(gone, after.getValue("gone"))
+    }
+
+    private fun mark(
+        document: String,
+        id: String,
+        page: Int,
+        words: String,
+        before: String,
+        after: String,
+    ) = PageAnnotation(
+        id,
+        document,
+        1,
+        page,
+        AnnotationType.HIGHLIGHT,
+        HighlightColour.YELLOW,
+        listOf(PageBox(0.1f, 0.1f, 0.2f, 0.12f)),
+        words,
+        before,
+        after,
+    )
 
     @Test
     fun replacingWithTheSameFileChangesNothing() {

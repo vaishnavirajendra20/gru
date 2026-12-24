@@ -5,10 +5,8 @@ import android.util.LruCache
 import com.gru.app.core.database.DocumentStore
 import com.gru.app.core.ingestion.PageText
 import com.gru.app.core.ingestion.PdfPages
-import com.gru.app.core.ingestion.PdfPassageLocator
-import com.gru.app.core.model.BlockType
+import com.gru.app.core.ingestion.readPageText
 import com.gru.app.core.model.Document
-import com.gru.app.core.model.PageSource
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.Closeable
@@ -93,9 +91,7 @@ internal class ReaderPages(
 
     private suspend fun read(page: Int): PageText {
         val open = document ?: return PageText(emptyList())
-        val scanned = store.pages(open.id).any { it.number == page && it.source == PageSource.OCR }
-        if (scanned) return PageText.ofLines(store.blocks(open.id, page).filter { it.type == BlockType.LINE })
-        return PageText(file?.let { PdfPassageLocator.chars(it, page) }.orEmpty())
+        return readPageText(store, open, page, file)
     }
 
     override fun close() {

@@ -1,5 +1,6 @@
 package com.gru.app.core.ingestion
 
+import com.gru.app.core.database.AnnotationStore
 import com.gru.app.core.database.DocumentStore
 import com.gru.app.core.database.LibraryFeed
 import com.gru.app.core.database.LibraryStore
@@ -12,6 +13,7 @@ import com.gru.app.core.storage.FileStore
 import com.gru.app.core.storage.StorageArea
 import kotlinx.coroutines.flow.first
 import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.addJsonObject
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 import kotlinx.serialization.json.putJsonArray
@@ -32,6 +34,7 @@ class LibraryExport(
     private val store: DocumentStore,
     private val library: LibraryStore,
     private val feed: LibraryFeed,
+    private val annotations: AnnotationStore,
 ) {
     /** A null [ids] means every document. Returns how many were written; [out] is closed. */
     suspend fun write(
@@ -74,6 +77,7 @@ class LibraryExport(
         val structure = files.resolve(StorageArea.DOCUMENTS, DocumentFiles.structure(document.id, document.version))
         if (structure.isFile) zip.entry("$folder/structure.json") { structure.inputStream().use { it.copyTo(zip) } }
         val marked = feed.bookmarks(document.id).first()
+        val noted = annotations.of(document.id)
         val details =
             buildJsonObject {
                 put("title", document.title)
@@ -84,6 +88,19 @@ class LibraryExport(
                 put("archived", filing.archived)
                 putJsonArray("tags") { filing.tags.forEach { add(JsonPrimitive(it)) } }
                 putJsonArray("bookmarks") { marked.forEach { add(JsonPrimitive(it.page)) } }
+                putJsonArray("annotations") {
+                    noted.forEach {
+                        addJsonObject {
+                            put("page", it.page)
+                            put("type", it.type.name)
+                            put("colour", it.colour.name)
+                            put("words", it.text)
+                            put("note", it.note)
+                            // Marked on an earlier version of the file and not found in this one.
+                            put("notFound", it.version < document.version)
+                        }
+                    }
+                }
             }
         zip.entry("$folder/details.json") { zip.write(details.toString().toByteArray()) }
     }

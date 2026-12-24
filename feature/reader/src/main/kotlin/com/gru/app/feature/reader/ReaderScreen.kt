@@ -57,6 +57,9 @@ private const val MOST_SHARE = 0.7f
 private val HANDLE = 16.dp
 private val INDENT = 12.dp
 
+/** What is open over the reader. */
+private enum class Panel { NONE, PAGES, MARKS }
+
 /** Plan Part 2.15: the pages of one file beside a chat about it. */
 @Composable
 fun ReaderScreen(
@@ -69,7 +72,7 @@ fun ReaderScreen(
     val file by viewModel.file.collectAsStateWithLifecycle()
     var chatOpen by rememberSaveable { mutableStateOf(true) }
     var paged by rememberSaveable { mutableStateOf(false) }
-    var panel by rememberSaveable { mutableStateOf(false) }
+    var panel by rememberSaveable { mutableStateOf(Panel.NONE) }
     ScreenEffects(viewModel)
     Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         BoxWithConstraints(modifier = Modifier.safeDrawingPadding()) {
@@ -89,7 +92,7 @@ fun ReaderScreen(
                 // A narrow window has no room for the chat, the pages and the tools together.
                 val uncover = { if (!wide) chatOpen = false }
                 Header(file.title, wide, onBack) {
-                    Actions(viewModel, file.sections, chatOpen, uncover, { panel = true }) { chatOpen = !chatOpen }
+                    Actions(viewModel, file.sections, chatOpen, uncover, { panel = it }) { chatOpen = !chatOpen }
                 }
                 FindBar(viewModel)
                 Box(modifier = Modifier.weight(1f)) {
@@ -109,7 +112,29 @@ fun ReaderScreen(
                 }
             }
         }
-        if (panel) PagesPanel(viewModel, paged, { paged = it }) { panel = false }
+        Panels(viewModel, panel, paged, { paged = it }) { panel = Panel.NONE }
+        AnnotationDialog(viewModel) { chatOpen = true }
+    }
+}
+
+@Composable
+private fun Panels(
+    viewModel: ReaderViewModel,
+    panel: Panel,
+    paged: Boolean,
+    onPaged: (Boolean) -> Unit,
+    onClose: () -> Unit,
+) {
+    when (panel) {
+        Panel.PAGES -> {
+            PagesPanel(viewModel, paged, onPaged, onClose)
+        }
+
+        Panel.MARKS -> {
+            AnnotationList(viewModel, onClose)
+        }
+
+        Panel.NONE -> {}
     }
 }
 
@@ -142,7 +167,7 @@ private fun Actions(
     sections: List<DocumentSection>,
     chatOpen: Boolean,
     uncover: () -> Unit,
-    onPages: () -> Unit,
+    onPanel: (Panel) -> Unit,
     onToggleChat: () -> Unit,
 ) {
     TextButton(onClick = {
@@ -151,8 +176,12 @@ private fun Actions(
     }) { Text(stringResource(R.string.reader_find)) }
     TextButton(onClick = {
         uncover()
-        onPages()
+        onPanel(Panel.PAGES)
     }) { Text(stringResource(R.string.reader_pages)) }
+    TextButton(onClick = {
+        uncover()
+        onPanel(Panel.MARKS)
+    }) { Text(stringResource(R.string.mark_list_open)) }
     Contents(sections) {
         uncover()
         viewModel.goTo(it)

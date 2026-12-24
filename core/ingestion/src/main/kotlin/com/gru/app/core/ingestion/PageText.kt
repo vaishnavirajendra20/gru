@@ -10,6 +10,9 @@ val NO_BOX = PageBox(0f, 0f, 0f, 0f)
 // How far outside a character, in fractions of the page, a touch still picks it.
 private const val REACH = 0.02f
 
+// How much of the text around some words is kept to find them again.
+private const val AROUND = 32
+
 /**
  * The characters of one page and where each is printed, for selecting and finding (plan T4.3.2, T4.3.3). PDF text,
  * documents drawn as PDF and recognised scans all become this, so selection works the same on all of them.
@@ -76,6 +79,18 @@ class PageText(
             .takeWhile { it in 0 until before }
             .count()
     }
+
+    /** The characters just before [range], without spaces and in lower case. */
+    fun before(range: IntRange): String = plain(chars.subList(0, range.first)).takeLast(AROUND)
+
+    /** The characters just after [range], without spaces and in lower case. */
+    fun after(range: IntRange): String = plain(chars.subList(range.last + 1, chars.size)).take(AROUND)
+
+    private fun plain(part: List<PageChar>) =
+        part
+            .joinToString("") { it.text }
+            .filterNot(Char::isWhitespace)
+            .lowercase()
 
     /** One box for each printed line of [range]. */
     fun boxes(range: IntRange): List<PageBox> =
