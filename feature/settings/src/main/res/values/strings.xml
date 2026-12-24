@@ -51,4 +51,26 @@
     <string name="models_load_anyway">Load anyway</string>
     <string name="models_load_warning">The app may be closed by the system if memory runs out. Saved conversations are not affected.</string>
     <string name="models_view_licence">View licence</string>
+    <string name="display_back">Back</string>
+    <string name="display_title">Settings</string>
+    <string name="display_models">AI models</string>
+    <string name="display_theme">Theme</string>
+    <string name="display_theme_system">Same as device</string>
+    <string name="display_theme_light">Light</string>
+    <string name="display_theme_dark">Dark</string>
+    <string name="display_contrast">High contrast</string>
+    <string name="display_contrast_note">Black and white with strong outlines.</string>
+    <string name="display_spacing">Wider spacing</string>
+    <string name="display_spacing_note">More room between letters and lines in the app\'s own text. Pages of your files are not changed.</string>
+    <string name="display_font">Dyslexia-friendly font</string>
+    <string name="display_font_note">OpenDyslexic, by Abbie Gonzalez (SIL Open Font License), for the app\'s own text. Pages of your files are not changed.</string>
+    <string name="display_calm">Less on screen</string>
+    <string name="display_calm_note">A shorter home screen, and the tools above a page folded away.</string>
+    <string name="display_break">Suggest a break</string>
+    <string name="display_break_never">Never</string>
+    <plurals name="display_break_minutes">
+        <item quantity="one">After %1$d minute</item>
+        <item quantity="other">After %1$d minutes</item>
+    </plurals>
+    <string name="display_system">Text size and \"remove animations\" follow your device settings.</string>
 </resources>

@@ -7,6 +7,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -35,6 +36,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -96,7 +99,11 @@ fun LibraryScreen(
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     TextButton(onClick = onBack) { Text(stringResource(R.string.library_back)) }
-                    Text(stringResource(R.string.library_title), style = MaterialTheme.typography.headlineMedium)
+                    Text(
+                        stringResource(R.string.library_title),
+                        Modifier.semantics { heading() },
+                        style = MaterialTheme.typography.headlineMedium,
+                    )
                     AddButtons(add, photograph)
                     if (cameraMissing) {
                         Text(stringResource(R.string.library_no_camera), color = MaterialTheme.colorScheme.error)
@@ -258,12 +265,13 @@ private fun rememberPickers(
     )
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun AddButtons(
     add: Pickers,
     onScan: () -> Unit,
 ) {
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         Button(onClick = add.files) { Text(stringResource(R.string.library_import)) }
         OutlinedButton(onClick = add.folder) { Text(stringResource(R.string.library_import_folder)) }
         OutlinedButton(onClick = onScan) { Text(stringResource(R.string.library_scan)) }

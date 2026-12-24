@@ -4,6 +4,8 @@ import androidx.activity.compose.LocalActivity
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -27,6 +29,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
@@ -58,7 +62,11 @@ fun AskScreen(
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
                 TextButton(onClick = onBack) { Text(stringResource(R.string.ask_back)) }
-                Text(stringResource(R.string.ask_title), style = MaterialTheme.typography.headlineMedium)
+                Text(
+                    stringResource(R.string.ask_title),
+                    Modifier.semantics { heading() },
+                    style = MaterialTheme.typography.headlineMedium,
+                )
                 Text(stringResource(R.string.ask_note), style = MaterialTheme.typography.bodySmall)
                 SessionMenu(state, viewModel)
                 Transcript(state, onKeep)
@@ -70,6 +78,7 @@ fun AskScreen(
 }
 
 /** The question box and its buttons stay in view however long the conversation is. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun Composer(
     state: AskState,
@@ -84,7 +93,7 @@ private fun Composer(
         modifier = Modifier.fillMaxWidth(),
         maxLines = 4,
     )
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         if (state.running) {
             Button(onClick = viewModel::stop) { Text(stringResource(R.string.ask_stop)) }
         } else {

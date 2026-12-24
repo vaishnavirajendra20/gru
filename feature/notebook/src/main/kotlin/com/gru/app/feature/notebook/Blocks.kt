@@ -11,6 +11,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
@@ -53,6 +54,7 @@ import kotlinx.coroutines.withContext
 private const val SHOWN_PIXELS = 1600
 
 /** One part of a page. What the student did not write is in a titled box and cannot be typed into (plan T4.6.2). */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun Block(
     block: NoteBlock,
@@ -86,7 +88,7 @@ internal fun Block(
                 Handwriting(block, viewModel)
             }
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Source(block, viewModel)
             TextButton(onClick = { scope.launch { viewModel.content.remove(block) } }) {
                 Text(stringResource(R.string.note_remove_block))

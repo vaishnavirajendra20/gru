@@ -6,6 +6,8 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -32,6 +34,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -58,7 +62,11 @@ fun ModelsScreen(
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             TextButton(onClick = onBack) { Text(stringResource(R.string.models_back)) }
-            Text(stringResource(R.string.models_title), style = MaterialTheme.typography.headlineMedium)
+            Text(
+                stringResource(R.string.models_title),
+                Modifier.semantics { heading() },
+                style = MaterialTheme.typography.headlineMedium,
+            )
             Text(stringResource(R.string.models_intro))
             val device = viewModel.device
             Text(
@@ -70,6 +78,7 @@ fun ModelsScreen(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ModelCard(
     status: ModelStatus,
@@ -104,7 +113,7 @@ private fun ModelCard(
                 Text(stringResource(R.string.models_interrupted))
             }
             status.error?.let { Text(stringResource(messageFor(it)), color = MaterialTheme.colorScheme.error) }
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (!status.licenceAccepted) {
                     Button(onClick = { showLicence = true }) { Text(stringResource(R.string.models_read_licence)) }
                 } else {
@@ -253,6 +262,7 @@ private fun LoadButton(
 }
 
 /** Updating, rolling back and clearing the version that is not in use. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun VersionActions(
     status: ModelStatus,
@@ -264,7 +274,7 @@ private fun VersionActions(
         Button(onClick = onImport) { Text(stringResource(R.string.models_import_update)) }
     }
     status.other?.let { other ->
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedButton(onClick = { viewModel.switchVersion(id) }) {
                 Text(stringResource(R.string.models_switch, other.asset.version))
             }

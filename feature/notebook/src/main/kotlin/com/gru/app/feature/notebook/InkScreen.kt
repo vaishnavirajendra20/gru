@@ -8,6 +8,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.focusable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -25,10 +26,13 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
@@ -38,6 +42,13 @@ import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.nativeCanvas
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.isCtrlPressed
+import androidx.compose.ui.input.key.isShiftPressed
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.pointerInteropFilter
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
@@ -67,11 +78,28 @@ internal fun InkScreen(
 ) {
     val session = drawing.session
     BackHandler(onBack = onDone)
-    Column(Modifier.fillMaxSize()) {
+    Column(Modifier.fillMaxSize().undoKeys(session)) {
         Tools(drawing, onDone)
         if (saveFailed) Text(stringResource(R.string.ink_not_saved), color = MaterialTheme.colorScheme.error)
         Sheet(session, drawing)
     }
+}
+
+/** Ctrl+Z takes back and Ctrl+Y or Ctrl+Shift+Z brings again, as the buttons do (plan T4.9.1). */
+@Composable
+private fun Modifier.undoKeys(session: InkSession): Modifier {
+    val focus = remember { FocusRequester() }
+    LaunchedEffect(session) { focus.requestFocus() }
+    return onPreviewKeyEvent { event ->
+        if (event.type != KeyEventType.KeyDown || !event.isCtrlPressed) return@onPreviewKeyEvent false
+        when (event.key) {
+            Key.Z -> if (event.isShiftPressed) session.redo() else session.undo()
+            Key.Y -> session.redo()
+            else -> return@onPreviewKeyEvent false
+        }
+        true
+    }.focusRequester(focus)
+        .focusable()
 }
 
 /** Two strips that scroll sideways, so that the sheet keeps most of a small screen. */

@@ -35,7 +35,12 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInWindow
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
@@ -99,13 +104,14 @@ internal fun PageView(
                     visible = it.boundsInWindow().translate(-it.positionInWindow())
                     size = it.size
                     origin = it.positionInWindow()
-                }.selectable(viewModel, index + 1, onDoubleTap),
+                }.readOut(viewModel, index + 1, label, overlay.annotations)
+                .selectable(viewModel, index + 1, onDoubleTap),
         ) {
             val drawn = bitmap
             if (drawn == null) {
                 CircularProgressIndicator(Modifier.align(Alignment.Center))
             } else {
-                Image(drawn.asImageBitmap(), label, Modifier.matchParentSize(), contentScale = ContentScale.FillBounds)
+                Image(drawn.asImageBitmap(), null, Modifier.matchParentSize(), contentScale = ContentScale.FillBounds)
                 if (setup.zoomed) Tiles(viewModel.pages, index, size, visible, Modifier.matchParentSize())
                 Canvas(Modifier.matchParentSize()) {
                     overlay.annotations.forEach { annotate(it) }
@@ -115,6 +121,32 @@ internal fun PageView(
                 }
             }
         }
+    }
+}
+
+/**
+ * What a screen reader is told about a page: its number and its words, with an action for each thing marked on it
+ * (plan T4.9.1). The page itself is only a picture.
+ */
+@Composable
+private fun Modifier.readOut(
+    viewModel: ReaderViewModel,
+    page: Int,
+    label: String,
+    annotations: List<PageAnnotation>,
+): Modifier {
+    val words by produceState("", page) { value = viewModel.pages.text(page).words }
+    val resources = LocalResources.current
+    return semantics {
+        contentDescription = "$label. $words"
+        customActions =
+            annotations.map { annotation ->
+                val about = annotation.note.ifEmpty { annotation.text }
+                CustomAccessibilityAction(resources.getString(R.string.reader_open_note, about)) {
+                    viewModel.annotations.open(annotation)
+                    true
+                }
+            }
     }
 }
 

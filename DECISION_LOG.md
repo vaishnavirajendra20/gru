@@ -558,6 +558,16 @@ Date: 2026-12-24 | Part: 4.8 | Status: accepted
 - On a folding screen the reader's divider starts at a vertical fold.
 Limits: resizing was tried by changing the emulator's screen size, not with Android split-screen, a real rotation or a foldable. No screenshot tests (they need another library). "Add to page" was not tried with a model. The divider of the notebook layout ignores the fold.
 
+## D-054 - Accessibility and display choices
+Date: 2026-12-24 | Part: 4.9 | Status: accepted
+- Settings (which replaces "Models" in the rail and leads on to it): theme, high contrast, wider spacing, less on screen, break suggestion. Kept in private preferences. All off by default and chosen by the student; nothing is inferred.
+- Text size and "remove animations" come from the device.
+- Keyboard: Ctrl+1 to 5 for the rail; Ctrl+Z and Ctrl+Y on a drawing; a focus ring on whatever the keyboard is on.
+- A page of a file is a picture, so it carries its words for a screen reader, with an action for each mark on it.
+- Automated checks are our own walk of the screens (names, 48 dp, headings) and a contrast test; the Android accessibility test framework is not added.
+- Read aloud is an interface only; the engine is Stage 9. The dyslexia-friendly typeface is OpenDyslexic Regular and Bold (SIL OFL 1.1), approved by the owner and bundled unchanged; off by default. Pages of files are pictures and keep their own type.
+Limits: see `docs/accessibility/CHECKLIST.md`.
+
 ## OPEN DECISIONS (to be resolved in the part shown)
 - Runtime, models, embedding, vector index, PDF/OCR, handwriting, speech, symbolic engine, math renderer - Parts 0.5, 1.5-1.7 and the parts listed in AI_BUILD_PLAN.md section 5.2
 

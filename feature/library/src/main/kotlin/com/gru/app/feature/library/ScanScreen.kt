@@ -6,6 +6,8 @@ import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
@@ -34,6 +36,7 @@ import com.gru.app.core.ingestion.Corner
 import com.gru.app.core.ingestion.Quad
 
 /** Cuts the page out of each photo and collects the pages into one document. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun ScanScreen(
     state: ScanState,
@@ -60,13 +63,13 @@ internal fun ScanScreen(
             }
             if (photo != null) {
                 Text(stringResource(R.string.library_scan_hint), style = MaterialTheme.typography.bodySmall)
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Button(onClick = viewModel::keepPage, enabled = !state.busy) { Text(stringResource(R.string.library_scan_use)) }
                     TextButton(onClick = { viewModel.adjust(Quad.FULL) }) { Text(stringResource(R.string.library_scan_whole)) }
                     TextButton(onClick = viewModel::discardPage) { Text(stringResource(R.string.library_scan_discard)) }
                 }
             } else {
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Button(onClick = onPhoto, enabled = !state.busy) { Text(stringResource(R.string.library_scan_another)) }
                     Button(onClick = { viewModel.finish(name) }, enabled = !state.busy && state.pages.isNotEmpty()) {
                         Text(stringResource(R.string.library_scan_done))

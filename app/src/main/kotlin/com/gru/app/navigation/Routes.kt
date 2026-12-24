@@ -9,6 +9,7 @@ import com.gru.app.feature.reader.FIND
 object Routes {
     const val HOME = "home"
     const val MODELS = "models"
+    const val SETTINGS = "settings"
     const val ASK = "ask"
     const val LIBRARY = "library"
     const val NOTEBOOKS = "notebooks"

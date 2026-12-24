@@ -7,6 +7,8 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -45,6 +47,7 @@ private val THUMBNAIL = 96.dp
 private const val THUMBNAIL_PIXELS = 200
 
 /** Jumping about: a page number, the bookmarks, small pictures of every page, and how pages are laid out. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun PagesPanel(
     viewModel: ReaderViewModel,
@@ -62,7 +65,7 @@ internal fun PagesPanel(
     Dialog(onDismissRequest = onClose) {
         Surface(shape = MaterialTheme.shapes.large) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     FilterChip(!paged, { onPaged(false) }, { Text(stringResource(R.string.reader_mode_continuous)) })
                     FilterChip(paged, { onPaged(true) }, { Text(stringResource(R.string.reader_mode_paged)) })
                 }

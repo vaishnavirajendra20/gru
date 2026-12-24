@@ -85,6 +85,7 @@ fun ReaderScreen(
     viewModel: ReaderViewModel = hiltViewModel(),
     notes: (@Composable (Modifier) -> Unit)? = null,
     hinge: Int? = null,
+    calm: Boolean = false,
 ) {
     LaunchedEffect(viewModel) { viewModel.open.collect(onOpen) }
     var paged by rememberSaveable { mutableStateOf(false) }
@@ -107,7 +108,7 @@ fun ReaderScreen(
             LaunchedEffect(searching) { if (searching) chat.uncover() }
             Column(modifier = Modifier.fillMaxSize().shortcuts(viewModel, chat)) {
                 val file by viewModel.file.collectAsStateWithLifecycle()
-                Header(file.title, chat.wide, onBack) { Actions(viewModel, file.sections, chat) { panel = it } }
+                Header(file.title, chat.wide, onBack) { Tools(calm) { Actions(viewModel, file.sections, chat) { panel = it } } }
                 FindBar(viewModel)
                 val startShare = if (this@BoxWithConstraints.maxWidth >= EXPANDED) EXPANDED_SHARE else MEDIUM_SHARE
                 val split = Split(startShare, hinge, notes)
@@ -311,6 +312,21 @@ private fun Header(
             if (wide) actions()
         }
         if (!wide) Row(Modifier.horizontalScroll(rememberScrollState())) { actions() }
+    }
+}
+
+/** The tools above the page, folded behind one button when less is wanted on screen. */
+@Composable
+private fun Tools(
+    folded: Boolean,
+    tools: @Composable () -> Unit,
+) {
+    var open by rememberSaveable { mutableStateOf(false) }
+    if (!folded || open) tools()
+    if (folded) {
+        TextButton(onClick = { open = !open }) {
+            Text(stringResource(if (open) R.string.reader_fewer_tools else R.string.reader_more_tools))
+        }
     }
 }
 

@@ -19,8 +19,10 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi
 import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -40,12 +42,19 @@ import com.gru.app.feature.notebook.NotePageScreen
 import com.gru.app.feature.notebook.NotePageViewModel
 import com.gru.app.feature.notebook.NotebooksScreen
 import com.gru.app.feature.reader.ReaderScreen
+import com.gru.app.feature.settings.DisplayPrefs
+import com.gru.app.feature.settings.DisplayScreen
 import com.gru.app.feature.settings.ModelsScreen
 import com.gru.app.feature.tutor.AskScreen
+import kotlinx.coroutines.flow.Flow
 
 /** Navigation host. Feature graphs are added here as feature modules appear. */
 @Composable
-fun AppNavHost() {
+fun AppNavHost(
+    prefs: DisplayPrefs,
+    onPrefs: (DisplayPrefs) -> Unit,
+    shortcuts: Flow<Destination>,
+) {
     val navController = rememberNavController()
     val route =
         navController
@@ -60,7 +69,9 @@ fun AppNavHost() {
             restoreState = true
         }
     }
-    Frame(route, go) { modifier -> Screens(navController, modifier) }
+    val latest by rememberUpdatedState(go)
+    LaunchedEffect(shortcuts) { shortcuts.collect { latest(it) } }
+    Frame(route, go) { modifier -> Screens(navController, prefs, onPrefs, modifier) }
 }
 
 /** A rail beside the screens on a wide window; on a narrow one a bar under the top-level screens (UX spec 2). */
@@ -96,6 +107,8 @@ private fun Frame(
 @Composable
 private fun Screens(
     navController: NavHostController,
+    prefs: DisplayPrefs,
+    onPrefs: (DisplayPrefs) -> Unit,
     modifier: Modifier,
 ) {
     val hinge = hinge()
@@ -109,6 +122,7 @@ private fun Screens(
                     models = { navController.navigate(Routes.MODELS) },
                     notebooks = { navController.navigate(Routes.NOTEBOOKS) },
                 ),
+                calm = prefs.calm,
             )
         }
         composable(Routes.ASK) {
@@ -128,6 +142,7 @@ private fun Screens(
                 onOpen = { navController.navigate(Routes.reader(it)) },
                 notes = { modifier -> NotesPane({ navController.navigate(Routes.reader(it)) }, modifier) },
                 hinge = hinge,
+                calm = prefs.calm,
             )
         }
         composable(Routes.NOTEBOOKS) {
@@ -137,6 +152,9 @@ private fun Screens(
             )
         }
         composable(Routes.NOTEBOOK) { NotebookWithTutor(navController) }
+        composable(Routes.SETTINGS) {
+            DisplayScreen(prefs, onPrefs, { navController.navigate(Routes.MODELS) }, { navController.popBackStack() })
+        }
         composable(Routes.MODELS) { ModelsScreen(onBack = { navController.popBackStack() }) }
     }
 }

@@ -50,6 +50,7 @@ import com.gru.app.core.retrieval.Counting
 import com.gru.app.core.retrieval.GroundedResult
 import com.gru.app.core.retrieval.IndexStatus
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun ChatPanel(
     viewModel: ReaderViewModel,
@@ -68,7 +69,7 @@ internal fun ChatPanel(
         Column(modifier = Modifier.weight(1f).verticalScroll(scroll), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             Column {
                 Notices(viewModel, onOpenModels)
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     FilterChip(!allFiles, { viewModel.useAllFiles(false) }, { Text(stringResource(R.string.chat_this_file)) })
                     FilterChip(allFiles, { viewModel.useAllFiles(true) }, { Text(stringResource(R.string.chat_chosen_files)) })
                 }
@@ -261,6 +262,7 @@ private fun Searched(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun Composer(
     chat: ReaderChat,
@@ -290,7 +292,7 @@ private fun Composer(
         modifier = Modifier.fillMaxWidth().focusRequester(field),
         maxLines = 4,
     )
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         if (last?.running == true) {
             Button(onClick = chat::stop) { Text(stringResource(R.string.chat_stop)) }
         } else {

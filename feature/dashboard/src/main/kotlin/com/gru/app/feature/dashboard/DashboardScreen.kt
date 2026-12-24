@@ -27,6 +27,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -37,11 +39,13 @@ import com.gru.app.core.retrieval.IndexStatus
 fun DashboardScreen(
     actions: DashboardActions,
     viewModel: DashboardViewModel = hiltViewModel(),
+    calm: Boolean = false,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     DashboardContent(
         state,
         DashboardActions(actions.open, actions.library, actions.ask, actions.models, viewModel::retry, actions.notebooks),
+        calm,
     )
 }
 
@@ -49,6 +53,7 @@ fun DashboardScreen(
 fun DashboardContent(
     state: DashboardState,
     actions: DashboardActions,
+    calm: Boolean = false,
 ) {
     Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         when (state) {
@@ -64,7 +69,7 @@ fun DashboardContent(
             }
 
             is DashboardState.Content -> {
-                Sections(state, actions)
+                Sections(state, actions, calm)
             }
         }
     }
@@ -82,6 +87,7 @@ private fun Centred(content: @Composable ColumnScope.() -> Unit) {
 private fun Sections(
     state: DashboardState.Content,
     actions: DashboardActions,
+    calm: Boolean,
 ) {
     LazyVerticalGrid(
         columns = GridCells.Adaptive(320.dp),
@@ -91,19 +97,28 @@ private fun Sections(
     ) {
         item(span = { GridItemSpan(maxLineSpan) }) { Header(actions) }
         item { ContinueCard(state.reading, actions) }
-        item { RecentCard(state, actions) }
-        item { StatusCard(state, actions) }
-        item { ImportsCard(state, actions) }
-        item { Section(R.string.dashboard_goals) { Text(stringResource(R.string.dashboard_goals_later)) } }
-        item { Section(R.string.dashboard_revision) { Text(stringResource(R.string.dashboard_revision_later)) } }
-        item { Section(R.string.dashboard_tests) { Text(stringResource(R.string.dashboard_tests_later)) } }
+        // Kept short: where the student was, and what to revise (UX spec 7).
+        if (calm) {
+            item { Section(R.string.dashboard_revision) { Text(stringResource(R.string.dashboard_revision_later)) } }
+        } else {
+            item { RecentCard(state, actions) }
+            item { StatusCard(state, actions) }
+            item { ImportsCard(state, actions) }
+            item { Section(R.string.dashboard_goals) { Text(stringResource(R.string.dashboard_goals_later)) } }
+            item { Section(R.string.dashboard_revision) { Text(stringResource(R.string.dashboard_revision_later)) } }
+            item { Section(R.string.dashboard_tests) { Text(stringResource(R.string.dashboard_tests_later)) } }
+        }
     }
 }
 
 @Composable
 private fun Header(actions: DashboardActions) {
     Column(Modifier.padding(top = 24.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(stringResource(R.string.dashboard_title), style = MaterialTheme.typography.headlineMedium)
+        Text(
+            stringResource(R.string.dashboard_title),
+            Modifier.semantics { heading() },
+            style = MaterialTheme.typography.headlineMedium,
+        )
         // Three buttons do not fit side by side on a narrow screen; they wrap rather than break a word.
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Button(onClick = actions.library) { Text(stringResource(R.string.dashboard_library)) }

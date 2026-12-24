@@ -25,6 +25,9 @@ class PageText(
 ) {
     val isEmpty: Boolean get() = chars.all { it.box == NO_BOX }
 
+    /** All of the page's words, for a screen reader. */
+    val words: String get() = text(chars.indices)
+
     /** The character at a point of the page, or the nearest on the same line; null away from any text. */
     fun indexAt(
         x: Float,
