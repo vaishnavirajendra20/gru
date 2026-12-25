@@ -156,7 +156,7 @@ Gate status: NOT PASSED
 
 | Part | Title | Status | Notes / blockers / human gates |
 |---|---|---|---|
-| 8.1 | Stabilize stylus input and stroke storage | TODO | |
+| 8.1 | Stabilize stylus input and stroke storage | DONE | Stroke file 2 with checksum, reads version 1; rubbed-out and moved strokes kept in their first form; 10 kill rounds lost nothing; 5,000 strokes read in 1.9 s on the emulator. Pen latency, palm rejection: Q-049. |
 | 8.2 | Research local handwriting recognition | TODO | |
 | 8.3 | Text recognition on request | TODO | |
 | 8.4 | Layout recognition | TODO | |

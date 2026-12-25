@@ -5,6 +5,9 @@ import java.io.DataOutputStream
 import java.io.IOException
 import java.io.InputStream
 import java.io.OutputStream
+import java.util.zip.CRC32
+import java.util.zip.CheckedInputStream
+import java.util.zip.CheckedOutputStream
 
 /** What a stroke was drawn with. The order is part of the file format: add at the end only. */
 enum class InkTool { PEN, HIGHLIGHTER }
@@ -39,6 +42,8 @@ data class InkStroke(
 data class InkSheet(
     val strokes: List<InkStroke> = emptyList(),
     val height: Float = PAGE_HEIGHT,
+    /** Strokes that were rubbed out or moved since, each as it was first drawn. Nothing drawn is ever thrown away. */
+    val past: List<InkStroke> = emptyList(),
 ) {
     companion object {
         const val WIDTH = 1000f
@@ -50,10 +55,13 @@ data class InkSheet(
     }
 }
 
-/** The stroke file, version 1: a header, then each stroke with its points, big-endian. */
+/**
+ * The stroke file, version 2, big-endian: a header, the strokes on the sheet, the strokes taken off it, and a CRC-32 of
+ * everything before it. Version 1, which had neither of the last two, is still read and is rewritten as 2.
+ */
 object InkFile {
     private const val MAGIC = 0x4752494B // "GRIK"
-    private const val VERSION = 1
+    private const val VERSION = 2
 
     // Far more than a sheet holds; a damaged file must not make the app ask for all the memory there is.
     private const val MOST = 1_000_000
@@ -62,37 +70,56 @@ object InkFile {
         sheet: InkSheet,
         out: OutputStream,
     ) {
-        DataOutputStream(out.buffered()).apply {
-            writeInt(MAGIC)
-            writeInt(VERSION)
-            writeFloat(sheet.height)
-            writeInt(sheet.strokes.size)
-            sheet.strokes.forEach { stroke ->
-                writeByte(stroke.tool.ordinal)
-                writeInt(stroke.colour)
-                writeFloat(stroke.width)
-                writeLong(stroke.startedAt)
-                writeInt(stroke.points.size)
-                stroke.points.forEach {
-                    writeFloat(it.x)
-                    writeFloat(it.y)
-                    writeFloat(it.pressure)
-                    writeFloat(it.tilt)
-                    writeInt(it.time)
-                }
-            }
+        val sum = CRC32()
+        val data = DataOutputStream(CheckedOutputStream(out, sum).buffered())
+        data.writeInt(MAGIC)
+        data.writeInt(VERSION)
+        data.writeFloat(sheet.height)
+        data.strokes(sheet.strokes)
+        data.strokes(sheet.past)
+        data.flush()
+        DataOutputStream(out).apply {
+            writeInt(sum.value.toInt())
             flush()
         }
     }
 
-    /** Throws [IOException] for a file that is not a whole stroke file. */
+    /** Throws [IOException] for a file that is not a whole, unchanged stroke file. */
     fun read(input: InputStream): InkSheet {
-        val data = DataInputStream(input.buffered())
-        if (data.readInt() != MAGIC || data.readInt() != VERSION) throw IOException("not a stroke file")
+        val sum = CRC32()
+        val buffered = input.buffered()
+        val data = DataInputStream(CheckedInputStream(buffered, sum))
+        if (data.readInt() != MAGIC) throw IOException("not a stroke file")
+        val version = data.readInt()
+        if (version !in 1..VERSION) throw IOException("not a stroke file this app can read")
         val height = data.readFloat()
-        val strokes = List(data.count()) { data.stroke() }
-        return InkSheet(strokes, height)
+        val strokes = data.strokes()
+        if (version == 1) return InkSheet(strokes, height)
+        val past = data.strokes()
+        val expected = sum.value.toInt()
+        if (DataInputStream(buffered).readInt() != expected) throw IOException("damaged stroke file")
+        return InkSheet(strokes, height, past)
     }
+
+    private fun DataOutputStream.strokes(strokes: List<InkStroke>) {
+        writeInt(strokes.size)
+        strokes.forEach { stroke ->
+            writeByte(stroke.tool.ordinal)
+            writeInt(stroke.colour)
+            writeFloat(stroke.width)
+            writeLong(stroke.startedAt)
+            writeInt(stroke.points.size)
+            stroke.points.forEach {
+                writeFloat(it.x)
+                writeFloat(it.y)
+                writeFloat(it.pressure)
+                writeFloat(it.tilt)
+                writeInt(it.time)
+            }
+        }
+    }
+
+    private fun DataInputStream.strokes(): List<InkStroke> = List(count()) { stroke() }
 
     private fun DataInputStream.count(): Int = readInt().also { if (it !in 0..MOST) throw IOException("damaged stroke file") }
 

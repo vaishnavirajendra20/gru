@@ -6,6 +6,7 @@ import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.ByteArrayOutputStream
+import java.io.DataOutputStream
 import java.io.IOException
 import kotlin.random.Random
 
@@ -43,6 +44,39 @@ class InkTest {
         val bytes = stored(InkSheet(listOf(line(5f))))
         assertThrows(IOException::class.java) { InkFile.read(bytes.copyOf(bytes.size - 3).inputStream()) }
         assertThrows(IOException::class.java) { InkFile.read("hello there".byteInputStream()) }
+    }
+
+    @Test
+    fun aChangedByteIsNoticedAndAnOldFileIsStillRead() {
+        val bytes = stored(InkSheet(listOf(line(5f))))
+        bytes[bytes.size / 2] = (bytes[bytes.size / 2] + 1).toByte()
+        assertThrows(IOException::class.java) { InkFile.read(bytes.inputStream()) }
+        // Version 1: the header, one dot, and nothing after it.
+        val old = ByteArrayOutputStream()
+        DataOutputStream(old).apply {
+            listOf(0x4752494B, 1).forEach(::writeInt)
+            writeFloat(1414f)
+            writeInt(1)
+            writeByte(0)
+            writeInt(-1)
+            writeFloat(2f)
+            writeLong(9)
+            writeInt(1)
+            repeat(4) { writeFloat(1f) }
+            writeInt(0)
+        }
+        val dot = InkStroke(InkTool.PEN, -1, 2f, listOf(InkPoint(1f, 1f, 1f, 1f, 0)), 9)
+        assertEquals(InkSheet(listOf(dot)), InkFile.read(old.toByteArray().inputStream()))
+    }
+
+    @Test
+    fun whatIsRubbedOutOrMovedCanStillBeSeenAsItWasWritten() {
+        val drawn = InkSheet(listOf(line(100f).copy(startedAt = 1), line(200f).copy(startedAt = 2)))
+        val rubbed = InkEdit.keeping(drawn, drawn.copy(strokes = InkEdit.rub(drawn.strokes, listOf(InkPoint(50f, 100f)), 8f)))
+        val moved = InkEdit.keeping(rubbed, InkEdit.move(rubbed, rubbed.strokes.indices.toSet(), 0f, 30f))
+        assertEquals(drawn.strokes, InkEdit.original(moved).strokes)
+        assertEquals(2, moved.past.size)
+        assertEquals(moved, InkFile.read(stored(moved).inputStream()))
     }
 
     @Test

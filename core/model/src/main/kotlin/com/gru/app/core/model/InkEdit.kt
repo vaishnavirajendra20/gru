@@ -65,6 +65,28 @@ object InkEdit {
             line.zipWithNext().any { (a, b) -> path.zipWithNext().any { (c, d) -> InkShape.cross(a, b, c, d) } }
     }
 
+    /**
+     * [after] with every stroke that [before] had and it has not kept in its past. A stroke is known by when it was
+     * begun, so only its first form is kept, not the pieces rubbing makes of it.
+     */
+    fun keeping(
+        before: InkSheet,
+        after: InkSheet,
+    ): InkSheet {
+        val kept = (before.past + after.past).distinct()
+        val known = kept.mapTo(mutableSetOf()) { it.startedAt }
+        val still = after.strokes.toHashSet()
+        val gone = before.strokes.filter { it !in still && (it.startedAt == 0L || known.add(it.startedAt)) }
+        return after.copy(past = (kept + gone).distinct())
+    }
+
+    /** Everything as it was first written, rubbed out or not. */
+    fun original(sheet: InkSheet): InkSheet {
+        val seen = mutableSetOf<Long>()
+        val all = (sheet.past + sheet.strokes).filter { it.startedAt == 0L || seen.add(it.startedAt) }
+        return InkSheet(all.sortedBy { it.startedAt }, sheet.height)
+    }
+
     /** The strokes with most of their points inside the loop drawn round them. */
     fun inside(
         strokes: List<InkStroke>,

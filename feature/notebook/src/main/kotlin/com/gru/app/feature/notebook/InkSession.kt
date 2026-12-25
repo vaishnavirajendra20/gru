@@ -131,7 +131,7 @@ class InkSession(
 
     fun addSpace() = commit(history.now.copy(height = (history.now.height + InkSheet.MORE_HEIGHT).coerceAtMost(InkSheet.MOST_HEIGHT)))
 
-    private fun commit(sheet: InkSheet) = turn(history.change(sheet))
+    private fun commit(sheet: InkSheet) = turn(history.change(InkEdit.keeping(history.now, sheet)))
 
     private fun turn(to: InkHistory) {
         if (to.now != history.now) changed(to.now)

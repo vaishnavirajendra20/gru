@@ -825,3 +825,10 @@ The owner agreed before the run that without a human review the gate can at best
 ## D-085 - Test questions are written by Qwen3.5 0.8B
 Date: 2026-12-25 | Part: before 8.1 | Status: accepted (owner, in chat)
 0.8B passed the question checks 35 times in 100 against 12 for 0.6B (`docs/eval-results/stage7/`). It is an optional second file; 0.6B stays the tutor and marks answers. The writer is loaded in place of the tutor while a test is made and the tutor is loaded again by its next request, so only one is in memory. A tutor question asked during that time is answered by 0.8B.
+
+## D-086 - Stroke file version 2: a checksum, and nothing drawn is thrown away
+Date: 2026-12-26 | Part: 8.1 | Status: accepted
+- Version 2 ends with a CRC-32 of the file and holds, apart from the strokes on the sheet, every stroke since rubbed out, deleted or moved, each in its first form. Version 1 is still read and is rewritten as 2. An app from before this cannot read version 2.
+- An undone line is not kept: undo takes back the drawing of it. The kept strokes cost space in proportion to what was taken off.
+- No Jetpack Ink and no journal of single points: SPIKE-C (Q-004) is still undecided, and every finished stroke is already written whole and atomically. A kill test (`tools/ink_kill_test.py`) lost nothing in 10 rounds.
+- On the emulator, 5,000 strokes of 40 points: written in 0.6 s, read in 1.9 s, drawn to a picture in 0.8 s. Ink latency and frame rate mean nothing there and are queued (Q-049).
