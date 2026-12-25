@@ -78,6 +78,15 @@ class Calculator(
         }
     }
 
+    private fun science(request: ToolRequest): String {
+        val args = request.args
+        return when (request.tool) {
+            ToolName.BALANCE -> "balance ${args["reaction"]}"
+            ToolName.MOLAR_MASS -> "molar mass of ${args["formula"]}, from IUPAC atomic weights"
+            else -> "convert ${args["quantity"]} to ${args["to"]}"
+        }
+    }
+
     private fun reading(request: ToolRequest): String {
         val args = request.args
         val main = args["expression"] ?: args["equation"].orEmpty()
@@ -89,6 +98,7 @@ class Calculator(
             ToolName.DIFFERENTIATE -> "differentiate $main"
             ToolName.INTEGRATE -> "integrate $main" + args["from"]?.let { " from $it to ${args["to"]}" }.orEmpty()
             ToolName.LIMIT -> "find the limit of $main as ${args["variable"] ?: "x"} goes to ${args["at"]}"
+            ToolName.BALANCE, ToolName.MOLAR_MASS, ToolName.CONVERT -> science(request)
         }
     }
 }

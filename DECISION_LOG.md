@@ -753,3 +753,9 @@ Date: 2026-12-25 | Part: 6.7 | Status: accepted
 - A written solution with a wrong line or another answer is asked for once more with the answer given; if it is still wrong it is not shown and the calculated answer stands alone. A solution whose answer cannot be confirmed but has no wrong line is shown with the calculated answer beside it.
 - A calculation is answered even when the files do not cover it, which closes the case noted in D-035.
 - Disagreements are logged as a count only, with nothing of the question.
+
+## D-075 - Optional modules
+Date: 2026-12-25 | Part: 6.8 | Status: accepted
+- Only the chemistry module (T6.8.3) is built; it uses the engine's exact fractions to balance, and answers nothing when there is no single way to balance.
+- Atomic weights: IUPAC CIAAW abridged standard atomic weights, read 2026-12-25; elements without one are not weighed.
+- Programming and languages are documented as out of scope; physics diagram helpers wait for the diagram stage.

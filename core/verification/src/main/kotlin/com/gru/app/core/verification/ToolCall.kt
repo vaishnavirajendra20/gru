@@ -23,6 +23,9 @@ enum class ToolName(
     DIFFERENTIATE(listOf("expression"), listOf("variable")),
     INTEGRATE(listOf("expression"), listOf("variable", "from", "to")),
     LIMIT(listOf("expression", "at"), listOf("variable")),
+    BALANCE(listOf("reaction")),
+    MOLAR_MASS(listOf("formula")),
+    CONVERT(listOf("quantity", "to")),
 }
 
 /** A checked request. Several equations are written in one argument, separated by ";". */
@@ -89,6 +92,7 @@ class ToolRunner(
                 ToolName.INTEGRATE -> engine.integrate(main, variable, args["from"], args["to"])
                 ToolName.LIMIT -> engine.limit(main, args.getValue("at"), variable)
                 ToolName.COMPARE -> compare(main, args.getValue("other"))
+                ToolName.BALANCE, ToolName.MOLAR_MASS, ToolName.CONVERT -> science(request)
             }
         return when (made) {
             is MathResult.Found -> ToolResult(made.text, verified = true, method = made.method)
@@ -107,4 +111,36 @@ class ToolRunner(
             Sameness.UNKNOWN -> MathResult.CannotVerify("cannot tell whether they are equal")
         }
     }
+}
+
+private const val CONVERTED_FIGURES = 6
+
+private fun science(request: ToolRequest): MathResult {
+    val args = request.args
+    return when (request.tool) {
+        ToolName.BALANCE -> balanced(args.getValue("reaction"))
+        ToolName.MOLAR_MASS -> weighed(args.getValue("formula"))
+        else -> converted(args.getValue("quantity"), args.getValue("to"))
+    }
+}
+
+private fun balanced(written: String): MathResult {
+    val species = reaction(written) ?: return MathResult.CannotVerify("not a reaction between formulas")
+    val numbers = balance(species) ?: return MathResult.CannotVerify("there is not exactly one way to balance it")
+    return MathResult.Found(written(species, numbers), Method.EXACT, numbers.map(Int::toDouble))
+}
+
+private fun weighed(formula: String): MathResult {
+    val mass = molarMass(formula) ?: return MathResult.CannotVerify("not a formula with standard atomic weights")
+    return MathResult.Found("$mass g/mol", Method.NUMERIC, listOf(mass.toDouble()))
+}
+
+private fun converted(
+    quantity: String,
+    unit: String,
+): MathResult {
+    val given = Quantity.parse(quantity)?.takeIf { it.unit.isNotEmpty() }
+    val value = given?.to(unit) ?: return MathResult.CannotVerify("these are not two units of one kind")
+    val figures = significant(value, CONVERTED_FIGURES).toBigDecimal().stripTrailingZeros().toPlainString()
+    return MathResult.Found("$figures $unit", Method.NUMERIC, listOf(value))
 }

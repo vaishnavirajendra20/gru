@@ -54,6 +54,48 @@ private val LIMIT =
 private val SIMPLIFY = rule("""(?:simplify|expand):? (?<e>.+)""")
 private val EVALUATE = rule("""(?:what is|what's|work out|calculate|evaluate|compute|find):? (?<e>.+)""")
 
+private val BALANCE = rule("""balance(?: (?:the |this )?(?:chemical )?(?:equation|reaction))?:? (?<r>.+)""")
+private val MOLAR_MASS =
+    rule("""(?:(?:what is|what's|find|calculate|work out) )?(?:the )?(?:molar mass|molecular mass|relative formula mass|mr) of (?<f>\S+)""")
+private val CONVERT = rule("""convert (?<q>.+?) (?:to|into|in) (?<unit>\S+)""")
+
+/** Chemistry and unit questions, taken only when what they name can be read. */
+private fun science(asked: String): ToolRequest? {
+    val reaction =
+        BALANCE
+            .matchEntire(asked)
+            ?.groups
+            ?.get("r")
+            ?.value
+    val formula =
+        MOLAR_MASS
+            .matchEntire(asked)
+            ?.groups
+            ?.get("f")
+            ?.value
+    val convert = CONVERT.matchEntire(asked)
+    return when {
+        reaction != null -> {
+            ToolRequest(ToolName.BALANCE, mapOf("reaction" to reaction)).takeIf { reaction(reaction) != null }
+        }
+
+        formula != null -> {
+            ToolRequest(ToolName.MOLAR_MASS, mapOf("formula" to formula)).takeIf { molarMass(formula) != null }
+        }
+
+        convert != null -> {
+            val quantity = convert.groups["q"]!!.value
+            val unit = convert.groups["unit"]!!.value
+            val fits = Quantity.parse(quantity)?.takeIf { it.unit.isNotEmpty() }?.to(unit) != null
+            ToolRequest(ToolName.CONVERT, mapOf("quantity" to quantity, "to" to unit)).takeIf { fits }
+        }
+
+        else -> {
+            null
+        }
+    }
+}
+
 /** Whether [text] is nothing but maths this engine reads. */
 fun isMaths(text: String): Boolean {
     val words = Regex("""[A-Za-z]+""").findAll(text).map { it.value.lowercase() }
@@ -83,7 +125,8 @@ private fun request(
 object MathExtractor {
     fun find(question: String): ToolRequest? {
         val asked = question.replace(LEAD, "").replace(TAIL, "").replace('’', '\'')
-        return solve(asked) ?: calculus(asked) ?: other(asked)
+        // A reaction is written with "=" or an arrow, so chemistry is looked for before equations.
+        return science(asked) ?: solve(asked) ?: calculus(asked) ?: other(asked)
     }
 
     private fun MatchResult.named(name: String) = groups[name]?.value

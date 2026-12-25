@@ -1,0 +1,36 @@
+{"id": "ch-01", "question": "What is the molar mass of H2O?", "tool": "molar_mass", "expectedResult": "18.02 g/mol"}
+{"id": "ch-02", "question": "What is the molar mass of NaCl?", "tool": "molar_mass", "expectedResult": "58.44 g/mol"}
+{"id": "ch-03", "question": "What is the molar mass of CO2?", "tool": "molar_mass", "expectedResult": "44.01 g/mol"}
+{"id": "ch-04", "question": "What is the molar mass of NH3?", "tool": "molar_mass", "expectedResult": "17.03 g/mol"}
+{"id": "ch-05", "question": "What is the molar mass of H2SO4?", "tool": "molar_mass", "expectedResult": "98.07 g/mol"}
+{"id": "ch-06", "question": "What is the molar mass of CaCO3?", "tool": "molar_mass", "expectedResult": "100.09 g/mol"}
+{"id": "ch-07", "question": "What is the molar mass of C6H12O6?", "tool": "molar_mass", "expectedResult": "180.16 g/mol"}
+{"id": "ch-08", "question": "What is the molar mass of Ca(OH)2?", "tool": "molar_mass", "expectedResult": "74.09 g/mol"}
+{"id": "ch-09", "question": "What is the molar mass of CuSO4·5H2O?", "tool": "molar_mass", "expectedResult": "249.68 g/mol"}
+{"id": "ch-10", "question": "What is the molar mass of KMnO4?", "tool": "molar_mass", "expectedResult": "158.03 g/mol"}
+{"id": "ch-11", "question": "What is the molar mass of Fe2O3?", "tool": "molar_mass", "expectedResult": "159.69 g/mol"}
+{"id": "ch-12", "question": "What is the molar mass of Al2(SO4)3?", "tool": "molar_mass", "expectedResult": "342.13 g/mol"}
+{"id": "ch-13", "question": "What is the molar mass of HNO3?", "tool": "molar_mass", "expectedResult": "63.01 g/mol"}
+{"id": "ch-14", "question": "What is the molar mass of CH3COOH?", "tool": "molar_mass", "expectedResult": "60.05 g/mol"}
+{"id": "ch-15", "question": "Balance: H2 + O2 -> H2O", "tool": "balance", "expectedResult": "2 H2 + O2 → 2 H2O"}
+{"id": "ch-16", "question": "Balance: N2 + H2 -> NH3", "tool": "balance", "expectedResult": "N2 + 3 H2 → 2 NH3"}
+{"id": "ch-17", "question": "Balance: CH4 + O2 -> CO2 + H2O", "tool": "balance", "expectedResult": "CH4 + 2 O2 → CO2 + 2 H2O"}
+{"id": "ch-18", "question": "Balance: Fe + O2 -> Fe2O3", "tool": "balance", "expectedResult": "4 Fe + 3 O2 → 2 Fe2O3"}
+{"id": "ch-19", "question": "Balance: C2H6 + O2 -> CO2 + H2O", "tool": "balance", "expectedResult": "2 C2H6 + 7 O2 → 4 CO2 + 6 H2O"}
+{"id": "ch-20", "question": "Balance: Al + HCl -> AlCl3 + H2", "tool": "balance", "expectedResult": "2 Al + 6 HCl → 2 AlCl3 + 3 H2"}
+{"id": "ch-21", "question": "Balance: KClO3 -> KCl + O2", "tool": "balance", "expectedResult": "2 KClO3 → 2 KCl + 3 O2"}
+{"id": "ch-22", "question": "Balance: Ca(OH)2 + H3PO4 -> Ca3(PO4)2 + H2O", "tool": "balance", "expectedResult": "3 Ca(OH)2 + 2 H3PO4 → Ca3(PO4)2 + 6 H2O"}
+{"id": "ch-23", "question": "Balance: Na + H2O -> NaOH + H2", "tool": "balance", "expectedResult": "2 Na + 2 H2O → 2 NaOH + H2"}
+{"id": "ch-24", "question": "Balance: Fe2O3 + CO -> Fe + CO2", "tool": "balance", "expectedResult": "Fe2O3 + 3 CO → 2 Fe + 3 CO2"}
+{"id": "ch-25", "question": "Balance: Cu + Ag^+ -> Cu^2+ + Ag", "tool": "balance", "expectedResult": "Cu + 2 Ag^+ → Cu^2+ + 2 Ag"}
+{"id": "ch-26", "question": "Balance: KMnO4 + HCl -> KCl + MnCl2 + H2O + Cl2", "tool": "balance", "expectedResult": "2 KMnO4 + 16 HCl → 2 KCl + 2 MnCl2 + 8 H2O + 5 Cl2"}
+{"id": "ch-27", "question": "Convert 2.5 km to m", "tool": "convert", "expectedResult": "2500 m"}
+{"id": "ch-28", "question": "Convert 90 km/h to m/s", "tool": "convert", "expectedResult": "25 m/s"}
+{"id": "ch-29", "question": "Convert 300 mL to L", "tool": "convert", "expectedResult": "0.3 L"}
+{"id": "ch-30", "question": "Convert 5 g to kg", "tool": "convert", "expectedResult": "0.005 kg"}
+{"id": "ch-31", "question": "Convert 2 h to s", "tool": "convert", "expectedResult": "7200 s"}
+{"id": "ch-32", "question": "Convert 250 cm^3 to dm^3", "tool": "convert", "expectedResult": "0.25 dm^3"}
+{"id": "ch-33", "question": "Balance my diet", "tool": "none", "expectedResult": ""}
+{"id": "ch-34", "question": "What is the molar mass of friendship?", "tool": "none", "expectedResult": ""}
+{"id": "ch-35", "question": "Convert 5 kg to m", "tool": "none", "expectedResult": ""}
+{"id": "ch-36", "question": "Balance: H2 -> O2", "tool": "none", "expectedResult": ""}

@@ -33,3 +33,9 @@ Equations with arrows, periodic-table extracts, tables of data, worked mole calc
 ## Sources
 - Gauchon and Méheut (2007), limiting reactant: https://pubs.rsc.org/en/content/articlehtml/2007/rp/b7rp90012k (search summary only, accessed 2026-12-25)
 - Royal Society of Chemistry, students' difficulties with stoichiometry: https://edu.rsc.org/resources/students-difficulties-with-stoichiometry-beyond-appearances/4017805.article (search summary only, accessed 2026-12-25)
+
+## What was built (Part 6.8)
+Formula parsing with brackets, hydrates and charges; molar mass from IUPAC abridged atomic weights; balancing checked and solved; unit conversion; a student's balancing checked line by line. Questions are recognised when written as "balance ...", "molar mass of ..." or "convert ... to ...". Not built: moles from a mass in words, limiting reagent, concentration, naming compounds.
+
+## Optional modules left out
+Programming and languages are outside the launch subjects (maths, physics, chemistry) and were not built. Physics diagram helpers are left to the diagram stage, where there is something to draw them with.

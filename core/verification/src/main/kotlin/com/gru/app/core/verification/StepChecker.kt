@@ -109,7 +109,8 @@ class StepChecker {
                 ToolName.DIFFERENTIATE -> DerivativeTask(Parser.parse(args.getValue("expression")).expr, args["variable"] ?: "x")
                 ToolName.INTEGRATE -> IntegralTask(args)
                 ToolName.EVALUATE, ToolName.SIMPLIFY -> ExpressionTask(Parser.parse(args.getValue("expression")).expr)
-                ToolName.COMPARE, ToolName.LIMIT -> null
+                ToolName.BALANCE -> reaction(args.getValue("reaction"))?.let(::BalanceTask)
+                ToolName.COMPARE, ToolName.LIMIT, ToolName.MOLAR_MASS, ToolName.CONVERT -> null
             }
         } catch (_: MathError) {
             null
