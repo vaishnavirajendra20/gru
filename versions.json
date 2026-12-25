@@ -73,8 +73,8 @@
                                                               ]
                                            },
                     "verificationEngine":  {
-                                               "version":  "0.1.0",
-                                               "notes":  "In-house exact maths engine from SPIKE-D (spike code only).",
+                                               "version":  "1.0.0",
+                                               "notes":  "In-house engine in core/verification (D-069).",
                                                "regression":  [
                                                                   "verified-math"
                                                               ]

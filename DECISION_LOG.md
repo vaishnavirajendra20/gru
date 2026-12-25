@@ -709,3 +709,11 @@ What remains, and what this does not show:
 - The tutor figures are the D-067 baseline: 0 of 8 new problems solved, 1 of 9 wrong statements pointed out.
 - No pilot: the tester trial was not run and nothing was reviewed by a person (owner decision). Device checks stay queued (D-010).
 - The fingerprint of the retrieval baseline stays out of date until a full run passes outright.
+
+## D-069 - The maths engine as built
+Date: 2026-12-25 | Part: 6.2 | Status: accepted
+- Own code, no third-party maths library (D-009 stands): no licence to add, about 400 KB of debug classes before shrinking, nothing to load at startup.
+- Polynomials and their fractions are exact; anything with a function, pi or e is compared at 48 points and says NUMERIC. A numeric "different" is certain; a numeric "same" is very likely, not proved. Where one side is defined and the other is not, the answer is UNKNOWN.
+- Sandbox: no file or network access by construction; work is bounded by input length, nesting depth, number size, power and term limits rather than a timer.
+- Not covered: inequalities, complex numbers, integration other than polynomials (areas are numeric), general non-linear equations.
+- Measured on the emulator only; "all device tiers" waits for the device round (D-010).

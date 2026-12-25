@@ -125,7 +125,7 @@ Gate status: NOT PASSED
 | Part | Title | Status | Notes / blockers / human gates |
 |---|---|---|---|
 | 6.1 | Subject families for the launch segment | DONE-WITH-LIMITS | `docs/subjects/` for maths, physics, chemistry: what is verified and what is best effort; five finer mistake kinds. **No subject teacher review** (owner decision). Subject strategies follow in 6.9. |
-| 6.2 | Offline verification engine | TODO | |
+| 6.2 | Offline verification engine | DONE-DEVICE-PENDING | `core/verification` (D-069): exact fractions and polynomials, solve (incl. rearranging and linear systems), equivalence, derivative, integral, limit, statistics, small matrices, plot points; refuses what it cannot do. 60/60 dataset problems right; p99 2 ms EMULATOR-ONLY (Q-005). |
 | 6.3 | Tool-call interface | TODO | |
 | 6.4 | Step checker | TODO | |
 | 6.5 | Units and quantities | TODO | |
