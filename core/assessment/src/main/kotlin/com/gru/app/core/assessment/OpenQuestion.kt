@@ -8,6 +8,7 @@ import com.gru.app.core.model.Rubric
 import com.gru.app.core.model.RubricPoint
 import com.gru.app.core.model.UntrustedText
 import com.gru.app.core.reliability.PromptGuard
+import com.gru.app.core.reliability.PromptRef
 import com.gru.app.core.reliability.PromptSpec
 import com.gru.app.core.reliability.Prompts
 import com.gru.app.core.reliability.SamplingPreset
@@ -65,12 +66,13 @@ class ModelOpen(
     private val generator: StructuredGenerator,
     override val type: QuestionType,
     private val wanted: String,
+    private val prompt: PromptRef = Prompts.QUESTION_OPEN,
 ) : QuestionMaker {
     override suspend fun make(slot: Slot): Question? {
         val source = PromptGuard.block("S1", UntrustedText(slot.text))
         val spec =
             PromptSpec(
-                systemPrompt = Prompts.QUESTION_OPEN,
+                systemPrompt = prompt,
                 turns = listOf(ChatMessage(Role.USER, "$source\n\nKind: $wanted.")),
                 maxTokens = OPEN_TOKENS,
                 preset = SamplingPreset.PRECISE,

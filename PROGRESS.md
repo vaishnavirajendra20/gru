@@ -144,7 +144,7 @@ Gate status: NOT PASSED
 | 7.2 | MCQ generation | DONE | Model-written questions checked by rules and a blind second answering pass; questions built from the passage (terms, formulas computed by the maths engine) cover for it. Real-model figures with 7.6. Sample review by a teacher skipped (owner decision). |
 | 7.3 | Short-answer generation | DONE | Definition, reason and true/false-with-justification questions from the passage; model-written short questions kept only when every point is in the passage. |
 | 7.4 | Comprehensive questions | DONE | Long, compare, problem and parts questions with required and optional points and likely mistakes; key withheld until submission (D-080); rubric review sheet. No picture labelling until figures are read. |
-| 7.5 | Application and scenario questions | TODO | |
+| 7.5 | Application and scenario questions | DONE | Model-written new situations and a 'classmate says' form, both labelled as going beyond the file; every point needed must be in the passage. |
 | 7.6 | Progressive difficulty | TODO | |
 | 7.7 | Answer submission | TODO | |
 | 7.8 | Rubric-based answer evaluation | TODO | |

@@ -70,4 +70,6 @@ internal fun makersWith(generator: StructuredGenerator): List<QuestionMaker> =
         ModelOpen(generator, QuestionType.COMPARE, "a question that compares or contrasts two things"),
         Compare(),
         Labelling(),
+        ModelScenario(generator),
+        Classmate(),
     )
