@@ -1,0 +1,226 @@
+package com.gru.app.feature.testbook
+
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringArrayResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.gru.app.core.model.MistakeKind
+import com.gru.app.core.model.TestAttempt
+
+/** Plan Part 7.9: the saved tests, and everything from choosing one to reading its marking. */
+@Composable
+fun TestbookScreen(
+    onBack: (() -> Unit)?,
+    viewModel: TestbookViewModel = hiltViewModel(),
+) {
+    val book by viewModel.book.collectAsStateWithLifecycle()
+    val toShelf = { viewModel.go(Place.Shelf) }
+    BackHandler(book.place != Place.Shelf, toShelf)
+    when (val place = book.place) {
+        Place.Shelf -> {
+            Shelf(book, onBack, viewModel)
+        }
+
+        Place.Setup -> {
+            Column(Modifier.fillMaxSize()) {
+                book.notice?.let { Note(it) }
+                TestSetupScreen(toShelf, viewModel::make)
+            }
+        }
+
+        is Place.Making -> {
+            Waiting(stringResource(R.string.test_making, place.done, place.of), toShelf)
+        }
+
+        is Place.Marking -> {
+            Waiting(stringResource(R.string.test_marking, place.done + 1, place.of), toShelf)
+        }
+
+        is Place.Taking -> {
+            Taking(place.testId, viewModel, toShelf)
+        }
+
+        is Place.Result -> {
+            val entry = book.entries.firstOrNull { it.test.id == place.testId }
+            val attempt = entry?.attempts?.firstOrNull { it.id == place.attemptId }
+            if (entry != null && attempt != null) ResultScreen(entry.test, attempt, toShelf)
+        }
+    }
+}
+
+@Composable
+private fun Taking(
+    testId: String,
+    book: TestbookViewModel,
+    onLeave: () -> Unit,
+    taking: TakeTestViewModel = hiltViewModel(),
+) {
+    val session by taking.session.collectAsStateWithLifecycle()
+    val left by taking.millisLeft.collectAsStateWithLifecycle()
+    // Until it is opened, what is held may be the attempt submitted last time.
+    var ready by remember(testId) { mutableStateOf(false) }
+    LaunchedEffect(testId) {
+        taking.open(testId)
+        ready = true
+    }
+    if (!ready) return
+    val current = session?.takeIf { it.paper.id == testId } ?: return
+    // Marking starts once, when the attempt is submitted.
+    LaunchedEffect(current.submitted) { if (current.submitted) book.mark(testId, current.attempt.id) }
+    if (!current.submitted) TakeTestScreen(current, left, taking, onLeave)
+}
+
+@Composable
+private fun Waiting(
+    words: String,
+    onStop: () -> Unit,
+) {
+    Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+        Column(Modifier.safeDrawingPadding().padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            CircularProgressIndicator()
+            Text(words)
+            TextButton(onClick = onStop) { Text(stringResource(R.string.test_stop)) }
+        }
+    }
+}
+
+@Composable
+private fun Note(notice: Notice) {
+    val words =
+        when (notice) {
+            Notice.NOTHING_TO_ASK -> R.string.test_nothing_to_ask
+            Notice.BACKUP_SAVED -> R.string.test_backup_saved
+            Notice.BACKUP_LOADED -> R.string.test_backup_loaded
+            Notice.BACKUP_FAILED -> R.string.test_backup_failed
+        }
+    Text(stringResource(words), Modifier.safeDrawingPadding().padding(16.dp), color = MaterialTheme.colorScheme.primary)
+}
+
+@Composable
+private fun Shelf(
+    book: Testbook,
+    onBack: (() -> Unit)?,
+    viewModel: TestbookViewModel,
+) {
+    val save =
+        rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
+            uri?.let(viewModel::export)
+        }
+    val load = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> uri?.let(viewModel::restore) }
+    var removing by remember { mutableStateOf<String?>(null) }
+    val kinds = stringArrayResource(R.array.test_mistakes)
+    Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+        LazyColumn(Modifier.safeDrawingPadding().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            item {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    onBack?.let { TextButton(onClick = it) { Text(stringResource(R.string.test_back)) } }
+                    Text(
+                        stringResource(R.string.testbook_title),
+                        Modifier.semantics { heading() },
+                        style = MaterialTheme.typography.headlineMedium,
+                    )
+                    Button(onClick = { viewModel.go(Place.Setup) }) { Text(stringResource(R.string.test_setup_title)) }
+                    FlowRow {
+                        TextButton(onClick = { save.launch("gru-testbook.json") }, enabled = book.entries.isNotEmpty()) {
+                            Text(stringResource(R.string.test_backup))
+                        }
+                        TextButton(onClick = { load.launch(arrayOf("application/json")) }) {
+                            Text(stringResource(R.string.test_restore))
+                        }
+                    }
+                    book.notice?.let { Note(it) }
+                    Mistakes(book, kinds, viewModel::filter)
+                    if (book.shown.isEmpty()) Text(stringResource(R.string.test_none_saved))
+                }
+            }
+            items(book.shown, key = { it.test.id }) { entry ->
+                Saved(entry, viewModel, removing == entry.test.id) { removing = entry.test.id }
+            }
+        }
+    }
+}
+
+@Composable
+private fun Mistakes(
+    book: Testbook,
+    kinds: Array<String>,
+    onPick: (MistakeKind?) -> Unit,
+) {
+    val present = MistakeKind.entries.filter { kind -> book.entries.any { kind in it.mistakes } }
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        present.forEach { kind ->
+            FilterChip(book.filter == kind, { onPick(kind.takeIf { it != book.filter }) }, { Text(kinds[kind.ordinal]) })
+        }
+    }
+}
+
+@Composable
+private fun Saved(
+    entry: Entry,
+    viewModel: TestbookViewModel,
+    removing: Boolean,
+    onRemove: () -> Unit,
+) {
+    val id = entry.test.id
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(entry.test.title, style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.test_saved_count, entry.test.questions.size, entry.marked.size))
+            entry.marked.forEach { attempt ->
+                // Marking that was stopped part way is finished before the result is shown.
+                Past(attempt) {
+                    if (attempt.evaluations.size < entry.test.questions.size) {
+                        viewModel.mark(id, attempt.id)
+                    } else {
+                        viewModel.go(Place.Result(id, attempt.id))
+                    }
+                }
+            }
+            FlowRow {
+                TextButton(onClick = { viewModel.go(Place.Taking(id)) }) { Text(stringResource(R.string.test_take)) }
+                TextButton(onClick = { viewModel.another(entry) }) { Text(stringResource(R.string.test_another)) }
+                TextButton(onClick = { if (removing) viewModel.delete(id) else onRemove() }) {
+                    Text(stringResource(if (removing) R.string.test_delete_sure else R.string.test_delete))
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun Past(
+    attempt: TestAttempt,
+    onOpen: () -> Unit,
+) {
+    TextButton(onClick = onOpen) { Text(stringResource(R.string.test_attempt, attempt.marks, attempt.outOf)) }
+}

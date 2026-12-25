@@ -808,3 +808,9 @@ Date: 2026-12-25 | Part: 7.8 | Status: accepted (unattended; easy to change)
 - Picked options, numbers, units and formula working are marked by rule. A point in words is given when the answer says most of it the right way round; otherwise the local model is asked and must quote the answer.
 - What only the model vouches for never earns full marks and is shown as "check this". Saying something the rubric lists as wrong also bars full marks.
 - On the first run one wrong answer got full marks: it left out "resist". A rule for dropped reversing words (resist, oppose, prevent, avoid) was added after seeing that, so later figures on the same answers are not blind.
+
+## D-083 - What the Testbook keeps and hands on
+Date: 2026-12-25 | Part: 7.9 | Status: accepted (unattended; easy to change)
+- The learning record of Stage 10 is not built yet. Marked answers give `ConceptMasteryEvidence`, worked out from the saved marking rather than stored twice. Sure wrong statements and slips are also remembered as mistakes, with whether help was used; marking the app was unsure of is used for neither.
+- A copy of the Testbook is one JSON file at a place the student picks. Loading it adds tests that are missing and changes none that are there.
+- Testbook is a fifth place in the rail and bar, so Ctrl+6 is now Settings.

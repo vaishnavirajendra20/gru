@@ -42,15 +42,14 @@ class TakeTestViewModel
         internal var now: () -> Long = System::currentTimeMillis
 
         /** Opens the unfinished attempt at [testId] when there is one, otherwise starts a new one. */
-        fun open(testId: String) {
+        suspend fun open(testId: String) {
             if (state.value?.paper?.id == testId && state.value?.submitted == false) return
-            viewModelScope.launch {
-                val paper = tests.test(testId) ?: return@launch
-                val open = tests.attempts(testId).lastOrNull { it.submittedAt == null }
-                val attempt = open ?: TestAttempt(ids.newId(), testId, now()).also { tests.save(it) }
-                state.value = TestSession(paper, attempt).showing(now())
-                tick()
-            }
+            state.value = null
+            val paper = tests.test(testId) ?: return
+            val open = tests.attempts(testId).lastOrNull { it.submittedAt == null }
+            val attempt = open ?: TestAttempt(ids.newId(), testId, now()).also { tests.save(it) }
+            state.value = TestSession(paper, attempt).showing(now())
+            tick()
         }
 
         private fun tick() {

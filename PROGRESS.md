@@ -148,7 +148,7 @@ Gate status: NOT PASSED
 | 7.6 | Progressive difficulty | DONE | Six levels with steps and prerequisites; a set stays inside the levels asked for (and is shorter if need be); easy to hard, mixed kinds in learning mode; level moves with recent results. Real model wrote a usable question in only 12 of 100 attempts, so text-built questions go first (D-081). |
 | 7.7 | Answer submission | DONE | Typed and picked answers saved as they are made, with time and help used; symbol bar; timer; reveal by mode; in exam mode screenshots blocked and leaving, split screen and large pastes noted. Handwriting and voice have their input shape only. Real-device check: Q-048. |
 | 7.8 | Rubric-based answer evaluation | DONE | Options, numbers and working by rule; points in words by meaning with the answer quoted, the model's word alone never giving full marks; feedback names what was wrong or missing, the file's sentence and a next step. Figures in 7.10. |
-| 7.9 | Testbook persistence | TODO | |
+| 7.9 | Testbook persistence | DONE | Saved tests, attempts, per-question feedback, mistake filters, retake and new-test-like-this, delete, save and load a copy; Tests place in the rail. Sure mistakes reach memory with help used. |
 | 7.10 | Evaluate grading reliability | TODO | |
 
 ## Stage 8 - HANDWRITING INTELLIGENCE

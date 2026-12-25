@@ -78,6 +78,9 @@ class TestStoreTest {
 
             store.deleteTest("t1")
             assertNull(store.attempt("a1"))
+            // A copy kept before the deletion brings everything back.
+            store.restore(paper, listOf(attempt))
+            assertEquals(listOf(attempt), store.attempts("t1"))
             database.close()
             file.delete()
             Unit

@@ -61,6 +61,7 @@ dependencies {
     implementation(project(":core:reliability"))
     implementation(project(":core:memory"))
     implementation(project(":feature:settings"))
+    implementation(project(":feature:testbook"))
     implementation(project(":feature:tutor"))
     implementation(project(":ai:litert"))
     implementation(project(":ai:math"))

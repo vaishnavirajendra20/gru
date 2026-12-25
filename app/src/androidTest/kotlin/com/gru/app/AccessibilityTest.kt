@@ -26,7 +26,7 @@ class AccessibilityTest {
     @get:Rule
     val rule = createAndroidComposeRule<MainActivity>()
 
-    private val places = listOf("Home", "Library", "Notes", "Tutor", "Settings")
+    private val places = listOf("Home", "Library", "Notes", "Tutor", "Tests", "Settings")
 
     private fun go(place: String) {
         // The bar or rail entry, not a heading or button of the same name on the screen.
@@ -86,7 +86,7 @@ class AccessibilityTest {
         val instrumentation = InstrumentationRegistry.getInstrumentation()
         val now = android.os.SystemClock.uptimeMillis()
         val pressed =
-            KeyEvent(now, now, KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_5, 0, KeyEvent.META_CTRL_ON or KeyEvent.META_CTRL_LEFT_ON)
+            KeyEvent(now, now, KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_6, 0, KeyEvent.META_CTRL_ON or KeyEvent.META_CTRL_LEFT_ON)
         instrumentation.sendKeySync(pressed)
         instrumentation.sendKeySync(KeyEvent.changeAction(pressed, KeyEvent.ACTION_UP))
         rule.waitForIdle()

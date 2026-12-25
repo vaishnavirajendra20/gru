@@ -67,4 +67,44 @@
     <string name="test_submit_sure">Submit now</string>
     <string name="test_unanswered">Not answered: %1$d. Answers cannot be changed after submitting.</string>
     <string name="test_watched">Exam practice: screenshots are blocked, and leaving the app, splitting the screen or pasting a lot is noted. It cannot tell whether help was used elsewhere.</string>
+    <string name="testbook_title">Testbook</string>
+    <string name="test_making">Writing questions: %1$d of %2$d</string>
+    <string name="test_marking">Marking answer %1$d of %2$d</string>
+    <string name="test_stop">Stop</string>
+    <string name="test_nothing_to_ask">Nothing could be asked from that choice. Try more pages or other kinds of question.</string>
+    <string name="test_backup">Save a copy</string>
+    <string name="test_restore">Load a copy</string>
+    <string name="test_backup_saved">Copy saved.</string>
+    <string name="test_backup_loaded">Copy loaded.</string>
+    <string name="test_backup_failed">That copy could not be saved or read.</string>
+    <string name="test_none_saved">No saved tests yet.</string>
+    <string name="test_saved_count">Questions: %1$d. Times taken: %2$d.</string>
+    <string name="test_attempt">See result: %1$d of %2$d</string>
+    <string name="test_take">Take it</string>
+    <string name="test_another">New test like this</string>
+    <string name="test_delete">Delete</string>
+    <string name="test_delete_sure">Delete for good</string>
+    <string name="test_total">Marks: %1$d of %2$d</string>
+    <string name="test_hide_marks">Hide marks</string>
+    <string name="test_show_marks">Show marks</string>
+    <string name="test_you_wrote">Your answer: %1$s</string>
+    <string name="test_was_revealed">You looked at the answer before submitting.</string>
+    <string name="test_noticed">Noticed during this attempt: %1$s</string>
+    <string-array name="test_events">
+        <item>left the app</item>
+        <item>split screen</item>
+        <item>a large paste</item>
+        <item>asked for help</item>
+        <item>looked at an answer</item>
+    </string-array>
+    <string-array name="test_mistakes">
+        <item>Missing points</item>
+        <item>Wrong statements</item>
+        <item>Contradictions</item>
+        <item>Calculations</item>
+        <item>Units</item>
+        <item>Reasoning</item>
+        <item>Terms</item>
+        <item>Not answered</item>
+    </string-array>
 </resources>

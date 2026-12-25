@@ -165,6 +165,19 @@ interface TestStore {
     }
 }
 
+/** Puts back a test with everything done in it, as a saved copy holds it (T7.9.3). */
+suspend fun TestStore.restore(
+    test: TestPaper,
+    attempts: List<TestAttempt>,
+) {
+    add(test)
+    attempts.forEach { attempt ->
+        save(attempt)
+        attempt.answers.forEach { saveAnswer(attempt.id, it) }
+        attempt.evaluations.forEach { saveEvaluation(attempt.id, it) }
+    }
+}
+
 @Suppress("TooManyFunctions") // one for each thing the Testbook keeps
 internal class RoomTestStore(
     private val tests: TestDao,

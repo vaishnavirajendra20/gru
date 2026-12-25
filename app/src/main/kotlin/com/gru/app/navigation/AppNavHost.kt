@@ -46,6 +46,7 @@ import com.gru.app.feature.settings.DisplayPrefs
 import com.gru.app.feature.settings.DisplayScreen
 import com.gru.app.feature.settings.MemoryScreen
 import com.gru.app.feature.settings.ModelsScreen
+import com.gru.app.feature.testbook.TestbookScreen
 import com.gru.app.feature.tutor.AskScreen
 import kotlinx.coroutines.flow.Flow
 
@@ -129,6 +130,7 @@ private fun Screens(
         composable(Routes.ASK) {
             AskScreen(onBack = { navController.popBackStack() }, onOpenModels = { navController.navigate(Routes.MODELS) })
         }
+        composable(Routes.TESTBOOK) { TestbookScreen(onBack = { navController.popBackStack() }) }
         composable(Routes.LIBRARY) {
             LibraryScreen(
                 onBack = { navController.popBackStack() },

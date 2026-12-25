@@ -12,6 +12,7 @@ object Routes {
     const val MEMORY = "memory"
     const val SETTINGS = "settings"
     const val ASK = "ask"
+    const val TESTBOOK = "testbook"
     const val LIBRARY = "library"
     const val NOTEBOOKS = "notebooks"
     const val NOTEBOOK = "notebook/{$NOTEBOOK_ID}?$PAGE_ID={$PAGE_ID}"

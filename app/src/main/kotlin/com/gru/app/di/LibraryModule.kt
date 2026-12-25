@@ -21,6 +21,7 @@ import com.gru.app.core.database.LibraryFeed
 import com.gru.app.core.database.LibraryStore
 import com.gru.app.core.database.NoteBlockStore
 import com.gru.app.core.database.NotebookStore
+import com.gru.app.core.database.TestStore
 import com.gru.app.core.database.VectorStore
 import com.gru.app.core.device.DeviceMonitor
 import com.gru.app.core.device.postponeBackgroundWork
@@ -79,6 +80,12 @@ import javax.inject.Singleton
 @Module
 @InstallIn(SingletonComponent::class)
 object LibraryModule {
+    @Provides
+    @Singleton
+    fun testStore(
+        @ApplicationContext context: Context,
+    ): TestStore = TestStore.open(context)
+
     @Provides
     @Singleton
     fun documentStore(
