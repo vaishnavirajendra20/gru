@@ -821,3 +821,7 @@ The owner agreed before the run that without a human review the gate can at best
 - Limits: no person has reviewed any marking or question; marking target Q9 therefore not met; correct answers in the student's own words are often marked low and flagged; the 0.6B model writes few usable questions, so most are built from the passage text; no picture labelling; no syllabus mapping; not tablet-tested (Q-048).
 - Models: 0.6B stays the default. 0.8B writes usable questions about three times as often and marks slightly worse; whether to use it for writing questions only is the owner's choice.
 - The seed-retrieval miss is unchanged since Stage 5; the baseline is not moved.
+
+## D-085 - Test questions are written by Qwen3.5 0.8B
+Date: 2026-12-25 | Part: before 8.1 | Status: accepted (owner, in chat)
+0.8B passed the question checks 35 times in 100 against 12 for 0.6B (`docs/eval-results/stage7/`). It is an optional second file; 0.6B stays the tutor and marks answers. The writer is loaded in place of the tutor while a test is made and the tutor is loaded again by its next request, so only one is in memory. A tutor question asked during that time is answered by 0.8B.

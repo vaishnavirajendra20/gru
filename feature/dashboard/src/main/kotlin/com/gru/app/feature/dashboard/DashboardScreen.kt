@@ -184,6 +184,7 @@ private fun StatusCard(
                     ModelPurpose.SEARCH -> R.string.dashboard_model_search
                     ModelPurpose.READING -> R.string.dashboard_model_reading
                     ModelPurpose.FORMULA -> R.string.dashboard_model_formula
+                    ModelPurpose.QUESTIONS -> R.string.dashboard_model_questions
                 }
             val readiness =
                 when (state.models[purpose] ?: Readiness.MISSING) {

@@ -11,6 +11,7 @@ android {
 }
 
 dependencies {
+    implementation(project(":core:ai-api"))
     implementation(project(":core:assessment"))
     implementation(project(":core:common"))
     implementation(project(":core:database"))

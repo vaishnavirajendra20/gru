@@ -40,6 +40,7 @@ private class Target(
  * [LanguageModelProvider]. Loading, replying and unloading take one lock, so requests run one at a time and a model is
  * never closed mid-reply. A model the app unloads by itself is loaded again by the next request.
  */
+@Suppress("TooManyFunctions") // the one owner of the model in memory; every way in or out has to take its lock
 class ModelLifecycle(
     private val runtime: LanguageModelProvider,
     private val device: DeviceMonitor,
@@ -80,6 +81,40 @@ class ModelLifecycle(
             runtime.unload()
             marker.clear()
             mutable.value = LifecycleStatus(interrupted = mutable.value.interrupted)
+        }
+    }
+
+    /**
+     * Runs [work] with another model in place of the wanted one. What was wanted is wanted again afterwards and loaded
+     * by its next request. A model that does not load leaves the wanted one to do the work.
+     */
+    suspend fun <T> borrowing(
+        asset: ModelAsset,
+        file: File,
+        config: LoadConfig,
+        work: suspend () -> T,
+    ): T {
+        val (before, knownBefore) = lock.withLock { wanted to known }
+        load(asset, file, config)
+        if (wanted == null) giveBack(before, knownBefore)
+        return try {
+            work()
+        } finally {
+            if (wanted?.asset == asset) withContext(NonCancellable) { giveBack(before, knownBefore) }
+        }
+    }
+
+    private suspend fun giveBack(
+        target: Target?,
+        capabilities: ProviderCapabilities?,
+    ) {
+        lock.withLock {
+            idleTimer?.cancel()
+            runtime.unload()
+            marker.clear()
+            wanted = target
+            known = capabilities
+            mutable.value = LifecycleStatus(modelId = target?.asset?.id, interrupted = mutable.value.interrupted)
         }
     }
 

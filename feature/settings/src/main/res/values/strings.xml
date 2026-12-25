@@ -14,6 +14,7 @@
     <string name="models_load">Load</string>
     <string name="models_unload">Unload</string>
     <string name="models_remove">Remove</string>
+    <string name="models_questions_use">Optional. Writes test questions; without it the tutor model does.</string>
     <string name="models_formula_use">Optional. Reads the equations on scanned pages, so they keep their fractions and powers. Both equation readers are needed.</string>
     <string name="models_reading_use">Reads scanned pages and photos. Both scan readers are needed; once imported there is nothing else to do.</string>
     <string name="models_search_use">Lets My files search by meaning. Once imported there is nothing else to do.</string>

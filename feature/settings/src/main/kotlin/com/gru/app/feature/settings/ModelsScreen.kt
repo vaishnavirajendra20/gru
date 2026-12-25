@@ -332,4 +332,5 @@ private fun useOf(purpose: ModelPurpose): Int? =
         ModelPurpose.SEARCH -> R.string.models_search_use
         ModelPurpose.READING -> R.string.models_reading_use
         ModelPurpose.FORMULA -> R.string.models_formula_use
+        ModelPurpose.QUESTIONS -> R.string.models_questions_use
     }

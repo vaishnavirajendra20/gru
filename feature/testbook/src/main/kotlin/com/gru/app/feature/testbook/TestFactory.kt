@@ -1,5 +1,6 @@
 package com.gru.app.feature.testbook
 
+import com.gru.app.core.aiapi.WritingModel
 import com.gru.app.core.assessment.QuestionWriter
 import com.gru.app.core.assessment.evidence
 import com.gru.app.core.assessment.paperMinutes
@@ -23,6 +24,7 @@ class TestFactory
         private val passages: ChunkContext,
         private val tests: TestStore,
         private val generator: StructuredGenerator,
+        private val writer: WritingModel,
         private val ids: IdGenerator,
     ) {
         suspend fun make(
@@ -35,7 +37,7 @@ class TestFactory
                     fromPaper(config, titles)
                 } else {
                     val plan = evidence(config) { filter, limit -> passages.passages(filter, limit) }
-                    val written = QuestionWriter(generator).write(config, plan, onProgress)
+                    val written = writer.use { QuestionWriter(generator).write(config, plan, onProgress) }
                     val title = config.sources.mapNotNull { titles[it.documentId] }.joinToString()
                     TestPaper(ids.newId(), title, config, written.questions, System.currentTimeMillis())
                 }

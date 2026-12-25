@@ -80,6 +80,20 @@ class ModelLifecycleTest {
         (createSession() as AppResult.Ok).value.use { it.generate(request).toList() }
 
     @Test
+    fun aBorrowedModelGivesWayToTheOneThatWasWanted() =
+        runTest {
+            val model = lifecycle()
+            model.load()
+            val writer = asset.copy(id = "writer")
+            val during =
+                model.borrowing(writer, File("unused"), LoadConfig(contextLength = 2048)) { model.status.value.modelId }
+            assertEquals("writer", during)
+            assertEquals(asset.id, model.status.value.modelId)
+            assertTrue(model.ask().isNotEmpty())
+            assertEquals(asset.id, marked)
+        }
+
+    @Test
     fun embeddingWaitsUntilTheLanguageModelIsFree() =
         runTest {
             val model = lifecycle()
