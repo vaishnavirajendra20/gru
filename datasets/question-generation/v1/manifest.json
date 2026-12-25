@@ -1,0 +1,19 @@
+{
+  "name": "question-generation",
+  "version": 1,
+  "description": "Passages to write questions from, two of them with nothing to ask about.",
+  "language": "en",
+  "licence": "CC0-1.0 (written for this project; no third-party material)",
+  "taskType": "question-generation",
+  "schemaVersion": 1,
+  "author": "agent:hand-written",
+  "synthetic": true,
+  "reviewStatus": "UNREVIEWED",
+  "files": [
+    {
+      "path": "passages.jsonl",
+      "sha256": "91612fdc756c27afeeeec4cca9fdf49510493646a15dd938a79eefcfa7c5d6c7"
+    }
+  ],
+  "checksum": "90bdcf6e9825fe471ae44509bf4d53ec31a8efd0339db90c3c850341f31cbf4a"
+}
