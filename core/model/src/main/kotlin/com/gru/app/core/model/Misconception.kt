@@ -1,6 +1,6 @@
 package com.gru.app.core.model
 
-/** The kinds of mistake told apart (plan T5.6.1). Part 6 adds finer ones for each subject. */
+/** The kinds of mistake told apart (plan T5.6.1). */
 enum class ErrorType {
     ARITHMETIC,
     TERMINOLOGY,
@@ -9,6 +9,13 @@ enum class ErrorType {
     FALSE_ASSUMPTION,
     LOGIC,
     INCOMPLETE,
+
+    // Finer kinds for the launch subjects (docs/subjects), found by calculation.
+    SIGN,
+    DISTRIBUTION,
+    CANCELLATION,
+    UNITS,
+    BALANCING,
 }
 
 /**
