@@ -1,0 +1,187 @@
+package com.gru.app.core.assessment
+
+import com.gru.app.core.model.Difficulty
+import com.gru.app.core.model.Level
+import com.gru.app.core.model.Question
+import com.gru.app.core.model.QuestionSource
+import com.gru.app.core.model.QuestionType
+import com.gru.app.core.model.Rubric
+import com.gru.app.core.model.RubricPoint
+
+private val QUESTION = Regex("""^\s*(?:Q\.?\s*)?(\d{1,2})[.)]\s+(.*)$""")
+private val OPTION = Regex("""^\s*\(?([a-dA-D])\)\s+(.*)$""")
+private val MARKS = Regex("""[\[(]\s*(\d{1,2})\s*(?:marks?)?\s*[\])]\s*$""", RegexOption.IGNORE_CASE)
+private val MINUTES = Regex("""(?i)\btime\b[^\n\d]*(\d{1,3})\s*(min|hour|hr)""")
+private val SECTION = Regex("""(?i)^\s*(section|part)\s+[A-Z0-9]\b.*$""")
+private val ANSWER_LETTER = Regex("""^\s*\(?([a-dA-D])\)?(?:\s|$)""")
+private val ACCEPT = Regex("""(?i)^\s*(accept|allow)\s*:\s*(.*)$""")
+private val REJECT = Regex("""(?i)^\s*(reject|do not accept|common error)\s*:\s*(.*)$""")
+
+private const val MINUTES_PER_HOUR = 60
+private const val LONG_MARKS = 4
+
+/** One numbered question as read: its lines, its options and its marks. */
+private class Item(
+    val number: Int,
+    val text: StringBuilder = StringBuilder(),
+    val options: MutableList<String> = mutableListOf(),
+    var marks: Int? = null,
+)
+
+private fun marksAtEnd(line: String): Pair<String, Int?> {
+    val found = MARKS.find(line) ?: return line.trim() to null
+    return line.substring(0, found.range.first).trim() to found.groupValues[1].toInt()
+}
+
+private fun items(text: String): List<Item> {
+    val all = mutableListOf<Item>()
+    text.lineSequence().filterNot { it.isBlank() || SECTION.matches(it) }.forEach { line ->
+        val (words, marks) = marksAtEnd(line)
+        val starts = QUESTION.find(words)
+        val option = OPTION.find(words)
+        // Numbers must rise by one, so that "2. " inside an answer is not taken for a new question.
+        val next = (all.lastOrNull()?.number ?: 0) + 1
+        val item =
+            if (starts != null && starts.groupValues[1].toInt() == next) {
+                Item(next, StringBuilder(starts.groupValues[2])).also(all::add)
+            } else {
+                all.lastOrNull()?.also {
+                    if (option != null) it.options += option.groupValues[2] else it.text.append('\n').append(words)
+                }
+            }
+        if (marks != null) item?.marks = marks
+    }
+    return all
+}
+
+/** The time a paper gives, in minutes, when it says one. */
+fun paperMinutes(paper: String): Int? {
+    val found = MINUTES.find(paper) ?: return null
+    val number = found.groupValues[1].toInt()
+    return if (found.groupValues[2].lowercase() == "min") number else number * MINUTES_PER_HOUR
+}
+
+/** What a mark scheme says for one question. */
+private data class SchemeEntry(
+    val points: List<RubricPoint>,
+    val accept: List<String>,
+    val reject: List<String>,
+)
+
+private fun entry(item: Item): SchemeEntry {
+    val accept = mutableListOf<String>()
+    val reject = mutableListOf<String>()
+    val points = mutableListOf<RubricPoint>()
+    item.text.lineSequence().filter(String::isNotBlank).forEach { line ->
+        val allowed = ACCEPT.find(line)
+        val refused = REJECT.find(line)
+        when {
+            allowed != null -> {
+                accept += allowed.groupValues[2]
+            }
+
+            refused != null -> {
+                reject += refused.groupValues[2]
+            }
+
+            else -> {
+                val (words, marks) = marksAtEnd(line)
+                points += RubricPoint(words, marks ?: 1)
+            }
+        }
+    }
+    return SchemeEntry(points, accept, reject)
+}
+
+/** The scheme's lines keep their own marks, which [items] would otherwise take as the question's. */
+private fun schemeEntries(scheme: String): Map<Int, SchemeEntry> {
+    val entries = mutableMapOf<Int, StringBuilder>()
+    var number = 0
+    scheme.lineSequence().filterNot { it.isBlank() || SECTION.matches(it) }.forEach { line ->
+        val starts = QUESTION.find(line)
+        if (starts != null && starts.groupValues[1].toInt() == number + 1) {
+            number++
+            entries[number] = StringBuilder(starts.groupValues[2])
+        } else {
+            entries[number]?.append('\n')?.append(line)
+        }
+    }
+    return entries.mapValues { (at, text) -> entry(Item(at, text)) }
+}
+
+/**
+ * The questions of an imported paper with its mark scheme (T7.1.4). A question the scheme says nothing about has an
+ * empty rubric, so it is shown and answered but not marked. Numbered "1.", options "(a)", marks "[2]" or "(2 marks)".
+ */
+fun pastPaper(
+    paper: String,
+    scheme: String?,
+    source: QuestionSource,
+): List<Question> {
+    val entries = scheme?.let(::schemeEntries).orEmpty()
+    return items(paper).map { question(it, entries[it.number], source) }
+}
+
+private fun question(
+    item: Item,
+    found: SchemeEntry?,
+    source: QuestionSource,
+): Question {
+    val marks = item.marks ?: found?.points?.sumOf { it.marks } ?: 1
+    val chosen = item.options.size > 1
+    val first =
+        found
+            ?.points
+            ?.firstOrNull()
+            ?.text
+            .orEmpty()
+    val correct = if (chosen) correctOption(first, item.options) else null
+    val points =
+        when {
+            correct != null -> listOf(RubricPoint(item.options[correct], marks))
+            chosen -> emptyList()
+            else -> capped(found?.points.orEmpty(), marks)
+        }
+    val type =
+        when {
+            chosen -> QuestionType.MCQ
+            marks >= LONG_MARKS -> QuestionType.LONG
+            else -> QuestionType.SHORT
+        }
+    return Question(
+        id = "q${item.number}",
+        type = type,
+        text = item.text.toString().trim(),
+        rubric = Rubric(points, found?.reject.orEmpty()),
+        answerKey = correct?.let { item.options[it] } ?: found?.points?.joinToString("\n") { it.text }.orEmpty(),
+        sources = listOf(source.copy(quote = item.text.lineSequence().first())),
+        difficulty = Difficulty(if (marks >= LONG_MARKS) Level.ANALYSIS else Level.UNDERSTANDING, marks),
+        options = if (chosen) item.options.toList() else emptyList(),
+        correct = correct,
+        alternatives = found?.accept.orEmpty(),
+    )
+}
+
+/** The scheme names the right option by its letter or by its words. */
+private fun correctOption(
+    line: String,
+    options: List<String>,
+): Int? {
+    val letter = ANSWER_LETTER.find(line)?.groupValues?.get(1)
+    val byLetter = letter?.let { it.lowercase()[0] - 'a' }
+    val byWords = options.indexOfFirst { it.equals(line.trim(), ignoreCase = true) }
+    return byLetter?.takeIf { it in options.indices } ?: byWords.takeIf { it >= 0 }
+}
+
+/** A scheme may list more ways to earn marks than the question is worth; the marks printed on the paper hold. */
+private fun capped(
+    points: List<RubricPoint>,
+    marks: Int,
+): List<RubricPoint> {
+    var left = marks
+    return points.map { point ->
+        val given = point.marks.coerceAtMost(left)
+        left -= given
+        point.copy(marks = given, required = given > 0)
+    }
+}

@@ -783,3 +783,10 @@ The owner agreed before the run: never show an unchecked answer as checked; pass
 - Full evaluation: seed-library and seed-grounded pass; seed-retrieval citations all correct, unanswerable refused 19/20 (baseline 20/20), the same question as at Stage 5. Not fixed: a rule made for that one question would be fitted to the test. Baseline unchanged, fingerprint out of date.
 - Tutor suites: no figure worse than the Stage 5 baseline.
 - Skipped by owner decision: subject-teacher review and human review of results. Not tablet-tested.
+
+## D-079 - How tests and past papers are set up and stored
+Date: 2026-12-25 | Part: 7.1 | Status: accepted (unattended; easy to change)
+- A past paper and its mark scheme are ordinary imported files; which is which is chosen when the test is set up, not at import. No new document type, so no library change.
+- No syllabus list exists in the app, so T7.1.4's mapping to syllabus items is not done.
+- A saved test is not tied to its source files by a database key: the test and its marking stay when a file is removed (question sources keep a quote).
+- The paper layout read (numbered questions, options in brackets, marks at the end of a line, a scheme with one value point per line) follows the general shape of published CBSE and AQA papers and mark schemes, looked up 2026-12-25 (cbseacademic.nic.in/web_material/SQP, filestore.aqa.org.uk). No real paper was copied; test papers are made up.

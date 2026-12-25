@@ -212,6 +212,13 @@ class ConversationDatabaseTest {
         }
 
     @Test
+    fun migratesFromVersion19AndAddsTheTestbook() =
+        runBlocking {
+            helper.createDatabase(19).close()
+            helper.runMigrationsAndValidate(20, listOf(MIGRATION_19_20)).close()
+        }
+
+    @Test
     fun chunkDetailsAreStoredAndTheTextAroundAChunkIsFound() =
         runBlocking {
             val database = GruDatabase.open(instrumentation.targetContext, file)

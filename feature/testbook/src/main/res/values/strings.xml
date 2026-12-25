@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="test_back">Back</string>
+    <string name="test_setup_title">New test</string>
+    <string-array name="test_presets">
+        <item>Quick quiz</item>
+        <item>Chapter test</item>
+        <item>Exam practice</item>
+    </string-array>
+    <string name="test_mode">How to take it</string>
+    <string-array name="test_modes">
+        <item>Learn</item>
+        <item>Practice</item>
+        <item>Exam</item>
+        <item>Past paper</item>
+    </string-array>
+    <string name="test_sources">Test me on</string>
+    <string name="test_no_files">Add a file to the library first.</string>
+    <string name="test_first_page">From page</string>
+    <string name="test_last_page">To page</string>
+    <string name="test_coverage">Parts of this selection the questions reach: %1$d of %2$d</string>
+    <string name="test_count">Questions</string>
+    <string name="test_kinds">Kinds of question</string>
+    <string-array name="test_types">
+        <item>Multiple choice</item>
+        <item>True or false</item>
+        <item>Definition</item>
+        <item>Short answer</item>
+        <item>Long answer</item>
+        <item>Compare</item>
+        <item>Problem</item>
+        <item>Label a diagram</item>
+        <item>Scenario</item>
+    </string-array>
+    <string name="test_easiest">Easiest</string>
+    <string name="test_hardest">Hardest</string>
+    <string-array name="test_levels">
+        <item>Recall</item>
+        <item>Understanding</item>
+        <item>Application</item>
+        <item>Analysis</item>
+        <item>Evaluation</item>
+        <item>Transfer</item>
+    </string-array>
+    <string name="test_paper">Question paper</string>
+    <string name="test_scheme">Mark scheme (optional)</string>
+    <string name="test_minutes">Minutes (optional)</string>
+    <string name="test_make">Make the test</string>
+    <string name="test_problem_source">Choose at least one file.</string>
+    <string name="test_problem_pages">The first page must come before the last.</string>
+    <string name="test_problem_count">Ask for 1 to 30 questions.</string>
+    <string name="test_problem_type">Choose at least one kind of question.</string>
+    <string name="test_problem_levels">The easiest level is above the hardest.</string>
+    <string name="test_problem_time">The time must be 1 to 240 minutes.</string>
+    <string name="test_problem_language">Only English for now.</string>
+    <string name="test_problem_paper">Choose the question paper.</string>
+</resources>

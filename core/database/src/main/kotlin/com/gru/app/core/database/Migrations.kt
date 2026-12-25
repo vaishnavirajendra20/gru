@@ -301,3 +301,37 @@ internal val MIGRATION_18_19 =
             connection.execSQL("ALTER TABLE `page_block` ADD COLUMN `latex` TEXT")
         }
     }
+
+internal val MIGRATION_19_20 =
+    object : Migration(19, 20) {
+        override fun migrate(connection: SQLiteConnection) {
+            connection.execSQL(
+                "CREATE TABLE IF NOT EXISTS `test` (`id` TEXT NOT NULL, `title` TEXT NOT NULL, `createdAt` " +
+                    "INTEGER NOT NULL, `config` TEXT NOT NULL, PRIMARY KEY(`id`))",
+            )
+            connection.execSQL(
+                "CREATE TABLE IF NOT EXISTS `test_question` (`testId` TEXT NOT NULL, `position` INTEGER NOT " +
+                    "NULL, `body` TEXT NOT NULL, PRIMARY KEY(`testId`, `position`), FOREIGN KEY(`testId`) " +
+                    "REFERENCES `test`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+            )
+            connection.execSQL(
+                "CREATE TABLE IF NOT EXISTS `test_attempt` (`id` TEXT NOT NULL, `testId` TEXT NOT NULL, " +
+                    "`startedAt` INTEGER NOT NULL, `submittedAt` INTEGER, `flags` TEXT NOT NULL, PRIMARY " +
+                    "KEY(`id`), FOREIGN KEY(`testId`) REFERENCES `test`(`id`) ON UPDATE NO ACTION ON DELETE " +
+                    "CASCADE )",
+            )
+            connection.execSQL(
+                "CREATE INDEX IF NOT EXISTS `index_test_attempt_testId` ON `test_attempt` (`testId`)",
+            )
+            connection.execSQL(
+                "CREATE TABLE IF NOT EXISTS `test_answer` (`attemptId` TEXT NOT NULL, `questionId` TEXT NOT " +
+                    "NULL, `body` TEXT NOT NULL, PRIMARY KEY(`attemptId`, `questionId`), FOREIGN " +
+                    "KEY(`attemptId`) REFERENCES `test_attempt`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+            )
+            connection.execSQL(
+                "CREATE TABLE IF NOT EXISTS `test_evaluation` (`attemptId` TEXT NOT NULL, `questionId` TEXT " +
+                    "NOT NULL, `body` TEXT NOT NULL, PRIMARY KEY(`attemptId`, `questionId`), FOREIGN " +
+                    "KEY(`attemptId`) REFERENCES `test_attempt`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+            )
+        }
+    }

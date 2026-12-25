@@ -140,7 +140,7 @@ Gate status: NOT PASSED
 
 | Part | Title | Status | Notes / blockers / human gates |
 |---|---|---|---|
-| 7.1 | Test configuration | TODO | |
+| 7.1 | Test configuration | DONE | Request and presets, spread over the chosen pages, test tables (database 20), past-paper reader, setup screen (not yet in the app's navigation, see 7.7). No syllabus mapping (D-079). |
 | 7.2 | MCQ generation | TODO | |
 | 7.3 | Short-answer generation | TODO | |
 | 7.4 | Comprehensive questions | TODO | |
