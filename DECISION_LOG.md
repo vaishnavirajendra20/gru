@@ -802,3 +802,9 @@ Date: 2026-12-25 | Part: 7.6 | Status: accepted (unattended; easy to change: `ma
 - First run of `QuestionSuiteTest` with Qwen3 0.6B on the emulator, 20 passages (`docs/eval-results/stage7/questions.jsonl`): model-written questions passed the checks 12 times in 100 attempts (multiple choice 2/20, short 1/20, long 1/20, compare 3/20, scenario 5/20), 6 to 12 s each. Some that passed were still poor (a braking-car question that asks which speed is faster).
 - So each kind tries the text-built form first and the model only where the passage gives nothing to build from.
 - The same run showed text-built faults, fixed after it: true/false statements taken from "see the figure" lines, "stays changing", and unrounded option values. The fixed rules are checked on the same passages by `DatasetRulesTest`, so that check is not a blind one.
+
+## D-082 - How answers are marked
+Date: 2026-12-25 | Part: 7.8 | Status: accepted (unattended; easy to change)
+- Picked options, numbers, units and formula working are marked by rule. A point in words is given when the answer says most of it the right way round; otherwise the local model is asked and must quote the answer.
+- What only the model vouches for never earns full marks and is shown as "check this". Saying something the rubric lists as wrong also bars full marks.
+- On the first run one wrong answer got full marks: it left out "resist". A rule for dropped reversing words (resist, oppose, prevent, avoid) was added after seeing that, so later figures on the same answers are not blind.

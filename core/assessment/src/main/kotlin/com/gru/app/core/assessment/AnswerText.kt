@@ -1,0 +1,80 @@
+package com.gru.app.core.assessment
+
+private val CLAUSE_END = Regex("(?<=[.!?;])\\s+|\\n+")
+private val WORD = Regex("[\\p{L}\\p{N}']+")
+private val SUFFIX = Regex("(isation|ization|ising|izing|ises|izes|ised|ized|ise|ize|ing|ed|es|s|e)$")
+private val NEGATIONS = setOf("not", "no", "never", "without", "cannot", "none", "nothing", "nor")
+private val PLAIN_WORDS = setOf("a", "an", "the", "is", "are", "of", "to", "it", "and", "in", "that", "so", "be", "by", "its", "they")
+private const val SHORTEST_STEM = 3
+
+/** Words that turn a statement round: leave one out and most of the words still match, but not the meaning. */
+private val REVERSING = setOf("resist", "resists", "oppose", "opposes", "opposed", "prevent", "prevents", "avoid", "avoids")
+
+/** Pairs that say opposite things, each side in any of its forms. */
+private val AGAINST =
+    listOf(
+        listOf("increase", "increases", "raise", "raises", "rise", "rises") to
+            listOf("decrease", "decreases", "lower", "lowers", "reduce", "reduces", "fall", "falls"),
+        listOf("loss", "lose", "loses", "lost", "gives") to listOf("gain", "gains", "gained", "accepts"),
+        listOf("completely", "fully") to listOf("partly", "partially"),
+        listOf("more") to listOf("less", "fewer"),
+        listOf("donor") to listOf("acceptor"),
+        listOf("same") to listOf("different"),
+        listOf("larger", "bigger", "greater") to listOf("smaller"),
+        listOf("speeds", "faster") to listOf("slows", "slower"),
+        listOf("towards") to listOf("away"),
+    )
+
+private fun stem(word: String) = SUFFIX.replace(word, "").takeIf { it.length >= SHORTEST_STEM } ?: word
+
+private fun words(text: String) = WORD.findAll(text.lowercase()).map { it.value }.toList()
+
+private fun stems(text: String) = contentWords(text).map(::stem)
+
+private fun negated(text: String) = words(text).count { it in NEGATIONS || it.endsWith("n't") } % 2 == 1
+
+private fun opposed(
+    point: Set<String>,
+    said: Set<String>,
+): Boolean =
+    AGAINST.any { (one, other) ->
+        fun only(
+            set: Set<String>,
+            side: List<String>,
+            not: List<String>,
+        ) = set.any { it in side } && set.none { it in not }
+        (only(point, one, other) && only(said, other, one)) || (only(point, other, one) && only(said, one, other))
+    }
+
+/** How an answer stands to one statement: [sentence] is the part of the answer closest to it. */
+data class Match(
+    val share: Double,
+    val sentence: String,
+    /** The closest sentence says the opposite of the statement. */
+    val opposite: Boolean,
+    /** The statement turns on a word such as "resists" that the answer has nothing like. */
+    val turnLost: Boolean = false,
+)
+
+/** The share of [statement]'s content that the answer says, and whether it says it the other way round. */
+fun match(
+    statement: String,
+    answer: String,
+): Match {
+    val wanted = stems(statement).distinct()
+    val sentences = answer.split(CLAUSE_END).filter(String::isNotBlank)
+    if (wanted.isEmpty() || sentences.isEmpty()) return Match(0.0, "", false)
+    val closest = sentences.maxBy { sentence -> stems(sentence).toSet().let { said -> wanted.count { it in said } } }
+    val all = stems(answer).toSet()
+    val share = wanted.count { it in all }.toDouble() / wanted.size
+    val opposite =
+        opposed(words(statement).toSet(), words(closest).toSet()) || negated(statement) != negated(closest)
+    val turnLost = words(statement).any { it in REVERSING } && words(answer).none { it in REVERSING }
+    return Match(share, closest.trim(), opposite, turnLost)
+}
+
+/** A string of terms with none of the small words of a sentence says nothing about how they are related. */
+fun keywordsOnly(answer: String): Boolean {
+    val all = words(answer)
+    return all.size > SHORTEST_STEM && all.none { it in PLAIN_WORDS }
+}

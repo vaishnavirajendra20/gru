@@ -23,6 +23,7 @@ object Prompts {
     val QUESTION_SOLVE = PromptRef("question-solve", 1)
     val QUESTION_OPEN = PromptRef("question-open", 1)
     val QUESTION_SCENARIO = PromptRef("question-scenario", 1)
+    val GRADE_POINT = PromptRef("grade-point", 1)
     internal val REPAIR_JSON = PromptRef("repair-json", 1)
     internal val UNTRUSTED_RULE = PromptRef("untrusted-rule", 1)
     internal val FALLBACK_HINT = PromptRef("fallback-hint", 1)
