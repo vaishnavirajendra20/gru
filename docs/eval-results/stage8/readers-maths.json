@@ -1,0 +1,26 @@
+{
+ "pix2text-mfr": {
+  "cases": 200,
+  "exact": 0.08,
+  "symbol_errors": 0.355,
+  "median_ms": 288,
+  "p90_ms": 390,
+  "size_mb": 119.5
+ },
+ "formulanet-plus-s": {
+  "cases": 200,
+  "exact": 0.03,
+  "symbol_errors": 0.708,
+  "median_ms": 99,
+  "p90_ms": 126,
+  "size_mb": 231.4
+ },
+ "texteller3-int8": {
+  "cases": 200,
+  "exact": 0.52,
+  "symbol_errors": 0.331,
+  "median_ms": 964,
+  "p90_ms": 1441,
+  "size_mb": 316.6
+ }
+}

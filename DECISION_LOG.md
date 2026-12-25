@@ -832,3 +832,13 @@ Date: 2026-12-26 | Part: 8.1 | Status: accepted
 - An undone line is not kept: undo takes back the drawing of it. The kept strokes cost space in proportion to what was taken off.
 - No Jetpack Ink and no journal of single points: SPIKE-C (Q-004) is still undecided, and every finished stroke is already written whole and atomically. A kill test (`tools/ink_kill_test.py`) lost nothing in 10 rounds.
 - On the emulator, 5,000 strokes of 40 points: written in 0.6 s, read in 1.9 s, drawn to a picture in 0.8 s. Ink latency and frame rate mean nothing there and are queued (Q-049).
+
+## D-087 - Handwriting is read by PP-OCRv6 medium (words) and TexTeller 3 int8 (maths)
+Date: 2026-12-26 | Part: 8.2 | Status: accepted (owner had allowed trying several readers)
+Both read a picture drawn from the strokes, so no stroke-based recogniser is needed; none with a usable licence and trained English weights was found. Figures on real handwriting, on a PC (`docs/eval-results/stage8/readers-*.json`, `tools/hw_bench.py`):
+- **Words**, share of characters wrong: PP-OCRv6 medium 12.8% (77 MB, 37 ms a line), PP-OCRv6 small 16.5%, PP-OCRv5 mobile (the scan reader) 18.3%, PP-OCRv5 server 24%, TrOCR small 27%, a PP-OCRv6 handwriting conversion of kraken's 29%, TrOCR base int8 65% (the int8 file seems broken; the 1.3 GB full one was not tried). All Apache-2.0 or MIT.
+- **Maths**, formulas exactly right / symbols wrong: TexTeller 3 int8 52% / 33% (317 MB, 1 s), Pix2Text-MFR (the scan reader) 8% / 36%, PP-FormulaNet plus-S 3% / 71% (a third-party conversion). MixTex gave unusable output. TexTeller's full-size files (1.25 GB) read 30 tuning formulas a little better (23% of symbols wrong against 27%) and were too slow and large to carry on with.
+- How thick the line is drawn matters much: the maths readers improved from about 60% to under 40% wrong symbols with a thin line on a tall picture.
+- Symbols wrong stays high for TexTeller because its failures are runaway output; the app stops a reading that goes round in circles and marks it unsure.
+- TrOCR fine-tuned on maths (AFL-3.0) was not tried: it has no ONNX files and is larger than TexTeller.
+- Fallback: with no reader installed the strokes are kept and the student is told; typing stays possible everywhere.
