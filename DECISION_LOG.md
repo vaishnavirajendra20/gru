@@ -790,3 +790,9 @@ Date: 2026-12-25 | Part: 7.1 | Status: accepted (unattended; easy to change)
 - No syllabus list exists in the app, so T7.1.4's mapping to syllabus items is not done.
 - A saved test is not tied to its source files by a database key: the test and its marking stay when a file is removed (question sources keep a quote).
 - The paper layout read (numbered questions, options in brackets, marks at the end of a line, a scheme with one value point per line) follows the general shape of published CBSE and AQA papers and mark schemes, looked up 2026-12-25 (cbseacademic.nic.in/web_material/SQP, filestore.aqa.org.uk). No real paper was copied; test papers are made up.
+
+## D-080 - Answer keys, diagrams and numeric keys
+Date: 2026-12-25 | Part: 7.2-7.4 | Status: accepted (unattended; easy to change)
+- The key is saved in the same row as its question, not in a second table; what keeps it hidden is that screens are given `Question.asAsked()`, which has no key, until submission or a reveal. The database is private to the app either way.
+- Figures are not read yet, so "label a diagram" questions ask for the parts in words.
+- A model-written option or key that is only a number is thrown away: numeric keys come from the maths engine alone.

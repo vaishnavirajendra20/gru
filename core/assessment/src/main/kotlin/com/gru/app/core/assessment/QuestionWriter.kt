@@ -64,4 +64,10 @@ internal fun makersWith(generator: StructuredGenerator): List<QuestionMaker> =
         TermDefinition(),
         ModelOpen(generator, QuestionType.SHORT, "a short-answer question about a reason or a relationship"),
         ReasonShort(),
+        FormulaProblem(),
+        ModelOpen(generator, QuestionType.LONG, "a long-answer question that needs several points"),
+        Explain(),
+        ModelOpen(generator, QuestionType.COMPARE, "a question that compares or contrasts two things"),
+        Compare(),
+        Labelling(),
     )
