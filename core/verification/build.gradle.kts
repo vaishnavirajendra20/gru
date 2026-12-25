@@ -11,6 +11,7 @@ android {
 }
 
 dependencies {
+    api(libs.kotlinx.serialization.json)
     androidTestImplementation(libs.androidx.test.ext.junit)
     androidTestImplementation(libs.androidx.test.runner)
 }

@@ -12,6 +12,7 @@ dependencies {
     api(project(":core:retrieval"))
     api(libs.kotlinx.coroutines.core)
     implementation(project(":core:safety"))
+    api(project(":core:verification"))
     api(project(":core:memory"))
     implementation(libs.kotlinx.serialization.json)
 

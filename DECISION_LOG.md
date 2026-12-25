@@ -717,3 +717,11 @@ Date: 2026-12-25 | Part: 6.2 | Status: accepted
 - Sandbox: no file or network access by construction; work is bounded by input length, nesting depth, number size, power and term limits rather than a timer.
 - Not covered: inequalities, complex numbers, integration other than polynomials (areas are numeric), general non-linear equations.
 - Measured on the emulator only; "all device tiers" waits for the device round (D-010).
+
+## D-070 - How calculations are asked for
+Date: 2026-12-25 | Part: 6.3 | Status: accepted
+- Rules read the calculation from the student's own words first. The model is asked only when the rules cannot and the question has a number; its request is refused if it uses a number the question does not hold, or is not pure maths.
+- A request made by the model is **not verified**: the sum is, the translation into the sum is not. It is shown as "I read this as ...".
+- Change to T6.3.2: the result is not given back to the model for a second pass. The application writes it, so a small model cannot alter a computed number. One calculation per question.
+- Untrusted text: neither the rules nor the model are ever given document text, so a document cannot start a calculation.
+- Q4 (schema-valid 98%) is not separately measured; what was measured is end-to-end correctness on 35 cases.

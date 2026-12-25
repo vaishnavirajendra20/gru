@@ -91,7 +91,7 @@ class EngineTest {
         val area = ENGINE.integrate("sin x", "x", "0", "3.14159265358979") as MathResult.Found
         assertEquals(2.0, area.values.single(), 1e-9)
         assertEquals("1", text(ENGINE.limit("sin x / x", "0")))
-        assertEquals("2", text(ENGINE.limit("(x^2 - 1)/(x - 1)", "1")).substringBefore('.'))
+        assertEquals("2", text(ENGINE.limit("(x^2 - 1)/(x - 1)", "1")))
         assertTrue(refused(ENGINE.limit("1/x", "0")))
         assertTrue(refused(ENGINE.integrate("1/x", "x", "-1", "1")))
     }

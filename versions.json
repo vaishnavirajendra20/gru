@@ -50,8 +50,8 @@
                                                          ]
                                       },
                     "systemPrompts":  {
-                                          "version":  "1.6.0",
-                                          "notes":  "safety@1 added (D-064).",
+                                          "version":  "1.7.0",
+                                          "notes":  "tool@1 added (D-070).",
                                           "regression":  [
                                                              "tutoring-scenarios",
                                                              "structured-output",

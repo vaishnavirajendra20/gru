@@ -1,0 +1,22 @@
+{
+  "direct questions calculated right": [
+    15,
+    15
+  ],
+  "direct questions calculated wrong": [
+    0,
+    15
+  ],
+  "worded questions calculated right": [
+    9,
+    10
+  ],
+  "worded questions calculated wrong": [
+    0,
+    10
+  ],
+  "calculations run for other questions": [
+    0,
+    10
+  ]
+}

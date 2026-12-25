@@ -2,6 +2,8 @@ package com.gru.app.core.verification
 
 private const val PLOT_POINTS = 200
 private const val DIGITS = 10
+private val LIMIT_FIGURES = java.math.MathContext(6)
+private const val HOPITAL = 6
 
 /** How a result was reached: exactly, or by numbers that agree closely. */
 enum class Method {
@@ -145,6 +147,34 @@ private fun definite(
     return exactly(at(to) - at(from))
 }
 
+/** The limit of a fraction of polynomials at [at], differentiating while both sides are zero there. */
+private fun exactLimit(
+    expr: Expr,
+    variable: String,
+    at: Rational,
+): Rational? {
+    var fraction = Fraction.of(expr)?.takeIf { f -> (f.top.names() + f.bottom.names()).all { it == variable } }
+
+    fun value(p: Polynomial) = p.by(variable).entries.fold(Rational.ZERO) { sum, (power, c) -> sum + c.value()!! * at.pow(power) }
+    var result: Rational? = null
+    var tries = 0
+    while (result == null && fraction != null && tries++ < HOPITAL) {
+        val (top, bottom) = fraction
+        val under = value(bottom)
+        val both = under.isZero && value(top).isZero && !derived(bottom, variable).isZero
+        if (!under.isZero) result = value(top) / under
+        fraction = if (both) Fraction(derived(top, variable), derived(bottom, variable)) else null
+    }
+    return result
+}
+
+private fun derived(
+    p: Polynomial,
+    variable: String,
+) = p.by(variable).entries.fold(Polynomial.constant(Rational.ZERO)) { sum, (power, c) ->
+    if (power == 0) sum else sum + c * Polynomial.constant(Rational.of(power.toLong())) * Polynomial.letter(variable).pow(power - 1)
+}
+
 /** The engine built for this project (D-009): exact fractions and polynomials, numbers for the rest. */
 class ExactEngine : VerificationEngine {
     override fun evaluate(expression: String): MathResult =
@@ -236,7 +266,16 @@ class ExactEngine : VerificationEngine {
                     "-inf", "-∞" -> Double.NEGATIVE_INFINITY
                     else -> number(at).toDouble()
                 }
-            nearly(Calculus.limit(parsed(expression), variable, point))
+            val expr = parsed(expression)
+            val exact = if (point.isFinite()) exactLimit(expr, variable, number(at)) else null
+            // Cancellation in doubles leaves only the first few figures to be trusted.
+            exact?.let(::exactly) ?: nearly(
+                Calculus
+                    .limit(expr, variable, point)
+                    .toBigDecimal()
+                    .round(LIMIT_FIGURES)
+                    .toDouble(),
+            )
         }
 
     override fun plot(

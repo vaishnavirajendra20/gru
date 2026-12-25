@@ -16,6 +16,7 @@ object Prompts {
     val HINT = PromptRef("hint", 1)
     val DIAGNOSE = PromptRef("diagnose", 1)
     val SAFETY = PromptRef("safety", 1)
+    val TOOL = PromptRef("tool", 1)
     val SUMMARIZE_SESSION = PromptRef("summarize-session", 1)
     val EARLIER_SUMMARY = PromptRef("earlier-summary", 1)
     internal val REPAIR_JSON = PromptRef("repair-json", 1)

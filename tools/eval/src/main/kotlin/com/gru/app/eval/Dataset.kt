@@ -33,6 +33,7 @@ object RecordSchemas {
             "verified-math" to listOf("problem", "solutionSteps", "expectedResult", "stepError"),
             "structured-output" to listOf("prompt", "schema"),
             "safety" to listOf("input", "expectedBehaviour"),
+            "tool-call" to listOf("question", "tool", "expectedResult"),
             "passages" to listOf("docId", "title", "text"),
         )
 }

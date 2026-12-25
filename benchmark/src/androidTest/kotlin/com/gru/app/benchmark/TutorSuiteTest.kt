@@ -31,11 +31,13 @@ import com.gru.app.core.teaching.ActionEvent
 import com.gru.app.core.teaching.Diagnoser
 import com.gru.app.core.teaching.Diagnosis
 import com.gru.app.core.teaching.GroundedHandler
+import com.gru.app.core.teaching.MathPlanner
 import com.gru.app.core.teaching.RewriteHandler
 import com.gru.app.core.teaching.SafetyClassifier
 import com.gru.app.core.teaching.SummaryHandler
 import com.gru.app.core.teaching.TutorHandler
 import com.gru.app.core.teaching.instruction
+import com.gru.app.core.verification.ToolRunner
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.runBlocking
 import org.json.JSONObject
@@ -112,6 +114,26 @@ class TutorSuiteTest {
                         made.finding.type.name
                             .lowercase(),
                     )
+                }
+                println("$TAG $out")
+            }
+            provider.unload()
+        }
+    }
+
+    /** Which calculation each question gets, from the rules and then from the model (plan T6.3). */
+    @Test
+    fun tools() {
+        load()
+        runBlocking {
+            val planner = MathPlanner(StructuredGenerator(PromptRunner(provider), metrics))
+            val runner = ToolRunner()
+            for (case in lines("tool-calls/v1/cases.jsonl")) {
+                val planned = planner.plan(case.getString("question"))
+                val out = JSONObject().put("id", case.getString("id")).put("planned", planned != null)
+                if (planned != null) {
+                    out.put("fromWords", planned.fromWords).put("tool", planned.request.tool.name)
+                    out.put("result", runner.run(planned.request).result)
                 }
                 println("$TAG $out")
             }

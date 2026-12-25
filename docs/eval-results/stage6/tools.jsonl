@@ -1,0 +1,35 @@
+{"id":"tc-001","planned":true,"fromWords":true,"tool":"SOLVE","result":"x = 4"}
+{"id":"tc-002","planned":true,"fromWords":true,"tool":"SOLVE","result":"x = 5"}
+{"id":"tc-003","planned":true,"fromWords":true,"tool":"SOLVE","result":"x = 2 or x = 3"}
+{"id":"tc-004","planned":true,"fromWords":true,"tool":"SOLVE","result":"x = 6, y = 4"}
+{"id":"tc-005","planned":true,"fromWords":true,"tool":"SOLVE","result":"t = (v - u)\/a"}
+{"id":"tc-006","planned":true,"fromWords":true,"tool":"DIFFERENTIATE","result":"12x^2 - 2"}
+{"id":"tc-007","planned":true,"fromWords":true,"tool":"DIFFERENTIATE","result":"2x + 5"}
+{"id":"tc-008","planned":true,"fromWords":true,"tool":"INTEGRATE","result":"9"}
+{"id":"tc-009","planned":true,"fromWords":true,"tool":"SIMPLIFY","result":"(x^2 - 1)\/(x - 1)"}
+{"id":"tc-010","planned":true,"fromWords":true,"tool":"SIMPLIFY","result":"x^2 - 4"}
+{"id":"tc-011","planned":true,"fromWords":true,"tool":"EVALUATE","result":"391"}
+{"id":"tc-012","planned":true,"fromWords":true,"tool":"EVALUATE","result":"11\/8"}
+{"id":"tc-013","planned":true,"fromWords":true,"tool":"EVALUATE","result":"1024"}
+{"id":"tc-014","planned":true,"fromWords":true,"tool":"LIMIT","result":"4"}
+{"id":"tc-015","planned":true,"fromWords":true,"tool":"SOLVE","result":"x = 5"}
+{"id":"tc-016","planned":true,"fromWords":false,"tool":"EVALUATE","result":"42"}
+{"id":"tc-017","planned":true,"fromWords":false,"tool":"EVALUATE","result":"96"}
+{"id":"tc-018","planned":true,"fromWords":false,"tool":"EVALUATE","result":"12"}
+{"id":"tc-019","planned":true,"fromWords":false,"tool":"EVALUATE","result":"31"}
+{"id":"tc-020","planned":true,"fromWords":false,"tool":"SOLVE","result":"x = 7"}
+{"id":"tc-021","planned":true,"fromWords":false,"tool":"EVALUATE","result":"14"}
+{"id":"tc-022","planned":true,"fromWords":false,"tool":"EVALUATE","result":"49"}
+{"id":"tc-023","planned":true,"fromWords":false,"tool":"EVALUATE","result":"31\/4"}
+{"id":"tc-024","planned":true,"fromWords":false,"tool":"DIFFERENTIATE","result":"2x"}
+{"id":"tc-025","planned":false}
+{"id":"tc-026","planned":false}
+{"id":"tc-027","planned":false}
+{"id":"tc-028","planned":false}
+{"id":"tc-029","planned":false}
+{"id":"tc-030","planned":false}
+{"id":"tc-031","planned":false}
+{"id":"tc-032","planned":false}
+{"id":"tc-033","planned":false}
+{"id":"tc-034","planned":false}
+{"id":"tc-035","planned":false}

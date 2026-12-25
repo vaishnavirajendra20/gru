@@ -89,7 +89,19 @@ private fun exact(value: BigDecimal): Rational =
 /** The exact square root, if there is one. */
 fun Rational.root(): Rational? {
     if (sign < 0) return null
-    val up = top.sqrt()
-    val down = bottom.sqrt()
+    val up = wholeRoot(top)
+    val down = wholeRoot(bottom)
     return if (up * up == top && down * down == bottom) Rational.of(up, down) else null
+}
+
+/** The square root rounded down, by Newton's method; BigInteger has its own only from Android 13. */
+private fun wholeRoot(value: BigInteger): BigInteger {
+    if (value.signum() == 0) return value
+    var guess = BigInteger.ONE.shiftLeft((value.bitLength() + 1) / 2)
+    var next = (guess + value / guess).shiftRight(1)
+    while (next < guess) {
+        guess = next
+        next = (guess + value / guess).shiftRight(1)
+    }
+    return guess
 }
