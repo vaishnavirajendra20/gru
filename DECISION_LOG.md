@@ -814,3 +814,10 @@ Date: 2026-12-25 | Part: 7.9 | Status: accepted (unattended; easy to change)
 - The learning record of Stage 10 is not built yet. Marked answers give `ConceptMasteryEvidence`, worked out from the saved marking rather than stored twice. Sure wrong statements and slips are also remembered as mistakes, with whether help was used; marking the app was unsure of is used for neither.
 - A copy of the Testbook is one JSON file at a place the student picks. Loading it adds tests that are missing and changes none that are there.
 - Testbook is a fifth place in the rail and bar, so Ctrl+6 is now Settings.
+
+## D-084 - Stage 7 gate
+Date: 2026-12-25 | Part: Stage 7 gate | Status: accepted (PASSED-WITH-LIMITS)
+The owner agreed before the run that without a human review the gate can at best pass with limits. Evidence: `docs/eval-results/stage7/gate/GATE.md` and `REPORT.md`.
+- Limits: no person has reviewed any marking or question; marking target Q9 therefore not met; correct answers in the student's own words are often marked low and flagged; the 0.6B model writes few usable questions, so most are built from the passage text; no picture labelling; no syllabus mapping; not tablet-tested (Q-048).
+- Models: 0.6B stays the default. 0.8B writes usable questions about three times as often and marks slightly worse; whether to use it for writing questions only is the owner's choice.
+- The seed-retrieval miss is unchanged since Stage 5; the baseline is not moved.

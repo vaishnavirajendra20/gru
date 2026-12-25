@@ -3,7 +3,7 @@
 Live tracker for `AI_BUILD_PLAN.md`. Update after every task. Status codes: TODO | IN_PROGRESS | BLOCKED-HUMAN | BLOCKED-DEP | DONE | DONE-WITH-LIMITS | DONE-DEVICE-PENDING (done on host/emulator; real-device checks queued in `docs/device-queue.md`, decision D-010).
 A part is DONE only when all tasks are done, Accept criteria pass, tests pass and notes are recorded. Do not start a stage until the previous stage gate is PASSED.
 
-**Current position:** Stage 6 gate **passed with limits** (2026-12-25, D-078); next is 7.1. Stages 4 to 6 are measured on the emulator only. Still open: seed-retrieval refuses 19 of 20 unanswerable questions against a baseline of 20 (rq-unanswerable-12), so the baseline is unchanged and its fingerprint is out of date (`tools/check.ps1` reruns the full evaluation and reports it); no testing with people and no human review (owner decision, Q-046). No device needed until the final round (D-010).
+**Current position:** Stage 7 gate **passed with limits** (2026-12-25, D-084); next is 8.1. Stages 4 to 7 are measured on the emulator only. Still open: seed-retrieval refuses 19 of 20 unanswerable questions against a baseline of 20 (rq-unanswerable-12), so the baseline is unchanged and its fingerprint is out of date; marking has not been reviewed by a person (`docs/eval-results/stage7/OWNER_MARKING_SHEET.csv`) and often marks correct answers in the student's own words too low; no testing with people (owner decision). No device needed until the final round (D-010).
 
 ## Before Part 2.15: constrained decoding fix (DONE-WITH-LIMITS, 2026-12-23)
 - The app no longer constrains this model; the conversation summary puts its shape in the prompt (D-032). `check.ps1` passes.
@@ -136,7 +136,7 @@ Gate status: PASSED-WITH-LIMITS (2026-12-25, D-078; `docs/eval-results/stage6/ga
 | 6.10 | Evaluate verified reasoning | DONE-WITH-LIMITS | `docs/eval-results/stage6/REPORT.md`. No wrong result shown as checked on about a hundred cases (too few to show a rate under 1%); wrong step located 18/19 on a set written before running. Model alone 13/18 stated calculations, 17/18 as shipped; word problems 16/17 either way. The model's reading of word problems was wrong 7/12, so **that path was switched off** (D-077). Qwen3.5 0.8B compared, default unchanged. EMULATOR-ONLY, agent-written sets, no human review (owner decision). |
 
 ## Stage 7 - TEST GENERATION, ANSWER EVALUATION AND TESTBOOK
-Gate status: NOT PASSED
+Gate status: PASSED-WITH-LIMITS (2026-12-25, D-084; `docs/eval-results/stage7/gate/`)
 
 | Part | Title | Status | Notes / blockers / human gates |
 |---|---|---|---|

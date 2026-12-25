@@ -124,3 +124,6 @@ Floating selection toolbar, study actions through `ActionDispatcher`, chat sheet
 
 ### 2026-12-24 - Part 4.6 notebook management
 Notebooks with pages, paper, text, pictures, excerpts and labelled AI notes; journalled autosave and page versions; search; PDF and data export; "Save to notebook" in the reader (D-051). Twenty force-stops during typing on the emulator lost nothing. In a 500-page notebook of 10,000 blocks, reading a page took 1 ms and a search 11 ms (EMULATOR-ONLY).
+
+### 2026-12-25 - Stage 7 tests, marking and Testbook; gate passed with limits
+Tests made from chosen files or past papers, nine kinds of question, exam mode, marking with feedback, and a saved Testbook with copy and restore. dbSchema 20.0.0, systemPrompts 1.8.0, evaluationDatasets 1.1.0 (D-079 to D-084). Against agent-written marks: 69% exact, 85% mark by mark, not reviewed by a person. Emulator only.
