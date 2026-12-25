@@ -68,6 +68,50 @@
       ]
     },
     {
+      "id": "texteller3-encoder",
+      "name": "Handwriting reader: maths, 1 of 2",
+      "family": "texteller3",
+      "quantization": "int8",
+      "source": "huggingface.co/onnx-community/TexTeller3-ONNX (onnx/encoder_model_int8.onnx), from OleehyO/TexTeller",
+      "licenceId": "apache-2.0",
+      "purpose": "HANDWRITING",
+      "contextLength": 1,
+      "languages": ["en"],
+      "minRamMb": 4000,
+      "providers": ["onnx"],
+      "accelerators": ["CPU"],
+      "releases": [
+        {
+          "version": "ed90c616",
+          "fileName": "encoder_model_int8.onnx",
+          "sizeBytes": 88188694,
+          "sha256": "4b478e6dbc05b83615e1760b625b20a42648c36ace766682a247dacba8ceab27"
+        }
+      ]
+    },
+    {
+      "id": "texteller3-decoder",
+      "name": "Handwriting reader: maths, 2 of 2",
+      "family": "texteller3",
+      "quantization": "int8",
+      "source": "huggingface.co/onnx-community/TexTeller3-ONNX (onnx/decoder_model_int8.onnx), from OleehyO/TexTeller",
+      "licenceId": "apache-2.0",
+      "purpose": "HANDWRITING",
+      "contextLength": 1,
+      "languages": ["en"],
+      "minRamMb": 4000,
+      "providers": ["onnx"],
+      "accelerators": ["CPU"],
+      "releases": [
+        {
+          "version": "ed90c616",
+          "fileName": "decoder_model_int8.onnx",
+          "sizeBytes": 228417544,
+          "sha256": "e63d92f8843bb34296dee3c9118c9f5c4f2f620a15804d3ae5e08bd39c47e1f6"
+        }
+      ]
+    },
+    {
       "id": "all-minilm-l6-v2-int8",
       "name": "MiniLM search model",
       "family": "minilm",

@@ -13,6 +13,7 @@ dependencies {
     api(project(":core:ai-api"))
     api(project(":core:common"))
     api(project(":core:model"))
+    implementation(libs.androidx.core.ktx)
     implementation(libs.onnxruntime.android)
     implementation(libs.kotlinx.coroutines.core)
     implementation(libs.kotlinx.serialization.json)

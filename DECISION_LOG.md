@@ -846,3 +846,7 @@ Both read a picture drawn from the strokes, so no stroke-based recogniser is nee
 ## D-088 - Handwriting layout is found by rules on the strokes
 Date: 2026-12-26 | Part: 8.4 | Status: accepted
 Lines, side notes, drawings and reading order come from where the strokes are (`core/handwriting` `layout()`), not from a model: it is instant, needs no download, and says which parts it is unsure of so the student can be asked. On 40 made-up pages each of columns, paragraphs and side notes, built from real handwritten lines and not used while setting the rules, 659 of 660 parts were found and no page was wrong without saying so. These are tidy synthetic pages; real crowded pages will do worse and were not measured (`docs/eval-results/stage8/layout.json`).
+
+## D-089 - Handwritten maths is confirmed before it is used
+Date: 2026-12-26 | Part: 8.5 | Status: accepted (the plan asks for it, T8.5.2)
+TexTeller 3 int8 reads the strokes to LaTeX. What it reads is shown as symbols for the student to put right or confirm; nothing checks or explains it before that. A reading that goes round in circles is stopped and marked unsure. For checking, LaTeX is turned into typed maths (`TypedMaths`); what has no typed form (integrals, subscripts, unknown commands) is not guessed at. In the app on the emulator the first 40 public formulas read 68% exactly, 14% of symbols wrong, 1.2 s each; the 200 on a PC gave 52% and 33%, so the first 40 are the easier ones and 52% is the figure to quote.

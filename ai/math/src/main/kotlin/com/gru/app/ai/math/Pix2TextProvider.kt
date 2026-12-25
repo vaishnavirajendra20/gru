@@ -11,6 +11,8 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Rect
+import androidx.core.graphics.createBitmap
+import androidx.core.graphics.scale
 import com.gru.app.core.aiapi.Box
 import com.gru.app.core.aiapi.MathInput
 import com.gru.app.core.aiapi.MathRecognitionProvider
@@ -126,13 +128,13 @@ class Pix2TextProvider(
                 ?: whole
         val width = maxOf(from.width(), from.height() * WIDEST)
         val height = maxOf(from.height(), width / WIDEST)
-        val sheet = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
+        val sheet = createBitmap(width, height)
         val canvas = Canvas(sheet)
         canvas.drawColor(Color.WHITE)
         val left = (width - from.width()) / 2
         val top = (height - from.height()) / 2
         canvas.drawBitmap(picture, from, Rect(left, top, left + from.width(), top + from.height()), Paint(Paint.FILTER_BITMAP_FLAG))
-        return Bitmap.createScaledBitmap(sheet, SIDE, SIDE, true)
+        return sheet.scale(SIDE, SIDE)
     }
 
     private suspend fun read(
