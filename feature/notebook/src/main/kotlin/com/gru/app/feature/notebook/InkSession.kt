@@ -33,7 +33,6 @@ class InkSession(
     var colour by mutableIntStateOf(InkColours.first().second)
     var width by mutableStateOf(InkWidths[1])
     var selected by mutableStateOf(emptySet<Int>())
-        private set
 
     /** The drawing as it looks now, with any erasing or moving still under way. */
     var shown by mutableStateOf(start)

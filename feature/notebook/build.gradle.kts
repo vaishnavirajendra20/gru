@@ -11,9 +11,14 @@ android {
 }
 
 dependencies {
+    implementation(project(":core:assessment"))
     implementation(project(":core:common"))
     implementation(project(":core:database"))
+    implementation(project(":core:handwriting"))
+    implementation(project(":core:retrieval"))
+    implementation(project(":core:safety"))
     implementation(project(":core:storage"))
+    implementation(project(":core:teaching"))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.hilt.navigation.compose)

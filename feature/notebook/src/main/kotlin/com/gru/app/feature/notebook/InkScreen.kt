@@ -26,8 +26,11 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
@@ -68,6 +71,7 @@ import java.io.OutputStream
 
 private const val PICTURE_WIDTH = 2000
 private const val DASH = 12f
+private val Highlight = Color(0x33E53935)
 
 /** A drawing, full screen, with its pens (UX spec 6.2). Every finished line is saved; there is no save button. */
 @Composable
@@ -79,9 +83,11 @@ internal fun InkScreen(
     val session = drawing.session
     BackHandler(onBack = onDone)
     Column(Modifier.fillMaxSize().undoKeys(session)) {
-        Tools(drawing, onDone)
+        var reading by rememberSaveable { mutableStateOf(false) }
+        Tools(drawing, onDone) { reading = !reading }
         if (saveFailed) Text(stringResource(R.string.ink_not_saved), color = MaterialTheme.colorScheme.error)
         Sheet(session, drawing)
+        if (reading) ReadingPanel(drawing)
     }
 }
 
@@ -107,6 +113,7 @@ private fun Modifier.undoKeys(session: InkSession): Modifier {
 private fun Tools(
     drawing: Drawing,
     onDone: () -> Unit,
+    onRead: () -> Unit,
 ) {
     val session = drawing.session
     Strip {
@@ -115,6 +122,7 @@ private fun Tools(
         TextButton(onClick = session::redo, enabled = session.canRedo) { Text(stringResource(R.string.ink_redo)) }
         Chip(R.string.ink_finger, drawing.touch.fingerDraws) { drawing.touch.fingerDraws = !drawing.touch.fingerDraws }
         TextButton(onClick = session::addSpace) { Text(stringResource(R.string.ink_more_space)) }
+        TextButton(onClick = onRead) { Text(stringResource(R.string.ink_read)) }
         Exports(session)
     }
     Strip {
@@ -224,7 +232,7 @@ private fun ColumnScope.Sheet(
             }.pointerInteropFilter { event ->
                 // Points as the pen gives them, not held back until the next frame.
                 view.requestUnbufferedDispatch(event)
-                drawing.touch.on(event)
+                !drawing.asFirstDrawn && drawing.touch.on(event)
             },
     ) {
         // Finished lines have a layer of their own, so that the line being drawn does not redraw them all.
@@ -236,7 +244,8 @@ private fun ColumnScope.Sheet(
                         androidx.compose.ui.geometry
                             .Size(InkSheet.WIDTH, session.shown.height),
                 )
-                drawIntoCanvas { it.nativeCanvas.drawInk(session.shown.strokes) }
+                val sheet = if (drawing.asFirstDrawn) InkEdit.original(session.shown) else session.shown
+                drawIntoCanvas { it.nativeCanvas.drawInk(sheet.strokes) }
             }
         }
         Canvas(Modifier.fillMaxSize()) {
@@ -245,6 +254,14 @@ private fun ColumnScope.Sheet(
             onSheet(viewport) {
                 session.line?.let { line -> drawIntoCanvas { it.nativeCanvas.drawInk(listOf(line)) } }
                 marks(session)
+                drawing.highlight?.let { box ->
+                    drawRect(
+                        Highlight,
+                        Offset(box.left, box.top),
+                        androidx.compose.ui.geometry
+                            .Size(box.right - box.left, box.bottom - box.top),
+                    )
+                }
             }
         }
     }

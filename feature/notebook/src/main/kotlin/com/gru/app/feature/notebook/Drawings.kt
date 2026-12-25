@@ -1,18 +1,30 @@
 package com.gru.app.feature.notebook
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import com.gru.app.core.database.NoteBlockStore
 import com.gru.app.core.database.append
+import com.gru.app.core.handwriting.HandwritingRecords
 import com.gru.app.core.model.BlockKind
 import com.gru.app.core.model.InkSheet
 import com.gru.app.core.model.NoteBlock
+import com.gru.app.core.model.PageBox
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
 /** A drawing that is open. */
 class Drawing(
     val session: InkSession,
+    /** Which drawing this is, for the records of what was read from it. */
+    val key: HandwritingRecords.Key,
     fingerDraws: Boolean,
 ) {
+    /** The line of writing an answer is about, to be marked on the sheet. */
+    var highlight by mutableStateOf<PageBox?>(null)
+
+    /** Shows the strokes as they were first drawn; nothing can be drawn meanwhile. */
+    var asFirstDrawn by mutableStateOf(false)
     val viewport = InkViewport()
     val touch = InkTouch(session, viewport).also { it.fingerDraws = fingerDraws }
 }
@@ -68,7 +80,7 @@ class Drawings(
                     }
                 }
             }
-        shown.value = Drawing(session, fingerDraws)
+        shown.value = Drawing(session, HandwritingRecords.Key(notebookId, block.id), fingerDraws)
         return true
     }
 

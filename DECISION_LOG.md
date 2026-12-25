@@ -850,3 +850,7 @@ Lines, side notes, drawings and reading order come from where the strokes are (`
 ## D-089 - Handwritten maths is confirmed before it is used
 Date: 2026-12-26 | Part: 8.5 | Status: accepted (the plan asks for it, T8.5.2)
 TexTeller 3 int8 reads the strokes to LaTeX. What it reads is shown as symbols for the student to put right or confirm; nothing checks or explains it before that. A reading that goes round in circles is stopped and marked unsure. For checking, LaTeX is turned into typed maths (`TypedMaths`); what has no typed form (integrals, subscripts, unknown commands) is not guessed at. In the app on the emulator the first 40 public formulas read 68% exactly, 14% of symbols wrong, 1.2 s each; the 200 on a PC gave 52% and 33%, so the first 40 are the easier ones and 52% is the figure to quote.
+
+## D-090 - What can be chosen for reading
+Date: 2026-12-26 | Part: 8.6 | Status: accepted
+The whole drawing, a lasso selection (a word or a region), whole lines grown from it, or every drawing of the notebook. The panel says which before anything is read. "Add to Testbook answer" is a copy button: a running test and an open drawing are not on screen together, so text is pasted into the answer.

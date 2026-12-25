@@ -161,7 +161,7 @@ Gate status: NOT PASSED
 | 8.3 | Text recognition on request | DONE | PP-OCRv6 medium reads words from strokes on request; unsure letters are marked. In the app on the emulator: 11.7% of characters wrong on 150 public lines, 76 ms a line. The button and correction screen are committed with Part 8.6. |
 | 8.4 | Layout recognition | DONE | Rules find lines, side notes, drawings and columns in reading order. 659 of 660 parts on 120 held-out made-up pages from real lines; real messy pages not measured. |
 | 8.5 | Mathematical handwriting recognition | DONE | TexTeller 3 int8 reads maths strokes; 52% of 200 public formulas exact (PC). What it reads is confirmed by the student before use. Tablet speed not measured. |
-| 8.6 | Region selection | TODO | |
+| 8.6 | Region selection | DONE | Whole drawing, lasso, whole lines or all pages. Tried on the emulator with finger input; a stylus on a tablet is not tested. |
 | 8.7 | Keep representations separate | TODO | |
 | 8.8 | On-request analysis | TODO | |
 | 8.9 | Handwritten solution checking | TODO | |
