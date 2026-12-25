@@ -18,3 +18,5 @@ Rules that do not depend on the tier: document reading, notes, search by keyword
 Measurement plan: per cell, run the Suite C performance cases (latency, RAM, thermal) on each tier device; a cell becomes Full only if it meets the Q6 to Q8 targets, Reduced if it meets a relaxed target agreed by the owner, otherwise Off. Until then nothing in the app may promise a feature on a tier.
 
 Part 2.10 (2026-12-23): the harness exists and ran on the emulator only, so no cell has changed. See `docs/eval-results/stage2-benchmark/REPORT.md` and Q-024.
+
+Part 8.10 (2026-12-26): handwriting reading works on the emulator and on a PC (`docs/eval-results/stage8/REPORT.md`). Nothing was measured on a tablet, so the handwriting row stays DRAFT: no tier is promised. Reading is only ever on request, never on pen-up.

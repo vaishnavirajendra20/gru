@@ -38,7 +38,9 @@ class HandwrittenMathsTest {
                 val began = System.nanoTime()
                 val read = (reader.recognize(MathInput.Strokes(strokes)) as AppResult.Ok).value.firstOrNull()
                 val took = (System.nanoTime() - began) / 1_000_000
-                Log.i("HwRead", "$number\t$took\t${read?.confidence ?: 0f}\t${read?.text?.raw.orEmpty()}")
+                // The panel asks the student to look at a line that is unreadable, unsure in places or unsure overall.
+                val asked = read == null || read.uncertain.isNotEmpty() || read.confidence < 0.85f
+                Log.i("HwRead", "$number\t$took\t${if (asked) 1 else 0}\t${read?.text?.raw.orEmpty()}")
             }
             reader.release()
         }

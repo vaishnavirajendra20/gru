@@ -3,14 +3,18 @@
   "cases": 150,
   "exact": 0.3,
   "character_errors": 0.117,
-  "median_ms": 76,
-  "p90_ms": 134
+  "median_ms": 69,
+  "p90_ms": 105,
+  "wrong_lines_flagged": 0.924,
+  "right_lines_flagged": 0.444
  },
  "maths": {
   "cases": 40,
   "exact": 0.675,
   "symbol_errors": 0.138,
-  "median_ms": 1216,
-  "p90_ms": 1904
+  "median_ms": 1288,
+  "p90_ms": 2135,
+  "wrong_lines_flagged": 0.231,
+  "right_lines_flagged": 0.0
  }
 }

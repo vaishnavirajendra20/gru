@@ -165,7 +165,7 @@ Gate status: NOT PASSED
 | 8.7 | Keep representations separate | DONE | Three layers, never written back to each other; a test checks the stroke file is byte for byte unchanged after reading and correcting. |
 | 8.8 | On-request analysis | DONE | Actions start only on a tap, can be stopped, and work offline. Without a tutor model Summarize says so; answer quality with a model on handwritten words was not measured. |
 | 8.9 | Handwritten solution checking | DONE | Finds and marks the first wrong line (seen on the emulator). Best for equations; chemistry, proofs and integrals are compared with a model's working or said to be uncheckable. No expert review. |
-| 8.10 | Validate recognition quality | TODO | |
+| 8.10 | Validate recognition quality | DONE | Report in docs/eval-results/stage8/REPORT.md. Words 12.8% of characters wrong, maths 52% exact. Q10 only partly met: wrong lines are flagged 92% of the time for words, 23% for maths. No tablet or real-writer figures. |
 
 ## Stage 9 - VISUAL LEARNING AND VOICE INTELLIGENCE
 Gate status: NOT PASSED

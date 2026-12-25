@@ -866,3 +866,7 @@ Explain, Summarize, Check and Practice appear only after the student confirms th
 ## D-093 - Checking handwritten solutions
 Date: 2026-12-26 | Part: 8.9 | Status: accepted
 A confirmed reading is put as typed steps and goes through the same check as typed working: by calculation where it can, against a solution from the files otherwise, saying which. The first wrong line is marked on the writing and a question asked, not the answer given. Lines with no typed form are listed as not checked. Nothing is added to progress or memory, which are kept per library file.
+
+## D-094 - Strokes are not smoothed before maths is read
+Date: 2026-12-26 | Part: 8.10 | Status: accepted
+With every point jittering, the maths reader got 15% of formulas right; averaging close points brought that to about half. On slanted and sparse writing the same averaging lost some exact readings (60% to 53%, 68% to 62% on 60 formulas). Real pens do not jitter like the test, so the drawing is left as written. Revisit if tablet writing (Q-050) reads badly.

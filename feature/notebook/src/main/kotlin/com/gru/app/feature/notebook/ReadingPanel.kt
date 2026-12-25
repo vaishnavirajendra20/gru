@@ -107,6 +107,8 @@ private fun Lines(
     viewModel: ReadingViewModel,
 ) {
     Text(stringResource(R.string.read_heading), style = MaterialTheme.typography.titleSmall)
+    // The maths reader is often wrong without knowing it (stage 8 report), so no line of it is passed as sure.
+    if (state.drawings.any { it.reading.kind == ReadingKind.MATHS }) Text(stringResource(R.string.read_check_maths))
     state.drawings.forEachIndexed { at, one ->
         if (one.page > 0) Text(stringResource(R.string.read_page, one.page), style = MaterialTheme.typography.labelMedium)
         if (one.reading.lines.isEmpty()) Text(stringResource(R.string.read_nothing))

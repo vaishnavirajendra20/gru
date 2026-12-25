@@ -1,0 +1,56 @@
+{
+ "words": {
+  "as written": {
+   "cases": 150,
+   "exact": 0.307,
+   "errors": 0.128
+  },
+  "wobbly": {
+   "cases": 150,
+   "exact": 0.213,
+   "errors": 0.14
+  },
+  "jittery line": {
+   "cases": 150,
+   "exact": 0.233,
+   "errors": 0.156
+  },
+  "slanted": {
+   "cases": 150,
+   "exact": 0.273,
+   "errors": 0.13
+  },
+  "fast (sparse points)": {
+   "cases": 150,
+   "exact": 0.18,
+   "errors": 0.183
+  }
+ },
+ "maths": {
+  "as written": {
+   "cases": 60,
+   "exact": 0.667,
+   "errors": 0.14
+  },
+  "wobbly": {
+   "cases": 60,
+   "exact": 0.517,
+   "errors": 0.191
+  },
+  "jittery line": {
+   "cases": 60,
+   "exact": 0.15,
+   "errors": 1.001
+  },
+  "slanted": {
+   "cases": 60,
+   "exact": 0.6,
+   "errors": 0.132
+  },
+  "fast (sparse points)": {
+   "cases": 60,
+   "exact": 0.683,
+   "errors": 0.138
+  }
+ }
+}

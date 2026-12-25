@@ -62,26 +62,31 @@ def main():
         for line in adb("logcat", "-d", "-s", "HwRead:I").splitlines():
             parts = line.split("HwRead  : ", 1)[-1].split("\t")
             if len(parts) == 4 and parts[0].split()[-1].isdigit():
-                read[int(parts[0].split()[-1])] = (int(parts[1]), parts[3])
+                read[int(parts[0].split()[-1])] = (int(parts[1]), parts[3], parts[2] == "1")
     finally:
         for name in pushed:
             adb("shell", "rm", "-f", TMP + name)
     if run.returncode != 0 or len(read) != len(cases):
         sys.exit(f"the run failed: {len(read)} of {len(cases)} read")
     wrong = long = exact = 0
+    flagged = {True: [0, 0], False: [0, 0]}
     for number, (label, _) in enumerate(cases):
         answer = read[number][1].strip()
         got, want = (answer, label) if kind == "words" else (bench.tokens(answer), bench.tokens(label))
         wrong += bench.distance(got, want)
         long += len(want)
         exact += got == want
-    times = [ms for ms, _ in read.values()]
+        flagged[got == want][0] += read[number][2]
+        flagged[got == want][1] += 1
+    times = [ms for ms, _, _ in read.values()]
     result = {
         "cases": len(cases),
         "exact": round(exact / len(cases), 3),
         "character_errors" if kind == "words" else "symbol_errors": round(wrong / long, 3),
         "median_ms": round(float(np.median(times))),
         "p90_ms": round(float(np.percentile(times, 90))),
+        "wrong_lines_flagged": round(flagged[False][0] / max(flagged[False][1], 1), 3),
+        "right_lines_flagged": round(flagged[True][0] / max(flagged[True][1], 1), 3),
     }
     path = bench.OUT / "device.json"
     totals = json.loads(path.read_text()) if path.exists() else {}

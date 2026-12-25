@@ -94,6 +94,7 @@
     <string name="read_all_maths">All pages, as maths</string>
     <string name="read_as_first_drawn">As first drawn</string>
     <string name="read_heading">What was read from your handwriting</string>
+    <string name="read_check_maths">Check every line against your writing: maths can be read wrongly without being marked.</string>
     <string name="read_page">Page %1$d</string>
     <string name="read_unsure_of">Not sure of: %1$s</string>
     <string name="read_delete">Delete what was read</string>
