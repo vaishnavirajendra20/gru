@@ -854,3 +854,7 @@ TexTeller 3 int8 reads the strokes to LaTeX. What it reads is shown as symbols f
 ## D-090 - What can be chosen for reading
 Date: 2026-12-26 | Part: 8.6 | Status: accepted
 The whole drawing, a lasso selection (a word or a region), whole lines grown from it, or every drawing of the notebook. The panel says which before anything is read. "Add to Testbook answer" is a copy button: a running test and an open drawing are not on screen together, so text is pasted into the answer.
+
+## D-091 - Strokes, readings and answers are three separate records
+Date: 2026-12-26 | Part: 8.7 | Status: accepted
+The stroke file is only read by everything after it. Readings and the app's answers are kept in a file of their own per drawing; reading again or correcting adds a version. Deleting a reading takes its answers and leaves the strokes; deleting the notebook takes all three. The sheet can show the strokes as first drawn, the read text is labelled as read, and answers are labelled as the app's and coloured apart.

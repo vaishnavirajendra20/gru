@@ -162,7 +162,7 @@ Gate status: NOT PASSED
 | 8.4 | Layout recognition | DONE | Rules find lines, side notes, drawings and columns in reading order. 659 of 660 parts on 120 held-out made-up pages from real lines; real messy pages not measured. |
 | 8.5 | Mathematical handwriting recognition | DONE | TexTeller 3 int8 reads maths strokes; 52% of 200 public formulas exact (PC). What it reads is confirmed by the student before use. Tablet speed not measured. |
 | 8.6 | Region selection | DONE | Whole drawing, lasso, whole lines or all pages. Tried on the emulator with finger input; a stylus on a tablet is not tested. |
-| 8.7 | Keep representations separate | TODO | |
+| 8.7 | Keep representations separate | DONE | Three layers, never written back to each other; a test checks the stroke file is byte for byte unchanged after reading and correcting. |
 | 8.8 | On-request analysis | TODO | |
 | 8.9 | Handwritten solution checking | TODO | |
 | 8.10 | Validate recognition quality | TODO | |
