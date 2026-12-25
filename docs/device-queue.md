@@ -67,3 +67,4 @@ Entries for later parts are appended by the agent working on them.
 
 ## Results
 Recorded in each spike/part document and in `docs/device-results/<device>/` (created by T11.1.5). `PROGRESS.md` shows `DONE-DEVICE-PENDING` for parts with queued entries.
+| Q-048 | 7.7 | Exam mode on a real tablet: screenshots and screen recording blocked, split screen and leaving the app noted, turning the device not noted, a timed test surviving the screen going off | take an exam-practice test and try each | each event listed on the result and nothing listed for turning the device | a tablet |

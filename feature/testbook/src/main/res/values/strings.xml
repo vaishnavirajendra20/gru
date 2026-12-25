@@ -54,4 +54,17 @@
     <string name="test_problem_time">The time must be 1 to 240 minutes.</string>
     <string name="test_problem_language">Only English for now.</string>
     <string name="test_problem_paper">Choose the question paper.</string>
+    <string name="test_question_of">Question %1$d of %2$d</string>
+    <string name="test_time_left">Time left %1$d:%2$02d</string>
+    <string name="test_extension">This goes beyond your file: a new situation that uses it.</string>
+    <string name="test_marks">Marks: %1$d</string>
+    <string name="test_your_answer">Your answer</string>
+    <string name="test_key">Answer: %1$s</string>
+    <string name="test_reveal">Show the answer</string>
+    <string name="test_previous">Previous</string>
+    <string name="test_next">Next</string>
+    <string name="test_submit">Submit</string>
+    <string name="test_submit_sure">Submit now</string>
+    <string name="test_unanswered">Not answered: %1$d. Answers cannot be changed after submitting.</string>
+    <string name="test_watched">Exam practice: screenshots are blocked, and leaving the app, splitting the screen or pasting a lot is noted. It cannot tell whether help was used elsewhere.</string>
 </resources>
