@@ -127,11 +127,14 @@ private fun Transcript(
     }
     SelectionContainer {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            var asked = ""
             state.messages.forEach { message ->
+                if (message.role == Role.USER) asked = message.text
                 Column {
                     val who = if (message.role == Role.USER) R.string.ask_you else R.string.ask_model
                     Text(stringResource(who), style = MaterialTheme.typography.labelMedium)
-                    Text(message.text)
+                    if (message.role == Role.USER) Text(message.text) else MathText(message.text)
+                    if (message.role != Role.USER) Checks(asked, message.text)
                     if (onKeep != null && message.role != Role.USER) {
                         TextButton(onClick = { onKeep(message.text) }) { Text(stringResource(R.string.ask_add_to_page)) }
                     }

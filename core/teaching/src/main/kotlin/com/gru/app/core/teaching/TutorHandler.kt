@@ -2,6 +2,7 @@ package com.gru.app.core.teaching
 
 import com.gru.app.core.database.AttemptStore
 import com.gru.app.core.model.HelpMove
+import com.gru.app.core.model.MisconceptionFinding
 import com.gru.app.core.model.SearchHit
 import com.gru.app.core.model.StudentAttempt
 import com.gru.app.core.model.StudyAction
@@ -10,6 +11,8 @@ import com.gru.app.core.retrieval.AnswerCitation
 import com.gru.app.core.retrieval.AnswerStyle
 import com.gru.app.core.retrieval.GroundedAnswerer
 import com.gru.app.core.retrieval.GroundedResult
+import com.gru.app.core.verification.StepChecker
+import com.gru.app.core.verification.StepReport
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow
 
@@ -18,10 +21,9 @@ private const val RECALL = 2
 private const val STRATEGY = 3
 private const val PARTIAL = 4
 private const val GUIDED = 5
-private const val FULL = 6
 private const val HINT_TRIES = 2
-private const val METHOD_ONLY = "Your files give the method, but it could not be worked out for these numbers. "
 
+private val LINE_END = Regex("""\n|;|,\s*(?=then\b)|\bthen\b""")
 private val SPACE = Regex("""\s+""")
 
 /** A sentence of the file to think about, never one that works the problem. */
@@ -36,8 +38,6 @@ private fun recall(
     return HintLadder.recall(null) to emptyList()
 }
 
-private fun bare(text: String) = text.lowercase().filter(Char::isLetterOrDigit)
-
 /**
  * Typed problems in the modes that start with hints (plan Part 5.5); everything else goes to [direct]. The model words
  * the third hint and the solution; rules decide how much of it is shown.
@@ -50,7 +50,12 @@ class TutorHandler(
     private val recorder: MisconceptionRecorder = MisconceptionRecorder { _, _, _ -> },
     private val now: () -> Long = System::currentTimeMillis,
     private val coaching: Coaching = Coaching(),
+    calculator: Calculator = Calculator(),
+    /** A written solution went against calculation; only the kind of problem is passed on (plan T6.7.2). */
+    disagreed: () -> Unit = {},
 ) : ActionHandler {
+    private val solutions = Solutions({ words, scope -> answerer.answer(words, scope) }, calculator, disagreed)
+
     override fun handle(context: ActionContext) =
         flow {
             val attempt = attemptFor(context)
@@ -98,7 +103,41 @@ class TutorHandler(
     ): GroundedResult {
         val tried = context.request.tried.orEmpty()
         // Calculation first: where it can speak it is exact, and the model is not asked.
-        return calculated(attempt, tried, WorkingCheck.check(attempt.problem, tried)) ?: compared(context, attempt, tried)
+        return stepped(attempt, tried)
+            ?: calculated(attempt, tried, WorkingCheck.check(attempt.problem, tried))
+            ?: compared(context, attempt, tried)
+    }
+
+    /** The working line by line; null when this problem or these lines cannot be judged that way. */
+    private suspend fun stepped(
+        attempt: StudentAttempt,
+        tried: String,
+    ): GroundedResult? {
+        val lines = tried.split(LINE_END).map(String::trim).filter(String::isNotEmpty)
+        return when (val report = StepChecker().check(attempt.problem, lines)) {
+            is StepReport.Wrong -> {
+                val why = if (lines.size > 1) "Line ${report.index + 1} is the first that does not hold. ${report.why}" else report.why
+                val finding = MisconceptionFinding(report.line, report.type, 1f, why, "What did you do to get this line?")
+                calculated(attempt, tried, Verdict.Wrong(finding))
+            }
+
+            is StepReport.Right -> {
+                if (report.complete) {
+                    calculated(attempt, tried, Verdict.Right("calculation gives the same."))
+                } else {
+                    save(attempt)
+                    GroundedResult.Guided("What you have written holds, checked by calculation. Carry it on to the end.", attempt.level)
+                }
+            }
+
+            is StepReport.Unclear -> {
+                GroundedResult.Guided(report.ask, attempt.level)
+            }
+
+            null -> {
+                null
+            }
+        }
     }
 
     private suspend fun calculated(
@@ -130,7 +169,7 @@ class TutorHandler(
         attempt: StudentAttempt,
         tried: String,
     ): GroundedResult {
-        val solved = solve(context, attempt.problem)
+        val solved = solutions.solve(context, attempt.problem)
         val value = (solved as? GroundedResult.Answered)?.let { finalValue(attempt.problem, it.text) }
         if (value == null) {
             val text = "I cannot check this against your files. Look for the rule it uses, or ask for another hint."
@@ -184,23 +223,9 @@ class TutorHandler(
         context: ActionContext,
         attempt: StudentAttempt,
     ): GroundedResult {
-        val solved = solve(context, attempt.problem)
-        // A solution the files do not support is reported as such; it is not made up.
-        if (solved !is GroundedResult.Answered) return solved
-        save(attempt.copy(level = FULL, finished = true))
-        // Words with no value in them are the method, and are not passed off as this problem worked out.
-        val method = if (finalValue(attempt.problem, solved.text) == null) METHOD_ONLY else ""
-        return GroundedResult.Guided(method + solved.text, FULL, solved.citations, HintLadder.similar(attempt.problem))
-    }
-
-    /** Words that only say the problem again are no solution. */
-    private suspend fun solve(
-        context: ActionContext,
-        problem: String,
-    ): GroundedResult {
-        val made = answerer.answer("Solve this step by step: $problem", context.scope)
-        val restated = made is GroundedResult.Answered && bare(made.text) in bare(problem)
-        return if (restated) GroundedResult.Unverified(made.passages) else made
+        val made = solutions.whole(context, attempt.problem)
+        if (made is GroundedResult.Guided) save(attempt.copy(level = FULL, finished = true))
+        return made
     }
 
     private suspend fun hint(
@@ -222,7 +247,7 @@ class TutorHandler(
             }
 
             else -> {
-                val solved = solve(context, problem) as? GroundedResult.Answered
+                val solved = solutions.sound(context, problem)
                 val text =
                     when {
                         solved == null -> if (level == PARTIAL) HintLadder.FIRST_STEP else HintLadder.GUIDED

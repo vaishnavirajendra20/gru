@@ -85,6 +85,16 @@ sealed interface GroundedResult {
         val strategy: String? = null,
     ) : GroundedResult
 
+    /**
+     * The application worked [answer] out itself (plan T6.7.1). [reading] is the calculation it ran. When [byModel]
+     * the model put the student's words into that calculation, which nothing checks, so it is shown as a reading.
+     */
+    data class Calculated(
+        val answer: String,
+        val reading: String,
+        val byModel: Boolean = false,
+    ) : GroundedResult
+
     /** Two passages say different things about what was asked; both are shown and neither is picked. */
     data class Disagreement(
         val first: AnswerCitation,
@@ -134,6 +144,8 @@ sealed interface GroundedResult {
         val practice: String? = null,
         val why: String? = null,
         val strategy: String? = null,
+        /** The result calculation gave, when [text] is a whole solution that agrees with it or stands aside for it. */
+        val checked: String? = null,
     ) : GroundedResult
 
     /**

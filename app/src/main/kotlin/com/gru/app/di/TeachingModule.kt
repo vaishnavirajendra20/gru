@@ -15,9 +15,12 @@ import com.gru.app.core.retrieval.GroundedAnswerer
 import com.gru.app.core.retrieval.RoutedRetriever
 import com.gru.app.core.teaching.ActionContext
 import com.gru.app.core.teaching.ActionDispatcher
+import com.gru.app.core.teaching.CalculationHandler
+import com.gru.app.core.teaching.Calculator
 import com.gru.app.core.teaching.Diagnoser
 import com.gru.app.core.teaching.GroundedHandler
 import com.gru.app.core.teaching.MOST_SUMMARY_PASSAGES
+import com.gru.app.core.teaching.MathPlanner
 import com.gru.app.core.teaching.MisconceptionHandler
 import com.gru.app.core.teaching.MisconceptionRecorder
 import com.gru.app.core.teaching.RewriteHandler
@@ -72,14 +75,26 @@ object TeachingModule {
                 logger.event("misconception", id = finding.type.name.lowercase())
                 if (calculated) memory.mistake(documentId, finding)
             }
-        val direct = MisconceptionHandler(GroundedHandler(answerer), Diagnoser(generator), recorder, search)
+        val calculator = Calculator(MathPlanner(generator))
+        val calculating = CalculationHandler(GroundedHandler(answerer), calculator)
+        val direct = MisconceptionHandler(calculating, Diagnoser(generator), recorder, search)
+        // Content-free: that it happened, nothing of what was asked.
+        val disagreed = { logger.event("tool_disagreement", id = "solution") }
         val outcomes = OutcomeStore.open(context)
         return ActionDispatcher(SafetyClassifier(generator), observe = outcomes::add, memory = memory, trace = { trace ->
             val id = "${trace.action.name.lowercase()}.${trace.outcome}"
             logger.event("action", id = id, numbers = mapOf("ms" to trace.millis))
         })
             .register(
-                TutorHandler(direct, answerer, AttemptStore.open(context), search, recorder = recorder),
+                TutorHandler(
+                    direct,
+                    answerer,
+                    AttemptStore.open(context),
+                    search,
+                    recorder = recorder,
+                    calculator = calculator,
+                    disagreed = disagreed,
+                ),
                 StudyAction.ASK,
             ).register(
                 GroundedHandler(answerer),

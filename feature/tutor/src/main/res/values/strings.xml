@@ -31,4 +31,6 @@
     <string name="ask_left_out">Earlier messages are no longer sent to the model.</string>
     <string name="ask_add_to_page">Add to page</string>
     <string name="equation_copy">Copy equation</string>
+    <string name="ask_calculated">Checked by calculation: %1$s</string>
+    <string name="ask_not_checked">Numbers in the words above are not checked by calculation.</string>
 </resources>

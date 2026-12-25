@@ -207,6 +207,10 @@ private fun Result(
             Explanation(result, action, onShow)
         }
 
+        is GroundedResult.Calculated -> {
+            Calculated(result)
+        }
+
         is GroundedResult.Guided -> {
             Guided(result, onShow)
         }
@@ -235,6 +239,16 @@ private fun Result(
             Text(stringResource(messageFor(result.error)), color = MaterialTheme.colorScheme.error)
         }
 
+        is GroundedResult.Counted, is GroundedResult.Remembered, is GroundedResult.Safety, GroundedResult.NoHistory -> {
+            Noted(result)
+        }
+    }
+}
+
+/** The application's own short replies: nothing to cite. */
+@Composable
+private fun Noted(result: GroundedResult) {
+    when (result) {
         is GroundedResult.Counted -> {
             val text = if (result.what == Counting.PAGES) R.plurals.chat_pages else R.plurals.chat_files
             Text(pluralStringResource(text, result.number, result.number))
@@ -251,6 +265,8 @@ private fun Result(
         GroundedResult.NoHistory -> {
             Text(stringResource(R.string.chat_no_history))
         }
+
+        else -> {}
     }
 }
 
@@ -274,6 +290,7 @@ private fun Explanation(
     } else {
         MathText(result.text)
     }
+    if (hasNumbers(result.text)) NotChecked()
     if (result.partial) Text(stringResource(R.string.chat_partial), style = MaterialTheme.typography.bodySmall)
     Quotes(result.citations, onShow)
     Searched(result.passages, onShow)

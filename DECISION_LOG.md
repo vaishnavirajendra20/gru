@@ -746,3 +746,10 @@ Date: 2026-12-25 | Part: 6.6 | Status: accepted
 - Formula reader: Pix2Text-MFR 1.5 (MIT, two ONNX files, 120 MB, optional). TeXlet (22 MB) and Texo report better or comparable scores but are AGPL-3.0, which the licence rules exclude. PP-FormulaNet-S (Apache-2.0) has no ONNX release.
 - Only lines of a scanned page that look like maths are read a second time. Short scraps directly above or below are joined to them first. A reading under 0.9 mean token probability is dropped and the line reader's words stay; 0.9 was chosen on one drawn page, where the only bad output scored 0.80 and good ones 0.96 and up.
 - Text in the file of a digital PDF is left as it is.
+
+## D-074 - Calculation in the tutor
+Date: 2026-12-25 | Part: 6.7 | Status: accepted
+- "Checked by calculation" is put only on a result the engine computed from a request the rules read out of the student's words, or on the final answer of a solution that matches it. A request the model wrote is shown as "I put your question into maths as ...", not as checked.
+- A written solution with a wrong line or another answer is asked for once more with the answer given; if it is still wrong it is not shown and the calculated answer stands alone. A solution whose answer cannot be confirmed but has no wrong line is shown with the calculated answer beside it.
+- A calculation is answered even when the files do not cover it, which closes the case noted in D-035.
+- Disagreements are logged as a count only, with nothing of the question.

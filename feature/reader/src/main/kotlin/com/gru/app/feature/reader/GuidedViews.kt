@@ -38,7 +38,10 @@ internal fun Guided(
             stringResource(R.string.chat_hint_level, result.level)
         }
     Text(heading, style = MaterialTheme.typography.labelMedium)
-    SelectionContainer { Text(result.text) }
+    result.checked?.let { Checked(it) }
+    MathText(result.text)
+    // The badge covers the answer only, so a written solution with numbers says so either way.
+    if (result.level >= FULL_SOLUTION && hasNumbers(result.text)) NotChecked()
     Quotes(result.citations, onShow)
     result.why?.let { Why(it) }
 }

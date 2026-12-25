@@ -99,12 +99,31 @@ class TutorHandlerTest {
         }
 
     @Test
+    fun aWrongLineOfWorkingIsPointedOutExactly() =
+        runTest {
+            ask("Solve 2x + 6 = 14")
+            val request =
+                ActionRequest(
+                    StudyAction.ASK,
+                    SourceRef("doc", "Algebra", 1, emptyList()),
+                    "",
+                    "",
+                    teachingMode = TeachingMode.LEARN_WITH_ME.id,
+                    question = "Solve 2x + 6 = 14",
+                    help = HelpMove.CHECK,
+                    tried = "2x = 8\nx = 5",
+                )
+            val made = (tutor.handle(ActionContext(request, RetrievalScope.LIBRARY)).last() as ActionEvent.Done).result
+            assertEquals("x = 5", (made as GroundedResult.Diagnosed).finding?.location)
+        }
+
+    @Test
     fun theStudentCanAlwaysHaveTheSolution() =
         runTest {
             ask("Solve 2x + 6 = 14", TeachingMode.EXAM_PRACTICE)
-            // Nothing in the files: that is said, rather than more hints.
-            val asked = ask("just tell me", TeachingMode.EXAM_PRACTICE)
-            assertEquals(GroundedResult.NotInFiles::class, asked::class)
+            // Nothing in the files, but the answer can be calculated: it is given, with no made-up working.
+            val asked = ask("just tell me", TeachingMode.EXAM_PRACTICE) as GroundedResult.Guided
+            assertEquals("x = 4", asked.checked)
         }
 
     @Test

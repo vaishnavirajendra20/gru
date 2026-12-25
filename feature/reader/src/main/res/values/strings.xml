@@ -158,4 +158,9 @@
     <string name="chat_mistake">Look again at: %1$s</string>
     <string name="chat_mistake_maybe">This may not match your file (judged by AI): %1$s</string>
     <string name="equation_copy">Copy equation</string>
+    <string name="chat_calculated">Checked by calculation</string>
+    <string name="chat_answer_is">Answer: %1$s</string>
+    <string name="chat_calculation_run">Calculation run: %1$s</string>
+    <string name="chat_read_as">I put your question into maths as: %1$s. The calculation is right for that; check that it is what you meant.</string>
+    <string name="chat_not_checked">Numbers here are not checked by calculation.</string>
 </resources>
