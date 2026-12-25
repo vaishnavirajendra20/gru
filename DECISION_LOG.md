@@ -858,3 +858,7 @@ The whole drawing, a lasso selection (a word or a region), whole lines grown fro
 ## D-091 - Strokes, readings and answers are three separate records
 Date: 2026-12-26 | Part: 8.7 | Status: accepted
 The stroke file is only read by everything after it. Readings and the app's answers are kept in a file of their own per drawing; reading again or correcting adds a version. Deleting a reading takes its answers and leaves the strokes; deleting the notebook takes all three. The sheet can show the strokes as first drawn, the read text is labelled as read, and answers are labelled as the app's and coloured apart.
+
+## D-092 - Actions on handwriting run only when tapped
+Date: 2026-12-26 | Part: 8.8 | Status: accepted
+Explain, Summarize, Check and Practice appear only after the student confirms the reading, and go through the same dispatcher and safety check as typed requests. Explain answers from the student's files; Summarize answers from the writing itself; Practice varies an equation by rule and otherwise uses the Testbook's question writer. There is no background analysis and no setting to turn one on.

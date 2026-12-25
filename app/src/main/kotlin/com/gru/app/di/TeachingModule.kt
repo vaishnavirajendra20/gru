@@ -2,6 +2,7 @@ package com.gru.app.di
 
 import android.content.Context
 import androidx.core.content.edit
+import com.gru.app.core.aiapi.WritingModel
 import com.gru.app.core.common.ContentFreeLogger
 import com.gru.app.core.database.AttemptStore
 import com.gru.app.core.database.ChunkContext
@@ -23,6 +24,7 @@ import com.gru.app.core.teaching.MOST_SUMMARY_PASSAGES
 import com.gru.app.core.teaching.MathPlanner
 import com.gru.app.core.teaching.MisconceptionHandler
 import com.gru.app.core.teaching.MisconceptionRecorder
+import com.gru.app.core.teaching.OwnWordsHandler
 import com.gru.app.core.teaching.RewriteHandler
 import com.gru.app.core.teaching.SafetyClassifier
 import com.gru.app.core.teaching.SummaryHandler
@@ -64,6 +66,7 @@ object TeachingModule {
         @ApplicationContext context: Context,
         generator: StructuredGenerator,
         memories: MemoryStore,
+        writer: WritingModel,
     ): ActionDispatcher {
         val search: suspend (ActionContext, String) -> List<SearchHit> = { action, words ->
             router.retrieve(words, action.scope).hits
@@ -107,10 +110,12 @@ object TeachingModule {
                 StudyAction.EXPAND,
                 StudyAction.SHORTEN,
             ).register(
-                SummaryHandler({ chunks.passages(it.scope.filter, MOST_SUMMARY_PASSAGES) }) { question, passages ->
-                    answerer.over(question, passages)
-                },
+                OwnWordsHandler(
+                    SummaryHandler({ chunks.passages(it.scope.filter, MOST_SUMMARY_PASSAGES) }) { question, passages ->
+                        answerer.over(question, passages)
+                    },
+                ) { question, passages -> answerer.over(question, passages) },
                 StudyAction.SUMMARIZE,
-            )
+            ).register(PracticeHandler(generator, writer), StudyAction.PRACTICE_QUESTION)
     }
 }

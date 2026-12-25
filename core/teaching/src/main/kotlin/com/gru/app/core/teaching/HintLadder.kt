@@ -6,7 +6,7 @@ private val STEP_END = Regex("""(?<=[.!?;])\s+|,\s+(?=then\b)|\s+(?=and then\b)|
 private val CONSTANT = Regex("""(?<![\^\d.\p{L}])\d{1,6}(?![\d.\p{L}])""")
 
 /** The words of the help that needs no model (plan T5.5.3): one question at a time, and nothing worked out. */
-internal object HintLadder {
+object HintLadder {
     fun understand(problem: String): String {
         val given =
             Regex("""\d+(?:\.\d+)?""")

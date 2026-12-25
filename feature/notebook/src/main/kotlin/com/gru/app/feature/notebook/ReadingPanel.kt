@@ -62,6 +62,7 @@ internal fun ReadingPanel(
         state.error?.let { Text(stringResource(said(it)), color = MaterialTheme.colorScheme.error) }
         if (state.drawings.isEmpty()) return@Column
         Lines(state, viewModel)
+        if (state.confirmed) Actions(drawing, state)
     }
 }
 

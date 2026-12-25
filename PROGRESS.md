@@ -163,7 +163,7 @@ Gate status: NOT PASSED
 | 8.5 | Mathematical handwriting recognition | DONE | TexTeller 3 int8 reads maths strokes; 52% of 200 public formulas exact (PC). What it reads is confirmed by the student before use. Tablet speed not measured. |
 | 8.6 | Region selection | DONE | Whole drawing, lasso, whole lines or all pages. Tried on the emulator with finger input; a stylus on a tablet is not tested. |
 | 8.7 | Keep representations separate | DONE | Three layers, never written back to each other; a test checks the stroke file is byte for byte unchanged after reading and correcting. |
-| 8.8 | On-request analysis | TODO | |
+| 8.8 | On-request analysis | DONE | Actions start only on a tap, can be stopped, and work offline. Without a tutor model Summarize says so; answer quality with a model on handwritten words was not measured. |
 | 8.9 | Handwritten solution checking | TODO | |
 | 8.10 | Validate recognition quality | TODO | |
 
