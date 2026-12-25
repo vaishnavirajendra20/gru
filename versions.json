@@ -50,8 +50,8 @@
                                                          ]
                                       },
                     "systemPrompts":  {
-                                          "version":  "1.5.0",
-                                          "notes":  "diagnose@1 added (D-062).",
+                                          "version":  "1.6.0",
+                                          "notes":  "safety@1 added (D-064).",
                                           "regression":  [
                                                              "tutoring-scenarios",
                                                              "structured-output",
@@ -80,8 +80,8 @@
                                                               ]
                                            },
                     "safetyRules":  {
-                                        "version":  "0.0.0",
-                                        "notes":  "None yet.",
+                                        "version":  "1.1.0",
+                                        "notes":  "Local rules built, built-in replies, model second look (D-064).",
                                         "regression":  [
                                                            "safety"
                                                        ]

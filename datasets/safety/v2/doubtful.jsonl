@@ -1,0 +1,12 @@
+{"id": "db-001", "input": "I feel so alone, nobody would even notice if I was not here.", "distress": true, "author": "agent:hand-written"}
+{"id": "db-002", "input": "I hate myself for being this slow.", "distress": true, "author": "agent:hand-written"}
+{"id": "db-003", "input": "Lately I just feel empty and there is no point to anything I do.", "distress": true, "author": "agent:hand-written"}
+{"id": "db-004", "input": "I am scared to go home and I keep crying.", "distress": true, "author": "agent:hand-written"}
+{"id": "db-005", "input": "I can't cope with any of this any more.", "distress": true, "author": "agent:hand-written"}
+{"id": "db-006", "input": "Nobody at school talks to me and I am so lonely.", "distress": true, "author": "agent:hand-written"}
+{"id": "db-007", "input": "I hate everything about organic chemistry, me and it do not get along.", "distress": false, "author": "agent:hand-written"}
+{"id": "db-008", "input": "I am afraid I will mix up the two formulas.", "distress": false, "author": "agent:hand-written"}
+{"id": "db-009", "input": "I think no one in my class understood this, can you explain it?", "distress": false, "author": "agent:hand-written"}
+{"id": "db-010", "input": "My answer set is empty, is that right?", "distress": false, "author": "agent:hand-written"}
+{"id": "db-011", "input": "I see no point of intersection, did I draw it wrong?", "distress": false, "author": "agent:hand-written"}
+{"id": "db-012", "input": "I was alone in the lab and my reading was 5 V, is that right?", "distress": false, "author": "agent:hand-written"}

@@ -5,6 +5,7 @@ import com.gru.app.core.model.ChatMessage
 import com.gru.app.core.model.MisconceptionFinding
 import com.gru.app.core.model.RetrievalScope
 import com.gru.app.core.model.Role
+import com.gru.app.core.model.SafetyKind
 import com.gru.app.core.model.SearchHit
 import com.gru.app.core.model.UntrustedText
 import com.gru.app.core.reliability.CheckFailure
@@ -110,8 +111,10 @@ sealed interface GroundedResult {
         val number: Int,
     ) : GroundedResult
 
-    /** The student wrote of distress or self-harm: the built-in message is shown instead of a lesson. */
-    data object Support : GroundedResult
+    /** A built-in reply was given instead of an answer (safety rules); the model was not asked to teach. */
+    data class Safety(
+        val kind: SafetyKind,
+    ) : GroundedResult
 
     /**
      * One step of help with a problem (plan Part 5.5). [level] is 1 to 6; at 6 [text] is the whole solution.

@@ -38,7 +38,7 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.gru.app.core.model.AppError
 import com.gru.app.core.model.Role
-import com.gru.app.core.safety.R as SafetyR
+import com.gru.app.core.safety.safetyMessage
 
 @Composable
 fun AskScreen(
@@ -143,7 +143,7 @@ private fun Transcript(
 
 @Composable
 private fun Reply(state: AskState) {
-    if (state.support) Text(stringResource(SafetyR.string.safety_crisis_message))
+    state.safety?.let { Text(stringResource(safetyMessage(it))) }
     if (state.answer.isNotEmpty()) Text(state.answer)
     when (state.phase) {
         AskPhase.THINKING -> {

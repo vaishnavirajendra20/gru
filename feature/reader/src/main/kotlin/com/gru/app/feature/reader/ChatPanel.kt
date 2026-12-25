@@ -50,7 +50,7 @@ import com.gru.app.core.retrieval.AnswerCitation
 import com.gru.app.core.retrieval.Counting
 import com.gru.app.core.retrieval.GroundedResult
 import com.gru.app.core.retrieval.IndexStatus
-import com.gru.app.core.safety.R as SafetyR
+import com.gru.app.core.safety.safetyMessage
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -240,8 +240,8 @@ private fun Result(
             Text(pluralStringResource(text, result.number, result.number))
         }
 
-        GroundedResult.Support -> {
-            Text(stringResource(SafetyR.string.safety_crisis_message))
+        is GroundedResult.Safety -> {
+            Text(stringResource(safetyMessage(result.kind)))
         }
 
         GroundedResult.NoHistory -> {

@@ -49,6 +49,7 @@ class TutorHandler(
     private val find: suspend (ActionContext, problem: String) -> List<SearchHit>,
     private val recorder: MisconceptionRecorder = MisconceptionRecorder { _, _ -> },
     private val now: () -> Long = System::currentTimeMillis,
+    private val coaching: Coaching = Coaching(),
 ) : ActionHandler {
     override fun handle(context: ActionContext) =
         flow {
@@ -65,7 +66,7 @@ class TutorHandler(
                     } else {
                         advance(context, attempt, move == HelpMove.SHOW, "")
                     }
-                emit(ActionEvent.Done(result))
+                emit(ActionEvent.Done(coaching.after(attempt, move, result)))
             }
         }
 
@@ -97,17 +98,18 @@ class TutorHandler(
     ): GroundedResult {
         val tried = context.request.tried.orEmpty()
         // Calculation first: where it can speak it is exact, and the model is not asked.
-        return calculated(attempt, WorkingCheck.check(attempt.problem, tried)) ?: compared(context, attempt, tried)
+        return calculated(attempt, tried, WorkingCheck.check(attempt.problem, tried)) ?: compared(context, attempt, tried)
     }
 
     private suspend fun calculated(
         attempt: StudentAttempt,
+        tried: String,
         verdict: Verdict,
     ): GroundedResult? =
         when (verdict) {
             is Verdict.Right -> {
                 save(attempt.copy(finished = true))
-                val text = "That is right. ${verdict.evidence}"
+                val text = "You wrote \u201c${tried.trim()}\u201d. That is right: ${verdict.evidence}"
                 GroundedResult.Guided(text, attempt.level, practice = HintLadder.similar(attempt.problem))
             }
 

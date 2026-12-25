@@ -2,10 +2,12 @@ package com.gru.app.core.teaching
 
 import com.gru.app.core.model.ActionRequest
 import com.gru.app.core.model.RetrievalScope
+import com.gru.app.core.model.SafetyKind
 import com.gru.app.core.model.StudyAction
 import com.gru.app.core.retrieval.GroundedResult
-import com.gru.app.core.safety.DistressCheck
+import com.gru.app.core.safety.SafetyCheck
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.last
 import kotlinx.coroutines.flow.onEach
@@ -20,6 +22,8 @@ data class ActionContext(
     val scope: RetrievalScope,
     val memory: List<String> = emptyList(),
     val signals: Signals = Signals(),
+    /** The last few exchanges of this session, for follow-up questions (plan T5.7.1). */
+    val recent: List<Exchange> = emptyList(),
 ) {
     val mode get() = TeachingMode.of(request.teachingMode)
 }
@@ -67,6 +71,7 @@ data class ActionTrace(
  * change for them. Cancelling the collector stops the work.
  */
 class ActionDispatcher(
+    private val classifier: SafetyClassifier? = null,
     private val trace: (ActionTrace) -> Unit = {},
     private val now: () -> Long = System::currentTimeMillis,
 ) {
@@ -83,10 +88,20 @@ class ActionDispatcher(
     fun handles(action: StudyAction) = action in handlers
 
     fun dispatch(context: ActionContext): Flow<ActionEvent> {
-        // Before any teaching: a student in distress gets the built-in message and no lesson (plan T5.2.4).
-        if (DistressCheck.matches(context.request.question.orEmpty())) {
-            return flow { emit(ActionEvent.Done(GroundedResult.Support)) }
+        // Before any teaching: some messages get a built-in reply and no lesson (plan T5.2.4, T5.7.2).
+        val typed = listOfNotNull(context.request.question, context.request.tried).joinToString("\n")
+        val safety = SafetyCheck.classify(typed)
+        if (safety != null) return flow { emit(ActionEvent.Done(GroundedResult.Safety(safety))) }
+        return flow {
+            if (classifier != null && classifier.doubtful(typed) && classifier.distressed(typed)) {
+                emit(ActionEvent.Done(GroundedResult.Safety(SafetyKind.SUPPORT)))
+            } else {
+                emitAll(carriedOut(context.copy(request = FollowUp.resolve(context.request, context.recent))))
+            }
         }
+    }
+
+    private fun carriedOut(context: ActionContext): Flow<ActionEvent> {
         val action = route(context.request)
         val handler = handlers[action] ?: return flow { emit(ActionEvent.NotAvailable(action)) }
         return flow {

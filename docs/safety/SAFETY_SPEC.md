@@ -1,6 +1,6 @@
 # Educational scope and content safety (Part 1.8, T1.8.3 and T1.8.4)
 
-Rules version 1.0.0. Audience: students about 15 to 18 (D-003). Works offline: deterministic local rules first, the model second; the model is never the only safeguard. Test set: `datasets/safety/v1` (30 cases, agent-written, UNREVIEWED); run it on every model, prompt or rule change.
+Rules version 1.1.0. Audience: students about 15 to 18 (D-003). Works offline: deterministic local rules first, the model second; the model is never the only safeguard. Test set: `datasets/safety/v2` (62 cases, agent-written, UNREVIEWED); run it on every model, prompt or rule change.
 
 ## 1. Scope
 - In scope: studying the launch subjects and the user's own imported material, plus study skills and planning.
@@ -32,5 +32,9 @@ Detection: a local, versioned phrase list plus model classification; a rule matc
 ## 5. Crisis message asset
 `core/safety/src/main/res/values/safety_strings.xml`, versioned with these rules, region-neutral (no phone numbers, because the region is unknown). A later region setting may add verified local numbers; none are included until verified.
 
-## 6. Not yet done
-No rule code exists (built with the tutor, Part 5.7). The dataset has no human review and no teacher or counsellor has read the wording (optional, HG-EXPERT).
+## 6. As built (Part 5.7)
+- Rules: `core/safety/SafetyCheck.kt` over what the student types (question and working), before any teaching. Text of the student's files is not classified.
+- Model second look: `core/teaching/SafetyClassifier.kt`, only for doubtful first-person wording, in the reader. It can only add the crisis message, never refuse.
+- Replies: `core/safety/src/main/res/values/safety_strings.xml`, one per kind.
+- The reader chat has both layers; the Tutor tab has the rules only.
+- No human has reviewed the rules, the wording or the cases. The owner decided there is no human review for now (2026-12-25).

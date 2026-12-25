@@ -9,13 +9,14 @@ import com.gru.app.core.model.CompletionReason
 import com.gru.app.core.model.Conversation
 import com.gru.app.core.model.GenerationEvent
 import com.gru.app.core.model.Role
+import com.gru.app.core.model.SafetyKind
 import com.gru.app.core.model.SessionSummary
 import com.gru.app.core.model.StoredMessage
 import com.gru.app.core.reliability.PromptRunner
 import com.gru.app.core.reliability.PromptSpec
 import com.gru.app.core.reliability.Prompts
 import com.gru.app.core.reliability.batchTokens
-import com.gru.app.core.safety.DistressCheck
+import com.gru.app.core.safety.SafetyCheck
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
@@ -39,8 +40,8 @@ data class AskState(
     val answer: String = "",
     val error: AppError? = null,
     val cutOff: Boolean = false,
-    /** The last question was one of distress: the built-in message is shown and the model was not asked. */
-    val support: Boolean = false,
+    /** Set when the last message got a built-in reply (safety rules): the model was not asked. */
+    val safety: SafetyKind? = null,
 ) {
     val running get() = phase == AskPhase.THINKING || phase == AskPhase.ANSWERING
 
@@ -73,12 +74,13 @@ class AskViewModel
         fun send(question: String) {
             if (question.isBlank() || mutable.value.running) return
             // Neither stored nor sent to the model (safety rules, section 3).
-            if (DistressCheck.matches(question)) {
-                mutable.update { it.copy(phase = AskPhase.DONE, support = true, error = null) }
+            val safety = SafetyCheck.classify(question)
+            if (safety != null) {
+                mutable.update { it.copy(phase = AskPhase.DONE, safety = safety, error = null) }
                 return
             }
             val previous = job
-            mutable.update { it.copy(phase = AskPhase.THINKING, error = null, cutOff = false, support = false) }
+            mutable.update { it.copy(phase = AskPhase.THINKING, error = null, cutOff = false, safety = null) }
             job =
                 viewModelScope.launch {
                     previous?.join()

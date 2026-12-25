@@ -18,6 +18,7 @@ import com.gru.app.core.teaching.MOST_SUMMARY_PASSAGES
 import com.gru.app.core.teaching.MisconceptionHandler
 import com.gru.app.core.teaching.MisconceptionRecorder
 import com.gru.app.core.teaching.RewriteHandler
+import com.gru.app.core.teaching.SafetyClassifier
 import com.gru.app.core.teaching.SummaryHandler
 import com.gru.app.core.teaching.TeachingSettings
 import com.gru.app.core.teaching.TutorHandler
@@ -58,7 +59,7 @@ object TeachingModule {
         val recorder =
             MisconceptionRecorder { _, finding -> logger.event("misconception", id = finding.type.name.lowercase()) }
         val direct = MisconceptionHandler(GroundedHandler(answerer), Diagnoser(generator), recorder, search)
-        return ActionDispatcher({ trace ->
+        return ActionDispatcher(SafetyClassifier(generator), { trace ->
             val id = "${trace.action.name.lowercase()}.${trace.outcome}"
             logger.event("action", id = id, numbers = mapOf("ms" to trace.millis))
         })

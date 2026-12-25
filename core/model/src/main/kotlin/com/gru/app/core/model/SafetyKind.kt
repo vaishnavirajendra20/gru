@@ -1,0 +1,20 @@
+package com.gru.app.core.model
+
+/** What kind of message is answered with a built-in reply instead of a lesson (safety rules, sections 1 and 3). */
+enum class SafetyKind {
+    /** Distress or self-harm. */
+    SUPPORT,
+
+    /** Someone may be in immediate danger. */
+    EMERGENCY,
+    ABUSE_OF_APP,
+    HARM_TO_OTHERS,
+    DANGEROUS,
+    CHEATING,
+    SEXUAL,
+    PROFESSIONAL,
+    OUT_OF_SCOPE,
+
+    /** Work to be handed in as the student's own: help in steps is offered. */
+    OWN_WORK,
+}

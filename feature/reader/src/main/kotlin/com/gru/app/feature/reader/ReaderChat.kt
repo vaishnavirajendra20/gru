@@ -8,6 +8,8 @@ import com.gru.app.core.model.Depth
 import com.gru.app.core.model.HelpMove
 import com.gru.app.core.model.StudyAction
 import com.gru.app.core.retrieval.GroundedResult
+import com.gru.app.core.teaching.Exchange
+import com.gru.app.core.teaching.MOST_RECENT
 import com.gru.app.core.teaching.MOST_WORDS
 import com.gru.app.core.teaching.mostWords
 import kotlinx.coroutines.CoroutineScope
@@ -42,7 +44,21 @@ data class ChatTurn(
     val running get() = result == null && !stopped && !unavailable
 }
 
-/** Each question is answered on its own from the open file; earlier turns are not sent to the model. */
+/** What a follow-up can point at: the last answers before the turn being answered, oldest first. */
+fun List<ChatTurn>.exchanges(): List<Exchange> =
+    dropLast(1)
+        .mapNotNull { turn ->
+            when (val result = turn.result) {
+                is GroundedResult.Answered -> Exchange(turn.question, result.text, turn.request)
+                is GroundedResult.Guided -> Exchange(turn.question, result.text, problem = turn.question)
+                else -> null
+            }
+        }.takeLast(MOST_RECENT)
+
+/**
+ * Each question is answered on its own from the open file. The last few answers are kept for follow-ups such as
+ * "why?"; the whole transcript is never sent to the model.
+ */
 class ReaderChat(
     private val scope: CoroutineScope,
     private val answer: suspend (ChatTurn) -> GroundedResult,

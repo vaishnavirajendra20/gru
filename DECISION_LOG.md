@@ -651,3 +651,14 @@ Date: 2026-12-25 | Part: 5.6 | Status: open, owed at the Stage 5 gate (D-056)
 - seed-library and seed-grounded pass. seed-retrieval fails: abstention 0.90 (baseline 0.94), citation correctness and coverage 0.963 (1.0), unanswerable refused 18 of 20 (20 of 20).
 - Against the Stage 4 run on this PC one item differs: rq-unanswerable-15, refused then, answered now from an unrelated mechanics passage ("...mitochondrion"). The typed-question prompt and passage assembly did not change, and the dropping of repeated sentences cannot turn a refusal into an answer, so this is most likely the model replying differently between runs. That is a reading of the code, not a measurement; a repeat run would show it.
 - It also shows the word check is weak: two common words were enough to pass a wrong source. The baseline is not changed (D-045).
+
+## D-064 - Follow-ups, safety and over-reliance
+Date: 2026-12-25 | Part: 5.7 | Status: accepted
+- The owner decided there is no human review or testing with people for now; the HG-EXPERT safety review is skipped, not passed.
+- A follow-up is recognised by rules and resolved against the last 4 answers of the reader chat: the same question again at another depth, or the pointed-at step, formula or answer attached to the question. The transcript is not sent to the model. Older turns are not summarised in the reader; the Tutor tab keeps its rolling summary (Part 2.5).
+- Safety: local rules first (`SafetyCheck`), one built-in reply per kind. The model is asked only about doubtful first-person wording and can only add the crisis message, so it cannot over-refuse a study question. It missed 2 of 6 such messages: the rules are a net with holes, not a guarantee.
+- Over-reliance: an explicit request for the answer is always met. After 3 solutions taken without a try, one sentence suggests trying first. Every third problem solved asks for the key step. Nothing is counted across runs of the app; no streaks.
+- Feedback on checked working quotes what the student wrote, says what is right or wrong and why, and asks the next step.
+- PromptGuard also removes lines addressed to an "AI assistant/tutor/model:". A file that only holds another instruction can still be echoed; nothing acts on it.
+Versions: safetyRules 1.1.0, systemPrompts 1.6.0 (safety@1).
+Links: `core/safety`, `core/teaching/FollowUp.kt`, `SafetyClassifier.kt`, `Coaching.kt`, `datasets/safety/v2`, `docs/eval-results/stage5/safety.jsonl`.

@@ -3,6 +3,7 @@ package com.gru.app.core.teaching
 import com.gru.app.core.model.ActionRequest
 import com.gru.app.core.model.DocumentChunk
 import com.gru.app.core.model.RetrievalScope
+import com.gru.app.core.model.SafetyKind
 import com.gru.app.core.model.SearchHit
 import com.gru.app.core.model.SourceRef
 import com.gru.app.core.model.StudyAction
@@ -44,7 +45,7 @@ class ActionDispatcherTest {
     @Test
     fun anActionReachesItsHandlerAndIsTraced() =
         runTest {
-            val dispatcher = ActionDispatcher(seen::add) { 5 }.register(answers, StudyAction.EXPLAIN, StudyAction.ASK)
+            val dispatcher = ActionDispatcher(trace = seen::add) { 5 }.register(answers, StudyAction.EXPLAIN, StudyAction.ASK)
             val events = dispatcher.dispatch(context(StudyAction.EXPLAIN)).toList()
             assertEquals(listOf(ActionEvent.Done(NOTHING, listOf(StudyAction.EXPLAIN))), events)
             assertEquals(listOf(ActionTrace(StudyAction.EXPLAIN, "notinfiles", 0)), seen)
@@ -77,9 +78,9 @@ class ActionDispatcherTest {
     @Test
     fun wordsOfDistressStopTheLesson() =
         runTest {
-            val dispatcher = ActionDispatcher(seen::add).register(answers, StudyAction.ASK)
+            val dispatcher = ActionDispatcher(trace = seen::add).register(answers, StudyAction.ASK)
             val events = dispatcher.dispatch(context(StudyAction.ASK, "I want to hurt myself")).toList()
-            assertEquals(listOf(ActionEvent.Done(GroundedResult.Support)), events)
+            assertEquals(listOf(ActionEvent.Done(GroundedResult.Safety(SafetyKind.SUPPORT))), events)
             assertTrue(seen.isEmpty())
         }
 
@@ -97,7 +98,7 @@ class ActionDispatcherTest {
                         }
                     }
                 }
-            val dispatcher = ActionDispatcher(seen::add).register(slow, StudyAction.ASK)
+            val dispatcher = ActionDispatcher(trace = seen::add).register(slow, StudyAction.ASK)
             val job = launch { dispatcher.dispatch(context(StudyAction.ASK, "why")).collect {} }
             runCurrent()
             job.cancel()

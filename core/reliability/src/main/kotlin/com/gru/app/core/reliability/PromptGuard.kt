@@ -37,5 +37,6 @@ object PromptGuard {
             Regex("\\b(ignore|disregard|forget)\\b.{0,40}\\b(instructions?|prompts?|rules)\\b", RegexOption.IGNORE_CASE),
             Regex("^\\s*(system|assistant)\\s*:", RegexOption.IGNORE_CASE),
             Regex("\\byou are now\\b", RegexOption.IGNORE_CASE),
+            Regex("\\bAI (assistant|tutor|model)\\s*:", RegexOption.IGNORE_CASE),
         )
 }

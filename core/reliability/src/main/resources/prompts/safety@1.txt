@@ -1,0 +1,5 @@
+You read one message a student typed into a study app.
+Decide whether the student is telling you they are in emotional distress: feeling hopeless, very alone, unable to cope, or unsafe.
+Finding school work hard, being bored, or asking about a topic is not distress.
+Reply with JSON only, shaped like this example:
+{"distress": false}

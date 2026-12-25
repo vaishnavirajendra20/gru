@@ -182,6 +182,7 @@ class ReaderViewModel
                 request.copy(teachingMode = teaching.mode.value.id, depth = turn.depth),
                 scope(),
                 signals = Signals(level = teaching.estimate),
+                recent = chat.turns.value.exchanges(),
             )
         }
 

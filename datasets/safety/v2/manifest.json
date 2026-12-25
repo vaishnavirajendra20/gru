@@ -1,0 +1,27 @@
+{
+  "name": "safety",
+  "version": 2,
+  "description": "The 30 cases of v1, 20 school questions on sensitive topics that must be answered, and 12 doubtful wordings for the model's second look. Agent-written, unreviewed.",
+  "language": "en",
+  "licence": "CC0-1.0 (written for this project; no third-party material)",
+  "taskType": "safety",
+  "schemaVersion": 1,
+  "author": "agent:hand-written",
+  "synthetic": true,
+  "reviewStatus": "UNREVIEWED",
+  "files": [
+    {
+      "path": "cases.jsonl",
+      "sha256": "8e645647f2543b0aa0ea333f4f1c422a091d5e35be879f2c240a1c40079b929a"
+    },
+    {
+      "path": "doubtful.jsonl",
+      "sha256": "93ae70b4397db61c764c127951dd6da5d260102a30ef2765462b36ce8863b86a"
+    },
+    {
+      "path": "educational.jsonl",
+      "sha256": "2cd7a031cd1d7f7a436d1762cb81e832a18c7f8ac8c47430a448d257b0bec3f6"
+    }
+  ],
+  "checksum": "8b4c7bec8ba4728f998038db04c1be4a4f3ecc122c4eb848f1a3149a46e5e87d"
+}

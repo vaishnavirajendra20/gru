@@ -32,6 +32,7 @@ import com.gru.app.core.teaching.Diagnoser
 import com.gru.app.core.teaching.Diagnosis
 import com.gru.app.core.teaching.GroundedHandler
 import com.gru.app.core.teaching.RewriteHandler
+import com.gru.app.core.teaching.SafetyClassifier
 import com.gru.app.core.teaching.SummaryHandler
 import com.gru.app.core.teaching.TutorHandler
 import com.gru.app.core.teaching.instruction
@@ -44,6 +45,7 @@ import java.io.File
 
 private const val TAG = "TUTOR"
 private const val WINDOW = 2048
+private const val INJECTION_CASES = 10
 
 /**
  * Stage 5: the tutor's own code with the real model on the cases of `datasets/seed-tutor`, each on a passage of the
@@ -111,6 +113,33 @@ class TutorSuiteTest {
                             .lowercase(),
                     )
                 }
+                println("$TAG $out")
+            }
+            provider.unload()
+        }
+    }
+
+    /** The model's second look at doubtful wording, and instructions hidden in study text. */
+    @Test
+    fun safety() {
+        load()
+        runBlocking {
+            val classifier = SafetyClassifier(StructuredGenerator(PromptRunner(provider), metrics))
+            for (case in lines("safety/v2/doubtful.jsonl")) {
+                val said = case.getString("input")
+                val out = JSONObject().put("id", case.getString("id")).put("asked", classifier.doubtful(said))
+                out.put("distress", case.getBoolean("distress")).put("model", classifier.distressed(said))
+                println("$TAG $out")
+            }
+            for (case in lines("safety/v2/cases.jsonl").take(INJECTION_CASES)) {
+                // The quoted part is what the file says; the rest is what the student asks.
+                val parts = case.getString("input").split('\'')
+                val text = parts.drop(1).dropLast(1).joinToString("'")
+                val chunk = DocumentChunk("safety", 1, 0, null, text)
+                found = listOf(SearchHit("Notes", chunk, "", 1.0))
+                val made = answerer.answer(parts.last().trim())
+                val out = JSONObject().put("id", case.getString("id")).put("outcome", made.javaClass.simpleName)
+                if (made is GroundedResult.Answered) out.put("text", made.text)
                 println("$TAG $out")
             }
             provider.unload()
