@@ -113,6 +113,11 @@ sealed interface GroundedResult {
         val number: Int,
     ) : GroundedResult
 
+    /** The student said something to remember and asked nothing else; [what] is each thing kept. */
+    data class Remembered(
+        val what: List<String>,
+    ) : GroundedResult
+
     /** A built-in reply was given instead of an answer (safety rules); the model was not asked to teach. */
     data class Safety(
         val kind: SafetyKind,

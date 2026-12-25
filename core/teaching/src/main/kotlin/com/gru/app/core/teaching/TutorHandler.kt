@@ -47,7 +47,7 @@ class TutorHandler(
     private val answerer: GroundedAnswerer,
     private val attempts: AttemptStore,
     private val find: suspend (ActionContext, problem: String) -> List<SearchHit>,
-    private val recorder: MisconceptionRecorder = MisconceptionRecorder { _, _ -> },
+    private val recorder: MisconceptionRecorder = MisconceptionRecorder { _, _, _ -> },
     private val now: () -> Long = System::currentTimeMillis,
     private val coaching: Coaching = Coaching(),
 ) : ActionHandler {
@@ -115,7 +115,7 @@ class TutorHandler(
 
             is Verdict.Wrong -> {
                 save(attempt.copy(failed = attempt.failed + 1))
-                recorder.record(attempt.documentId, verdict.finding)
+                recorder.record(attempt.documentId, verdict.finding, true)
                 GroundedResult.Diagnosed(verdict.finding)
             }
 

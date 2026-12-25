@@ -181,7 +181,7 @@ class ReaderViewModel
             return ActionContext(
                 request.copy(teachingMode = teaching.mode.value.id, depth = turn.depth),
                 scope(),
-                signals = Signals(level = teaching.estimate),
+                signals = Signals(level = teaching.estimate, levelChosen = teaching.level.value != null),
                 recent = chat.turns.value.exchanges(),
             )
         }

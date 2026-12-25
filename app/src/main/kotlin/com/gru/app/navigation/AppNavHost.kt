@@ -44,6 +44,7 @@ import com.gru.app.feature.notebook.NotebooksScreen
 import com.gru.app.feature.reader.ReaderScreen
 import com.gru.app.feature.settings.DisplayPrefs
 import com.gru.app.feature.settings.DisplayScreen
+import com.gru.app.feature.settings.MemoryScreen
 import com.gru.app.feature.settings.ModelsScreen
 import com.gru.app.feature.tutor.AskScreen
 import kotlinx.coroutines.flow.Flow
@@ -153,8 +154,15 @@ private fun Screens(
         }
         composable(Routes.NOTEBOOK) { NotebookWithTutor(navController) }
         composable(Routes.SETTINGS) {
-            DisplayScreen(prefs, onPrefs, { navController.navigate(Routes.MODELS) }, { navController.popBackStack() })
+            DisplayScreen(
+                prefs,
+                onPrefs,
+                { navController.navigate(Routes.MODELS) },
+                { navController.popBackStack() },
+                { navController.navigate(Routes.MEMORY) },
+            )
         }
+        composable(Routes.MEMORY) { MemoryScreen(onBack = { navController.popBackStack() }) }
         composable(Routes.MODELS) { ModelsScreen(onBack = { navController.popBackStack() }) }
     }
 }

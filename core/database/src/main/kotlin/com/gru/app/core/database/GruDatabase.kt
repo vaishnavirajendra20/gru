@@ -36,8 +36,9 @@ import java.io.File
         NoteSnapshotEntity::class,
         AttemptEntity::class,
         OutcomeEntity::class,
+        MemoryEntity::class,
     ],
-    version = 17,
+    version = 18,
     exportSchema = true,
 )
 // One accessor for each DAO is all this class holds.
@@ -48,6 +49,8 @@ internal abstract class GruDatabase : RoomDatabase() {
     abstract fun attempts(): AttemptDao
 
     abstract fun outcomes(): OutcomeDao
+
+    abstract fun memories(): MemoryDao
 
     abstract fun documents(): DocumentDao
 
@@ -111,6 +114,7 @@ internal abstract class GruDatabase : RoomDatabase() {
                     MIGRATION_14_15,
                     MIGRATION_15_16,
                     MIGRATION_16_17,
+                    MIGRATION_17_18,
                 ).addCallback(createChunkIndex)
                 .build()
         }

@@ -31,6 +31,8 @@ safetyRules 0.0.0 to 1.1.0 and systemPrompts 1.5.0 to 1.6.0 (safety@1, 2026-12-2
 
 teachingStrategies 1.1.0 to 1.2.0 and dbSchema 16.0.0 to 17.0.0 (2026-12-25, D-065).
 
+dbSchema 17.0.0 to 18.0.0 (2026-12-25, D-066).
+
 dbSchema 15.0.0 to 16.0.0 and systemPrompts 1.3.0 to 1.4.0 (2026-12-25, D-061).
 
 teachingStrategies 1.0.0 to 1.1.0 (mode rules, D-058). tutoring-scenarios has no runner against the policy engine yet (Part 5.10).

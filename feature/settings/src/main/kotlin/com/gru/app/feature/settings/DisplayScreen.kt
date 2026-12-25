@@ -38,6 +38,7 @@ fun DisplayScreen(
     onChange: (DisplayPrefs) -> Unit,
     onModels: () -> Unit,
     onBack: () -> Unit,
+    onMemory: () -> Unit,
 ) {
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         Column(
@@ -47,6 +48,7 @@ fun DisplayScreen(
             TextButton(onClick = onBack) { Text(stringResource(R.string.display_back)) }
             Heading(R.string.display_title)
             OutlinedButton(onClick = onModels) { Text(stringResource(R.string.display_models)) }
+            OutlinedButton(onClick = onMemory) { Text(stringResource(R.string.display_memory)) }
             Text(stringResource(R.string.display_theme), style = MaterialTheme.typography.titleMedium)
             Choices(Theme.entries, prefs.theme, { onChange(prefs.copy(theme = it)) }) { themeName(it) }
             Toggle(R.string.display_contrast, R.string.display_contrast_note, prefs.highContrast) {

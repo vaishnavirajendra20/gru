@@ -674,3 +674,13 @@ Date: 2026-12-25 | Part: 5.8 | Status: accepted
 - Model fine-tuning (T5.8.6, optional) is left for later: it needs training data and hardware outside this run.
 Versions: teachingStrategies 1.2.0, dbSchema 17.0.0.
 Links: `teaching-library/`, `core/teaching/StrategyLibrary.kt`, `Outcomes.kt`, `core/database/Outcomes.kt`.
+
+## D-066 - What is remembered, and what it changes
+Date: 2026-12-25 | Part: 5.9 | Status: accepted
+- Nothing the model says is written to memory as fact. Preferences and goals come from the student's own standing statements, matched by rules; mistakes only when calculation showed them. Model-diagnosed mistakes are not kept, which loses some real ones.
+- A repeated statement confirms; a different value replaces the old one and keeps it as history, unless the old one is from a stronger source. Deleting removes the history too; removing a file removes its mistakes.
+- Memory acts mostly through rules, not prompt text: a depth preference sets the level (which adds the wording to the request), "hints first" turns the default mode into Learn With Me for problems, a repeated mistake is a signal to the strategy rules. What was used is shown under "Why this answer?". What the student chooses on screen wins.
+- A fact looked up uses nothing about the student.
+- Session memory is what already exists: the last answers (5.7), the saved problem attempts (5.5) and the Tutor tab's rolling summary (2.5).
+Versions: dbSchema 18.0.0.
+Links: `core/memory/LearningMemory.kt`, `PreferenceExtractor.kt`, `core/database/Memories.kt`, `feature/settings/MemoryScreen.kt`.

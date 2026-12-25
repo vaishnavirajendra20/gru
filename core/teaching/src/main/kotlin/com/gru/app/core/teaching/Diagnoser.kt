@@ -46,11 +46,12 @@ sealed interface Diagnosis {
     data object NothingWrong : Diagnosis
 }
 
-/** Where findings are put on record; memory of them arrives with Part 5.9 (plan T5.6.4). */
+/** Where findings are put on record (plan T5.6.4). [calculated] when calculation showed it, not the model. */
 fun interface MisconceptionRecorder {
-    fun record(
+    suspend fun record(
         documentId: String,
         finding: MisconceptionFinding,
+        calculated: Boolean,
     )
 }
 

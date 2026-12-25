@@ -1,0 +1,86 @@
+package com.gru.app.feature.settings
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.gru.app.core.model.MemoryCategory
+import com.gru.app.core.model.MemoryRecord
+
+@Composable
+fun MemoryScreen(
+    onBack: () -> Unit,
+    model: MemoryViewModel = hiltViewModel(),
+) {
+    val records by model.records.collectAsStateWithLifecycle()
+    Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+        LazyColumn(Modifier.safeDrawingPadding().padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            item {
+                TextButton(onClick = onBack) { Text(stringResource(R.string.memory_back)) }
+                Text(
+                    stringResource(R.string.memory_title),
+                    Modifier.semantics { heading() },
+                    style = MaterialTheme.typography.headlineMedium,
+                )
+                Text(stringResource(if (records.isEmpty()) R.string.memory_empty else R.string.memory_note))
+            }
+            items(records, key = { it.id }) { record -> Remembered(record, model::edit, model::delete) }
+            if (records.isNotEmpty()) {
+                item { TextButton(onClick = model::deleteAll) { Text(stringResource(R.string.memory_delete_all)) } }
+            }
+        }
+    }
+}
+
+@Composable
+private fun Remembered(
+    record: MemoryRecord,
+    onEdit: (MemoryRecord, String) -> Unit,
+    onDelete: (MemoryRecord) -> Unit,
+) {
+    var value by remember(record) { mutableStateOf(record.about.value) }
+    val kind =
+        when (record.about.category) {
+            MemoryCategory.PREFERENCE -> R.string.memory_preference
+            MemoryCategory.GOAL -> R.string.memory_goal
+            MemoryCategory.MISTAKE -> R.string.memory_mistake
+        }
+    Column(Modifier.fillMaxWidth()) {
+        // Preferences are chosen from what the rules understand, so only free text can be rewritten.
+        if (record.about.category == MemoryCategory.GOAL) {
+            OutlinedTextField(value, { value = it }, Modifier.fillMaxWidth(), label = { Text(stringResource(kind)) })
+        } else {
+            Text(stringResource(kind), style = MaterialTheme.typography.labelMedium)
+            Text(record.about.value, style = MaterialTheme.typography.titleMedium)
+        }
+        Text(record.about.source, style = MaterialTheme.typography.bodySmall)
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (value != record.about.value) {
+                TextButton(onClick = { onEdit(record, value) }) { Text(stringResource(R.string.memory_save)) }
+            }
+            TextButton(onClick = { onDelete(record) }) { Text(stringResource(R.string.memory_delete)) }
+        }
+    }
+}

@@ -23,6 +23,7 @@
     <string name="chat_stopped">Stopped</string>
     <string name="chat_citation">%1$s · %2$s</string>
     <string name="chat_explanation">Explanation by the AI, checked against your file</string>
+    <string name="chat_remembered">I will remember that: %1$s. You can change or delete it in Settings, under What Gru remembers.</string>
     <string name="chat_partial">A part your file does not support was left out.</string>
     <string name="chat_quote">Your file says: “%1$s”</string>
     <string name="chat_disagree">Your file says two different things about this. Check which is right:</string>

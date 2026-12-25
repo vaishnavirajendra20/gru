@@ -18,6 +18,8 @@ data class Signals(
     val outright: Boolean = false,
     /** The same kind of mistake has been recorded more than once (from memory, Part 5.9). */
     val repeatedError: Boolean = false,
+    /** The student picked [level] on screen, so nothing remembered changes it. */
+    val levelChosen: Boolean = false,
 )
 
 /** How one request is to be taught (plan section 8.4). [reason] is shown to the student who asks why. */

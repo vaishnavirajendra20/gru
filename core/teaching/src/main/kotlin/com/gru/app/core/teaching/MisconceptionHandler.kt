@@ -30,12 +30,12 @@ class MisconceptionHandler(
         if (request.action != StudyAction.ASK || task != TaskType.MISCONCEPTION) return null
         val verdict = WorkingCheck.check(statement, statement)
         if (verdict is Verdict.Wrong) {
-            recorder.record(request.source.documentId, verdict.finding)
+            recorder.record(request.source.documentId, verdict.finding, true)
             return GroundedResult.Diagnosed(verdict.finding)
         }
         return when (val made = diagnoser.diagnose(statement, find(context, statement))) {
             is Diagnosis.Found -> {
-                recorder.record(request.source.documentId, made.finding)
+                recorder.record(request.source.documentId, made.finding, false)
                 GroundedResult.Diagnosed(made.finding, made.source)
             }
 

@@ -240,6 +240,10 @@ private fun Result(
             Text(pluralStringResource(text, result.number, result.number))
         }
 
+        is GroundedResult.Remembered -> {
+            Text(stringResource(R.string.chat_remembered, result.what.joinToString("; ")))
+        }
+
         is GroundedResult.Safety -> {
             Text(stringResource(safetyMessage(result.kind)))
         }

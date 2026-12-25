@@ -1,5 +1,6 @@
 package com.gru.app.core.teaching
 
+import com.gru.app.core.memory.LearningMemory
 import com.gru.app.core.model.ActionRequest
 import com.gru.app.core.model.RetrievalScope
 import com.gru.app.core.model.SafetyKind
@@ -11,12 +12,10 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.last
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 
-/**
- * Everything one action is carried out with (plan T5.1.2). [memory] is what is remembered about the student, in short
- * lines; nothing fills it until Part 5.9.
- */
+/** Everything one action is carried out with (plan T5.1.2). [memory] is what was recalled about the student for it. */
 data class ActionContext(
     val request: ActionRequest,
     /** The files the answer may be taken from. */
@@ -76,6 +75,7 @@ class ActionDispatcher(
     private val trace: (ActionTrace) -> Unit = {},
     private val now: () -> Long = System::currentTimeMillis,
     private val observe: suspend (StrategyOutcome) -> Unit = {},
+    private val memory: LearningMemory? = null,
 ) {
     private val handlers = mutableMapOf<StudyAction, ActionHandler>()
 
@@ -98,11 +98,22 @@ class ActionDispatcher(
             if (classifier != null && classifier.doubtful(typed) && classifier.distressed(typed)) {
                 emit(ActionEvent.Done(GroundedResult.Safety(SafetyKind.SUPPORT)))
             } else {
-                val made = context.copy(request = FollowUp.resolve(context.request, context.recent))
-                emitAll(carriedOut(made).onEach { note(context, made, it) })
+                val followed = context.copy(request = FollowUp.resolve(context.request, context.recent))
+                val prepared = memory?.prepare(followed) ?: Prepared(followed)
+                if (prepared.reply != null) {
+                    emit(ActionEvent.Done(prepared.reply))
+                } else {
+                    val made = prepared.context
+                    emitAll(carriedOut(made).map { telling(it, made) }.onEach { note(context, made, it) })
+                }
             }
         }
     }
+
+    private fun telling(
+        event: ActionEvent,
+        made: ActionContext,
+    ) = if (event is ActionEvent.Done) event.copy(result = event.result.using(made.memory)) else event
 
     private suspend fun note(
         before: ActionContext,

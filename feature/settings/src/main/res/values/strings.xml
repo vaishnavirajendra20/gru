@@ -73,4 +73,15 @@
         <item quantity="other">After %1$d minutes</item>
     </plurals>
     <string name="display_system">Text size and \"remove animations\" follow your device settings.</string>
+    <string name="display_memory">What Gru remembers</string>
+    <string name="memory_title">What Gru remembers</string>
+    <string name="memory_back">Back</string>
+    <string name="memory_note">Kept only on this device. Delete anything that is wrong; to change a preference, delete it and tell Gru again.</string>
+    <string name="memory_empty">Nothing is remembered yet. Tell Gru something like \"I prefer hints first\" in a file\'s chat.</string>
+    <string name="memory_preference">Preference</string>
+    <string name="memory_goal">Goal</string>
+    <string name="memory_mistake">A mistake checked by calculation</string>
+    <string name="memory_save">Save</string>
+    <string name="memory_delete">Delete</string>
+    <string name="memory_delete_all">Delete everything remembered</string>
 </resources>

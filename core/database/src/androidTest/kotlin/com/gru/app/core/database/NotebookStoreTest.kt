@@ -88,6 +88,12 @@ class NotebookStoreTest {
     }
 
     @Test
+    fun migratesFromVersion17() {
+        helper.createDatabase(17).close()
+        helper.runMigrationsAndValidate(18, listOf(MIGRATION_17_18)).close()
+    }
+
+    @Test
     fun aPageIsReadBackAsWrittenAndGoesWithItsNotebook() =
         runBlocking {
             start()
