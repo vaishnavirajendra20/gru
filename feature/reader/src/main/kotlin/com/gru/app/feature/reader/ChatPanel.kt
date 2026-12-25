@@ -272,7 +272,7 @@ private fun Explanation(
     if (action == StudyAction.SHORTEN) {
         Shortened(result.text)
     } else {
-        SelectionContainer { Text(result.text) }
+        MathText(result.text)
     }
     if (result.partial) Text(stringResource(R.string.chat_partial), style = MaterialTheme.typography.bodySmall)
     Quotes(result.citations, onShow)

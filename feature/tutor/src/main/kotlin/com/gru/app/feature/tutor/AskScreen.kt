@@ -144,7 +144,7 @@ private fun Transcript(
 @Composable
 private fun Reply(state: AskState) {
     state.safety?.let { Text(stringResource(safetyMessage(it))) }
-    if (state.answer.isNotEmpty()) Text(state.answer)
+    if (state.answer.isNotEmpty()) MathText(state.answer)
     when (state.phase) {
         AskPhase.THINKING -> {
             Status(R.string.ask_thinking)

@@ -739,3 +739,10 @@ Date: 2026-12-25 | Part: 6.5 | Status: accepted
 - A numeric answer within 0.5% counts as right, so g as 9.8 or 9.81 both pass.
 - Constants were read from NIST (physics.nist.gov/cuu/Constants/Table/allascii.txt, 2022 CODATA) on 2026-12-25.
 - Working with units is read only where operators have spaces around them ("5 m/s * 3 s"); other layouts are left unjudged, not marked wrong.
+
+## D-073 - Showing and reading equations
+Date: 2026-12-25 | Part: 6.6 | Status: accepted
+- Displayed equations are drawn with KaTeX 0.19.1 (MIT) from the app's assets in a WebView that has the network and file access off. Emulator: 109 ms for the first, 5 ms median after. MathJax was not measured. Equations inside a sentence are written in symbols by the app, which also serves the clipboard, exports and screen readers.
+- Formula reader: Pix2Text-MFR 1.5 (MIT, two ONNX files, 120 MB, optional). TeXlet (22 MB) and Texo report better or comparable scores but are AGPL-3.0, which the licence rules exclude. PP-FormulaNet-S (Apache-2.0) has no ONNX release.
+- Only lines of a scanned page that look like maths are read a second time. Short scraps directly above or below are joined to them first. A reading under 0.9 mean token probability is dropped and the line reader's words stay; 0.9 was chosen on one drawn page, where the only bad output scored 0.80 and good ones 0.96 and up.
+- Text in the file of a digital PDF is left as it is.

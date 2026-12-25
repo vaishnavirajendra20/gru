@@ -5,6 +5,7 @@ import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import androidx.sqlite.execSQL
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import com.gru.app.core.model.BlockType
 import com.gru.app.core.model.Conversation
 import com.gru.app.core.model.Document
 import com.gru.app.core.model.DocumentChunk
@@ -14,6 +15,7 @@ import com.gru.app.core.model.ElementType
 import com.gru.app.core.model.EmbeddingSet
 import com.gru.app.core.model.ImportJob
 import com.gru.app.core.model.ImportStage
+import com.gru.app.core.model.PageBlock
 import com.gru.app.core.model.ReadingProgress
 import com.gru.app.core.model.Role
 import com.gru.app.core.model.SearchFilter
@@ -192,6 +194,20 @@ class ConversationDatabaseTest {
             assertEquals(listOf(new), vectors.sets())
             assertEquals(0, vectors.vectors(old.key).size)
             assertEquals(1, vectors.vectors(new.key).size)
+            database.close()
+        }
+
+    @Test
+    fun migratesFromVersion18AndKeepsTheLatexOfAFormula() =
+        runBlocking {
+            helper.createDatabase(18).close()
+            helper.runMigrationsAndValidate(19, listOf(MIGRATION_18_19)).close()
+            val database = GruDatabase.open(instrumentation.targetContext, file)
+            val documents = RoomDocumentStore(database.documents(), database.chunks())
+            documents.insert(Document("d", "Motion", "hash", 10, 1, DocumentState.READY))
+            val formula = PageBlock(BlockType.FORMULA, "v² = u²", 0f, 0f, 1f, 1f, """v^2 = u^2""")
+            documents.addPage(DocumentPage("d", 1, "v² = u²"), 1, listOf(formula))
+            assertEquals(listOf(formula), documents.blocks("d", 1))
             database.close()
         }
 

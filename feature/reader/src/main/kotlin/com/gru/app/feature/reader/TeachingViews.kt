@@ -104,7 +104,7 @@ internal fun LevelChooser(settings: TeachingSettings) {
 @Composable
 internal fun Shortened(text: String) {
     var bullets by rememberSaveable { mutableStateOf(false) }
-    SelectionContainer { Text(if (bullets) bulleted(text) else text) }
+    MathText(if (bullets) bulleted(text) else text)
     TextButton(onClick = { bullets = !bullets }) {
         Text(stringResource(if (bullets) R.string.chat_paragraph else R.string.chat_bullets))
     }

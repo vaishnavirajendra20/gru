@@ -1,6 +1,7 @@
 package com.gru.app.core.ingestion
 
 import com.gru.app.core.aiapi.ImageRef
+import com.gru.app.core.aiapi.MathRecognitionProvider
 import com.gru.app.core.aiapi.OcrProvider
 import com.gru.app.core.aiapi.TextBlock
 import com.gru.app.core.common.AppResult
@@ -38,6 +39,15 @@ data class ReadPage(
     val blocks: List<PageBlock>,
 )
 
+/** The lines read from one picture of a page, placed in shares of the page. */
+private class Recognised(
+    val lines: List<TextBlock>,
+    val image: ImageRef,
+    private val latex: Map<String, String>,
+) {
+    fun withLatex(block: PageBlock) = if (block.type == BlockType.FORMULA) block.copy(latex = latex[block.text]) else block
+}
+
 private const val ENOUGH_LETTERS = 25
 private const val PICTURE_PAGE = 0.2f
 private const val GARBLED = 0.2
@@ -49,7 +59,10 @@ private const val GARBLED = 0.2
 class PageReader(
     private val images: PageImages,
     private val ocr: OcrProvider,
+    formulas: MathRecognitionProvider? = null,
 ) {
+    private val formulas = formulas?.let(::FormulaPass)
+
     suspend fun read(
         documentId: String,
         type: DocumentType,
@@ -67,7 +80,7 @@ class PageReader(
         val blank = type == DocumentType.PDF && text.isBlank() && parsed.pictures == 0f
         val unread = ReadPage(embedded.copy(source = if (blank) PageSource.EMBEDDED else PageSource.NONE), asIs.blocks)
         val found = recognise(documentId, type, originals, number) ?: return unread
-        val layout = PageLayout.analyse(found.first.map(::line))
+        val layout = PageLayout.analyse(found.lines.map(::line))
         val recognised = TextCleanup.repair(layout.text)
         return when {
             recognised.isBlank() -> {
@@ -79,13 +92,17 @@ class PageReader(
             }
 
             else -> {
-                val page = DocumentPage(documentId, number, recognised, PageSource.OCR, confidence(found.first))
-                ReadPage(page, layout.blocks + selectable(found.first, found.second))
+                val page = DocumentPage(documentId, number, recognised, PageSource.OCR, confidence(found.lines))
+                val blocks = layout.blocks.map { found.withLatex(it) }
+                ReadPage(page, blocks + selectable(found.lines, found.image))
             }
         }
     }
 
-    suspend fun release() = ocr.release()
+    suspend fun release() {
+        ocr.release()
+        formulas?.release()
+    }
 
     private fun needsRecognition(
         type: DocumentType,
@@ -102,10 +119,13 @@ class PageReader(
         type: DocumentType,
         originals: List<File>,
         number: Int,
-    ): Pair<List<TextBlock>, ImageRef>? {
+    ): Recognised? {
         val image = images.page(documentId, type, originals, number) ?: return null
         return try {
-            (ocr.recognize(image, setOf("en")) as? AppResult.Ok)?.value?.let { blocks -> scale(blocks, image) to image }
+            (ocr.recognize(image, setOf("en")) as? AppResult.Ok)?.value?.let { blocks ->
+                val (lines, latex) = formulas?.read(image, blocks) ?: (blocks to emptyMap())
+                Recognised(scale(lines, image), image, latex)
+            }
         } finally {
             images.discard(image)
         }

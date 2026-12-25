@@ -2,8 +2,10 @@ package com.gru.app.di
 
 import android.content.Context
 import com.gru.app.ai.embedding.OnnxEmbeddingProvider
+import com.gru.app.ai.math.Pix2TextProvider
 import com.gru.app.ai.ocr.PaddleOcrProvider
 import com.gru.app.core.aiapi.EmbeddingProvider
+import com.gru.app.core.aiapi.MathRecognitionProvider
 import com.gru.app.core.aiapi.OcrProvider
 import com.gru.app.core.common.AppResult
 import com.gru.app.core.common.Clock
@@ -261,6 +263,18 @@ object LibraryModule {
 
     @Provides
     @Singleton
+    fun formulaProvider(
+        @ApplicationContext context: Context,
+        manager: ModelManager,
+    ): MathRecognitionProvider =
+        Pix2TextProvider(
+            context,
+            encoderFile = { manager.installedFile("pix2text-mfr-encoder") },
+            decoderFile = { manager.installedFile("pix2text-mfr-decoder") },
+        )
+
+    @Provides
+    @Singleton
     fun chunkContext(
         @ApplicationContext context: Context,
     ): ChunkContext = ChunkContext.open(context)
@@ -282,6 +296,7 @@ object LibraryModule {
         files: FileStore,
         services: ImportServices,
         ocr: OcrProvider,
+        formulas: MathRecognitionProvider,
         structures: Structures,
         embeddings: EmbeddingProvider,
         annotations: AnnotationStore,
@@ -293,7 +308,7 @@ object LibraryModule {
             ContentSources(context, files),
             listOf(PdfParser(PdfBoxTextExtractor(context)), ImageParser(), TextParser(), DocxParser(), SlidesParser()),
             AndroidDerivedPdf(),
-            PageReader(AndroidPageImages(files), ocr),
+            PageReader(AndroidPageImages(files), ocr, formulas),
             structures,
             Chunker(count = embeddings::countTokens),
             services,

@@ -179,7 +179,8 @@ object PageLayout {
         return out
     }
 
-    private fun isFormula(text: String): Boolean =
+    /** A line that is mostly maths. */
+    internal fun isFormula(text: String): Boolean =
         text.any { it in MATHS } &&
             text.split(' ').count { word -> word.length >= LONG_WORD && word.all(Char::isLetter) } <= MAX_WORDS_IN_FORMULA
 

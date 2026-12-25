@@ -46,6 +46,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.gru.app.core.model.BlockKind
 import com.gru.app.core.model.InkSheet
+import com.gru.app.core.model.Latex
 import com.gru.app.core.model.NoteBlock
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -104,7 +105,7 @@ private fun Copied(
     OutlinedCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(stringResource(heading), style = MaterialTheme.typography.labelMedium)
-            SelectionContainer { Text(text) }
+            SelectionContainer { Text(Latex.readable(text)) }
         }
     }
 }

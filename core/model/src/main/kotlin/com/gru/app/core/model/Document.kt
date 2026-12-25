@@ -90,6 +90,8 @@ data class PageBlock(
     val top: Float,
     val right: Float,
     val bottom: Float,
+    /** A formula block read from a picture of the page, as LaTeX; null otherwise. */
+    val latex: String? = null,
 )
 
 /**

@@ -63,13 +63,13 @@ fun dashboardOf(
     )
 }
 
-/** Reading a scan needs both of its models; for the others one of the choices is enough. */
+/** Reading a scan or an equation needs both of its models; for the others one of the choices is enough. */
 private fun readiness(
     purpose: ModelPurpose,
     all: List<ModelStatus>,
 ): Readiness {
     val installed = all.map { it.state != ModelState.NotInstalled && it.state !is ModelState.Importing }
-    val ready = if (purpose == ModelPurpose.READING) installed.all { it } else installed.any { it }
+    val ready = if (purpose == ModelPurpose.READING || purpose == ModelPurpose.FORMULA) installed.all { it } else installed.any { it }
     return when {
         ready -> Readiness.READY
         all.any { it.state is ModelState.Importing } -> Readiness.ADDING

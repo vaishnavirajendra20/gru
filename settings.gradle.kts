@@ -47,6 +47,7 @@ include(
     ":core:memory",
     ":core:teaching",
     ":core:verification",
+    ":core:equations",
     ":core:assessment",
     ":core:handwriting",
     ":core:diagram",

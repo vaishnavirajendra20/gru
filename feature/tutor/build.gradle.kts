@@ -5,6 +5,7 @@ plugins {
 }
 
 dependencies {
+    implementation(project(":core:equations"))
     implementation(project(":core:reliability"))
     implementation(project(":core:memory"))
     implementation(project(":core:safety"))

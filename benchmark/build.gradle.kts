@@ -12,6 +12,7 @@ android {
 
 dependencies {
     androidTestImplementation(project(":ai:litert"))
+    androidTestImplementation(project(":ai:math"))
     androidTestImplementation(project(":ai:ocr"))
     androidTestImplementation(libs.pdfbox.android)
     androidTestImplementation(project(":core:device"))

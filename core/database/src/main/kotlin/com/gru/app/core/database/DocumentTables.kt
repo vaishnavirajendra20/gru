@@ -58,6 +58,7 @@ internal data class PageBlockEntity(
     val boxTop: Float,
     val boxRight: Float,
     val boxBottom: Float,
+    val latex: String? = null,
 )
 
 @Entity(

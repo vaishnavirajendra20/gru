@@ -294,3 +294,10 @@ internal val MIGRATION_17_18 =
             connection.execSQL("CREATE INDEX IF NOT EXISTS `index_memory_record_documentId` ON `memory_record` (`documentId`)")
         }
     }
+
+internal val MIGRATION_18_19 =
+    object : Migration(18, 19) {
+        override fun migrate(connection: SQLiteConnection) {
+            connection.execSQL("ALTER TABLE `page_block` ADD COLUMN `latex` TEXT")
+        }
+    }

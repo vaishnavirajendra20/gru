@@ -177,7 +177,7 @@ internal class RoomDocumentStore(
         dao.deletePageBlocks(page.documentId, version, page.number)
         dao.insert(
             blocks.mapIndexed { i, b ->
-                PageBlockEntity(page.documentId, version, page.number, i, b.type.name, b.text, b.left, b.top, b.right, b.bottom)
+                b.entity(page, version, i)
             },
         )
     }
@@ -196,7 +196,7 @@ internal class RoomDocumentStore(
         version: Int?,
     ): List<PageBlock> =
         dao.blocks(documentId, page, version).map {
-            PageBlock(BlockType.valueOf(it.type), it.text, it.boxLeft, it.boxTop, it.boxRight, it.boxBottom)
+            PageBlock(BlockType.valueOf(it.type), it.text, it.boxLeft, it.boxTop, it.boxRight, it.boxBottom, it.latex)
         }
 
     override suspend fun clearPages(
@@ -375,3 +375,9 @@ internal fun IndexJobEntity.toModel() =
         sizeBytes = sizeBytes,
         error = error?.let(AppError::valueOf),
     )
+
+private fun PageBlock.entity(
+    page: DocumentPage,
+    version: Int,
+    position: Int,
+) = PageBlockEntity(page.documentId, version, page.number, position, type.name, text, left, top, right, bottom, latex)

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' file:; style-src 'self' 'unsafe-inline' file:; font-src 'self' file:">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="katex.min.css">
+<script src="katex.min.js"></script>
+<style>html,body{margin:0;padding:0;background:transparent}#e{overflow-x:auto;overflow-y:hidden}.katex-display{margin:4px 0}</style>
+</head>
+<body>
+<div id="e"></div>
+<script>
+// The height needed, in CSS pixels; -1 when the equation cannot be drawn.
+function show(latex, colour) {
+  var e = document.getElementById("e");
+  document.body.style.color = colour;
+  try {
+    katex.render(latex, e, { displayMode: true, throwOnError: true, trust: false, strict: "ignore", maxExpand: 200 });
+  } catch (error) {
+    e.textContent = "";
+    return -1;
+  }
+  return Math.ceil(e.getBoundingClientRect().height);
+}
+</script>
+</body>
+</html>

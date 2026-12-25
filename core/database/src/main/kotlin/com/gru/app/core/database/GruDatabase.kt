@@ -38,7 +38,7 @@ import java.io.File
         OutcomeEntity::class,
         MemoryEntity::class,
     ],
-    version = 18,
+    version = 19,
     exportSchema = true,
 )
 // One accessor for each DAO is all this class holds.
@@ -115,6 +115,7 @@ internal abstract class GruDatabase : RoomDatabase() {
                     MIGRATION_15_16,
                     MIGRATION_16_17,
                     MIGRATION_17_18,
+                    MIGRATION_18_19,
                 ).addCallback(createChunkIndex)
                 .build()
         }

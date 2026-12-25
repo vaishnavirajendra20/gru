@@ -104,12 +104,17 @@ sealed interface MathInput {
         val strokes: List<Stroke>,
     ) : MathInput
 
+    /** A picture, or the [region] of one, holding a formula. */
     data class Image(
         val image: ImageRef,
+        val region: Box? = null,
     ) : MathInput
 }
 
 interface MathRecognitionProvider {
     /** Structured expressions, best first. */
     suspend fun recognize(input: MathInput): AppResult<List<RecognitionCandidate>>
+
+    /** Frees the model's memory; the next [recognize] loads it again. */
+    suspend fun release() {}
 }

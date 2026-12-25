@@ -30,4 +30,5 @@
     <string name="ask_summarised">The model now gets a summary of the earlier messages, not the messages themselves.</string>
     <string name="ask_left_out">Earlier messages are no longer sent to the model.</string>
     <string name="ask_add_to_page">Add to page</string>
+    <string name="equation_copy">Copy equation</string>
 </resources>

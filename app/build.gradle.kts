@@ -63,6 +63,7 @@ dependencies {
     implementation(project(":feature:settings"))
     implementation(project(":feature:tutor"))
     implementation(project(":ai:litert"))
+    implementation(project(":ai:math"))
     implementation(project(":ai:ocr"))
     implementation(libs.androidx.work.runtime.ktx)
     implementation(libs.androidx.hilt.work)

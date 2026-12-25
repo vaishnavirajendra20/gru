@@ -157,4 +157,5 @@
     <string name="chat_hint_practice">Try a similar one: %1$s</string>
     <string name="chat_mistake">Look again at: %1$s</string>
     <string name="chat_mistake_maybe">This may not match your file (judged by AI): %1$s</string>
+    <string name="equation_copy">Copy equation</string>
 </resources>

@@ -11,6 +11,8 @@ Updated 2026-12-22. Libraries are listed automatically in `dependencies.md` (`to
 | ms-marco-MiniLM-L6-v2 | optional reranker | Apache-2.0 | yes | yes | same | card |
 | e5-small-v2, bge-small-en-v1.5 | alternatives | MIT | yes | yes | keep notice | card |
 | PaddleOCR models (via RapidOCR) | OCR candidate | Apache-2.0 | yes | yes | licence copy | package listing; model files' own licence UNVERIFIED |
+| Pix2Text-MFR 1.5 (`breezedeus/pix2text-mfr-1.5`) | catalogue, optional (D-073); not bundled, its token list is | MIT | yes | yes | keep notice; training data not named by the card | card |
+| KaTeX 0.19.1 (script, styles, fonts) | bundled (D-073) | MIT | yes | yes | licence copy bundled | LICENSE file in the npm package |
 | ONNX Runtime | planned | MIT | yes | yes | keep notice | package listing |
 | Whisper tiny.en, whisper.cpp | pick | MIT | yes | yes | keep notice | card |
 | Kokoro-82M, sherpa-onnx | TTS alternative | Apache-2.0 | yes | yes | espeak-ng (GPL) dependency UNCONFIRMED: do not ship | card |

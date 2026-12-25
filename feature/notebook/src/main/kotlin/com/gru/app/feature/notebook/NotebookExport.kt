@@ -14,6 +14,7 @@ import com.gru.app.core.model.BlockKind
 import com.gru.app.core.model.InkFile
 import com.gru.app.core.model.InkSheet
 import com.gru.app.core.model.InkSvg
+import com.gru.app.core.model.Latex
 import com.gru.app.core.model.NoteBlock
 import com.gru.app.core.model.NotePage
 import com.gru.app.core.model.Notebook
@@ -61,7 +62,7 @@ class NotebookExport(
                 entry.blocks.forEach { block ->
                     labels[block.kind]?.let { sheet.text(it, TEXT, bold = true) }
                     block.image?.let { put(sheet, block.kind, picture(it)) }
-                    if (block.text.isNotEmpty()) sheet.text(block.text, TEXT)
+                    if (block.text.isNotEmpty()) sheet.text(Latex.readable(block.text), TEXT)
                     entry.sources[block.id]?.let { sheet.text(it, TEXT) }
                     sheet.space()
                 }
