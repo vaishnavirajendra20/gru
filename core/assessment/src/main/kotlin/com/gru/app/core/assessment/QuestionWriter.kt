@@ -55,4 +55,13 @@ class QuestionWriter(
     }
 }
 
-internal fun makersWith(generator: StructuredGenerator): List<QuestionMaker> = listOf(FormulaMcq(), ModelMcq(generator), TermMcq())
+internal fun makersWith(generator: StructuredGenerator): List<QuestionMaker> =
+    listOf(
+        FormulaMcq(),
+        ModelMcq(generator),
+        TermMcq(),
+        TrueFalse(),
+        TermDefinition(),
+        ModelOpen(generator, QuestionType.SHORT, "a short-answer question about a reason or a relationship"),
+        ReasonShort(),
+    )

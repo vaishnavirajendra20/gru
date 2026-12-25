@@ -142,7 +142,7 @@ Gate status: NOT PASSED
 |---|---|---|---|
 | 7.1 | Test configuration | DONE | Request and presets, spread over the chosen pages, test tables (database 20), past-paper reader, setup screen (not yet in the app's navigation, see 7.7). No syllabus mapping (D-079). |
 | 7.2 | MCQ generation | DONE | Model-written questions checked by rules and a blind second answering pass; questions built from the passage (terms, formulas computed by the maths engine) cover for it. Real-model figures with 7.6. Sample review by a teacher skipped (owner decision). |
-| 7.3 | Short-answer generation | TODO | |
+| 7.3 | Short-answer generation | DONE | Definition, reason and true/false-with-justification questions from the passage; model-written short questions kept only when every point is in the passage. |
 | 7.4 | Comprehensive questions | TODO | |
 | 7.5 | Application and scenario questions | TODO | |
 | 7.6 | Progressive difficulty | TODO | |
