@@ -684,3 +684,10 @@ Date: 2026-12-25 | Part: 5.9 | Status: accepted
 - Session memory is what already exists: the last answers (5.7), the saved problem attempts (5.5) and the Tutor tab's rolling summary (2.5).
 Versions: dbSchema 18.0.0.
 Links: `core/memory/LearningMemory.kt`, `PreferenceExtractor.kt`, `core/database/Memories.kt`, `feature/settings/MemoryScreen.kt`.
+
+## D-067 - The tutor baseline, and no tester trial for now
+Date: 2026-12-25 | Part: 5.10 | Status: accepted
+- The owner decided there is no testing with people for now. T5.10.4 (run the trial) is not done; its plan and success criteria are written beforehand in `docs/eval/TUTOR_TRIAL.md` and queued (Q-046). Nothing was fed back into the library from testers (T5.10.5).
+- The figures of this run are the tutor's baseline. A baseline means "not to get worse", not "good enough": solving new problems (0 of 8) and spotting wrong statements (1 of 9) are poor with Qwen3 0.6B. Verified maths (Stage 6) and a larger model are the routes to better.
+- The tutor suite is its own command and not part of `eval_full.py`, which compares retrieval datasets; run both on a model, prompt or rule change.
+Links: `tools/eval_tutor_all.py`, `docs/eval-results/stage5/tutor-baseline.json`, `docs/eval/HOWTO.md`.

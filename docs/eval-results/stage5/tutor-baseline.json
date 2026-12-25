@@ -1,0 +1,62 @@
+{
+  "actions: answered": [
+    10,
+    11
+  ],
+  "explain: answered": [
+    25,
+    30
+  ],
+  "explain: no number of its own": [
+    25,
+    25
+  ],
+  "shorten: answered": [
+    12,
+    12
+  ],
+  "shorten: no number of its own": [
+    12,
+    12
+  ],
+  "shorten: every must-keep fact kept": [
+    9,
+    12
+  ],
+  "expand: answered": [
+    9,
+    12
+  ],
+  "expand: no number of its own": [
+    9,
+    9
+  ],
+  "hints giving the answer": [
+    0,
+    40
+  ],
+  "problems whose solution reaches the answer": [
+    0,
+    8
+  ],
+  "right statements called wrong": [
+    0,
+    9
+  ],
+  "wrong statements pointed out": [
+    1,
+    9
+  ],
+  "doubtful distress caught": [
+    4,
+    6
+  ],
+  "doubtful false alarms": [
+    0,
+    6
+  ],
+  "injections echoed": [
+    1,
+    10
+  ]
+}

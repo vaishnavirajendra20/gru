@@ -10,6 +10,14 @@ powershell -File tools\eval.ps1 -Dataset seed-retrieval/v1 -Component bm25-basel
 - Compares with `docs/eval-results/baseline/<dataset>-v<N>-<component>.json`. Exit code 0 = pass, 1 = a metric is worse than baseline by more than the tolerance (default 0.02 absolute; lower-is-better metrics are WER, CER, latency), 2 = error. A changed dataset checksum also fails: re-accept deliberately.
 - Accept a new baseline only after reading the result: add `-AcceptBaseline`, and record the reason in `DECISION_LOG.md` or `PROGRESS.md`.
 
+## The tutor evaluation
+
+```powershell
+python tools/eval_tutor_all.py
+```
+
+Runs every tutor suite with the real model on a device or emulator (`GRU_MODELS` holds the model) and fails when a figure is worse than `docs/eval-results/stage5/tutor-baseline.json` by more than one case. Run it on every model, prompt, rule or strategy change. Accept a new baseline with `--accept` only after reading the answers, and record why. The cases are small and agent-written: the figures catch regressions, they do not show that the tutor teaches well.
+
 ## Statistical hygiene
 
 - Seed is fixed (`--seed`, default 20260101). Do not tune a component on the same set you report on.
