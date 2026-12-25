@@ -6,8 +6,10 @@ import com.gru.app.core.model.QuestionType
 import com.gru.app.core.verification.ExactEngine
 import com.gru.app.core.verification.MathResult
 import com.gru.app.core.verification.shown
+import com.gru.app.core.verification.significant
 
 private val RELATION = Regex("\\b([A-Za-z]) ?= ?([A-Za-z]) ?([*×/÷]) ?([A-Za-z])\\b")
+private const val FIGURES = 3
 private val VALUES = listOf(2, 3, 4, 5, 6, 8)
 
 /** A relation "y = a * b" or "y = a / b" a passage states, with what it calls each letter. */
@@ -66,7 +68,7 @@ class FormulaMcq : QuestionMaker {
             listOf(
                 (a + b).toString() to "Added the two values instead.",
                 (a - b).toString() to "Subtracted one value from the other.",
-                (if (formula.divides) a * b else a.toDouble() / b).let { shown(it.toDouble()) } to "Used the inverse operation.",
+                (if (formula.divides) (a * b).toString() else significant(a.toDouble() / b, FIGURES)) to "Used the inverse operation.",
             )
         val wrong = slips.filter { it.first != value }.distinctBy { it.first }
         val question =

@@ -22,6 +22,7 @@ dependencies {
     androidTestImplementation(project(":core:database"))
     androidTestImplementation(project(":ai:embedding"))
     androidTestImplementation(project(":core:ai-api"))
+    androidTestImplementation(project(":core:assessment"))
     androidTestImplementation(project(":core:common"))
     androidTestImplementation(project(":core:model"))
     androidTestImplementation(project(":core:memory"))

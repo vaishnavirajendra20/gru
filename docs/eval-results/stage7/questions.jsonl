@@ -1,0 +1,300 @@
+{"id":"qg-001","maker":"model-mcq","ms":12104,"made":true,"text":"What does a body with a larger mass need to do?","options":["It needs a smaller mass to change its velocity","It needs a larger mass to change its velocity","It needs a smaller force to change its velocity","It needs a larger force to change its velocity"],"correct":3,"points":["It needs a larger force to change its velocity"],"quote":"A body with a larger mass needs a larger force to change its velocity."}
+{"id":"qg-001","maker":"model-short","ms":6579,"made":false}
+{"id":"qg-001","maker":"model-long","ms":5905,"made":false}
+{"id":"qg-001","maker":"model-compare","ms":6387,"made":false}
+{"id":"qg-001","maker":"model-scenario","ms":9070,"made":true,"text":"A car is moving at a constant speed on a straight road. The driver applies the brakes, and the car stops. Which speed is faster, and why?","options":[],"points":["The car has a larger mass","A larger mass requires a larger force to stop it"],"quote":"A body with a larger mass needs a larger force to change its velocity."}
+{"id":"qg-001","maker":"rule-term-mcq","ms":3,"made":true,"text":"Which term is meant by: \"the tendency of a body to resist any change in its state of rest or of uniform motion\"?","options":["momentum","inertia","refraction","power"],"correct":1,"points":["inertia"],"quote":"Inertia is the tendency of a body to resist any change in its state of rest or of uniform motion."}
+{"id":"qg-001","maker":"rule-formula-mcq","ms":1,"made":false}
+{"id":"qg-001","maker":"rule-true-false","ms":2,"made":true,"text":"True or false, and why: \"Inertia is the tendency of a body to resist any change in its state of rest or of uniform motion.\"","options":["True","False"],"correct":0,"points":["True","Inertia is the tendency of a body to resist any change in its state of rest or of uniform motion."],"quote":"Inertia is the tendency of a body to resist any change in its state of rest or of uniform motion."}
+{"id":"qg-001","maker":"rule-definition","ms":0,"made":true,"text":"What is meant by inertia?","options":[],"points":["Inertia is the tendency of a body to resist any change in its state of rest or of uniform motion"],"quote":"Inertia is the tendency of a body to resist any change in its state of rest or of uniform motion."}
+{"id":"qg-001","maker":"rule-reason","ms":1,"made":false}
+{"id":"qg-001","maker":"rule-explain","ms":3,"made":true,"text":"Explain inertia in your own words, giving the main points.","options":[],"points":["Inertia is the tendency of a body to resist any change in its state of rest or of uniform motion.","Mass is a measure of the inertia of a body.","A body with a larger mass needs a larger force to change its velocity."],"quote":"Inertia is the tendency of a body to resist any change in its state of rest or of uniform motion."}
+{"id":"qg-001","maker":"rule-compare","ms":1,"made":true,"text":"Compare inertia and mass: say what each is and how they differ.","options":[],"points":["Inertia is the tendency of a body to resist any change in its state of rest or of uniform motion","Mass is a measure of the inertia of a body"],"quote":"Inertia is the tendency of a body to resist any change in its state of rest or of uniform motion."}
+{"id":"qg-001","maker":"rule-problem","ms":0,"made":false}
+{"id":"qg-001","maker":"rule-parts","ms":0,"made":false}
+{"id":"qg-001","maker":"rule-classmate","ms":1,"made":false}
+{"id":"qg-002","maker":"model-mcq","ms":7385,"made":false}
+{"id":"qg-002","maker":"model-short","ms":6171,"made":false}
+{"id":"qg-002","maker":"model-long","ms":6107,"made":false}
+{"id":"qg-002","maker":"model-compare","ms":5912,"made":false}
+{"id":"qg-002","maker":"model-scenario","ms":10684,"made":false}
+{"id":"qg-002","maker":"rule-term-mcq","ms":2,"made":true,"text":"Which term is meant by: \"the product of the mass of a body and its velocity\"?","options":["power","momentum","resistance","inertia"],"correct":1,"points":["momentum"],"quote":"Momentum is the product of the mass of a body and its velocity."}
+{"id":"qg-002","maker":"rule-formula-mcq","ms":0,"made":false}
+{"id":"qg-002","maker":"rule-true-false","ms":1,"made":true,"text":"True or false, and why: \"The total momentum of an isolated system stays constant because the internal forces cancel in pairs.\"","options":["True","False"],"correct":0,"points":["True","The total momentum of an isolated system stays constant because the internal forces cancel in pairs."],"quote":"The total momentum of an isolated system stays constant because the internal forces cancel in pairs."}
+{"id":"qg-002","maker":"rule-definition","ms":0,"made":true,"text":"What is meant by momentum?","options":[],"points":["Momentum is the product of the mass of a body and its velocity"],"quote":"Momentum is the product of the mass of a body and its velocity."}
+{"id":"qg-002","maker":"rule-reason","ms":0,"made":true,"text":"Explain why this is so: \"The total momentum of an isolated system stays constant\".","options":[],"points":["The internal forces cancel in pairs"],"quote":"The total momentum of an isolated system stays constant because the internal forces cancel in pairs."}
+{"id":"qg-002","maker":"rule-explain","ms":0,"made":false}
+{"id":"qg-002","maker":"rule-compare","ms":0,"made":false}
+{"id":"qg-002","maker":"rule-problem","ms":0,"made":false}
+{"id":"qg-002","maker":"rule-parts","ms":0,"made":false}
+{"id":"qg-002","maker":"rule-classmate","ms":1,"made":true,"text":"While revising, a classmate says: \"The total momentum of an isolated system stays changing because the internal forces cancel in pairs.\" Are they right? Explain what you would tell them.","options":[],"points":["No, that is not right","The total momentum of an isolated system stays constant because the internal forces cancel in pairs."],"quote":"The total momentum of an isolated system stays constant because the internal forces cancel in pairs."}
+{"id":"qg-003","maker":"model-mcq","ms":7235,"made":false}
+{"id":"qg-003","maker":"model-short","ms":5963,"made":false}
+{"id":"qg-003","maker":"model-long","ms":5874,"made":false}
+{"id":"qg-003","maker":"model-compare","ms":6024,"made":false}
+{"id":"qg-003","maker":"model-scenario","ms":8858,"made":false}
+{"id":"qg-003","maker":"rule-term-mcq","ms":1,"made":false}
+{"id":"qg-003","maker":"rule-formula-mcq","ms":6,"made":true,"text":"Using F = m * a, what is force (F) when mass (m) = 4 and acceleration (a) = 3?","options":["1","12","1.333333333","7"],"correct":1,"points":["12"],"quote":"The formula F = m * a gives the resultant force on a body."}
+{"id":"qg-003","maker":"rule-true-false","ms":1,"made":true,"text":"True or false, and why: \"The formula F = m * a gives the resultant force on a body.\"","options":["True","False"],"correct":0,"points":["True","The formula F = m * a gives the resultant force on a body."],"quote":"The formula F = m * a gives the resultant force on a body."}
+{"id":"qg-003","maker":"rule-definition","ms":0,"made":false}
+{"id":"qg-003","maker":"rule-reason","ms":0,"made":false}
+{"id":"qg-003","maker":"rule-explain","ms":0,"made":false}
+{"id":"qg-003","maker":"rule-compare","ms":1,"made":false}
+{"id":"qg-003","maker":"rule-problem","ms":1,"made":true,"text":"Calculate force (F) when mass (m) = 5 and acceleration (a) = 3. Show your working.","options":[],"points":["F = m * a","15"],"quote":"The formula F = m * a gives the resultant force on a body."}
+{"id":"qg-003","maker":"rule-parts","ms":0,"made":false}
+{"id":"qg-003","maker":"rule-classmate","ms":2,"made":false}
+{"id":"qg-004","maker":"model-mcq","ms":7254,"made":false}
+{"id":"qg-004","maker":"model-short","ms":5875,"made":false}
+{"id":"qg-004","maker":"model-long","ms":6072,"made":false}
+{"id":"qg-004","maker":"model-compare","ms":6041,"made":false}
+{"id":"qg-004","maker":"model-scenario","ms":8038,"made":false}
+{"id":"qg-004","maker":"rule-term-mcq","ms":2,"made":true,"text":"Which term is meant by: \"the rate at which work is done\"?","options":["resistance","momentum","mass","power"],"correct":3,"points":["power"],"quote":"Power is the rate at which work is done."}
+{"id":"qg-004","maker":"rule-formula-mcq","ms":2,"made":true,"text":"Using P = W \/ t, what is P when W = 15 and t = 3?","options":["18","5","12","45"],"correct":1,"points":["5"],"quote":"The formula P = W \/ t gives the average power."}
+{"id":"qg-004","maker":"rule-true-false","ms":1,"made":true,"text":"True or false, and why: \"Work is done when a force moves its point of application in the direction of the force.\"","options":["True","False"],"correct":0,"points":["True","Work is done when a force moves its point of application in the direction of the force."],"quote":"Work is done when a force moves its point of application in the direction of the force."}
+{"id":"qg-004","maker":"rule-definition","ms":1,"made":true,"text":"What is meant by power?","options":[],"points":["Power is the rate at which work is done"],"quote":"Power is the rate at which work is done."}
+{"id":"qg-004","maker":"rule-reason","ms":0,"made":false}
+{"id":"qg-004","maker":"rule-explain","ms":2,"made":true,"text":"Explain power in your own words, giving the main points.","options":[],"points":["Work is done when a force moves its point of application in the direction of the force.","Power is the rate at which work is done.","The formula P = W \/ t gives the average power."],"quote":"Work is done when a force moves its point of application in the direction of the force."}
+{"id":"qg-004","maker":"rule-compare","ms":1,"made":false}
+{"id":"qg-004","maker":"rule-problem","ms":1,"made":true,"text":"Calculate P when W = 18 and t = 3. Show your working.","options":[],"points":["P = W \/ t","6"],"quote":"The formula P = W \/ t gives the average power."}
+{"id":"qg-004","maker":"rule-parts","ms":0,"made":false}
+{"id":"qg-004","maker":"rule-classmate","ms":2,"made":false}
+{"id":"qg-005","maker":"model-mcq","ms":7285,"made":false}
+{"id":"qg-005","maker":"model-short","ms":6203,"made":false}
+{"id":"qg-005","maker":"model-long","ms":6393,"made":false}
+{"id":"qg-005","maker":"model-compare","ms":6653,"made":true,"text":"Why does a transformer have a soft iron core?","options":[],"points":["The core is laminated to reduce eddy currents","Soft iron is used to efficiently transfer magnetic energy from the primary to the secondary coil"],"quote":"The core is laminated because this reduces the energy lost to eddy currents."}
+{"id":"qg-005","maker":"model-scenario","ms":14553,"made":false}
+{"id":"qg-005","maker":"rule-term-mcq","ms":0,"made":false}
+{"id":"qg-005","maker":"rule-formula-mcq","ms":0,"made":false}
+{"id":"qg-005","maker":"rule-true-false","ms":1,"made":true,"text":"True or false, and why: \"A transformer consists of a primary coil, a secondary coil and a soft iron core.\"","options":["True","False"],"correct":0,"points":["True","A transformer consists of a primary coil, a secondary coil and a soft iron core."],"quote":"A transformer consists of a primary coil, a secondary coil and a soft iron core."}
+{"id":"qg-005","maker":"rule-definition","ms":1,"made":false}
+{"id":"qg-005","maker":"rule-reason","ms":0,"made":true,"text":"Explain why this is so: \"The core is laminated\".","options":[],"points":["This reduces the energy lost to eddy currents"],"quote":"The core is laminated because this reduces the energy lost to eddy currents."}
+{"id":"qg-005","maker":"rule-explain","ms":0,"made":false}
+{"id":"qg-005","maker":"rule-compare","ms":0,"made":false}
+{"id":"qg-005","maker":"rule-problem","ms":0,"made":false}
+{"id":"qg-005","maker":"rule-parts","ms":0,"made":true,"text":"Name the labelled parts you would draw on a diagram of a transformer.","options":[],"points":["primary coil","secondary coil","soft iron core"],"quote":"A transformer consists of a primary coil, a secondary coil and a soft iron core."}
+{"id":"qg-005","maker":"rule-classmate","ms":1,"made":false}
+{"id":"qg-006","maker":"model-mcq","ms":7451,"made":false}
+{"id":"qg-006","maker":"model-short","ms":5971,"made":false}
+{"id":"qg-006","maker":"model-long","ms":6096,"made":false}
+{"id":"qg-006","maker":"model-compare","ms":7078,"made":false}
+{"id":"qg-006","maker":"model-scenario","ms":12400,"made":false}
+{"id":"qg-006","maker":"rule-term-mcq","ms":5,"made":true,"text":"Which term is meant by: \"the opposition of a conductor to the flow of current\"?","options":["power","current","resistance","momentum"],"correct":2,"points":["resistance"],"quote":"Resistance is the opposition of a conductor to the flow of current."}
+{"id":"qg-006","maker":"rule-formula-mcq","ms":0,"made":false}
+{"id":"qg-006","maker":"rule-true-false","ms":1,"made":true,"text":"True or false, and why: \"The resistance of a metal increases when its temperature increases.\"","options":["True","False"],"correct":0,"points":["True","The resistance of a metal increases when its temperature increases."],"quote":"The resistance of a metal increases when its temperature increases."}
+{"id":"qg-006","maker":"rule-definition","ms":1,"made":true,"text":"What is meant by resistance?","options":[],"points":["Resistance is the opposition of a conductor to the flow of current"],"quote":"Resistance is the opposition of a conductor to the flow of current."}
+{"id":"qg-006","maker":"rule-reason","ms":0,"made":false}
+{"id":"qg-006","maker":"rule-explain","ms":2,"made":true,"text":"Explain current in your own words, giving the main points.","options":[],"points":["Current is the rate of flow of electric charge.","Resistance is the opposition of a conductor to the flow of current.","The resistance of a metal increases when its temperature increases."],"quote":"Current is the rate of flow of electric charge."}
+{"id":"qg-006","maker":"rule-compare","ms":0,"made":true,"text":"Compare current and resistance: say what each is and how they differ.","options":[],"points":["Current is the rate of flow of electric charge","Resistance is the opposition of a conductor to the flow of current"],"quote":"Current is the rate of flow of electric charge."}
+{"id":"qg-006","maker":"rule-problem","ms":0,"made":false}
+{"id":"qg-006","maker":"rule-parts","ms":0,"made":false}
+{"id":"qg-006","maker":"rule-classmate","ms":2,"made":false}
+{"id":"qg-007","maker":"model-mcq","ms":7374,"made":false}
+{"id":"qg-007","maker":"model-short","ms":6323,"made":false}
+{"id":"qg-007","maker":"model-long","ms":5846,"made":false}
+{"id":"qg-007","maker":"model-compare","ms":5951,"made":false}
+{"id":"qg-007","maker":"model-scenario","ms":6462,"made":true,"text":"A light ray passes from air into water. The light bends towards the normal. Why does it bend?","options":[],"points":["The light bends towards the normal because it travels more slowly in water compared to air."],"quote":"Light bends towards the normal when it enters a denser medium, because it travels more slowly there."}
+{"id":"qg-007","maker":"rule-term-mcq","ms":3,"made":true,"text":"Which term is meant by: \"the change in direction of light when it passes from one medium into another\"?","options":["refraction","inertia","mass","current"],"correct":0,"points":["refraction"],"quote":"Refraction is the change in direction of light when it passes from one medium into another."}
+{"id":"qg-007","maker":"rule-formula-mcq","ms":0,"made":false}
+{"id":"qg-007","maker":"rule-true-false","ms":2,"made":true,"text":"True or false, and why: \"Refraction is the change in direction of light when it passes from one medium into another.\"","options":["True","False"],"correct":0,"points":["True","Refraction is the change in direction of light when it passes from one medium into another."],"quote":"Refraction is the change in direction of light when it passes from one medium into another."}
+{"id":"qg-007","maker":"rule-definition","ms":0,"made":true,"text":"What is meant by refraction?","options":[],"points":["Refraction is the change in direction of light when it passes from one medium into another"],"quote":"Refraction is the change in direction of light when it passes from one medium into another."}
+{"id":"qg-007","maker":"rule-reason","ms":0,"made":true,"text":"Explain why this is so: \"Light bends towards the normal when it enters a denser medium\".","options":[],"points":["It travels more slowly there"],"quote":"Light bends towards the normal when it enters a denser medium, because it travels more slowly there."}
+{"id":"qg-007","maker":"rule-explain","ms":0,"made":false}
+{"id":"qg-007","maker":"rule-compare","ms":0,"made":false}
+{"id":"qg-007","maker":"rule-problem","ms":0,"made":false}
+{"id":"qg-007","maker":"rule-parts","ms":0,"made":false}
+{"id":"qg-007","maker":"rule-classmate","ms":2,"made":true,"text":"While revising, a classmate says: \"Light bends away from the normal when it enters a denser medium, because it travels more slowly there.\" Are they right? Explain what you would tell them.","options":[],"points":["No, that is not right","Light bends towards the normal when it enters a denser medium, because it travels more slowly there."],"quote":"Light bends towards the normal when it enters a denser medium, because it travels more slowly there."}
+{"id":"qg-008","maker":"model-mcq","ms":7307,"made":false}
+{"id":"qg-008","maker":"model-short","ms":5986,"made":false}
+{"id":"qg-008","maker":"model-long","ms":5813,"made":false}
+{"id":"qg-008","maker":"model-compare","ms":6642,"made":false}
+{"id":"qg-008","maker":"model-scenario","ms":10399,"made":true,"text":"A student uses a catalyst to increase the rate of a chemical reaction. The catalyst is placed in a beaker containing a solution. The student observes that the reaction proceeds faster. Which factor is responsible for this change?","options":[],"points":["The catalyst provides a lower activation energy","It increases the rate of the reaction by providing a more efficient pathway for the reaction to occur"],"quote":"It works by providing a route with a lower activation energy."}
+{"id":"qg-008","maker":"rule-term-mcq","ms":2,"made":true,"text":"Which term is meant by: \"a substance that increases the rate of a reaction without being used up\"?","options":["reduction","oxidation","catalyst","isotope"],"correct":2,"points":["catalyst"],"quote":"A catalyst is a substance that increases the rate of a reaction without being used up."}
+{"id":"qg-008","maker":"rule-formula-mcq","ms":0,"made":false}
+{"id":"qg-008","maker":"rule-true-false","ms":1,"made":true,"text":"True or false, and why: \"It works by providing a route with a lower activation energy.\"","options":["True","False"],"correct":0,"points":["True","It works by providing a route with a lower activation energy."],"quote":"It works by providing a route with a lower activation energy."}
+{"id":"qg-008","maker":"rule-definition","ms":0,"made":true,"text":"What is meant by catalyst?","options":[],"points":["Catalyst is a substance that increases the rate of a reaction without being used up"],"quote":"A catalyst is a substance that increases the rate of a reaction without being used up."}
+{"id":"qg-008","maker":"rule-reason","ms":0,"made":false}
+{"id":"qg-008","maker":"rule-explain","ms":0,"made":false}
+{"id":"qg-008","maker":"rule-compare","ms":0,"made":false}
+{"id":"qg-008","maker":"rule-problem","ms":0,"made":false}
+{"id":"qg-008","maker":"rule-parts","ms":0,"made":false}
+{"id":"qg-008","maker":"rule-classmate","ms":0,"made":true,"text":"While revising, a classmate says: \"A catalyst is a substance that decreases the rate of a reaction without being used up.\" Are they right? Explain what you would tell them.","options":[],"points":["No, that is not right","A catalyst is a substance that increases the rate of a reaction without being used up."],"quote":"A catalyst is a substance that increases the rate of a reaction without being used up."}
+{"id":"qg-009","maker":"model-mcq","ms":7097,"made":false}
+{"id":"qg-009","maker":"model-short","ms":5805,"made":false}
+{"id":"qg-009","maker":"model-long","ms":5923,"made":false}
+{"id":"qg-009","maker":"model-compare","ms":6072,"made":false}
+{"id":"qg-009","maker":"model-scenario","ms":12614,"made":false}
+{"id":"qg-009","maker":"rule-term-mcq","ms":3,"made":true,"text":"Which term is meant by: \"a proton donor\"?","options":["isotope","reduction","base","acid"],"correct":3,"points":["acid"],"quote":"An acid is a proton donor and a base is a proton acceptor."}
+{"id":"qg-009","maker":"rule-formula-mcq","ms":0,"made":false}
+{"id":"qg-009","maker":"rule-true-false","ms":1,"made":true,"text":"True or false, and why: \"An acid is a proton acceptor and a base is a proton acceptor.\"","options":["True","False"],"correct":1,"points":["False","An acid is a proton donor and a base is a proton acceptor."],"quote":"An acid is a proton donor and a base is a proton acceptor."}
+{"id":"qg-009","maker":"rule-definition","ms":1,"made":true,"text":"What is meant by acid?","options":[],"points":["Acid is a proton donor"],"quote":"An acid is a proton donor and a base is a proton acceptor."}
+{"id":"qg-009","maker":"rule-reason","ms":0,"made":false}
+{"id":"qg-009","maker":"rule-explain","ms":0,"made":false}
+{"id":"qg-009","maker":"rule-compare","ms":1,"made":true,"text":"Compare acid and base: say what each is and how they differ.","options":[],"points":["Acid is a proton donor","Base is a proton acceptor"],"quote":"An acid is a proton donor and a base is a proton acceptor."}
+{"id":"qg-009","maker":"rule-problem","ms":0,"made":false}
+{"id":"qg-009","maker":"rule-parts","ms":0,"made":false}
+{"id":"qg-009","maker":"rule-classmate","ms":1,"made":true,"text":"While revising, a classmate says: \"An acid is a proton acceptor and a base is a proton acceptor.\" Are they right? Explain what you would tell them.","options":[],"points":["No, that is not right","An acid is a proton donor and a base is a proton acceptor."],"quote":"An acid is a proton donor and a base is a proton acceptor."}
+{"id":"qg-010","maker":"model-mcq","ms":6775,"made":false}
+{"id":"qg-010","maker":"model-short","ms":7082,"made":false}
+{"id":"qg-010","maker":"model-long","ms":8370,"made":false}
+{"id":"qg-010","maker":"model-compare","ms":5165,"made":true,"text":"What happens during a redox reaction?","options":[],"points":["Oxidation is the loss of electrons","Reduction is the gain of electrons"],"quote":"Oxidation is the loss of electrons and reduction is the gain of electrons."}
+{"id":"qg-010","maker":"model-scenario","ms":23980,"made":false}
+{"id":"qg-010","maker":"rule-term-mcq","ms":3,"made":true,"text":"Which term is meant by: \"the gain of electrons\"?","options":["base","oxidation","reduction","catalyst"],"correct":2,"points":["reduction"],"quote":"Oxidation is the loss of electrons and reduction is the gain of electrons."}
+{"id":"qg-010","maker":"rule-formula-mcq","ms":0,"made":false}
+{"id":"qg-010","maker":"rule-true-false","ms":1,"made":true,"text":"True or false, and why: \"In a redox reaction the two happen together, so that no electrons are left over.\"","options":["True","False"],"correct":0,"points":["True","In a redox reaction the two happen together, so that no electrons are left over."],"quote":"In a redox reaction the two happen together, so that no electrons are left over."}
+{"id":"qg-010","maker":"rule-definition","ms":1,"made":true,"text":"What is meant by reduction?","options":[],"points":["Reduction is the gain of electrons"],"quote":"Oxidation is the loss of electrons and reduction is the gain of electrons."}
+{"id":"qg-010","maker":"rule-reason","ms":1,"made":false}
+{"id":"qg-010","maker":"rule-explain","ms":0,"made":false}
+{"id":"qg-010","maker":"rule-compare","ms":0,"made":true,"text":"Compare oxidation and reduction: say what each is and how they differ.","options":[],"points":["Oxidation is the loss of electrons","Reduction is the gain of electrons"],"quote":"Oxidation is the loss of electrons and reduction is the gain of electrons."}
+{"id":"qg-010","maker":"rule-problem","ms":0,"made":false}
+{"id":"qg-010","maker":"rule-parts","ms":1,"made":false}
+{"id":"qg-010","maker":"rule-classmate","ms":2,"made":true,"text":"While revising, a classmate says: \"Oxidation is the loss of electrons and reduction is the loss of electrons.\" Are they right? Explain what you would tell them.","options":[],"points":["No, that is not right","Oxidation is the loss of electrons and reduction is the gain of electrons."],"quote":"Oxidation is the loss of electrons and reduction is the gain of electrons."}
+{"id":"qg-011","maker":"model-mcq","ms":9793,"made":false}
+{"id":"qg-011","maker":"model-short","ms":5875,"made":false}
+{"id":"qg-011","maker":"model-long","ms":5922,"made":false}
+{"id":"qg-011","maker":"model-compare","ms":5923,"made":false}
+{"id":"qg-011","maker":"model-scenario","ms":12608,"made":false}
+{"id":"qg-011","maker":"rule-term-mcq","ms":3,"made":true,"text":"Which term is meant by: \"an atom of an element with the same number of protons but a different number of neutrons\"?","options":["catalyst","oxidation","isotope","base"],"correct":2,"points":["isotope"],"quote":"An isotope is an atom of an element with the same number of protons but a different number of neutrons."}
+{"id":"qg-011","maker":"rule-formula-mcq","ms":0,"made":false}
+{"id":"qg-011","maker":"rule-true-false","ms":1,"made":true,"text":"True or false, and why: \"An isotope is an atom of an element with the different number of protons but a different number of neutrons.\"","options":["True","False"],"correct":1,"points":["False","An isotope is an atom of an element with the same number of protons but a different number of neutrons."],"quote":"An isotope is an atom of an element with the same number of protons but a different number of neutrons."}
+{"id":"qg-011","maker":"rule-definition","ms":1,"made":true,"text":"What is meant by isotope?","options":[],"points":["Isotope is an atom of an element with the same number of protons but a different number of neutrons"],"quote":"An isotope is an atom of an element with the same number of protons but a different number of neutrons."}
+{"id":"qg-011","maker":"rule-reason","ms":1,"made":true,"text":"Explain why this is so: \"Isotopes have the same chemical properties\".","options":[],"points":["They have the same number of electrons"],"quote":"Isotopes have the same chemical properties because they have the same number of electrons."}
+{"id":"qg-011","maker":"rule-explain","ms":0,"made":false}
+{"id":"qg-011","maker":"rule-compare","ms":1,"made":false}
+{"id":"qg-011","maker":"rule-problem","ms":1,"made":false}
+{"id":"qg-011","maker":"rule-parts","ms":0,"made":false}
+{"id":"qg-011","maker":"rule-classmate","ms":1,"made":true,"text":"While revising, a classmate says: \"An isotope is an atom of an element with the different number of protons but a different number of neutrons.\" Are they right? Explain what you would tell them.","options":[],"points":["No, that is not right","An isotope is an atom of an element with the same number of protons but a different number of neutrons."],"quote":"An isotope is an atom of an element with the same number of protons but a different number of neutrons."}
+{"id":"qg-012","maker":"model-mcq","ms":7143,"made":false}
+{"id":"qg-012","maker":"model-short","ms":5817,"made":false}
+{"id":"qg-012","maker":"model-long","ms":5920,"made":false}
+{"id":"qg-012","maker":"model-compare","ms":5793,"made":false}
+{"id":"qg-012","maker":"model-scenario","ms":9716,"made":true,"text":"A chemical reaction is observed to increase in rate when the temperature is raised. The rate depends on the temperature, but what is the reason behind this?","options":[],"points":["The rate of reaction increases with temperature because more particles have energy greater than the activation energy.","The higher the temperature, the more particles have energy, leading to a higher rate of reaction."],"quote":"The rate of a reaction increases when the temperature increases, because more particles have energy greater than the activation energy."}
+{"id":"qg-012","maker":"rule-term-mcq","ms":1,"made":false}
+{"id":"qg-012","maker":"rule-formula-mcq","ms":0,"made":false}
+{"id":"qg-012","maker":"rule-true-false","ms":0,"made":true,"text":"True or false, and why: \"The rate of a reaction increases when the temperature increases, because more particles have energy greater than the activation energy.\"","options":["True","False"],"correct":0,"points":["True","The rate of a reaction increases when the temperature increases, because more particles have energy greater than the activation energy."],"quote":"The rate of a reaction increases when the temperature increases, because more particles have energy greater than the activation energy."}
+{"id":"qg-012","maker":"rule-definition","ms":0,"made":false}
+{"id":"qg-012","maker":"rule-reason","ms":0,"made":true,"text":"Explain why this is so: \"The rate of a reaction increases when the temperature increases\".","options":[],"points":["More particles have energy greater than the activation energy"],"quote":"The rate of a reaction increases when the temperature increases, because more particles have energy greater than the activation energy."}
+{"id":"qg-012","maker":"rule-explain","ms":0,"made":false}
+{"id":"qg-012","maker":"rule-compare","ms":0,"made":false}
+{"id":"qg-012","maker":"rule-problem","ms":1,"made":false}
+{"id":"qg-012","maker":"rule-parts","ms":0,"made":false}
+{"id":"qg-012","maker":"rule-classmate","ms":2,"made":true,"text":"While revising, a classmate says: \"The rate of a reaction increases when the temperature increases, because more particles have energy smaller than the activation energy.\" Are they right? Explain what you would tell them.","options":[],"points":["No, that is not right","The rate of a reaction increases when the temperature increases, because more particles have energy greater than the activation energy."],"quote":"The rate of a reaction increases when the temperature increases, because more particles have energy greater than the activation energy."}
+{"id":"qg-013","maker":"model-mcq","ms":7174,"made":false}
+{"id":"qg-013","maker":"model-short","ms":5892,"made":false}
+{"id":"qg-013","maker":"model-long","ms":5771,"made":false}
+{"id":"qg-013","maker":"model-compare","ms":5903,"made":false}
+{"id":"qg-013","maker":"model-scenario","ms":10778,"made":false}
+{"id":"qg-013","maker":"rule-term-mcq","ms":0,"made":false}
+{"id":"qg-013","maker":"rule-formula-mcq","ms":2,"made":true,"text":"Using n = m \/ M, what is n when mass (m) = 10 and molar mass (M) = 5?","options":["5","15","50","2"],"correct":3,"points":["2"],"quote":"The formula n = m \/ M gives the amount of substance in moles."}
+{"id":"qg-013","maker":"rule-true-false","ms":1,"made":true,"text":"True or false, and why: \"The formula n = m \/ M gives the amount of substance in moles.\"","options":["True","False"],"correct":0,"points":["True","The formula n = m \/ M gives the amount of substance in moles."],"quote":"The formula n = m \/ M gives the amount of substance in moles."}
+{"id":"qg-013","maker":"rule-definition","ms":1,"made":false}
+{"id":"qg-013","maker":"rule-reason","ms":0,"made":false}
+{"id":"qg-013","maker":"rule-explain","ms":0,"made":false}
+{"id":"qg-013","maker":"rule-compare","ms":0,"made":false}
+{"id":"qg-013","maker":"rule-problem","ms":1,"made":true,"text":"Calculate n when mass (m) = 15 and molar mass (M) = 5. Show your working.","options":[],"points":["n = m \/ M","3"],"quote":"The formula n = m \/ M gives the amount of substance in moles."}
+{"id":"qg-013","maker":"rule-parts","ms":0,"made":false}
+{"id":"qg-013","maker":"rule-classmate","ms":1,"made":false}
+{"id":"qg-014","maker":"model-mcq","ms":7289,"made":false}
+{"id":"qg-014","maker":"model-short","ms":5803,"made":false}
+{"id":"qg-014","maker":"model-long","ms":5967,"made":false}
+{"id":"qg-014","maker":"model-compare","ms":5791,"made":false}
+{"id":"qg-014","maker":"model-scenario","ms":15164,"made":false}
+{"id":"qg-014","maker":"rule-term-mcq","ms":2,"made":true,"text":"Which term is meant by: \"a whole number greater than one that has exactly two factors\"?","options":["derivative of a function at a point","prime number","stationary point"],"correct":1,"points":["prime number"],"quote":"A prime number is a whole number greater than one that has exactly two factors."}
+{"id":"qg-014","maker":"rule-formula-mcq","ms":0,"made":false}
+{"id":"qg-014","maker":"rule-true-false","ms":1,"made":true,"text":"True or false, and why: \"The number one is not prime because it has only one factor.\"","options":["True","False"],"correct":0,"points":["True","The number one is not prime because it has only one factor."],"quote":"The number one is not prime because it has only one factor."}
+{"id":"qg-014","maker":"rule-definition","ms":1,"made":true,"text":"What is meant by prime number?","options":[],"points":["Prime number is a whole number greater than one that has exactly two factors"],"quote":"A prime number is a whole number greater than one that has exactly two factors."}
+{"id":"qg-014","maker":"rule-reason","ms":0,"made":true,"text":"Explain why this is so: \"The number one is not prime\".","options":[],"points":["It has only one factor"],"quote":"The number one is not prime because it has only one factor."}
+{"id":"qg-014","maker":"rule-explain","ms":0,"made":false}
+{"id":"qg-014","maker":"rule-compare","ms":0,"made":false}
+{"id":"qg-014","maker":"rule-problem","ms":0,"made":false}
+{"id":"qg-014","maker":"rule-parts","ms":0,"made":false}
+{"id":"qg-014","maker":"rule-classmate","ms":1,"made":true,"text":"While revising, a classmate says: \"A prime number is a whole number smaller than one that has exactly two factors.\" Are they right? Explain what you would tell them.","options":[],"points":["No, that is not right","A prime number is a whole number greater than one that has exactly two factors."],"quote":"A prime number is a whole number greater than one that has exactly two factors."}
+{"id":"qg-015","maker":"model-mcq","ms":6636,"made":false}
+{"id":"qg-015","maker":"model-short","ms":5824,"made":false}
+{"id":"qg-015","maker":"model-long","ms":5940,"made":false}
+{"id":"qg-015","maker":"model-compare","ms":5863,"made":false}
+{"id":"qg-015","maker":"model-scenario","ms":9092,"made":false}
+{"id":"qg-015","maker":"rule-term-mcq","ms":1,"made":false}
+{"id":"qg-015","maker":"rule-formula-mcq","ms":0,"made":false}
+{"id":"qg-015","maker":"rule-true-false","ms":1,"made":true,"text":"True or false, and why: \"The derivative of a function at a point is the gradient of the tangent to its graph at that point.\"","options":["True","False"],"correct":0,"points":["True","The derivative of a function at a point is the gradient of the tangent to its graph at that point."],"quote":"The derivative of a function at a point is the gradient of the tangent to its graph at that point."}
+{"id":"qg-015","maker":"rule-definition","ms":1,"made":true,"text":"What is meant by derivative of a function at a point?","options":[],"points":["Derivative of a function at a point is the gradient of the tangent to its graph at that point"],"quote":"The derivative of a function at a point is the gradient of the tangent to its graph at that point."}
+{"id":"qg-015","maker":"rule-reason","ms":0,"made":false}
+{"id":"qg-015","maker":"rule-explain","ms":0,"made":false}
+{"id":"qg-015","maker":"rule-compare","ms":0,"made":true,"text":"Compare derivative of a function at a point and stationary point: say what each is and how they differ.","options":[],"points":["Derivative of a function at a point is the gradient of the tangent to its graph at that point","Stationary point is a point where the derivative is zero"],"quote":"The derivative of a function at a point is the gradient of the tangent to its graph at that point."}
+{"id":"qg-015","maker":"rule-problem","ms":0,"made":false}
+{"id":"qg-015","maker":"rule-parts","ms":1,"made":false}
+{"id":"qg-015","maker":"rule-classmate","ms":1,"made":false}
+{"id":"qg-016","maker":"model-mcq","ms":9862,"made":true,"text":"What does a quadratic equation have when the discriminant is positive?","options":["It has two distinct real roots","It has no real roots","It has two complex roots","It has one real root"],"correct":0,"points":["It has two distinct real roots"],"quote":"A quadratic equation has two distinct real roots when the discriminant is positive."}
+{"id":"qg-016","maker":"model-short","ms":6148,"made":true,"text":"Why does a quadratic equation have two distinct real roots?","options":[],"points":["The discriminant is b² - 4ac, which is positive when the equation has two distinct real roots."],"quote":"A quadratic equation has two distinct real roots when the discriminant is positive."}
+{"id":"qg-016","maker":"model-long","ms":5883,"made":false}
+{"id":"qg-016","maker":"model-compare","ms":5908,"made":false}
+{"id":"qg-016","maker":"model-scenario","ms":7476,"made":true,"text":"A quadratic equation has a discriminant of $ b^2 - 4ac $. If the discriminant is positive, what does that mean about the roots?","options":[],"points":["The equation has two distinct real roots","The roots are real and different"],"quote":"A quadratic equation has two distinct real roots when the discriminant is positive."}
+{"id":"qg-016","maker":"rule-term-mcq","ms":1,"made":false}
+{"id":"qg-016","maker":"rule-formula-mcq","ms":0,"made":false}
+{"id":"qg-016","maker":"rule-true-false","ms":1,"made":true,"text":"True or false, and why: \"A quadratic equation has two distinct real roots when the discriminant is positive.\"","options":["True","False"],"correct":0,"points":["True","A quadratic equation has two distinct real roots when the discriminant is positive."],"quote":"A quadratic equation has two distinct real roots when the discriminant is positive."}
+{"id":"qg-016","maker":"rule-definition","ms":0,"made":false}
+{"id":"qg-016","maker":"rule-reason","ms":0,"made":false}
+{"id":"qg-016","maker":"rule-explain","ms":1,"made":false}
+{"id":"qg-016","maker":"rule-compare","ms":0,"made":false}
+{"id":"qg-016","maker":"rule-problem","ms":0,"made":false}
+{"id":"qg-016","maker":"rule-parts","ms":0,"made":false}
+{"id":"qg-016","maker":"rule-classmate","ms":1,"made":true,"text":"While revising, a classmate says: \"A quadratic equation has two distinct real roots when the discriminant is negative.\" Are they right? Explain what you would tell them.","options":[],"points":["No, that is not right","A quadratic equation has two distinct real roots when the discriminant is positive."],"quote":"A quadratic equation has two distinct real roots when the discriminant is positive."}
+{"id":"qg-017","maker":"model-mcq","ms":7072,"made":false}
+{"id":"qg-017","maker":"model-short","ms":6348,"made":false}
+{"id":"qg-017","maker":"model-long","ms":5963,"made":false}
+{"id":"qg-017","maker":"model-compare","ms":5803,"made":false}
+{"id":"qg-017","maker":"model-scenario","ms":11785,"made":false}
+{"id":"qg-017","maker":"rule-term-mcq","ms":0,"made":false}
+{"id":"qg-017","maker":"rule-formula-mcq","ms":1,"made":true,"text":"Using A = l * w, what is A when length (l) = 6 and width (w) = 5?","options":["30","1","1.2","11"],"correct":0,"points":["30"],"quote":"The formula A = l * w gives the area of a rectangle, where l is the length and w is the width."}
+{"id":"qg-017","maker":"rule-true-false","ms":1,"made":true,"text":"True or false, and why: \"The formula A = l * w gives the area of a rectangle, where l is the length and w is the width.\"","options":["True","False"],"correct":0,"points":["True","The formula A = l * w gives the area of a rectangle, where l is the length and w is the width."],"quote":"The formula A = l * w gives the area of a rectangle, where l is the length and w is the width."}
+{"id":"qg-017","maker":"rule-definition","ms":0,"made":false}
+{"id":"qg-017","maker":"rule-reason","ms":0,"made":false}
+{"id":"qg-017","maker":"rule-explain","ms":0,"made":false}
+{"id":"qg-017","maker":"rule-compare","ms":0,"made":false}
+{"id":"qg-017","maker":"rule-problem","ms":2,"made":true,"text":"Calculate A when length (l) = 8 and width (w) = 5. Show your working.","options":[],"points":["A = l * w","40"],"quote":"The formula A = l * w gives the area of a rectangle, where l is the length and w is the width."}
+{"id":"qg-017","maker":"rule-parts","ms":0,"made":false}
+{"id":"qg-017","maker":"rule-classmate","ms":2,"made":false}
+{"id":"qg-018","maker":"model-mcq","ms":7362,"made":false}
+{"id":"qg-018","maker":"model-short","ms":5934,"made":false}
+{"id":"qg-018","maker":"model-long","ms":6375,"made":true,"text":"What are the key characteristics of an arithmetic sequence and a geometric sequence?","options":[],"points":["An arithmetic sequence has a constant difference between consecutive terms.","A geometric sequence has a constant ratio between consecutive terms."],"quote":"A sequence is arithmetic when the difference between consecutive terms is constant."}
+{"id":"qg-018","maker":"model-compare","ms":6211,"made":true,"text":"What is the difference between an arithmetic sequence and a geometric sequence?","options":[],"points":["An arithmetic sequence has a constant difference between consecutive terms","A geometric sequence has a constant ratio between consecutive terms"],"quote":"A sequence is arithmetic when the difference between consecutive terms is constant."}
+{"id":"qg-018","maker":"model-scenario","ms":20640,"made":false}
+{"id":"qg-018","maker":"rule-term-mcq","ms":1,"made":false}
+{"id":"qg-018","maker":"rule-formula-mcq","ms":0,"made":false}
+{"id":"qg-018","maker":"rule-true-false","ms":1,"made":true,"text":"True or false, and why: \"A sequence is geometric when the ratio between consecutive terms is constant.\"","options":["True","False"],"correct":0,"points":["True","A sequence is geometric when the ratio between consecutive terms is constant."],"quote":"A sequence is geometric when the ratio between consecutive terms is constant."}
+{"id":"qg-018","maker":"rule-definition","ms":0,"made":false}
+{"id":"qg-018","maker":"rule-reason","ms":0,"made":false}
+{"id":"qg-018","maker":"rule-explain","ms":0,"made":false}
+{"id":"qg-018","maker":"rule-compare","ms":0,"made":false}
+{"id":"qg-018","maker":"rule-problem","ms":0,"made":false}
+{"id":"qg-018","maker":"rule-parts","ms":0,"made":false}
+{"id":"qg-018","maker":"rule-classmate","ms":1,"made":true,"text":"While revising, a classmate says: \"A sequence is arithmetic when the difference between consecutive terms is changing.\" Are they right? Explain what you would tell them.","options":[],"points":["No, that is not right","A sequence is arithmetic when the difference between consecutive terms is constant."],"quote":"A sequence is arithmetic when the difference between consecutive terms is constant."}
+{"id":"qg-019","maker":"model-mcq","ms":7152,"made":false}
+{"id":"qg-019","maker":"model-short","ms":6156,"made":false}
+{"id":"qg-019","maker":"model-long","ms":6117,"made":false}
+{"id":"qg-019","maker":"model-compare","ms":6020,"made":false}
+{"id":"qg-019","maker":"model-scenario","ms":7798,"made":false}
+{"id":"qg-019","maker":"rule-term-mcq","ms":1,"made":false}
+{"id":"qg-019","maker":"rule-formula-mcq","ms":0,"made":false}
+{"id":"qg-019","maker":"rule-true-false","ms":1,"made":true,"text":"True or false, and why: \"See the figure on the next page.\"","options":["True","False"],"correct":0,"points":["True","See the figure on the next page."],"quote":"See the figure on the next page."}
+{"id":"qg-019","maker":"rule-definition","ms":0,"made":false}
+{"id":"qg-019","maker":"rule-reason","ms":0,"made":false}
+{"id":"qg-019","maker":"rule-explain","ms":0,"made":false}
+{"id":"qg-019","maker":"rule-compare","ms":0,"made":false}
+{"id":"qg-019","maker":"rule-problem","ms":0,"made":false}
+{"id":"qg-019","maker":"rule-parts","ms":0,"made":false}
+{"id":"qg-019","maker":"rule-classmate","ms":0,"made":false}
+{"id":"qg-020","maker":"model-mcq","ms":7189,"made":false}
+{"id":"qg-020","maker":"model-short","ms":5907,"made":false}
+{"id":"qg-020","maker":"model-long","ms":5815,"made":false}
+{"id":"qg-020","maker":"model-compare","ms":5926,"made":false}
+{"id":"qg-020","maker":"model-scenario","ms":7458,"made":false}
+{"id":"qg-020","maker":"rule-term-mcq","ms":0,"made":false}
+{"id":"qg-020","maker":"rule-formula-mcq","ms":0,"made":false}
+{"id":"qg-020","maker":"rule-true-false","ms":1,"made":true,"text":"True or false, and why: \"Answers to odd numbered questions are given at the back.\"","options":["True","False"],"correct":0,"points":["True","Answers to odd numbered questions are given at the back."],"quote":"Answers to odd numbered questions are given at the back."}
+{"id":"qg-020","maker":"rule-definition","ms":0,"made":false}
+{"id":"qg-020","maker":"rule-reason","ms":0,"made":false}
+{"id":"qg-020","maker":"rule-explain","ms":0,"made":false}
+{"id":"qg-020","maker":"rule-compare","ms":0,"made":false}
+{"id":"qg-020","maker":"rule-problem","ms":0,"made":false}
+{"id":"qg-020","maker":"rule-parts","ms":0,"made":false}
+{"id":"qg-020","maker":"rule-classmate","ms":0,"made":false}

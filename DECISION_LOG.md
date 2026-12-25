@@ -796,3 +796,9 @@ Date: 2026-12-25 | Part: 7.2-7.4 | Status: accepted (unattended; easy to change)
 - The key is saved in the same row as its question, not in a second table; what keeps it hidden is that screens are given `Question.asAsked()`, which has no key, until submission or a reveal. The database is private to the app either way.
 - Figures are not read yet, so "label a diagram" questions ask for the parts in words.
 - A model-written option or key that is only a number is thrown away: numeric keys come from the maths engine alone.
+
+## D-081 - Questions built from the passage go before model-written ones
+Date: 2026-12-25 | Part: 7.6 | Status: accepted (unattended; easy to change: `makersWith`)
+- First run of `QuestionSuiteTest` with Qwen3 0.6B on the emulator, 20 passages (`docs/eval-results/stage7/questions.jsonl`): model-written questions passed the checks 12 times in 100 attempts (multiple choice 2/20, short 1/20, long 1/20, compare 3/20, scenario 5/20), 6 to 12 s each. Some that passed were still poor (a braking-car question that asks which speed is faster).
+- So each kind tries the text-built form first and the model only where the passage gives nothing to build from.
+- The same run showed text-built faults, fixed after it: true/false statements taken from "see the figure" lines, "stays changing", and unrounded option values. The fixed rules are checked on the same passages by `DatasetRulesTest`, so that check is not a blind one.

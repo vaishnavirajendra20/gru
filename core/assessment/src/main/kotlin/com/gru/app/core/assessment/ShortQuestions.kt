@@ -42,7 +42,7 @@ private val OPPOSITES =
         "towards" to "away from",
         "loss" to "gain",
         "donor" to "acceptor",
-        "same" to "different",
+        "the same" to "a different",
         "larger" to "smaller",
         "higher" to "lower",
         "lower" to "higher",
@@ -50,7 +50,8 @@ private val OPPOSITES =
         "completely" to "only partly",
         "positive" to "negative",
         "denser" to "less dense",
-        "constant" to "changing",
+        "stays constant" to "keeps changing",
+        "is constant" to "keeps changing",
     )
 
 /** [sentence] made false by exchanging one word, or null when no exchange is safe. */
@@ -73,7 +74,7 @@ class TrueFalse : QuestionMaker {
     override val type = QuestionType.TRUE_FALSE
 
     override suspend fun make(slot: Slot): Question? {
-        val all = sentences(slot.text)
+        val all = statements(slot.text)
         val sentence = all.getOrNull(Math.floorMod(slot.seed, all.size.coerceAtLeast(1))) ?: return null
         val changed = falsified(sentence, slot.seed).takeIf { slot.seed % 2 == 0 }
         val answer = if (changed == null) "True" else "False"

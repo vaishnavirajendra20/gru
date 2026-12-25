@@ -46,6 +46,17 @@ fun sentences(text: String): List<String> =
         .map(String::trim)
         .filter { it.split(' ').size >= SHORTEST_SENTENCE }
 
+private val ABOUT_THE_BOOK =
+    Regex("(?i)\\b(figure|fig|table|chapter|page|exercises?|section|answers?|question|see|shown|below|above|continued)\\b")
+private val SAYS_SOMETHING =
+    Regex(
+        "(?i)\\b(is|are|has|have|increases?|decreases?|consists|causes?|gives?|takes?|becomes?|stays?|bends?|happens?|works?|travels?)\\b",
+    )
+
+/** The sentences that state something about the subject, not about the book they are in. */
+fun statements(text: String): List<String> =
+    sentences(text).filter { SAYS_SOMETHING.containsMatchIn(it) && !ABOUT_THE_BOOK.containsMatchIn(it) }
+
 /** "X is a ..." as a passage states it. */
 data class Definition(
     val term: String,

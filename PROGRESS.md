@@ -145,7 +145,7 @@ Gate status: NOT PASSED
 | 7.3 | Short-answer generation | DONE | Definition, reason and true/false-with-justification questions from the passage; model-written short questions kept only when every point is in the passage. |
 | 7.4 | Comprehensive questions | DONE | Long, compare, problem and parts questions with required and optional points and likely mistakes; key withheld until submission (D-080); rubric review sheet. No picture labelling until figures are read. |
 | 7.5 | Application and scenario questions | DONE | Model-written new situations and a 'classmate says' form, both labelled as going beyond the file; every point needed must be in the passage. |
-| 7.6 | Progressive difficulty | TODO | |
+| 7.6 | Progressive difficulty | DONE | Six levels with steps and prerequisites; a set stays inside the levels asked for (and is shorter if need be); easy to hard, mixed kinds in learning mode; level moves with recent results. Real model wrote a usable question in only 12 of 100 attempts, so text-built questions go first (D-081). |
 | 7.7 | Answer submission | TODO | |
 | 7.8 | Rubric-based answer evaluation | TODO | |
 | 7.9 | Testbook persistence | TODO | |
