@@ -17,6 +17,7 @@
     <string name="dashboard_model_language">Tutor</string>
     <string name="dashboard_model_search">Search by meaning</string>
     <string name="dashboard_model_reading">Reading scans</string>
+    <string name="dashboard_model_handwriting">Reading handwriting</string>
     <string name="dashboard_model_questions">Writing test questions</string>
     <string name="dashboard_model_formula">Reading equations in scans</string>
     <string name="dashboard_model_ready">installed</string>

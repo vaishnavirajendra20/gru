@@ -1,0 +1,16 @@
+{
+ "words": {
+  "cases": 150,
+  "exact": 0.3,
+  "character_errors": 0.117,
+  "median_ms": 76,
+  "p90_ms": 134
+ },
+ "maths": {
+  "cases": 40,
+  "exact": 0.675,
+  "symbol_errors": 0.138,
+  "median_ms": 1216,
+  "p90_ms": 1904
+ }
+}

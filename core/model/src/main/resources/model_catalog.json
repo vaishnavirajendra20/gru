@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "catalogVersion": "1.3.0",
+  "catalogVersion": "1.4.0",
   "models": [
     {
       "id": "qwen3-0.6b-int8",
@@ -42,6 +42,28 @@
           "fileName": "Qwen3.5-0.8B_mixed48_h1024.litertlm",
           "sizeBytes": 486539264,
           "sha256": "61c65dbcaa86461184df1b60a82941c5d3e65fb535411d1b2192ccf222e98b35"
+        }
+      ]
+    },
+    {
+      "id": "ppocrv6-medium-rec",
+      "name": "Handwriting reader: words",
+      "family": "ppocrv6",
+      "quantization": "float32",
+      "source": "huggingface.co/PaddlePaddle/PP-OCRv6_medium_rec_onnx (inference.onnx)",
+      "licenceId": "apache-2.0",
+      "purpose": "HANDWRITING",
+      "contextLength": 1,
+      "languages": ["en"],
+      "minRamMb": 3000,
+      "providers": ["onnx"],
+      "accelerators": ["CPU"],
+      "releases": [
+        {
+          "version": "50c7eaca",
+          "fileName": "PP-OCRv6_medium_rec.onnx",
+          "sizeBytes": 76554979,
+          "sha256": "9c09abf0957f7968c7586464b7397b84ad2387a0497a351af40e9acc71b673ba"
         }
       ]
     },

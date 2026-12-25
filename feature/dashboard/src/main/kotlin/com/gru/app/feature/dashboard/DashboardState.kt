@@ -11,6 +11,9 @@ import com.gru.app.core.retrieval.IndexStatus
 
 private const val RECENT = 5
 
+/** Readers that work only with all their files. */
+private val NEEDS_EVERY_FILE = setOf(ModelPurpose.READING, ModelPurpose.FORMULA)
+
 /** The document to go on with. */
 data class Reading(
     val id: String,
@@ -69,7 +72,7 @@ private fun readiness(
     all: List<ModelStatus>,
 ): Readiness {
     val installed = all.map { it.state != ModelState.NotInstalled && it.state !is ModelState.Importing }
-    val ready = if (purpose == ModelPurpose.READING || purpose == ModelPurpose.FORMULA) installed.all { it } else installed.any { it }
+    val ready = if (purpose in NEEDS_EVERY_FILE) installed.all { it } else installed.any { it }
     return when {
         ready -> Readiness.READY
         all.any { it.state is ModelState.Importing } -> Readiness.ADDING
