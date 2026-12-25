@@ -7,6 +7,13 @@ private val PAGE_NAMED = Regex("""\bpage\s+(\d{1,4})\b""", RegexOption.IGNORE_CA
 
 private const val LONG_WORD = 4
 
+/** Long enough to be counted, but in any passage whatever its subject, so no sign of support. */
+private val FILLER =
+    (
+        "that this these those which with from will each both have been were they them their there than then when " +
+            "where what into also such some more most only does would could should about because"
+    ).split(" ").toSet()
+
 /** What an answer keeps after checking: [dropped] is true when a part of it was taken out. */
 data class Supported(
     val text: String,
@@ -18,6 +25,11 @@ internal fun sentences(text: String): List<String> = text.split(SENTENCE_END).ma
 internal fun tokens(text: String): List<String> = TOKEN.findAll(text.lowercase()).map { it.value }.toList()
 
 internal fun String.isNumber() = first().isDigit()
+
+private fun mostly(
+    words: List<String>,
+    source: Set<String>,
+) = words.count { it in source } * 2 >= words.size
 
 /**
  * Keeps only the sentences the cited passages support (plan T3.9.2): at least half of a sentence's longer words are
@@ -42,7 +54,8 @@ internal fun supported(
             val long = words.filter { !it.isNumber() && it.length >= LONG_WORD }
             words.filter { it.isNumber() }.all { it in source || it in asked } &&
                 pages.containsAll(named) &&
-                long.count { it in source } * 2 >= long.size
+                mostly(long, source) &&
+                mostly(long.filterNot { it in FILLER }, source)
         }
     // A kept sentence with nothing in it, such as "Yes.", is not an answer by itself when the rest was refused.
     val dropped = kept.size < all.size
@@ -50,9 +63,12 @@ internal fun supported(
     return if (empty) null else Supported(kept.joinToString(" "), dropped)
 }
 
+private fun keyWords(text: String) = tokens(text).filter { it.isNumber() || it.length >= LONG_WORD }.toSet()
+
 /**
  * The ids to show for [answer]. A short answer such as "x = 4" gives the word check nothing to judge, so where no cited
- * passage says it word for word and another passage given to the model does, that one is cited instead.
+ * passage says it word for word and another passage given to the model does, that one is cited instead. Likewise where
+ * no cited passage holds all the answer's numbers and longer words and another one does.
  */
 internal fun rightlyCited(
     answer: String,
@@ -61,7 +77,10 @@ internal fun rightlyCited(
 ): List<String> {
     val said = tokens(answer.replace(TAG, " ")).joinToString(" ", " ", " ")
     val holding = sources.filterValues { said in tokens(it).joinToString(" ", " ", " ") }.keys
-    return if (holding.isEmpty() || cited.any { it in holding }) cited else listOf(holding.first())
+    if (holding.isNotEmpty()) return if (cited.any { it in holding }) cited else listOf(holding.first())
+    val words = keyWords(answer.replace(TAG, " "))
+    val full = sources.filterValues { words.isNotEmpty() && keyWords(it).containsAll(words) }.keys
+    return if (full.isEmpty() || cited.any { it in full }) cited else listOf(full.first())
 }
 
 /**

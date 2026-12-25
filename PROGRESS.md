@@ -3,7 +3,7 @@
 Live tracker for `AI_BUILD_PLAN.md`. Update after every task. Status codes: TODO | IN_PROGRESS | BLOCKED-HUMAN | BLOCKED-DEP | DONE | DONE-WITH-LIMITS | DONE-DEVICE-PENDING (done on host/emulator; real-device checks queued in `docs/device-queue.md`, decision D-010).
 A part is DONE only when all tasks are done, Accept criteria pass, tests pass and notes are recorded. Do not start a stage until the previous stage gate is PASSED.
 
-**Current position:** Stage 4 gate passed with limits. Stage 5: 5.1 to 5.6 done (5.3 to 5.6 with limits); next is 5.7. Full evaluation after 5.6 (2026-12-25, `docs/eval-results/stage5/full-suite/`, EMULATOR-ONLY): seed-library and seed-grounded pass; **seed-retrieval fails** (unanswerable refused 18/20 against 20/20, citations 26/27); baseline unchanged. Parts 4.1 to 4.10 done with the limits and queued device checks in their rows. Owed at the Stage 5 gate (D-056): seed-retrieval in the full model evaluation, below its stored baseline on the second PC, must pass or be explained. No device needed until the final round (D-010).
+**Current position:** Stage 5 gate **passed with limits** (2026-12-25, D-068); next is 6.1. All of Stage 4 and 5 is measured on the emulator only. Open from the gate: seed-retrieval refuses 19 of 20 unanswerable questions against a baseline of 20 (rq-unanswerable-12), so the baseline is unchanged and its fingerprint is out of date (`tools/check.ps1` reruns the full evaluation and reports it); no testing with people and no human review (owner decision, Q-046). No device needed until the final round (D-010).
 
 ## Before Part 2.15: constrained decoding fix (DONE-WITH-LIMITS, 2026-12-23)
 - The app no longer constrains this model; the conversation summary puts its shape in the prompt (D-032). `check.ps1` passes.
@@ -88,7 +88,7 @@ Gate status: PASSED-WITH-LIMITS (2026-12-24; see docs/PROJECT_LOG.md)
 | 3.10 | Retrieval evaluation suite (extends the Part 0.4 harness) | DONE-DEVICE-PENDING | Gold sets in every import format, full run and change gate (D-045), baseline stored (emulator). Self-review instead of HG-EXPERT. Two-file questions mostly half answered. Phone run queued (Q-036). |
 
 ## Stage 4 - DIGITAL LEARNING WORKSPACE
-Gate status: NOT PASSED
+Gate status: PASSED-WITH-LIMITS (2026-12-24, D-056)
 
 | Part | Title | Status | Notes / blockers / human gates |
 |---|---|---|---|
@@ -104,7 +104,7 @@ Gate status: NOT PASSED
 | 4.10 | Offline workspace test | DONE-DEVICE-PENDING | Airplane-mode script `tools/offline_workspace.py`: 8 of 8 steps pass. Full-disk, kill, rotate and background checks; a crash and a frozen page on a completely full disk were found and fixed (D-055). Usability round 2 kit written, not run (`docs/research/usability-2`). EMULATOR-ONLY. Q-044. |
 
 ## Stage 5 - CONTEXTUAL AI TUTOR AND BUILT-IN TEACHING ENGINE
-Gate status: NOT PASSED
+Gate status: PASSED-WITH-LIMITS (2026-12-25, D-068; `docs/eval-results/stage5/gate/`)
 
 | Part | Title | Status | Notes / blockers / human gates |
 |---|---|---|---|
