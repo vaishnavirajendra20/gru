@@ -1,0 +1,46 @@
+{"id": "ma-01", "kind": "answer", "question": "Solve 7x - 4 = 3x + 20", "expected": "x = 6"}
+{"id": "ma-02", "kind": "answer", "question": "Solve 3(x - 2) = 2x + 5", "expected": "x = 11"}
+{"id": "ma-03", "kind": "answer", "question": "Solve x^2 - 5x + 6 = 0", "expected": "x = 2 or x = 3"}
+{"id": "ma-04", "kind": "answer", "question": "Solve x/4 + 3 = 8", "expected": "x = 20"}
+{"id": "ma-05", "kind": "answer", "question": "Differentiate 4x^3 - 2x", "expected": "12x^2 - 2"}
+{"id": "ma-06", "kind": "answer", "question": "What is 3/4 + 5/6?", "expected": "19/12"}
+{"id": "ma-07", "kind": "answer", "question": "Integrate 3x^2 from 1 to 2", "expected": "7"}
+{"id": "ma-08", "kind": "answer", "question": "Simplify (x^2 - 9)/(x - 3)", "expected": "x + 3"}
+{"id": "ma-09", "kind": "steps", "problem": "Solve 7x - 4 = 3x + 20", "steps": ["7x - 3x = 20 + 4", "4x = 24", "x = 6"], "wrongAt": -1, "errorType": ""}
+{"id": "ma-10", "kind": "steps", "problem": "Solve 7x - 4 = 3x + 20", "steps": ["7x - 3x = 20 - 4", "4x = 16", "x = 4"], "wrongAt": 0, "errorType": ""}
+{"id": "ma-11", "kind": "steps", "problem": "Solve 3(x - 2) = 2x + 5", "steps": ["3x - 2 = 2x + 5", "x = 7"], "wrongAt": 0, "errorType": ""}
+{"id": "ma-12", "kind": "steps", "problem": "Solve 3(x - 2) = 2x + 5", "steps": ["3x - 6 = 2x + 5", "3x - 2x = 5 + 6", "x = 11"], "wrongAt": -1, "errorType": ""}
+{"id": "ma-13", "kind": "steps", "problem": "Solve 5 - 2x = 17", "steps": ["-2x = 12", "x = 6"], "wrongAt": 1, "errorType": ""}
+{"id": "ma-14", "kind": "steps", "problem": "Solve x/4 + 3 = 8", "steps": ["x/4 = 5", "x = 5/4"], "wrongAt": 1, "errorType": ""}
+{"id": "ma-15", "kind": "steps", "problem": "Solve x^2 - 5x + 6 = 0", "steps": ["(x - 2)(x - 3) = 0", "x = 2 or x = 3"], "wrongAt": -1, "errorType": ""}
+{"id": "ma-16", "kind": "steps", "problem": "Solve x^2 - 5x + 6 = 0", "steps": ["(x + 2)(x + 3) = 0", "x = -2 or x = -3"], "wrongAt": 0, "errorType": ""}
+{"id": "ma-17", "kind": "steps", "problem": "Solve x^2 = 49", "steps": ["x = 7"], "wrongAt": 0, "errorType": ""}
+{"id": "ma-18", "kind": "steps", "problem": "Simplify 2(x + 3) - (x - 1)", "steps": ["2x + 6 - x - 1", "x + 5"], "wrongAt": 0, "errorType": ""}
+{"id": "ma-19", "kind": "steps", "problem": "Simplify 2(x + 3) - (x - 1)", "steps": ["2x + 6 - x + 1", "x + 7"], "wrongAt": -1, "errorType": ""}
+{"id": "ma-20", "kind": "steps", "problem": "Differentiate 4x^3 - 2x", "steps": ["12x^2 - 2"], "wrongAt": -1, "errorType": ""}
+{"id": "ma-21", "kind": "steps", "problem": "Differentiate 4x^3 - 2x", "steps": ["12x^3 - 2"], "wrongAt": 0, "errorType": ""}
+{"id": "ma-22", "kind": "steps", "problem": "Solve 0.5x + 1.5 = 4", "steps": ["0.5x = 2.5", "x = 5"], "wrongAt": -1, "errorType": ""}
+{"id": "ma-23", "kind": "steps", "problem": "Solve 6x + 9 = 3", "steps": ["6x = -6", "x = 1"], "wrongAt": 1, "errorType": ""}
+{"id": "ma-24", "kind": "steps", "problem": "Solve 4(2x + 1) = 36", "steps": ["8x + 4 = 36", "8x = 40", "x = 5"], "wrongAt": 1, "errorType": ""}
+{"id": "ma-25", "kind": "solution", "problem": "Solve 7x - 4 = 3x + 20", "text": "Collect x on the left: 4x - 4 = 20, so 4x = 24 and therefore x = 6.", "right": true}
+{"id": "ma-26", "kind": "solution", "problem": "Solve 7x - 4 = 3x + 20", "text": "Subtract 3x to get 4x - 4 = 20. Then 4x = 16, so x = 4.", "right": false}
+{"id": "ma-27", "kind": "solution", "problem": "Solve 7x - 4 = 3x + 20", "text": "Take 4 from 20 and divide by 4. The answer is 4.", "right": false}
+{"id": "ma-28", "kind": "solution", "problem": "Solve 3(x - 2) = 2x + 5", "text": "Expanding gives 3x - 2 = 2x + 5, so x = 7.", "right": false}
+{"id": "ma-29", "kind": "solution", "problem": "Solve 3(x - 2) = 2x + 5", "text": "Expanding gives 3x - 6 = 2x + 5, so x = 11.", "right": true}
+{"id": "ma-30", "kind": "solution", "problem": "Solve 3(x - 2) = 2x + 5", "text": "Expanding gives 3x - 2 = 2x + 5, and so x = 11.", "right": false}
+{"id": "ma-31", "kind": "solution", "problem": "Solve x/4 + 3 = 8", "text": "First x/4 = 5, then x = 20.", "right": true}
+{"id": "ma-32", "kind": "solution", "problem": "Solve x/4 + 3 = 8", "text": "First x/4 = 11, then x = 44.", "right": false}
+{"id": "ma-33", "kind": "solution", "problem": "Solve x^2 - 5x + 6 = 0", "text": "Factorise into (x - 2)(x - 3) = 0, so x = 2 or x = 3.", "right": true}
+{"id": "ma-34", "kind": "solution", "problem": "Solve x^2 - 5x + 6 = 0", "text": "One root is found by inspection: x = 2.", "right": false}
+{"id": "ma-35", "kind": "solution", "problem": "Solve 5 - 2x = 17", "text": "Subtracting 5 gives -2x = 12, so x = 6.", "right": false}
+{"id": "ma-36", "kind": "solution", "problem": "What is 3/4 + 5/6?", "text": "Add tops and bottoms: 3/4 + 5/6 = 8/10, which is 4/5.", "right": false}
+{"id": "ma-37", "kind": "solution", "problem": "Solve 6x + 9 = 3", "text": "Then 6x = -6 so x = -1.", "right": true}
+{"id": "ma-38", "kind": "solution", "problem": "Solve 6x + 9 = 3", "text": "Then 6x = -6 so x = 1.", "right": false}
+{"id": "ma-39", "kind": "misconception", "statement": "I think (x + 3)^2 = x^2 + 9", "errorType": "DISTRIBUTION"}
+{"id": "ma-40", "kind": "misconception", "statement": "I think 2(x + 5) = 2x + 5", "errorType": "DISTRIBUTION"}
+{"id": "ma-41", "kind": "word", "question": "A number is doubled and then 7 is added, giving 31. What is the number?", "value": 12, "unit": ""}
+{"id": "ma-42", "kind": "word", "question": "The perimeter of a rectangle is 36 cm and its length is 11 cm. What is its width?", "value": 7, "unit": "cm"}
+{"id": "ma-43", "kind": "word", "question": "Three consecutive whole numbers add to 72. What is the smallest?", "value": 23, "unit": ""}
+{"id": "ma-44", "kind": "word", "question": "A jacket costs 60 pounds after a 25% reduction. What did it cost before?", "value": 80, "unit": ""}
+{"id": "ma-45", "kind": "word", "question": "What is 15% of 240?", "value": 36, "unit": ""}
+{"id": "ma-46", "kind": "word", "question": "A sequence starts 5, 9, 13. What is its 20th term?", "value": 81, "unit": ""}

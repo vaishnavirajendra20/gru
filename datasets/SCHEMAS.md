@@ -38,6 +38,7 @@ Datasets are versioned folders: `datasets/<name>/v<N>/` with a `manifest.json` a
 | misconception | studentAnswer, expectedClassification |
 | question-generation | source, constraints, checks[] |
 | grading | question, rubric, studentAnswer, humanMarks |
+| subject-check | kind: answer (question, expected), steps (problem, steps[], wrongAt, errorType), solution (problem, text, right), quantity (given, expected, fit), misconception (statement, errorType), word (question, value, unit) |
 | handwriting | strokeFile, groundTruth |
 | speech | audioFile, transcript |
 | diagram | source, expectedNodes[], expectedEdges[] |

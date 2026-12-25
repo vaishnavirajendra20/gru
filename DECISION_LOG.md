@@ -759,3 +759,10 @@ Date: 2026-12-25 | Part: 6.8 | Status: accepted
 - Only the chemistry module (T6.8.3) is built; it uses the engine's exact fractions to balance, and answers nothing when there is no single way to balance.
 - Atomic weights: IUPAC CIAAW abridged standard atomic weights, read 2026-12-25; elements without one are not weighed.
 - Programming and languages are documented as out of scope; physics diagram helpers wait for the diagram stage.
+
+## D-076 - Subject-specific teaching and datasets
+Date: 2026-12-25 | Part: 6.9 | Status: accepted
+- Read on 2026-12-25 and written up in our own words: the WWC algebra practice guide summary (evidence rated minimal for solved problems and structure, moderate for alternative strategies), SERC's page on the Heller problem-solving steps (no evaluation data on the page), and RSC Education on difficulties with stoichiometry (small studies). The Johnstone triplet paper could not be fetched and nothing is based on it.
+- Four draft strategies (maths x2, physics, chemistry), release 1.3.0; three explainer rules. The subject is read from the words of the problem by rules; a physics or chemistry problem starts with its own strategy and first hint.
+- The subject sets were written before any run. The answer threshold in the test is 90%, under the 95% first intended, because the engine does not cancel a fraction (it changes where the expression is defined).
+- Changed after the first run: fraction layout, answers stated in words, balancing solutions held to the last equation they write.

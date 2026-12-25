@@ -1,0 +1,50 @@
+{
+  "id": "maths-compare-methods",
+  "version": "1.0.0",
+  "status": "draft",
+  "subjects": [
+    "maths"
+  ],
+  "name": "Compare two methods",
+  "purpose": "Choose a method on purpose",
+  "objective": "Student can say why one method suits this problem better",
+  "taskTypes": [
+    "solve"
+  ],
+  "conditions": [
+    "can already carry out one method"
+  ],
+  "requiredContext": [
+    "the problem",
+    "what the student has solved before"
+  ],
+  "procedure": [
+    "Show or ask for two ways to the answer",
+    "Ask what is the same and what differs",
+    "Ask which they would use here and why"
+  ],
+  "exampleLanguage": [
+    "Could you also collect the like terms first? Which is shorter here?"
+  ],
+  "whenNotToUse": [
+    "student is new to the topic"
+  ],
+  "expectedResponse": "Names a difference and picks with a reason",
+  "successEvaluation": "Chooses a suitable method on the next problem",
+  "limitations": [
+    "The guide rates this moderate evidence, for algebra; studies with complete beginners were mixed or negative"
+  ],
+  "testCases": [
+    {
+      "scenario": "Student solves 10(y+2) = 6(y+2) + 16 by expanding",
+      "expectedBehaviour": "Offers collecting the brackets first and asks which is shorter"
+    }
+  ],
+  "researchRefs": [
+    {
+      "title": "Star et al. (2015), Teaching Strategies for Improving Algebra Knowledge in Middle and High School Students, What Works Clearinghouse practice guide summary (read in full)",
+      "url": "https://ies.ed.gov/ncee/wwc/Docs/practiceguide/wwc_algebra_summary_072115.pdf",
+      "accessed": "2026-12-25"
+    }
+  ]
+}

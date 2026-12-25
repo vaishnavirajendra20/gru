@@ -1,0 +1,50 @@
+{
+  "id": "maths-notice-structure",
+  "version": "1.0.0",
+  "status": "draft",
+  "subjects": [
+    "maths"
+  ],
+  "name": "Notice the structure",
+  "purpose": "See what kind of expression it is before working",
+  "objective": "Student names the form and what it tells them",
+  "taskTypes": [
+    "solve",
+    "explain"
+  ],
+  "conditions": [
+    "equations or expressions that can be written several ways"
+  ],
+  "requiredContext": [
+    "the problem"
+  ],
+  "procedure": [
+    "Ask what is being asked for",
+    "Ask what the expression is built from",
+    "Use exact words for each step, such as subtract 5 from both sides"
+  ],
+  "exampleLanguage": [
+    "What is multiplied by 2 here?"
+  ],
+  "whenNotToUse": [
+    "a single arithmetic calculation"
+  ],
+  "expectedResponse": "Describes the form",
+  "successEvaluation": "Uses the form to pick the first step",
+  "limitations": [
+    "The guide rates the evidence minimal"
+  ],
+  "testCases": [
+    {
+      "scenario": "Student is stuck on 2(3x+4) + 8 = 14",
+      "expectedBehaviour": "Asks them to treat the bracket as one quantity"
+    }
+  ],
+  "researchRefs": [
+    {
+      "title": "Star et al. (2015), Teaching Strategies for Improving Algebra Knowledge in Middle and High School Students, What Works Clearinghouse practice guide summary (read in full)",
+      "url": "https://ies.ed.gov/ncee/wwc/Docs/practiceguide/wwc_algebra_summary_072115.pdf",
+      "accessed": "2026-12-25"
+    }
+  ]
+}

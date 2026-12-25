@@ -7,6 +7,9 @@ private val PART_OF_FORMULA = Regex("""\^\s*\d+|\d+(?=\p{L})|[²³]""")
 
 private val ASSIGNED = Regex("""(?<![\p{L}\d])\p{L}\s*=\s*-?\s*\d+(?:\.\d+)?(?![\d\p{L}])""")
 
+// An answer given in words rather than as an equation.
+private val STATED = Regex("""(?i)\banswer (?:is|=)\s*(-?\s*\d+(?:\.\d+)?)""")
+
 private fun numbers(text: String) = NUMBER.findAll(text).map { it.value }.toList()
 
 private fun squeeze(text: String) = text.filterNot(Char::isWhitespace).lowercase()
@@ -34,7 +37,8 @@ fun finalValue(
     solution: String,
 ): String? {
     val given = numbers(problem).toSet()
-    val set = ASSIGNED.findAll(solution).lastOrNull()?.let { numbers(it.value).lastOrNull() }
+    val last = (ASSIGNED.findAll(solution) + STATED.findAll(solution)).maxByOrNull { it.range.first }
+    val set = last?.let { numbers(it.value).lastOrNull() }
     return set ?: numbers(solution.replace(PART_OF_FORMULA, " ")).lastOrNull { it !in given }
 }
 

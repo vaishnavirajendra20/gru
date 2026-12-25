@@ -1,8 +1,16 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "status": "draft",
   "otherwise": "direct-explanation",
   "rules": [
+    {
+      "when": "physics-hint-early",
+      "strategy": "physics-problem-stages"
+    },
+    {
+      "when": "chemistry-hint-early",
+      "strategy": "chemistry-moles-first"
+    },
     {
       "when": "hint-early",
       "strategy": "scaffolded-hint"

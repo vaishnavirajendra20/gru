@@ -78,7 +78,7 @@ object PolicyEngine {
         val hint = hintLevel(task, mode, rules, outright, signals)
         val level = signals.level ?: Depth.INTERMEDIATE
         val guidance = listOf(rules.guidance, wording(level)).filter(String::isNotEmpty).joinToString(" ")
-        val strategy = StrategyLibrary.select(situation(task, mode, hint, signals))
+        val strategy = StrategyLibrary.select(situation(task, mode, hint, signals) + subjectSituation(question, hint))
         return PolicyDecision(
             taskType = task,
             learningObjective = objective(task),
@@ -128,6 +128,16 @@ object PolicyEngine {
             if (mode == TeachingMode.QUICK_ANSWER) add("quick-answer-mode")
             add("${task.name.lowercase().replace('_', '-')}-task")
         }
+
+    /** Physics and chemistry begin a problem their own way. */
+    private fun subjectSituation(
+        question: String?,
+        hint: Int,
+    ): Set<String> {
+        val subject = question?.let(Subject::of) ?: return emptySet()
+        val early = hint in 1..LAST_HINT && subject != Subject.MATHS
+        return if (early) setOf("${subject.name.lowercase()}-hint-early") else emptySet()
+    }
 
     /** Nothing is added for the middle level, so the usual answer is as before. */
     private fun wording(level: Depth) =

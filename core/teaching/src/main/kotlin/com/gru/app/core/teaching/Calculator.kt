@@ -7,9 +7,14 @@ import com.gru.app.core.verification.ToolName
 import com.gru.app.core.verification.ToolRequest
 import com.gru.app.core.verification.ToolRunner
 import com.gru.app.core.verification.isMaths
+import com.gru.app.core.verification.reaction
+import com.gru.app.core.verification.uneven
 
 private val SENTENCE = Regex("""[\n;:]|[.!?](?=\s|$)|,(?=\s)|\b(?:so|then|gives|giving|therefore|hence|means|get|gets)\b""")
 private val EQUALS_APART = Regex("""\s*=\s*""")
+private val ARROW = Regex("""->|→|⇌""")
+private const val SPECIES = """(?:\d+\s*)?(?:[A-Z][a-z]?\d*|\((?:[A-Z][a-z]?\d*)+\)\d*)+"""
+private val REACTION = Regex("""$SPECIES(?:\s*\+\s*$SPECIES)*\s*(?:->|→|⇌)\s*$SPECIES(?:\s*\+\s*$SPECIES)*""")
 private val OPERATOR = Regex("""[-+*/×÷^=−·±]+""")
 
 /** A calculation the application ran for a question. */
@@ -68,6 +73,7 @@ class Calculator(
         answer: String,
         solution: String,
     ): Agreement {
+        reactionIn(problem, answer, solution)?.let { return it }
         val report = StepChecker().check(problem, claims(solution))
         val value = finalValue(problem, solution)
         return when {
@@ -76,6 +82,21 @@ class Calculator(
             value != null && value !in answer -> Agreement.DISAGREES
             else -> Agreement.SILENT
         }
+    }
+
+    /** For a balancing question, the last equation the solution writes is its answer. Null when it writes none. */
+    private fun reactionIn(
+        problem: String,
+        answer: String,
+        solution: String,
+    ): Agreement? {
+        if (ARROW.find(answer) == null || ARROW.find(problem) == null) return null
+        val last =
+            REACTION
+                .findAll(Latex.readable(solution))
+                .mapNotNull { reaction(it.value) }
+                .lastOrNull() ?: return null
+        return if (uneven(last).isEmpty()) Agreement.SILENT else Agreement.DISAGREES
     }
 
     private fun science(request: ToolRequest): String {

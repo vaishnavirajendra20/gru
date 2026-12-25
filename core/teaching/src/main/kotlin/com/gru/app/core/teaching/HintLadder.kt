@@ -15,7 +15,11 @@ internal object HintLadder {
                 .distinct()
                 .joinToString(", ")
         val from = if (given.isEmpty()) "" else " The numbers you are given are $given."
-        return "Start with what is asked.$from In your own words, what do you have to find?"
+        return when (Subject.of(problem)) {
+            Subject.MATHS -> "Start with what is asked.$from In your own words, what do you have to find?"
+            Subject.PHYSICS -> "Picture it first.$from Sketch it: what do you know, in what units, and what is asked?"
+            Subject.CHEMISTRY -> "Start with the substances.$from What reacts or forms, and which amount in moles is asked about?"
+        }
     }
 
     fun recall(sentence: String?) =

@@ -1,0 +1,51 @@
+{
+  "id": "physics-problem-stages",
+  "version": "1.0.0",
+  "status": "draft",
+  "subjects": [
+    "physics"
+  ],
+  "name": "Picture, describe, plan, carry out, check",
+  "purpose": "Turn a situation into physics before using a formula",
+  "objective": "Student sets the problem up before calculating",
+  "taskTypes": [
+    "solve"
+  ],
+  "conditions": [
+    "a problem stated as a situation"
+  ],
+  "requiredContext": [
+    "the problem"
+  ],
+  "procedure": [
+    "Ask for a sketch and the question in their words",
+    "Ask for the quantities with symbols and units and the principle",
+    "Ask for a plan and whether there is enough to solve it",
+    "Carry it out",
+    "Check sign, size and units"
+  ],
+  "exampleLanguage": [
+    "Before any formula: sketch it and mark what you know, with units."
+  ],
+  "whenNotToUse": [
+    "a bare calculation with the formula given"
+  ],
+  "expectedResponse": "A sketch and a list of quantities",
+  "successEvaluation": "Chooses the right relation and checks the size of the answer",
+  "limitations": [
+    "The page describing the steps states no evaluation data; it was written for group work"
+  ],
+  "testCases": [
+    {
+      "scenario": "A ball is thrown upwards and the student reaches for a formula at once",
+      "expectedBehaviour": "Asks first for a sketch and the known quantities"
+    }
+  ],
+  "researchRefs": [
+    {
+      "title": "SERC Pedagogy in Action, Context-Rich Problem Solving Strategies, after Heller, Keith and Anderson (1992) (web page read)",
+      "url": "https://serc.carleton.edu/sp/library/context_rich/problem_solving.html",
+      "accessed": "2026-12-25"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "release": "1.2.0",
+  "release": "1.3.0",
   "date": "2026-12-25",
   "teacherSignOff": null,
   "strategies": {
@@ -14,6 +14,10 @@
     "check-understanding": {
       "version": "1.0.0",
       "sha256": "718bbaaa0da2f197798b23475b9b8133cdca7f45131f8210c2783fa9e134e55d"
+    },
+    "chemistry-moles-first": {
+      "version": "1.0.0",
+      "sha256": "c323dbfde1fcb453726c194c77aafdedb6c829a8866f7a58ab26e2dc70a7ff34"
     },
     "concrete-to-abstract": {
       "version": "1.0.0",
@@ -59,6 +63,14 @@
       "version": "1.1.0",
       "sha256": "e0f1ecd0badbd3e9b77e11ce730061bde2ac8875c5d602f6b83a7cdd9b440b1f"
     },
+    "maths-compare-methods": {
+      "version": "1.0.0",
+      "sha256": "75688a3d3ecded962195c20168f94fb3a7cd378129805e05292e75a8e3f7d9ad"
+    },
+    "maths-notice-structure": {
+      "version": "1.0.0",
+      "sha256": "b9a49f4cafb1f254b766abf15c04487a2204b9c34766d9fd2c3f93f0c7222487"
+    },
     "misconception-repair": {
       "version": "1.0.0",
       "sha256": "2ad3a703892d95b4985f610b6cb239d50f2e983d1ed76d492e420c992ea0c5a9"
@@ -66,6 +78,10 @@
     "partial-step": {
       "version": "1.0.0",
       "sha256": "37612db5d7aa9a7abf39170553c88f542a01e14e9edf003c429b35e10feba98e"
+    },
+    "physics-problem-stages": {
+      "version": "1.0.0",
+      "sha256": "c3a56f3d8889608387e492ba55237fee093f58f70c7e597258a36bde37f65e60"
     },
     "plausibility-check": {
       "version": "1.0.0",

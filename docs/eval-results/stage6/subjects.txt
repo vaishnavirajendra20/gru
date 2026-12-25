@@ -1,0 +1,33 @@
+Subject datasets (datasets/subject-*/v1), host JVM, rules only, no model.
+
+First run, before any change for these sets:
+answers calculated right: 15/18
+    missed ma-08
+    missed ph-02
+    missed ph-03
+answers not calculated wrong: 15/18
+    missed ma-08
+    missed ph-02
+    missed ph-03
+wrong steps located: 18/19
+    missed ph-13
+right working not flagged: 12/12
+wrong solutions not passed as agreeing: 15/15
+wrong solutions caught: 12/15
+    missed ma-27
+    missed ch-14
+    missed ch-15
+right solutions not rejected: 9/9
+quantities judged right: 8/8
+
+After the fixes it led to (answer written as V/I and 2E/v^2; a stated 'the answer is N' and the last equation of a balancing solution are now read). No longer blind:
+answers calculated right: 17/18
+    missed ma-08: got (x^2 - 9)/(x - 3), wanted x + 3
+answers not calculated wrong: 18/18
+wrong steps located: 18/19
+    missed ph-13: Make a the subject of v^2 = u^2 + 2 a s -> Unclear(index=1, ask=Do you mean 1/(2x) or (1/2)x? Add brackets.)
+right working not flagged: 12/12
+wrong solutions not passed as agreeing: 15/15
+wrong solutions caught: 15/15
+right solutions not rejected: 9/9
+quantities judged right: 8/8

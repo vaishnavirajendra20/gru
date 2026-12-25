@@ -1,0 +1,35 @@
+{"id": "ph-01", "kind": "answer", "question": "Make t the subject of v = u + a t", "expected": "t = (v - u)/a"}
+{"id": "ph-02", "kind": "answer", "question": "Make R the subject of V = I R", "expected": "R = V/I"}
+{"id": "ph-03", "kind": "answer", "question": "Make m the subject of E = 0.5 m v^2", "expected": "m = 2E/v^2"}
+{"id": "ph-04", "kind": "answer", "question": "Convert 72 km/h to m/s", "expected": "20 m/s"}
+{"id": "ph-05", "kind": "answer", "question": "Convert 3 kN to N", "expected": "3000 N"}
+{"id": "ph-06", "kind": "steps", "problem": "Make t the subject of v = u + a t", "steps": ["v - u = a t", "t = (v - u)/a"], "wrongAt": -1, "errorType": ""}
+{"id": "ph-07", "kind": "steps", "problem": "Make t the subject of v = u + a t", "steps": ["v + u = a t", "t = (v + u)/a"], "wrongAt": 0, "errorType": ""}
+{"id": "ph-08", "kind": "steps", "problem": "Make t the subject of v = u + a t", "steps": ["v - u = a t", "t = a (v - u)"], "wrongAt": 1, "errorType": ""}
+{"id": "ph-09", "kind": "steps", "problem": "Make R the subject of V = I R", "steps": ["R = I/V"], "wrongAt": 0, "errorType": ""}
+{"id": "ph-10", "kind": "steps", "problem": "Make R the subject of V = I R", "steps": ["R = V/I"], "wrongAt": -1, "errorType": ""}
+{"id": "ph-11", "kind": "steps", "problem": "Make h the subject of E = m g h", "steps": ["h = E - m g"], "wrongAt": 0, "errorType": ""}
+{"id": "ph-12", "kind": "steps", "problem": "Make v the subject of E = 0.5 m v^2", "steps": ["2E = m v^2", "v^2 = 2E/m"], "wrongAt": -1, "errorType": ""}
+{"id": "ph-13", "kind": "steps", "problem": "Make a the subject of v^2 = u^2 + 2 a s", "steps": ["v^2 - u^2 = 2 a s", "a = (v^2 - u^2)/2 s"], "wrongAt": 1, "errorType": ""}
+{"id": "ph-14", "kind": "quantity", "given": "20 m/s", "expected": "20 m/s", "fit": "CORRECT"}
+{"id": "ph-15", "kind": "quantity", "given": "72 km/h", "expected": "20 m/s", "fit": "CORRECT"}
+{"id": "ph-16", "kind": "quantity", "given": "20", "expected": "20 m/s", "fit": "UNIT_MISSING"}
+{"id": "ph-17", "kind": "quantity", "given": "20 m/s^2", "expected": "20 m/s", "fit": "WRONG_KIND_OF_UNIT"}
+{"id": "ph-18", "kind": "quantity", "given": "2 m/s", "expected": "20 m/s", "fit": "OFF_BY_A_POWER_OF_TEN"}
+{"id": "ph-19", "kind": "quantity", "given": "25 m/s", "expected": "20 m/s", "fit": "WRONG_VALUE"}
+{"id": "ph-20", "kind": "quantity", "given": "9.81 N", "expected": "9.8 N", "fit": "CORRECT"}
+{"id": "ph-21", "kind": "quantity", "given": "10 N", "expected": "9.81 N", "fit": "ROUNDED_TOO_FAR"}
+{"id": "ph-22", "kind": "solution", "problem": "Make t the subject of v = u + a t", "text": "Subtract u: v - u = a t, so t = (v - u)/a.", "right": true}
+{"id": "ph-23", "kind": "solution", "problem": "Make t the subject of v = u + a t", "text": "Divide by a first: t = v/a - u.", "right": false}
+{"id": "ph-24", "kind": "solution", "problem": "Make R the subject of V = I R", "text": "Dividing both sides by I gives R = V/I.", "right": true}
+{"id": "ph-25", "kind": "solution", "problem": "Make R the subject of V = I R", "text": "Dividing both sides by V gives R = I/V.", "right": false}
+{"id": "ph-26", "kind": "solution", "problem": "Convert 72 km/h to m/s", "text": "Multiply by 1000 and divide by 3600: the speed is 20 m/s.", "right": true}
+{"id": "ph-27", "kind": "solution", "problem": "Convert 72 km/h to m/s", "text": "Multiply by 3.6, so the speed is 259.2 m/s.", "right": false}
+{"id": "ph-28", "kind": "misconception", "statement": "I think a heavier object always falls faster in a vacuum", "errorType": "FALSE_ASSUMPTION"}
+{"id": "ph-29", "kind": "misconception", "statement": "I think 5 km = 500 m", "errorType": "UNITS"}
+{"id": "ph-30", "kind": "word", "question": "A car speeds up from 5 m/s to 25 m/s in 4 s. What is its acceleration?", "value": 5, "unit": "m/s^2"}
+{"id": "ph-31", "kind": "word", "question": "A force of 12 N acts on a mass of 3 kg. What is the acceleration?", "value": 4, "unit": "m/s^2"}
+{"id": "ph-32", "kind": "word", "question": "A 2 kg book is on a shelf 3 m high. Taking g as 9.8 m/s^2, what is its gravitational potential energy?", "value": 58.8, "unit": "J"}
+{"id": "ph-33", "kind": "word", "question": "A current of 2 A flows through a 15 ohm resistor. What is the voltage across it?", "value": 30, "unit": "V"}
+{"id": "ph-34", "kind": "word", "question": "A wave has a frequency of 50 Hz and a wavelength of 4 m. What is its speed?", "value": 200, "unit": "m/s"}
+{"id": "ph-35", "kind": "word", "question": "A 1500 W heater runs for 2 minutes. How much energy does it transfer?", "value": 180000, "unit": "J"}

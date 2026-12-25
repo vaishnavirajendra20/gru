@@ -196,7 +196,7 @@ class TutorHandler(
         lead: String,
     ): GroundedResult {
         val signals = context.signals.copy(hintLevel = attempt.level, failedAttempts = minOf(attempt.level, 1), outright = outright)
-        val decision = PolicyEngine.decide(TaskType.PROBLEM_SOLVING, context.mode, null, signals)
+        val decision = PolicyEngine.decide(TaskType.PROBLEM_SOLVING, context.mode, attempt.problem, signals)
         var level = decision.hintLevel.coerceAtLeast(UNDERSTAND)
         while (level < FULL) {
             val (text, citations) = hint(context, attempt.problem, level)

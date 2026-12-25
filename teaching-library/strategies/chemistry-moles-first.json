@@ -1,0 +1,51 @@
+{
+  "id": "chemistry-moles-first",
+  "version": "1.0.0",
+  "status": "draft",
+  "subjects": [
+    "chemistry"
+  ],
+  "name": "Amounts before arithmetic",
+  "purpose": "Reason about substances and amounts, not masses added or copied",
+  "objective": "Student converts to amounts and uses the ratio in the balanced equation",
+  "taskTypes": [
+    "solve"
+  ],
+  "conditions": [
+    "a question about reacting amounts"
+  ],
+  "requiredContext": [
+    "the problem",
+    "the reaction if there is one"
+  ],
+  "procedure": [
+    "Ask what reacts and what forms",
+    "Balance the equation",
+    "Change given masses into amounts in moles",
+    "Use the ratio from the equation, then change back"
+  ],
+  "exampleLanguage": [
+    "Which amounts in moles do you have before the ratio?"
+  ],
+  "whenNotToUse": [
+    "a question with no amounts in it"
+  ],
+  "expectedResponse": "Names the amounts and the ratio",
+  "successEvaluation": "Does not add or copy masses on the next question",
+  "limitations": [
+    "Rests on a review of small studies; the page gives no evaluation of a teaching sequence"
+  ],
+  "testCases": [
+    {
+      "scenario": "Student adds the masses of two reactants to find a product",
+      "expectedBehaviour": "Asks for moles of each and the ratio in the equation"
+    }
+  ],
+  "researchRefs": [
+    {
+      "title": "Kind, Students' difficulties with stoichiometry, Royal Society of Chemistry Education (web page read)",
+      "url": "https://edu.rsc.org/resources/students-difficulties-with-stoichiometry-beyond-appearances/4017805.article",
+      "accessed": "2026-12-25"
+    }
+  ]
+}

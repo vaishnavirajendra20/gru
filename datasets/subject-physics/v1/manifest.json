@@ -1,0 +1,19 @@
+{
+  "name": "subject-physics",
+  "version": 1,
+  "description": "Senior secondary physics: verified answers, step errors, solutions to accept or reject, misconceptions and word problems; agent-written before any run",
+  "language": "en",
+  "licence": "CC0-1.0 (written for this project; no third-party material)",
+  "taskType": "subject-check",
+  "schemaVersion": 1,
+  "author": "agent:hand-written",
+  "synthetic": true,
+  "reviewStatus": "UNREVIEWED",
+  "files": [
+    {
+      "path": "cases.jsonl",
+      "sha256": "35bc93fc9758d9e8e5358678605ad1ea0c2b0ed00ad378c110afea8a72e77d8f"
+    }
+  ],
+  "checksum": "00faadb00b7ab01bf20c061c7559e0282c9d380867f357ed3254ba2b9a511edb"
+}

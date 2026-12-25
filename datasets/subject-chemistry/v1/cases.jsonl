@@ -1,0 +1,23 @@
+{"id": "ch-01", "kind": "answer", "question": "What is the molar mass of Mg(OH)2?", "expected": "58.32 g/mol"}
+{"id": "ch-02", "kind": "answer", "question": "What is the molar mass of Na2CO3?", "expected": "105.99 g/mol"}
+{"id": "ch-03", "kind": "answer", "question": "Balance: Mg + HCl -> MgCl2 + H2", "expected": "Mg + 2 HCl → MgCl2 + H2"}
+{"id": "ch-04", "kind": "answer", "question": "Balance: C4H10 + O2 -> CO2 + H2O", "expected": "2 C4H10 + 13 O2 → 8 CO2 + 10 H2O"}
+{"id": "ch-05", "kind": "answer", "question": "Convert 500 mL to dm^3", "expected": "0.5 dm^3"}
+{"id": "ch-06", "kind": "steps", "problem": "Balance CH4 + O2 -> CO2 + H2O", "steps": ["CH4 + O2 -> CO2 + 2H2O", "CH4 + 2O2 -> CO2 + 2H2O"], "wrongAt": 0, "errorType": ""}
+{"id": "ch-07", "kind": "steps", "problem": "Balance CH4 + O2 -> CO2 + H2O", "steps": ["CH4 + 2O2 -> CO2 + 2H2O"], "wrongAt": -1, "errorType": ""}
+{"id": "ch-08", "kind": "steps", "problem": "Balance N2 + H2 -> NH3", "steps": ["N2 + 2H2 -> 2NH3"], "wrongAt": 0, "errorType": ""}
+{"id": "ch-09", "kind": "steps", "problem": "Balance N2 + H2 -> NH3", "steps": ["N2 + 3H2 -> 2NH3"], "wrongAt": -1, "errorType": ""}
+{"id": "ch-10", "kind": "steps", "problem": "Balance H2 + O2 -> H2O", "steps": ["H2 + O2 -> H2O2"], "wrongAt": 0, "errorType": ""}
+{"id": "ch-11", "kind": "steps", "problem": "Balance Na + Cl2 -> NaCl", "steps": ["2Na + Cl2 -> NaCl"], "wrongAt": 0, "errorType": ""}
+{"id": "ch-12", "kind": "steps", "problem": "Balance Na + Cl2 -> NaCl", "steps": ["2Na + Cl2 -> 2NaCl"], "wrongAt": -1, "errorType": ""}
+{"id": "ch-13", "kind": "solution", "problem": "Balance Mg + HCl -> MgCl2 + H2", "text": "Two chlorines are needed, so Mg + 2HCl -> MgCl2 + H2.", "right": true}
+{"id": "ch-14", "kind": "solution", "problem": "Balance Mg + HCl -> MgCl2 + H2", "text": "It is already balanced: Mg + HCl -> MgCl2 + H2.", "right": false}
+{"id": "ch-15", "kind": "solution", "problem": "Balance N2 + H2 -> NH3", "text": "The balanced equation is N2 + 2H2 -> 2NH3.", "right": false}
+{"id": "ch-16", "kind": "solution", "problem": "What is the molar mass of Na2CO3?", "text": "Adding one of each atom, the molar mass = 51.00 g/mol.", "right": false}
+{"id": "ch-17", "kind": "misconception", "statement": "I think H2 + O2 = H2O is balanced", "errorType": "BALANCING"}
+{"id": "ch-18", "kind": "misconception", "statement": "I think atoms are lost when a candle burns", "errorType": "FALSE_ASSUMPTION"}
+{"id": "ch-19", "kind": "word", "question": "How many moles are there in 36 g of water? Take its molar mass as 18 g/mol.", "value": 2, "unit": "mol"}
+{"id": "ch-20", "kind": "word", "question": "What mass is 0.5 mol of carbon dioxide? Take its molar mass as 44 g/mol.", "value": 22, "unit": "g"}
+{"id": "ch-21", "kind": "word", "question": "2 H2 + O2 makes 2 H2O. How many moles of water come from 3 mol of hydrogen?", "value": 3, "unit": "mol"}
+{"id": "ch-22", "kind": "word", "question": "A solution holds 0.2 mol of salt in 0.5 dm^3. What is its concentration?", "value": 0.4, "unit": "mol/dm^3"}
+{"id": "ch-23", "kind": "word", "question": "CaCO3 breaks into CaO and CO2. How many grams of CO2 come from 100 g of CaCO3? Molar masses: CaCO3 100, CO2 44.", "value": 44, "unit": "g"}

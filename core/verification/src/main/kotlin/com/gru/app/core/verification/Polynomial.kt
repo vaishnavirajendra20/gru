@@ -134,10 +134,22 @@ data class Fraction(
 
     override fun toString(): String {
         val down = bottom.value()
-        return when {
-            down != null -> (top * Polynomial.constant(Rational.ONE / down)).toString()
-            else -> "($top)/${bottom.toString().let { if (it.all(Char::isLetterOrDigit)) it else "($it)" }}"
-        }
+        return if (down != null) (top * Polynomial.constant(Rational.ONE / down)).toString() else overLine()
+    }
+
+    /** A fraction with letters below the line: "V/I" and "2E/v^2", with brackets only where they are needed. */
+    private fun overLine(): String {
+        // A fraction as the only number below the line is cleared upwards.
+        val times =
+            bottom.terms.values
+                .singleOrNull()
+                ?.let { Rational.of(it.bottom, java.math.BigInteger.ONE) }
+        val scale = Polynomial.constant(times ?: Rational.ONE)
+        val above = top * scale
+        val below = (bottom * scale).toString()
+        val bare = above.terms.size == 1 && above.terms.values.all { it.isWhole }
+        val over = if (bare) above.toString() else "($above)"
+        return "$over/${if (below.all { it.isLetterOrDigit() || it == '^' }) below else "($below)"}"
     }
 
     companion object {
