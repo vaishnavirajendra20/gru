@@ -127,7 +127,7 @@ Gate status: NOT PASSED
 | 6.1 | Subject families for the launch segment | DONE-WITH-LIMITS | `docs/subjects/` for maths, physics, chemistry: what is verified and what is best effort; five finer mistake kinds. **No subject teacher review** (owner decision). Subject strategies follow in 6.9. |
 | 6.2 | Offline verification engine | DONE-DEVICE-PENDING | `core/verification` (D-069): exact fractions and polynomials, solve (incl. rearranging and linear systems), equivalence, derivative, integral, limit, statistics, small matrices, plot points; refuses what it cannot do. 60/60 dataset problems right; p99 2 ms EMULATOR-ONLY (Q-005). |
 | 6.3 | Tool-call interface | DONE-WITH-LIMITS | Strict tool schema, bounded runner, rules that read the calculation from the question, model fallback (`tool@1`) that may only use the question's numbers (D-070). EMULATOR-ONLY, 35 agent-written cases: 15/15 direct and 9/10 worded right, 0 wrong, 0/10 calculations for other questions. A model's reading is not treated as verified. |
-| 6.4 | Step checker | TODO | |
+| 6.4 | Step checker | DONE-WITH-LIMITS | `StepChecker`: equations in one unknown, rearranged formulas, expressions, polynomial derivatives and integrals; first wrong line and the slip; asks when a line is ambiguous. On `verified-math`: 20/20 wrong steps located, 0/40 correct solutions flagged, but it was written against that set; unseen cases are measured in 6.10. **No human spot review** (owner decision). Handwritten input is Part 8.9. |
 | 6.5 | Units and quantities | TODO | |
 | 6.6 | Math rendering and extraction | TODO | |
 | 6.7 | Integrate verification with the tutor | TODO | |

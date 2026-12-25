@@ -725,3 +725,10 @@ Date: 2026-12-25 | Part: 6.3 | Status: accepted
 - Change to T6.3.2: the result is not given back to the model for a second pass. The application writes it, so a small model cannot alter a computed number. One calculation per question.
 - Untrusted text: neither the rules nor the model are ever given document text, so a document cannot start a calculation.
 - Q4 (schema-valid 98%) is not separately measured; what was measured is end-to-end correctness on 35 cases.
+
+## D-071 - How a student's working is judged
+Date: 2026-12-25 | Part: 6.4 | Status: accepted
+- Lines are judged against what the problem itself gives (its solutions, its value, its derivative), not against the line before, so any correct method passes. A wrong step is therefore one that stops being true, not one that is merely unusual.
+- A line that keeps only some roots is allowed for the moment (cases are often written one by one) and is reported only if the root never comes back.
+- The kind of slip is a guess from rules (sign, bracket, cancellation, one wrong number, else "does not follow"); the location is calculated.
+- Unreadable or ambiguous lines (1/2x) are asked about, never marked wrong. Not handled: inequalities, two or more unknowns at once, word problems, trigonometric equations.
