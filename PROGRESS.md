@@ -159,7 +159,7 @@ Gate status: NOT PASSED
 | 8.1 | Stabilize stylus input and stroke storage | DONE | Stroke file 2 with checksum, reads version 1; rubbed-out and moved strokes kept in their first form; 10 kill rounds lost nothing; 5,000 strokes read in 1.9 s on the emulator. Pen latency, palm rejection: Q-049. |
 | 8.2 | Research local handwriting recognition | DONE | Compared 10 readers on public handwriting (not people from this project). Chosen: PP-OCRv6 medium for words (12.8% of characters wrong), TexTeller 3 int8 for maths (52% of formulas exact). PC figures; tablet accuracy and speed not measured. |
 | 8.3 | Text recognition on request | DONE | PP-OCRv6 medium reads words from strokes on request; unsure letters are marked. In the app on the emulator: 11.7% of characters wrong on 150 public lines, 76 ms a line. The button and correction screen are committed with Part 8.6. |
-| 8.4 | Layout recognition | TODO | |
+| 8.4 | Layout recognition | DONE | Rules find lines, side notes, drawings and columns in reading order. 659 of 660 parts on 120 held-out made-up pages from real lines; real messy pages not measured. |
 | 8.5 | Mathematical handwriting recognition | TODO | |
 | 8.6 | Region selection | TODO | |
 | 8.7 | Keep representations separate | TODO | |

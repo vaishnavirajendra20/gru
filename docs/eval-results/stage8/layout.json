@@ -1,0 +1,5 @@
+{
+ "columns": {"pages": 40, "pages_exact": 40, "parts": 240, "parts_found": 240, "pages_asking": 2, "wrong_without_asking": 0},
+ "paragraphs": {"pages": 40, "pages_exact": 40, "parts": 220, "parts_found": 220, "pages_asking": 10, "wrong_without_asking": 0},
+ "side-note": {"pages": 40, "pages_exact": 39, "parts": 200, "parts_found": 199, "pages_asking": 11, "wrong_without_asking": 0}
+}

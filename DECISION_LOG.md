@@ -842,3 +842,7 @@ Both read a picture drawn from the strokes, so no stroke-based recogniser is nee
 - Symbols wrong stays high for TexTeller because its failures are runaway output; the app stops a reading that goes round in circles and marks it unsure.
 - TrOCR fine-tuned on maths (AFL-3.0) was not tried: it has no ONNX files and is larger than TexTeller.
 - Fallback: with no reader installed the strokes are kept and the student is told; typing stays possible everywhere.
+
+## D-088 - Handwriting layout is found by rules on the strokes
+Date: 2026-12-26 | Part: 8.4 | Status: accepted
+Lines, side notes, drawings and reading order come from where the strokes are (`core/handwriting` `layout()`), not from a model: it is instant, needs no download, and says which parts it is unsure of so the student can be asked. On 40 made-up pages each of columns, paragraphs and side notes, built from real handwritten lines and not used while setting the rules, 659 of 660 parts were found and no page was wrong without saying so. These are tidy synthetic pages; real crowded pages will do worse and were not measured (`docs/eval-results/stage8/layout.json`).
