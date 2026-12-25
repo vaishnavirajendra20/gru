@@ -9,9 +9,15 @@ import com.gru.app.core.verification.ToolRunner
 import com.gru.app.core.verification.isMaths
 import com.gru.app.core.verification.reaction
 import com.gru.app.core.verification.uneven
+import java.math.BigDecimal
+import java.math.RoundingMode
 
 private val SENTENCE = Regex("""[\n;:]|[.!?](?=\s|$)|,(?=\s)|\b(?:so|then|gives|giving|therefore|hence|means|get|gets)\b""")
 private val EQUALS_APART = Regex("""\s*=\s*""")
+private val DECIMAL = Regex("""\d+\.\d+""")
+private val NAMING = Regex("""[a-z]=[a-z0-9](,.*)?""")
+private val NAMED = Regex("""^(?:[Ll]et|[Gg]iven|[Ww]here)?(?:[a-z]\([a-z]\)|y)=""")
+private val PART_RULE = Regex("""\bd/d[a-z]\b""")
 private val ARROW = Regex("""->|→|⇌""")
 private const val SPECIES = """(?:\d+\s*)?(?:[A-Z][a-z]?\d*|\((?:[A-Z][a-z]?\d*)+\)\d*)+"""
 private val REACTION = Regex("""$SPECIES(?:\s*\+\s*$SPECIES)*\s*(?:->|→|⇌)\s*$SPECIES(?:\s*\+\s*$SPECIES)*""")
@@ -74,14 +80,47 @@ class Calculator(
         solution: String,
     ): Agreement {
         reactionIn(problem, answer, solution)?.let { return it }
-        val report = StepChecker().check(problem, claims(solution))
+        val report = StepChecker().check(problem, claims(solution).filterNot { aside(problem, it) })
         val value = finalValue(problem, solution)
         return when {
             report is StepReport.Wrong -> Agreement.DISAGREES
             report is StepReport.Right && report.complete -> Agreement.AGREES
-            value != null && value !in answer -> Agreement.DISAGREES
+            value != null && value !in answer && !roundsTo(answer, value) -> Agreement.DISAGREES
             else -> Agreement.SILENT
         }
+    }
+
+    /**
+     * A line that is not a claim about the answer: a rule shown for one part ("d/dx(x^3) = 3x^2"), the question named
+     * again ("f(x) = 4x^3 - 2x"), or letters given a meaning where the question has no equation ("a = x, b = 3").
+     */
+    private fun aside(
+        problem: String,
+        claim: String,
+    ): Boolean {
+        val asked = plain(problem)
+        val said = plain(claim)
+        val named = NAMED.find(said)?.let { said.substring(it.range.last + 1) }
+        val naming = '=' !in asked && NAMING.matches(plain(claim))
+        return PART_RULE.containsMatchIn(claim) || naming || (named != null && named.length > 1 && asked.endsWith(named))
+    }
+
+    private fun plain(text: String) =
+        Latex
+            .readable(text)
+            .replace("³", "^3")
+            .replace("²", "^2")
+            .replace('−', '-')
+            .filterNot(Char::isWhitespace)
+
+    /** Whether [value] is a number of [answer] given to fewer places, such as 106.0 for 105.99. */
+    private fun roundsTo(
+        answer: String,
+        value: String,
+    ): Boolean {
+        if ('.' !in value) return false
+        val places = value.substringAfter('.').length
+        return DECIMAL.findAll(answer).any { BigDecimal(it.value).setScale(places, RoundingMode.HALF_UP) == BigDecimal(value) }
     }
 
     /** For a balancing question, the last equation the solution writes is its answer. Null when it writes none. */

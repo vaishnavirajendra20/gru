@@ -4,7 +4,8 @@ under docs/eval-results/stage5; nothing is compared with a baseline.
 
   python tools/eval_tutor.py actions
 
-The model is read from GRU_MODELS, or ~/gru-models. A device or emulator has to be running.
+The model is read from GRU_MODELS, or ~/gru-models. A device or emulator has to be running. GRU_TUTOR_MODEL names
+another model file there, and GRU_TUTOR_OUT another folder for the results, to compare models.
 """
 import os
 import pathlib
@@ -26,7 +27,7 @@ def main():
     sys.stdout.reconfigure(encoding="utf-8")
     suite = sys.argv[1] if len(sys.argv) > 1 else "actions"
     models = pathlib.Path(os.environ.get("GRU_MODELS") or pathlib.Path.home() / "gru-models")
-    model = models / "Qwen3-0.6B.litertlm"
+    model = models / (os.environ.get("GRU_TUTOR_MODEL") or "Qwen3-0.6B.litertlm")
     if not model.is_file():
         sys.exit(f"missing model file {model}")
     adb("push", str(model), REMOTE)
@@ -44,7 +45,7 @@ def main():
         adb("shell", "rm", "-f", REMOTE)
     if test.returncode != 0 or not lines:
         sys.exit("the run failed")
-    out = ROOT / "docs" / "eval-results" / "stage5"
+    out = ROOT / (os.environ.get("GRU_TUTOR_OUT") or "docs/eval-results/stage5")
     out.mkdir(parents=True, exist_ok=True)
     (out / f"{suite}.jsonl").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     print("\n".join(lines))

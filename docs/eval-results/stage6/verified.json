@@ -18,5 +18,133 @@
   "calculations run for other questions": [
     0,
     10
+  ],
+  "qwen3-06b, stated calculations: model alone right": [
+    13,
+    18
+  ],
+  "qwen3-06b, stated calculations: with every calculation shown, right": [
+    17,
+    18
+  ],
+  "qwen3-06b, stated calculations: as shipped right": [
+    17,
+    18
+  ],
+  "qwen3-06b, stated calculations: calculation shown": [
+    18,
+    18
+  ],
+  "qwen3-06b, stated calculations: calculation shown that misses the answer": [
+    1,
+    18
+  ],
+  "qwen3-06b, word problems: model alone right": [
+    16,
+    17
+  ],
+  "qwen3-06b, word problems: with every calculation shown, right": [
+    10,
+    17
+  ],
+  "qwen3-06b, word problems: as shipped right": [
+    16,
+    17
+  ],
+  "qwen3-06b, word problems: calculation shown": [
+    12,
+    17
+  ],
+  "qwen3-06b, word problems: calculation shown that misses the answer": [
+    7,
+    12
+  ],
+  "qwen3-06b, wrong model answers passed as agreeing": [
+    0,
+    5
+  ],
+  "qwen3-06b, wrong model answers marked as disagreeing": [
+    4,
+    5
+  ],
+  "qwen3-06b, right model answers marked as disagreeing": [
+    0,
+    13
+  ],
+  "qwen3-06b, calculations read by the model that miss the answer": [
+    7,
+    12
+  ],
+  "qwen35-08b, stated calculations: model alone right": [
+    12,
+    18
+  ],
+  "qwen35-08b, stated calculations: with every calculation shown, right": [
+    17,
+    18
+  ],
+  "qwen35-08b, stated calculations: as shipped right": [
+    17,
+    18
+  ],
+  "qwen35-08b, stated calculations: calculation shown": [
+    18,
+    18
+  ],
+  "qwen35-08b, stated calculations: calculation shown that misses the answer": [
+    1,
+    18
+  ],
+  "qwen35-08b, word problems: model alone right": [
+    16,
+    17
+  ],
+  "qwen35-08b, word problems: with every calculation shown, right": [
+    11,
+    17
+  ],
+  "qwen35-08b, word problems: as shipped right": [
+    16,
+    17
+  ],
+  "qwen35-08b, word problems: calculation shown": [
+    11,
+    17
+  ],
+  "qwen35-08b, word problems: calculation shown that misses the answer": [
+    5,
+    11
+  ],
+  "qwen35-08b, wrong model answers passed as agreeing": [
+    0,
+    6
+  ],
+  "qwen35-08b, wrong model answers marked as disagreeing": [
+    5,
+    6
+  ],
+  "qwen35-08b, right model answers marked as disagreeing": [
+    3,
+    12
+  ],
+  "qwen35-08b, calculations read by the model that miss the answer": [
+    5,
+    11
+  ],
+  "tutor, hint ladder: problems given the right calculated answer": [
+    4,
+    8
+  ],
+  "tutor, hint ladder: calculated answers that miss": [
+    0,
+    4
+  ],
+  "tutor-qwen35-08b, hint ladder: problems given the right calculated answer": [
+    4,
+    8
+  ],
+  "tutor-qwen35-08b, hint ladder: calculated answers that miss": [
+    0,
+    4
   ]
 }

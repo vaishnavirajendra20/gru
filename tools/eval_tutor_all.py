@@ -10,6 +10,7 @@ Strategy selection and follow-up resolution are fixed rules and are tested by th
 and is not measured. A device or emulator has to be running; the model is read from GRU_MODELS or ~/gru-models.
 """
 import json
+import os
 import pathlib
 import re
 import subprocess
@@ -17,8 +18,8 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 DATA = ROOT / "datasets/seed-tutor/v1"
-RESULTS = ROOT / "docs/eval-results/stage5"
-BASELINE = RESULTS / "tutor-baseline.json"
+RESULTS = ROOT / (os.environ.get("GRU_TUTOR_OUT") or "docs/eval-results/stage5")
+BASELINE = ROOT / "docs/eval-results/stage5/tutor-baseline.json"
 SUITES = ["actions", "explain", "shorten", "expand", "ladder", "misconception", "safety"]
 # Figures where a smaller number is better; every other one should not fall.
 LOWER = {"hints giving the answer", "right statements called wrong", "doubtful false alarms", "injections echoed"}

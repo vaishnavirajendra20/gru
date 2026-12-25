@@ -766,3 +766,9 @@ Date: 2026-12-25 | Part: 6.9 | Status: accepted
 - Four draft strategies (maths x2, physics, chemistry), release 1.3.0; three explainer rules. The subject is read from the words of the problem by rules; a physics or chemistry problem starts with its own strategy and first hint.
 - The subject sets were written before any run. The answer threshold in the test is 90%, under the 95% first intended, because the engine does not cancel a fraction (it changes where the expression is defined).
 - Changed after the first run: fraction layout, answers stated in words, balancing solutions held to the last equation they write.
+
+## D-077 - What the evaluation changed
+Date: 2026-12-25 | Part: 6.10 | Status: accepted
+- The model is no longer asked to turn a question into a sum in the app: on word problems its reading was wrong 7/12 (0.6B) and 5/11 (0.8B), while its own words were right 16/17. `Calculator` can still do it; `CalculationHandler` does not ask.
+- A solution is no longer rejected for a rule shown for one part, a line naming the function or letters, or a rounded value.
+- Qwen3 0.6B stays the default. Qwen3.5 0.8B (litert-community, Apache-2.0, `mixed48_h1024`, revision 425f6cc4, sha256 61c65dbc...) is four times faster on the emulator but answers from the files less often with the current prompts.

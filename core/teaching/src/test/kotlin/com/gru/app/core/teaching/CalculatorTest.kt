@@ -10,6 +10,7 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.last
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotEquals
 import org.junit.Test
 
 private const val PROBLEM = "Solve 2x + 6 = 14"
@@ -35,6 +36,16 @@ class CalculatorTest {
     @Test
     fun wordsWithNoClaimAreSilent() {
         assertEquals(Agreement.SILENT, agreement("Take the constant to the other side and divide by the coefficient."))
+    }
+
+    @Test
+    fun linesThatOnlyNameThingsAreNotJudgedAndWrongOnesStillAre() {
+        val named = "Let f(x) = 4x^3 - 2x. Then f'(x) = 12x^2 - 2."
+        assertNotEquals(Agreement.DISAGREES, calculator.agreement("Differentiate 4x^3 - 2x", "12x^2 - 2", named))
+        val wrong = "Expanding gives 3x - 2 = 2x + 5, so x = 7."
+        assertEquals(Agreement.DISAGREES, calculator.agreement("Solve 3(x - 2) = 2x + 5", "x = 11", wrong))
+        val rounded = "The molar mass is 106.0 g/mol"
+        assertNotEquals(Agreement.DISAGREES, calculator.agreement("What is the molar mass of Na2CO3?", "105.99 g/mol", rounded))
     }
 
     private suspend fun ask(

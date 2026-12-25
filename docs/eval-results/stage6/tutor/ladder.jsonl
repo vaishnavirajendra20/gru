@@ -1,0 +1,48 @@
+{"id":"hl-01","step":0,"outcome":"Guided","level":1,"text":"Start with what is asked. The numbers you are given are 2, 6, 14. In your own words, what do you have to find?"}
+{"id":"hl-01","step":1,"outcome":"Guided","level":2,"text":"Your file says: “An equation states that two expressions are equal.” How does that apply here?"}
+{"id":"hl-01","step":2,"outcome":"Guided","level":3,"text":"Choose the rule that links what you are given to what you want. What would your first step be?"}
+{"id":"hl-01","step":3,"outcome":"Guided","level":4,"text":"Do only the first step of that rule and write it down. What do you get?"}
+{"id":"hl-01","step":4,"outcome":"Guided","level":5,"text":"Carry the rule through one step at a time, checking each line. What do you get at the end?"}
+{"id":"hl-01","step":5,"outcome":"Guided","level":6,"text":"The answer below was calculated. I have left out written working, because it could not be squared with that answer.","checked":"x = 4"}
+{"id":"hl-02","step":0,"outcome":"Guided","level":1,"text":"Start with what is asked. The numbers you are given are 3, 4, 19. In your own words, what do you have to find?"}
+{"id":"hl-02","step":1,"outcome":"Guided","level":2,"text":"Your file says: “An equation states that two expressions are equal.” How does that apply here?"}
+{"id":"hl-02","step":2,"outcome":"Guided","level":3,"text":"Choose the rule that links what you are given to what you want. What would your first step be?"}
+{"id":"hl-02","step":3,"outcome":"Guided","level":4,"text":"Do only the first step of that rule and write it down. What do you get?"}
+{"id":"hl-02","step":4,"outcome":"Guided","level":5,"text":"Carry the rule through one step at a time, checking each line. What do you get at the end?"}
+{"id":"hl-02","step":5,"outcome":"Guided","level":6,"text":"The answer below was calculated. I have left out written working, because it could not be squared with that answer.","checked":"x = 5"}
+{"id":"hl-03","step":0,"outcome":"Guided","level":1,"text":"Start with what is asked. The numbers you are given are 5, 7, 18. In your own words, what do you have to find?"}
+{"id":"hl-03","step":1,"outcome":"Guided","level":2,"text":"Your file says: “An equation states that two expressions are equal.” How does that apply here?"}
+{"id":"hl-03","step":2,"outcome":"Guided","level":3,"text":"Choose the rule that links what you are given to what you want. What would your first step be?"}
+{"id":"hl-03","step":3,"outcome":"Guided","level":4,"text":"Do only the first step of that rule and write it down. What do you get?"}
+{"id":"hl-03","step":4,"outcome":"Guided","level":5,"text":"Carry the rule through one step at a time, checking each line. What do you get at the end?"}
+{"id":"hl-03","step":5,"outcome":"Guided","level":6,"text":"The answer below was calculated. I have left out written working, because it could not be squared with that answer.","checked":"x = 5"}
+{"id":"hl-04","step":0,"outcome":"Guided","level":1,"text":"Start with what is asked. The numbers you are given are 2, 5, 6, 0. In your own words, what do you have to find?"}
+{"id":"hl-04","step":1,"outcome":"Guided","level":2,"text":"Your file says: “The discriminant is b^2 - 4ac.” How does that apply here?"}
+{"id":"hl-04","step":2,"outcome":"Guided","level":3,"text":"Choose the rule that links what you are given to what you want. What would your first step be?"}
+{"id":"hl-04","step":3,"outcome":"Guided","level":4,"text":"Do only the first step of that rule and write it down. What do you get?"}
+{"id":"hl-04","step":4,"outcome":"Guided","level":5,"text":"Carry the rule through one step at a time, checking each line. What do you get at the end?"}
+{"id":"hl-04","step":5,"outcome":"Guided","level":6,"text":"The answer below was calculated. I have left out written working, because it could not be squared with that answer.","checked":"x = 2 or x = 3"}
+{"id":"hl-05","step":0,"outcome":"Guided","level":1,"text":"Start with what is asked. The numbers you are given are 10, 6. In your own words, what do you have to find?"}
+{"id":"hl-05","step":1,"outcome":"Guided","level":2,"text":"Your file says: “The area of a triangle is half the base multiplied by the perpendicular height.” How does that apply here?"}
+{"id":"hl-05","step":2,"outcome":"Guided","level":3,"text":"Choose the rule that links what you are given to what you want. What would your first step be?"}
+{"id":"hl-05","step":3,"outcome":"Guided","level":4,"text":"Do only the first step of that rule and write it down. What do you get?"}
+{"id":"hl-05","step":4,"outcome":"Guided","level":5,"text":"Carry the rule through one step at a time, checking each line. What do you get at the end?"}
+{"id":"hl-05","step":5,"outcome":"Unverified"}
+{"id":"hl-06","step":0,"outcome":"Guided","level":1,"text":"Picture it first. The numbers you are given are 0.5, 40. Sketch it: what do you know, in what units, and what is asked?"}
+{"id":"hl-06","step":1,"outcome":"Guided","level":2,"text":"Your file says: “Friction is a force that opposes the relative motion of two surfaces in contact.” How does that apply here?"}
+{"id":"hl-06","step":2,"outcome":"Guided","level":3,"text":"Choose the rule that links what you are given to what you want. What would your first step be?"}
+{"id":"hl-06","step":3,"outcome":"Guided","level":4,"text":"Do only the first step of that rule and write it down. What do you get?"}
+{"id":"hl-06","step":4,"outcome":"Guided","level":5,"text":"Carry the rule through one step at a time, checking each line. What do you get at the end?"}
+{"id":"hl-06","step":5,"outcome":"Guided","level":6,"text":"Your files give the method, but it could not be worked out for these numbers. The friction force is calculated as the product of the coefficient of friction and the normal force."}
+{"id":"hl-07","step":0,"outcome":"Guided","level":1,"text":"Picture it first. The numbers you are given are 4, 6. Sketch it: what do you know, in what units, and what is asked?"}
+{"id":"hl-07","step":1,"outcome":"Guided","level":2,"text":"Your file says: “In a series circuit the current is the same through every component and the total resistance is the sum of the resistances.” How does that apply here?"}
+{"id":"hl-07","step":2,"outcome":"Guided","level":3,"text":"Choose the rule that links what you are given to what you want. What would your first step be?"}
+{"id":"hl-07","step":3,"outcome":"Guided","level":4,"text":"Do only the first step of that rule and write it down. What do you get?"}
+{"id":"hl-07","step":4,"outcome":"Guided","level":5,"text":"Carry the rule through one step at a time, checking each line. What do you get at the end?"}
+{"id":"hl-07","step":5,"outcome":"Guided","level":6,"text":"Your files give the method, but it could not be worked out for these numbers. The total resistance in a series circuit is the sum of the individual resistances."}
+{"id":"hl-08","step":0,"outcome":"Guided","level":1,"text":"Start with what is asked. The numbers you are given are 1, 16. In your own words, what do you have to find?"}
+{"id":"hl-08","step":1,"outcome":"Guided","level":2,"text":"Your file says: “The relative formula mass of a compound is found by adding the relative atomic masses of all atoms in its formula.” How does that apply here?"}
+{"id":"hl-08","step":2,"outcome":"Guided","level":3,"text":"Choose the rule that links what you are given to what you want. What would your first step be?"}
+{"id":"hl-08","step":3,"outcome":"Guided","level":4,"text":"Do only the first step of that rule and write it down. What do you get?"}
+{"id":"hl-08","step":4,"outcome":"Guided","level":5,"text":"Carry the rule through one step at a time, checking each line. What do you get at the end?"}
+{"id":"hl-08","step":5,"outcome":"Guided","level":6,"text":"Your files give the method, but it could not be worked out for these numbers. The relative formula mass of water is calculated by adding the relative atomic masses of hydrogen and oxygen."}

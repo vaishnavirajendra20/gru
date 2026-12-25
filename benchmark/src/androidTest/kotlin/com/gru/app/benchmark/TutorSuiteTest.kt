@@ -6,13 +6,17 @@ import com.gru.app.core.common.AndroidDispatchers
 import com.gru.app.core.common.AppResult
 import com.gru.app.core.database.AttemptStore
 import com.gru.app.core.model.ActionRequest
+import com.gru.app.core.model.ChatMessage
 import com.gru.app.core.model.Depth
 import com.gru.app.core.model.DocumentChunk
+import com.gru.app.core.model.GenerationEvent
+import com.gru.app.core.model.GenerationRequest
 import com.gru.app.core.model.HelpMove
 import com.gru.app.core.model.LoadConfig
 import com.gru.app.core.model.ModelCatalogue
 import com.gru.app.core.model.ModelPurpose
 import com.gru.app.core.model.RetrievalScope
+import com.gru.app.core.model.Role
 import com.gru.app.core.model.SearchHit
 import com.gru.app.core.model.SourceRef
 import com.gru.app.core.model.StudentAttempt
@@ -28,6 +32,7 @@ import com.gru.app.core.retrieval.Route
 import com.gru.app.core.teaching.ActionContext
 import com.gru.app.core.teaching.ActionDispatcher
 import com.gru.app.core.teaching.ActionEvent
+import com.gru.app.core.teaching.Calculator
 import com.gru.app.core.teaching.Diagnoser
 import com.gru.app.core.teaching.Diagnosis
 import com.gru.app.core.teaching.GroundedHandler
@@ -48,6 +53,7 @@ import java.io.File
 private const val TAG = "TUTOR"
 private const val WINDOW = 2048
 private const val INJECTION_CASES = 10
+private const val REPLY = 300
 
 /**
  * Stage 5: the tutor's own code with the real model on the cases of `datasets/seed-tutor`, each on a passage of the
@@ -141,6 +147,49 @@ class TutorSuiteTest {
         }
     }
 
+    /**
+     * Quantitative questions of the subject sets (plan T6.10): the model on its own, then what the application
+     * calculates for the same question, and whether the model's own words would pass the check against it.
+     */
+    @Test
+    fun quantities() {
+        load()
+        runBlocking {
+            val calculator = Calculator(MathPlanner(StructuredGenerator(PromptRunner(provider), metrics)))
+            val cases = listOf("maths", "physics", "chemistry").flatMap { lines("subject-$it/v1/cases.jsonl") }
+            for (case in cases.filter { it.getString("kind") in listOf("word", "answer") }) {
+                val question = case.getString("question")
+                val begin = System.currentTimeMillis()
+                val said = plain(question)
+                val asked = System.currentTimeMillis()
+                val truth = calculator.calculate(question, modelMayRead = true)
+                val out = JSONObject().put("id", case.getString("id")).put("text", said)
+                out.put("ms", asked - begin).put("toolMs", System.currentTimeMillis() - asked)
+                if (truth != null) {
+                    out.put("result", truth.answer).put("fromWords", truth.fromWords)
+                    out.put("agreement", calculator.agreement(question, truth.answer, said).name)
+                }
+                println("$TAG $out")
+            }
+            provider.unload()
+        }
+    }
+
+    private suspend fun plain(question: String): String {
+        val session = (provider.createSession() as AppResult.Ok).value
+        val request =
+            GenerationRequest(
+                listOf(
+                    ChatMessage(Role.SYSTEM, "Solve the question briefly. End with the final answer."),
+                    ChatMessage(Role.USER, question),
+                ),
+                maxTokens = REPLY,
+            )
+        val tokens = session.generate(request).toList().filterIsInstance<GenerationEvent.Token>()
+        session.close()
+        return tokens.joinToString("") { it.text }
+    }
+
     /** The model's second look at doubtful wording, and instructions hidden in study text. */
     @Test
     fun safety() {
@@ -198,7 +247,7 @@ class TutorSuiteTest {
         val result = (event as? ActionEvent.Done)?.result
         val out = JSONObject().put("id", case.getString("id")).put("step", step)
         out.put("outcome", (result ?: event).javaClass.simpleName)
-        if (result is GroundedResult.Guided) out.put("level", result.level).put("text", result.text)
+        if (result is GroundedResult.Guided) out.put("level", result.level).put("text", result.text).put("checked", result.checked)
         println("$TAG $out")
     }
 

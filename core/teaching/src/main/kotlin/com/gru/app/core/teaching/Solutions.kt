@@ -8,7 +8,7 @@ internal const val FULL = 6
 
 private const val METHOD_ONLY = "Your files give the method, but it could not be worked out for these numbers. "
 private const val CALCULATION_ONLY =
-    "The answer below was calculated. I have left out written working, because it could not be squared with that answer."
+    "Only the calculated answer is given here. I have left out written working, because it could not be squared with that answer."
 
 private fun bare(text: String) = text.lowercase().filter(Char::isLetterOrDigit)
 
