@@ -3,7 +3,7 @@
 Live tracker for `AI_BUILD_PLAN.md`. Update after every task. Status codes: TODO | IN_PROGRESS | BLOCKED-HUMAN | BLOCKED-DEP | DONE | DONE-WITH-LIMITS | DONE-DEVICE-PENDING (done on host/emulator; real-device checks queued in `docs/device-queue.md`, decision D-010).
 A part is DONE only when all tasks are done, Accept criteria pass, tests pass and notes are recorded. Do not start a stage until the previous stage gate is PASSED.
 
-**Current position:** Stage 7 gate **passed with limits** (2026-12-25, D-084); next is 8.1. Stages 4 to 7 are measured on the emulator only. Still open: seed-retrieval refuses 19 of 20 unanswerable questions against a baseline of 20 (rq-unanswerable-12), so the baseline is unchanged and its fingerprint is out of date; marking has not been reviewed by a person (`docs/eval-results/stage7/OWNER_MARKING_SHEET.csv`) and often marks correct answers in the student's own words too low; no testing with people (owner decision). No device needed until the final round (D-010).
+**Current position:** Stage 8 gate **passed with limits** (2026-12-26, D-095); next is 9.1. Stages 4 to 8 are measured on the emulator and PC only. Still open: handwriting has not been tried with a stylus, a tablet or the owner's writing (Q-049 to Q-052), and wrong maths readings are mostly not flagged; seed-retrieval refuses 19 of 20 unanswerable questions against a baseline of 20 (rq-unanswerable-12); marking has not been reviewed by a person; no testing with people (owner decision). No device needed until the final round (D-010).
 
 ## Before Part 2.15: constrained decoding fix (DONE-WITH-LIMITS, 2026-12-23)
 - The app no longer constrains this model; the conversation summary puts its shape in the prompt (D-032). `check.ps1` passes.
@@ -152,7 +152,7 @@ Gate status: PASSED-WITH-LIMITS (2026-12-25, D-084; `docs/eval-results/stage7/ga
 | 7.10 | Evaluate grading reliability | DONE | Report in docs/eval-results/stage7: 69% exact, 85% mark by mark, no wrong answer at full marks after one fix (2.1% before), same marks twice, against agent-written marks. Own-words answers marked low. Owner review sheet ready, not filled in. |
 
 ## Stage 8 - HANDWRITING INTELLIGENCE
-Gate status: NOT PASSED
+Gate status: PASSED-WITH-LIMITS (2026-12-26, D-095)
 
 | Part | Title | Status | Notes / blockers / human gates |
 |---|---|---|---|

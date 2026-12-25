@@ -40,8 +40,8 @@
                                                        ]
                                     },
                     "languageModel":  {
-                                          "version":  "1.1.0",
-                                          "notes":  "Qwen3.5 0.8B added for writing test questions (D-085).",
+                                          "version":  "1.2.0",
+                                          "notes":  "Handwriting readers added to the catalogue: PP-OCRv6 medium and TexTeller 3 int8 (D-087). The tutor model is unchanged.",
                                           "regression":  [
                                                              "tutoring-scenarios",
                                                              "structured-output",

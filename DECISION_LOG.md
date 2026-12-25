@@ -870,3 +870,10 @@ A confirmed reading is put as typed steps and goes through the same check as typ
 ## D-094 - Strokes are not smoothed before maths is read
 Date: 2026-12-26 | Part: 8.10 | Status: accepted
 With every point jittering, the maths reader got 15% of formulas right; averaging close points brought that to about half. On slanted and sparse writing the same averaging lost some exact readings (60% to 53%, 68% to 62% on 60 formulas). Real pens do not jitter like the test, so the drawing is left as written. Revisit if tablet writing (Q-050) reads badly.
+
+## D-095 - Stage 8 gate
+Date: 2026-12-26 | Part: Stage 8 gate | Status: accepted (PASSED-WITH-LIMITS)
+The owner agreed before the run that the gate may pass with limits if reading stays poor, keeping a step where the student confirms what was read. Evidence: `docs/eval-results/stage8/gate/GATE.md` and `REPORT.md`.
+- Limits: not tried with a stylus, a tablet or anyone's real writing; wrong maths lines are flagged 23% of the time, so Q10 is only partly met; no tutor-model answers on handwriting were tried; no expert review of solution checking (HG-EXPERT).
+- "Add to Testbook answer" is a copy button (D-090). Checks on handwriting are not counted in progress or memory (D-093).
+- The seed-retrieval miss is unchanged since Stage 5; the baseline is not moved.

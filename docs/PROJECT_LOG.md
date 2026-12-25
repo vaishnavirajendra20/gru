@@ -127,3 +127,6 @@ Notebooks with pages, paper, text, pictures, excerpts and labelled AI notes; jou
 
 ### 2026-12-25 - Stage 7 tests, marking and Testbook; gate passed with limits
 Tests made from chosen files or past papers, nine kinds of question, exam mode, marking with feedback, and a saved Testbook with copy and restore. dbSchema 20.0.0, systemPrompts 1.8.0, evaluationDatasets 1.1.0 (D-079 to D-084). Against agent-written marks: 69% exact, 85% mark by mark, not reviewed by a person. Emulator only.
+
+### 2026-12-26 - Stage 8 handwriting; gate passed with limits
+Stroke file with checksum, two on-device readers (words, maths), layout, selection, confirm-then-use, and checking of handwritten working that marks the wrong line. Test questions now written by the 0.8B model (D-085). languageModel 1.2.0 (D-086 to D-095). Words: 12.8% of characters wrong; maths: 52% of formulas exact, on public handwriting. Emulator and PC only.
