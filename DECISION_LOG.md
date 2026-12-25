@@ -772,3 +772,14 @@ Date: 2026-12-25 | Part: 6.10 | Status: accepted
 - The model is no longer asked to turn a question into a sum in the app: on word problems its reading was wrong 7/12 (0.6B) and 5/11 (0.8B), while its own words were right 16/17. `Calculator` can still do it; `CalculationHandler` does not ask.
 - A solution is no longer rejected for a rule shown for one part, a line naming the function or letters, or a rounded value.
 - Qwen3 0.6B stays the default. Qwen3.5 0.8B (litert-community, Apache-2.0, `mixed48_h1024`, revision 425f6cc4, sha256 61c65dbc...) is four times faster on the emulator but answers from the files less often with the current prompts.
+
+## D-078 - Stage 6 gate
+Date: 2026-12-25 | Part: Stage 6 gate | Status: accepted (PASSED-WITH-LIMITS)
+The owner agreed before the run: never show an unchecked answer as checked; pass with limits only with false "verified" at most 1% and wrong steps located at least 80% (target 85%); retrieval no worse than 19 of 20 unanswerable refused with all citations correct; anything worse leaves the gate open.
+- Deliverables present: engine and tool interface, step checker, maths rendering, subject strategies and datasets, evaluation report.
+- Checkpoint in airplane mode with the real model (`Stage6GateTest`): a calculation is labelled checked, a hint claims nothing, the full solution carries the calculated answer and no working that disagrees with it, the wrong third line is named, right working is accepted, a word problem is not shown as calculated. That run had no disagreement from the model to count; detection is shown on a written example there and on 26 wrong solutions in the report.
+- False "verified": 0 on about a hundred cases, which cannot show a rate under 1%. Wrong steps located 18/19 (95%).
+- Build, unit, lint and architecture checks and the database, equation, reader and app device tests pass; 5 permissions, no INTERNET.
+- Full evaluation: seed-library and seed-grounded pass; seed-retrieval citations all correct, unanswerable refused 19/20 (baseline 20/20), the same question as at Stage 5. Not fixed: a rule made for that one question would be fitted to the test. Baseline unchanged, fingerprint out of date.
+- Tutor suites: no figure worse than the Stage 5 baseline.
+- Skipped by owner decision: subject-teacher review and human review of results. Not tablet-tested.

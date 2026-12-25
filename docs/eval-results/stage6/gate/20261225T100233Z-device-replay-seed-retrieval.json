@@ -1,0 +1,93 @@
+{
+    "resultSchema": 1,
+    "timestamp": "2026-12-25T10:02:33.148636900Z",
+    "component": "device-replay",
+    "componentVersion": "1",
+    "environment": "EMULATOR-ONLY",
+    "seed": 20260101,
+    "dataset": {
+        "name": "seed-retrieval",
+        "version": 1,
+        "checksum": "845fc89189ccae0ae4f28b9f8b104b960297e430f124989437fbf976fd59f6d4",
+        "synthetic": true,
+        "sampleSize": 120
+    },
+    "versions": {
+        "environment": "EMULATOR-ONLY",
+        "model": "see versions.json",
+        "prompt": "see versions.json"
+    },
+    "sampleGuidance": "n=120: adequate for comparing components; still check ci95 per metric",
+    "metrics": {
+        "abstention_accuracy": {
+            "mean": 0.98,
+            "ci95": 0.03919999999999999,
+            "n": 50
+        },
+        "answered_rate": {
+            "mean": 1.0,
+            "ci95": 0.0,
+            "n": 30
+        },
+        "citation_correctness": {
+            "mean": 1.0,
+            "ci95": 0.0,
+            "n": 30
+        },
+        "citation_coverage": {
+            "mean": 1.0,
+            "ci95": 0.0,
+            "n": 30
+        },
+        "groundedness": {
+            "mean": 1.0,
+            "ci95": 0.0,
+            "n": 30
+        },
+        "recall@5": {
+            "mean": 1.0,
+            "ci95": 0.0,
+            "n": 100
+        },
+        "precision@5": {
+            "mean": 0.19999999999999962,
+            "ci95": 7.654498604601429E-17,
+            "n": 100
+        },
+        "mrr": {
+            "mean": 0.98,
+            "ci95": 0.019300745785559355,
+            "n": 100
+        },
+        "ndcg@10": {
+            "mean": 0.9852371901428583,
+            "ci95": 0.014246662006662102,
+            "n": 100
+        },
+        "unanswerable_refused": {
+            "mean": 0.95,
+            "ci95": 0.09800000000000003,
+            "n": 20
+        }
+    },
+    "humanReviewSample": [
+        "rq-algebra-basics-p03-1",
+        "rq-algebra-basics-p09-2",
+        "rq-atoms-bonding-p02-1",
+        "rq-energy-electricity-p05-1",
+        "rq-energy-electricity-p06-1",
+        "rq-energy-electricity-p06-2",
+        "rq-geometry-trigonometry-p03-2",
+        "rq-reactions-moles-p08-1",
+        "rq-unanswerable-12",
+        "rq-unanswerable-15"
+    ],
+    "comparison": {
+        "baselineFile": "docs\\eval-results\\baseline\\seed-retrieval-v1-device-replay.json",
+        "tolerance": 0.02,
+        "regressions": [
+            "unanswerable_refused: 0.95 is worse than baseline 1.0 (tolerance 0.02)"
+        ],
+        "status": "FAIL"
+    }
+}

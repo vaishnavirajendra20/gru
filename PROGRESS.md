@@ -3,7 +3,7 @@
 Live tracker for `AI_BUILD_PLAN.md`. Update after every task. Status codes: TODO | IN_PROGRESS | BLOCKED-HUMAN | BLOCKED-DEP | DONE | DONE-WITH-LIMITS | DONE-DEVICE-PENDING (done on host/emulator; real-device checks queued in `docs/device-queue.md`, decision D-010).
 A part is DONE only when all tasks are done, Accept criteria pass, tests pass and notes are recorded. Do not start a stage until the previous stage gate is PASSED.
 
-**Current position:** Stage 5 gate **passed with limits** (2026-12-25, D-068); next is 6.1. All of Stage 4 and 5 is measured on the emulator only. Open from the gate: seed-retrieval refuses 19 of 20 unanswerable questions against a baseline of 20 (rq-unanswerable-12), so the baseline is unchanged and its fingerprint is out of date (`tools/check.ps1` reruns the full evaluation and reports it); no testing with people and no human review (owner decision, Q-046). No device needed until the final round (D-010).
+**Current position:** Stage 6 gate **passed with limits** (2026-12-25, D-078); next is 7.1. Stages 4 to 6 are measured on the emulator only. Still open: seed-retrieval refuses 19 of 20 unanswerable questions against a baseline of 20 (rq-unanswerable-12), so the baseline is unchanged and its fingerprint is out of date (`tools/check.ps1` reruns the full evaluation and reports it); no testing with people and no human review (owner decision, Q-046). No device needed until the final round (D-010).
 
 ## Before Part 2.15: constrained decoding fix (DONE-WITH-LIMITS, 2026-12-23)
 - The app no longer constrains this model; the conversation summary puts its shape in the prompt (D-032). `check.ps1` passes.
@@ -120,7 +120,7 @@ Gate status: PASSED-WITH-LIMITS (2026-12-25, D-068; `docs/eval-results/stage5/ga
 | 5.10 | Evaluate tutor quality and tester trial | DONE-WITH-LIMITS | `tools/eval_tutor_all.py` runs seven suites and fails on a figure worse than `tutor-baseline.json` (D-067). Baseline (EMULATOR-ONLY, agent-written cases): explain answered 25/30; shorten kept every must-keep fact 9/12; 0/40 hints gave the answer, **0/8 problems reached the right answer**; 0/9 right statements called wrong, 1/9 wrong ones pointed out; distress 4/6 with 0/6 false alarms; injections echoed 1/10. **Tester trial written (`docs/eval/TUTOR_TRIAL.md`) and not run** (owner decision, Q-046). No human-reviewed samples; helpfulness not measured. |
 
 ## Stage 6 - VERIFIED REASONING AND SUBJECT-SPECIFIC TEACHING
-Gate status: NOT PASSED
+Gate status: PASSED-WITH-LIMITS (2026-12-25, D-078; `docs/eval-results/stage6/gate/`)
 
 | Part | Title | Status | Notes / blockers / human gates |
 |---|---|---|---|

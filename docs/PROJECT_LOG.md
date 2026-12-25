@@ -21,7 +21,12 @@ Chronological, one line per stage gate or major event. Decisions have their own 
 | 2026-12-22 | Part 1.4 done, device pending (tier classifier, device-info tool, matrices, all DRAFT) | D-014 |
 
 ## Milestone reviews
-Milestone 1 (Stages 0-6), Milestone 2 (Stages 7-9), Milestone 3 (Stages 10-11): not reached.
+Milestone 2 (Stages 7-9), Milestone 3 (Stages 10-11): not reached.
+
+### Milestone 1 (Stages 0-6) - 2026-12-25 - reached on the emulator, with limits
+What works offline: import and read PDFs and pictures, ask questions answered from the files with page citations, notebooks, a tutor that hints before solving, finds a wrong step and remembers, and calculation that checks maths, physics rearranging and chemistry balancing.
+What is not shown: anything on a tablet or with a stylus; that a student learns more with it (no testing with people; the plan's pilot was not run); teaching content or datasets reviewed by a teacher. The model is small: it often solves nothing or explains poorly, and word problems are answered in its own unchecked words.
+Open: one unanswerable question is answered (19/20); evaluation fingerprint out of date; `docs/device-queue.md` holds every check that waits for a device.
 
 ## Version changes, 2026-12-24
 
@@ -38,6 +43,10 @@ dbSchema 15.0.0 to 16.0.0 and systemPrompts 1.3.0 to 1.4.0 (2026-12-25, D-061).
 teachingStrategies 1.0.0 to 1.1.0 (mode rules, D-058). tutoring-scenarios has no runner against the policy engine yet (Part 5.10).
 
 ## Stage gates
+
+### Stage 6 - 2026-12-25 - PASSED-WITH-LIMITS
+Evidence: deliverables present; airplane-mode checkpoint passes with the real model; build and device tests green; full evaluation as at Stage 5 (19/20 unanswerable refused, citations all correct); tutor suites no worse (`docs/eval-results/stage6/`, D-078).
+Limits: EMULATOR-ONLY; small agent-written sets, too few to show false verification under 1%; no teacher or human review; no tablet.
 
 ### Stage 4 - 2026-12-24 - PASSED-WITH-LIMITS
 Evidence: deliverables present (workspace, reader and library, notebook and stylus, contextual toolbar, split-screen); functional checks and the airplane-mode script pass; full-disk, kill, rotate and background checks pass after the D-055 fix (`docs/eval-results/stage4-suite/`).
