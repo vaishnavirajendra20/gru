@@ -134,7 +134,7 @@
     <string name="chat_why">Why this answer?</string>
     <string name="chat_simpler">Simpler</string>
     <string name="chat_deeper">Go deeper</string>
-    <string name="chat_check">Check yourself: without looking, say the main idea in your own words. Then compare it with the quote.</string>
+    <string name="chat_check">Check yourself: without looking, say the main idea and why it is true in your own words. Then compare with the quote.</string>
     <string name="level_chosen">Level: %1$s</string>
     <string name="level_auto">Automatic</string>
     <string name="level_beginner">Beginner</string>

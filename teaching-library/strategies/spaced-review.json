@@ -1,6 +1,6 @@
 {
   "id": "spaced-review",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "status": "draft",
   "subjects": [
     "maths",
@@ -34,7 +34,7 @@
   "expectedResponse": "Recalls",
   "successEvaluation": "Correct at the longer gap",
   "limitations": [
-    "Intervals are not specified by the sources"
+    "The best gap grows with how long the memory must last; it feels harder while it is happening"
   ],
   "testCases": [
     {
@@ -52,6 +52,16 @@
       "title": "Rosenshine (2012), Principles of Instruction, American Educator",
       "url": "https://www.aft.org/sites/default/files/Rosenshine.pdf",
       "accessed": "2026-12-22"
+    },
+    {
+      "title": "Dunlosky (2013), Strengthening the Student Toolbox, American Educator (read)",
+      "url": "https://www.aft.org/ae/fall2013/dunlosky",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Yan, Sana and Carvalho (2024), No Simple Solutions to Complex Problems (read)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10950551",
+      "accessed": "2026-12-25"
     }
   ]
 }

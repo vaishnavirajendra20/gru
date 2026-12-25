@@ -49,8 +49,8 @@ fun List<ChatTurn>.exchanges(): List<Exchange> =
     dropLast(1)
         .mapNotNull { turn ->
             when (val result = turn.result) {
-                is GroundedResult.Answered -> Exchange(turn.question, result.text, turn.request)
-                is GroundedResult.Guided -> Exchange(turn.question, result.text, problem = turn.question)
+                is GroundedResult.Answered -> Exchange(turn.question, result.text, turn.request, strategy = result.strategy)
+                is GroundedResult.Guided -> Exchange(turn.question, result.text, problem = turn.question, strategy = result.strategy)
                 else -> null
             }
         }.takeLast(MOST_RECENT)

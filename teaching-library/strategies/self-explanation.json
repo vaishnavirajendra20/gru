@@ -1,6 +1,6 @@
 {
   "id": "self-explanation",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "status": "draft",
   "subjects": [
     "maths",
@@ -51,6 +51,16 @@
       "title": "Australian Education Research Organisation, Explicit instruction practice guide",
       "url": "https://www.edresearch.edu.au/guides-resources/practice-guides/explicit-instruction-practice-guide-full-publication",
       "accessed": "2026-12-22"
+    },
+    {
+      "title": "Dunlosky (2013), Strengthening the Student Toolbox, American Educator (read)",
+      "url": "https://www.aft.org/ae/fall2013/dunlosky",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Bisra et al. (2018), Inducing self-explanation, meta-analysis (search summary only)",
+      "url": "https://doi.org/10.1007/s10648-018-9434-x",
+      "accessed": "2026-12-25"
     }
   ]
 }

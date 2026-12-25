@@ -1,0 +1,67 @@
+{
+  "version": "1.0.0",
+  "status": "draft",
+  "otherwise": "direct-explanation",
+  "rules": [
+    {
+      "when": "hint-early",
+      "strategy": "scaffolded-hint"
+    },
+    {
+      "when": "hint-partial",
+      "strategy": "partial-step"
+    },
+    {
+      "when": "hint-guided",
+      "strategy": "guided-solution"
+    },
+    {
+      "when": "hint-full",
+      "strategy": "worked-example"
+    },
+    {
+      "when": "repeated-error",
+      "strategy": "misconception-repair"
+    },
+    {
+      "when": "asks-worked-example",
+      "strategy": "worked-example"
+    },
+    {
+      "when": "cannot-explain-why",
+      "strategy": "self-explanation"
+    },
+    {
+      "when": "cannot-picture",
+      "strategy": "analogy"
+    },
+    {
+      "when": "one-kind-practised",
+      "strategy": "interleaved-practice"
+    },
+    {
+      "when": "studied-a-while-ago",
+      "strategy": "spaced-review"
+    },
+    {
+      "when": "self-check",
+      "strategy": "retrieval-practice"
+    },
+    {
+      "when": "quick-answer-mode",
+      "strategy": "quick-answer"
+    },
+    {
+      "when": "misconception-task",
+      "strategy": "diagnostic-question"
+    },
+    {
+      "when": "revision-task",
+      "strategy": "retrieval-practice"
+    },
+    {
+      "when": "meta-learning-task",
+      "strategy": "goal-and-predict"
+    }
+  ]
+}

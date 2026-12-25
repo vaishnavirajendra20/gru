@@ -1,6 +1,6 @@
 {
   "id": "retrieval-practice",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "status": "draft",
   "subjects": [
     "maths",
@@ -21,14 +21,18 @@
   ],
   "procedure": [
     "Ask before showing",
-    "Give feedback",
+    "Prefer recall over picking an option",
+    "Always give feedback",
+    "Keep it low-stakes",
     "Record the result"
   ],
   "exampleLanguage": [
     "Without looking: state the law."
   ],
   "whenNotToUse": [
-    "nothing has been studied yet"
+    "nothing has been studied yet",
+    "no feedback can be given",
+    "the student cannot yet recall any of it"
   ],
   "expectedResponse": "Attempts recall",
   "successEvaluation": "Correct on a later day",
@@ -51,6 +55,16 @@
       "title": "American Psychological Association, The APA Guide to College Teaching",
       "url": "https://www.apa.org/ed/precollege/undergrad/college-teaching-guide.pdf",
       "accessed": "2026-12-22"
+    },
+    {
+      "title": "Dunlosky (2013), Strengthening the Student Toolbox, American Educator (read)",
+      "url": "https://www.aft.org/ae/fall2013/dunlosky",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Yan, Sana and Carvalho (2024), No Simple Solutions to Complex Problems (read)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10950551",
+      "accessed": "2026-12-25"
     }
   ]
 }

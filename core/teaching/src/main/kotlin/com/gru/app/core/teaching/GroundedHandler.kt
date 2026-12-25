@@ -47,7 +47,7 @@ class GroundedHandler(
             val answer = answerer.answer(instruction, context.scope, words, search, style)
             val result =
                 (answer as? GroundedResult.Answered)
-                    ?.copy(why = decision.reason, check = explaining && decision.askFollowUp)
+                    ?.copy(why = decision.reason, check = explaining && decision.askFollowUp, strategy = decision.strategyId)
                     ?: answer
             emit(ActionEvent.Done(result, followUps(request.action, result)))
         }

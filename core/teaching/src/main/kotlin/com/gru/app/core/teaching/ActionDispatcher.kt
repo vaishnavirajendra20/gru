@@ -3,6 +3,7 @@ package com.gru.app.core.teaching
 import com.gru.app.core.model.ActionRequest
 import com.gru.app.core.model.RetrievalScope
 import com.gru.app.core.model.SafetyKind
+import com.gru.app.core.model.StrategyOutcome
 import com.gru.app.core.model.StudyAction
 import com.gru.app.core.retrieval.GroundedResult
 import com.gru.app.core.safety.SafetyCheck
@@ -74,6 +75,7 @@ class ActionDispatcher(
     private val classifier: SafetyClassifier? = null,
     private val trace: (ActionTrace) -> Unit = {},
     private val now: () -> Long = System::currentTimeMillis,
+    private val observe: suspend (StrategyOutcome) -> Unit = {},
 ) {
     private val handlers = mutableMapOf<StudyAction, ActionHandler>()
 
@@ -96,8 +98,21 @@ class ActionDispatcher(
             if (classifier != null && classifier.doubtful(typed) && classifier.distressed(typed)) {
                 emit(ActionEvent.Done(GroundedResult.Safety(SafetyKind.SUPPORT)))
             } else {
-                emitAll(carriedOut(context.copy(request = FollowUp.resolve(context.request, context.recent))))
+                val made = context.copy(request = FollowUp.resolve(context.request, context.recent))
+                emitAll(carriedOut(made).onEach { note(context, made, it) })
             }
+        }
+    }
+
+    private suspend fun note(
+        before: ActionContext,
+        made: ActionContext,
+        event: ActionEvent,
+    ) {
+        if (event !is ActionEvent.Done) return
+        val document = made.request.source.documentId
+        for ((strategy, seen) in observations(before, made, event.result)) {
+            observe(StrategyOutcome(strategy, seen, document, now()))
         }
     }
 

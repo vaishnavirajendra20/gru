@@ -81,6 +81,8 @@ sealed interface GroundedResult {
         val check: Boolean = false,
         /** True when [text] is the source itself, because a rewording lost something. */
         val literal: Boolean = false,
+        /** The strategy that shaped it, as "id@version"; null when none did. */
+        val strategy: String? = null,
     ) : GroundedResult
 
     /** Two passages say different things about what was asked; both are shown and neither is picked. */
@@ -126,6 +128,7 @@ sealed interface GroundedResult {
         val citations: List<AnswerCitation> = emptyList(),
         val practice: String? = null,
         val why: String? = null,
+        val strategy: String? = null,
     ) : GroundedResult
 
     /**

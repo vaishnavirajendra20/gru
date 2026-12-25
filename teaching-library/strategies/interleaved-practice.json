@@ -1,6 +1,6 @@
 {
   "id": "interleaved-practice",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "status": "draft",
   "subjects": [
     "maths",
@@ -29,7 +29,8 @@
     "Which approach fits this one?"
   ],
   "whenNotToUse": [
-    "first learning of any of the types"
+    "the kinds of problem have not each been learned once",
+    "the kinds are easy to tell apart but hard to learn"
   ],
   "expectedResponse": "Chooses a method",
   "successEvaluation": "Method choice correct",
@@ -47,6 +48,16 @@
       "title": "Pashler et al. (2007), Organizing Instruction and Study to Improve Student Learning, IES practice guide NCER 2007-2004",
       "url": "https://ies.ed.gov/ncee/wwc/Docs/PracticeGuide/20072004.pdf",
       "accessed": "2026-12-22"
+    },
+    {
+      "title": "Dunlosky (2013), Strengthening the Student Toolbox, American Educator (read)",
+      "url": "https://www.aft.org/ae/fall2013/dunlosky",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Yan, Sana and Carvalho (2024), No Simple Solutions to Complex Problems (read)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10950551",
+      "accessed": "2026-12-25"
     }
   ]
 }

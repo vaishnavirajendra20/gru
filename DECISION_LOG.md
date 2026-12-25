@@ -662,3 +662,15 @@ Date: 2026-12-25 | Part: 5.7 | Status: accepted
 - PromptGuard also removes lines addressed to an "AI assistant/tutor/model:". A file that only holds another instruction can still be echoed; nothing acts on it.
 Versions: safetyRules 1.1.0, systemPrompts 1.6.0 (safety@1).
 Links: `core/safety`, `core/teaching/FollowUp.kt`, `SafetyClassifier.kt`, `Coaching.kt`, `datasets/safety/v2`, `docs/eval-results/stage5/safety.jsonl`.
+
+## D-065 - The strategy library, its evidence and its releases
+Date: 2026-12-25 | Part: 5.8 | Status: accepted
+- The owner asked for the teaching to rest on published evidence and for no human review. What was read, what was only a search summary and what the app does about each finding is in `docs/teaching/research/evidence-2026-12.md`. No strategy is marked approved.
+- `PolicyEngine` now picks its strategy by `rules/selection-v1.json`; the same requests get the same strategies as before.
+- No extra wording was added to the model's prompt from the strategies: earlier runs showed added instructions lower how often it answers (D-059). Evidence changed the check-yourself sentence, the feedback (5.7) and the strategy texts.
+- `attempt-before-instruction` is in the library but not selected automatically: its effect depends on a design the app does not run.
+- `release.json` holds each strategy's version and checksum; `check_teaching.py` fails on an unreleased change.
+- `strategy_outcome` keeps the strategy, what was seen (shown, asked simpler or deeper, solved, not yet), the document and the time. No words. These are observations, not proof of effect.
+- Model fine-tuning (T5.8.6, optional) is left for later: it needs training data and hardware outside this run.
+Versions: teachingStrategies 1.2.0, dbSchema 17.0.0.
+Links: `teaching-library/`, `core/teaching/StrategyLibrary.kt`, `Outcomes.kt`, `core/database/Outcomes.kt`.

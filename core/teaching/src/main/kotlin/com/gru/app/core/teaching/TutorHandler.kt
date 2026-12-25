@@ -163,7 +163,13 @@ class TutorHandler(
             val (text, citations) = hint(context, attempt.problem, level)
             if (text !in attempt.hints) {
                 save(attempt.copy(level = level, hints = attempt.hints + text))
-                return GroundedResult.Guided(lead + text, level, citations, why = decision.reason)
+                return GroundedResult.Guided(
+                    lead + text,
+                    level,
+                    citations,
+                    why = decision.reason,
+                    strategy = decision.strategyId,
+                )
             }
             if (context.mode == TeachingMode.EXAM_PRACTICE && level >= RECALL) {
                 val text2 = "That is all the help exam practice gives before you try. Press Show the solution if you want it."

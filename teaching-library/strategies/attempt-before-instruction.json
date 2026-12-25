@@ -1,0 +1,56 @@
+{
+  "id": "attempt-before-instruction",
+  "version": "1.0.0",
+  "status": "draft",
+  "subjects": [
+    "maths",
+    "physics",
+    "chemistry"
+  ],
+  "name": "Try before being taught",
+  "purpose": "Let the student try a new idea before it is explained",
+  "objective": "Student notices what they are missing before being shown it",
+  "taskTypes": [
+    "explain",
+    "solve"
+  ],
+  "conditions": [
+    "a new concept",
+    "the student has the prerequisites",
+    "instruction follows straight after"
+  ],
+  "requiredContext": [
+    "prerequisites"
+  ],
+  "procedure": [
+    "Pose a problem that needs the new idea",
+    "Let the student try, without judging",
+    "Teach the idea, using their attempt"
+  ],
+  "exampleLanguage": [
+    "Before I explain, how would you try it?"
+  ],
+  "whenNotToUse": [
+    "the student wants the answer",
+    "prerequisites are missing",
+    "there is no instruction afterwards"
+  ],
+  "expectedResponse": "Offers an attempt, right or wrong",
+  "successEvaluation": "Better explanation of the idea on a later question",
+  "limitations": [
+    "The effect (g about 0.36) depends on following the whole design; it is not selected automatically in the app yet"
+  ],
+  "testCases": [
+    {
+      "scenario": "A new idea in Learn With Me",
+      "expectedBehaviour": "Asks for an attempt once, then teaches; never insists"
+    }
+  ],
+  "researchRefs": [
+    {
+      "title": "Sinha and Kapur (2021), productive failure meta-analysis (search summary only, paper not read)",
+      "url": "https://doi.org/10.3102/00346543211019105",
+      "accessed": "2026-12-25"
+    }
+  ]
+}

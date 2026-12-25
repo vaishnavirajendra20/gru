@@ -5,6 +5,7 @@ import androidx.core.content.edit
 import com.gru.app.core.common.ContentFreeLogger
 import com.gru.app.core.database.AttemptStore
 import com.gru.app.core.database.ChunkContext
+import com.gru.app.core.database.OutcomeStore
 import com.gru.app.core.model.SearchHit
 import com.gru.app.core.model.StudyAction
 import com.gru.app.core.reliability.StructuredGenerator
@@ -59,7 +60,8 @@ object TeachingModule {
         val recorder =
             MisconceptionRecorder { _, finding -> logger.event("misconception", id = finding.type.name.lowercase()) }
         val direct = MisconceptionHandler(GroundedHandler(answerer), Diagnoser(generator), recorder, search)
-        return ActionDispatcher(SafetyClassifier(generator), { trace ->
+        val outcomes = OutcomeStore.open(context)
+        return ActionDispatcher(SafetyClassifier(generator), observe = outcomes::add, trace = { trace ->
             val id = "${trace.action.name.lowercase()}.${trace.outcome}"
             logger.event("action", id = id, numbers = mapOf("ms" to trace.millis))
         })

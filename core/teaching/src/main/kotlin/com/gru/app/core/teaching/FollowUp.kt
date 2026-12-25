@@ -11,6 +11,7 @@ data class Exchange(
     val answer: String,
     val request: ActionRequest? = null,
     val problem: String? = null,
+    val strategy: String? = null,
 )
 
 /** A follow-up leans on at most this many earlier exchanges, so what is carried stays small (plan T5.7.1). */

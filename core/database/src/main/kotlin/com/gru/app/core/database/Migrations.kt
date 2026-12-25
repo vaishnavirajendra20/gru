@@ -268,3 +268,15 @@ internal val MIGRATION_15_16 =
             connection.execSQL("CREATE INDEX IF NOT EXISTS `index_student_attempt_documentId` ON `student_attempt` (`documentId`)")
         }
     }
+
+internal val MIGRATION_16_17 =
+    object : Migration(16, 17) {
+        override fun migrate(connection: SQLiteConnection) {
+            connection.execSQL(
+                "CREATE TABLE IF NOT EXISTS `strategy_outcome` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
+                    "`strategy` TEXT NOT NULL, `observation` TEXT NOT NULL, `documentId` TEXT NOT NULL, `createdAt` INTEGER NOT NULL, " +
+                    "FOREIGN KEY(`documentId`) REFERENCES `document`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+            )
+            connection.execSQL("CREATE INDEX IF NOT EXISTS `index_strategy_outcome_documentId` ON `strategy_outcome` (`documentId`)")
+        }
+    }

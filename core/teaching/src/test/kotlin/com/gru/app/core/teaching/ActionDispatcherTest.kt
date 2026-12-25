@@ -45,7 +45,7 @@ class ActionDispatcherTest {
     @Test
     fun anActionReachesItsHandlerAndIsTraced() =
         runTest {
-            val dispatcher = ActionDispatcher(trace = seen::add) { 5 }.register(answers, StudyAction.EXPLAIN, StudyAction.ASK)
+            val dispatcher = ActionDispatcher(trace = seen::add, now = { 5 }).register(answers, StudyAction.EXPLAIN, StudyAction.ASK)
             val events = dispatcher.dispatch(context(StudyAction.EXPLAIN)).toList()
             assertEquals(listOf(ActionEvent.Done(NOTHING, listOf(StudyAction.EXPLAIN))), events)
             assertEquals(listOf(ActionTrace(StudyAction.EXPLAIN, "notinfiles", 0)), seen)

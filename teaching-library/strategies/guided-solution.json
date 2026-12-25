@@ -1,6 +1,6 @@
 {
   "id": "guided-solution",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "status": "draft",
   "subjects": [
     "maths",
@@ -45,6 +45,16 @@
   "researchRefs": [
     {
       "title": "design-judgement (product spec section 6)"
+    },
+    {
+      "title": "Bastani et al., Generative AI Can Harm Learning, high-school maths field experiment (preprint, read in part)",
+      "url": "https://nmdprojects.net/teaching_resources/bastani_generative_ai_can_harm_learning.pdf",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Kestin et al. (2025), AI tutoring outperforms in-class active learning, Scientific Reports (read)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12179260/",
+      "accessed": "2026-12-25"
     }
   ]
 }

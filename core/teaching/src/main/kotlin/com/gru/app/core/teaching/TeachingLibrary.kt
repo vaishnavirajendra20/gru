@@ -58,9 +58,6 @@ object TeachingLibrary {
 
     fun rules(mode: TeachingMode): ModeRules = modes.getValue(mode)
 
-    /** A strategy with its version, as "id@1.0.0". */
-    fun strategy(id: String): String = "$id@${read("strategies/$id.json").getValue("version").jsonPrimitive.content}"
-
     private fun read(path: String): JsonObject {
         val stream = requireNotNull(TeachingLibrary::class.java.getResourceAsStream("/$path")) { "no $path" }
         return Json.parseToJsonElement(stream.bufferedReader().use { it.readText() }).jsonObject

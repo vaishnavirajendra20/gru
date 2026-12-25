@@ -16,6 +16,8 @@ data class Signals(
     val level: Depth? = null,
     /** The student pressed for the whole solution. */
     val outright: Boolean = false,
+    /** The same kind of mistake has been recorded more than once (from memory, Part 5.9). */
+    val repeatedError: Boolean = false,
 )
 
 /** How one request is to be taught (plan section 8.4). [reason] is shown to the student who asks why. */
@@ -74,12 +76,12 @@ object PolicyEngine {
         val hint = hintLevel(task, mode, rules, outright, signals)
         val level = signals.level ?: Depth.INTERMEDIATE
         val guidance = listOf(rules.guidance, wording(level)).filter(String::isNotEmpty).joinToString(" ")
-        val strategy = strategy(task, mode, hint)
+        val strategy = StrategyLibrary.select(situation(task, mode, hint, signals))
         return PolicyDecision(
             taskType = task,
             learningObjective = objective(task),
             estimatedLevel = level,
-            strategyId = TeachingLibrary.strategy(strategy),
+            strategyId = strategy.ref,
             hintLevel = hint,
             responseDepth = level,
             askFollowUp = rules.checkAfter && !outright,
@@ -107,21 +109,22 @@ object PolicyEngine {
         }
     }
 
-    private fun strategy(
+    private fun situation(
         task: TaskType,
         mode: TeachingMode,
         hint: Int,
-    ): String =
-        when {
-            hint in 1..LAST_HINT -> "scaffolded-hint"
-            hint == PARTIAL -> "partial-step"
-            hint == GUIDED -> "guided-solution"
-            hint == FULL_SOLUTION -> "worked-example"
-            mode == TeachingMode.QUICK_ANSWER -> "quick-answer"
-            task == TaskType.MISCONCEPTION -> "diagnostic-question"
-            task == TaskType.REVISION -> "retrieval-practice"
-            task == TaskType.META_LEARNING -> "goal-and-predict"
-            else -> "direct-explanation"
+        signals: Signals,
+    ): Set<String> =
+        buildSet {
+            when (hint) {
+                in 1..LAST_HINT -> add("hint-early")
+                PARTIAL -> add("hint-partial")
+                GUIDED -> add("hint-guided")
+                FULL_SOLUTION -> add("hint-full")
+            }
+            if (signals.repeatedError) add("repeated-error")
+            if (mode == TeachingMode.QUICK_ANSWER) add("quick-answer-mode")
+            add("${task.name.lowercase().replace('_', '-')}-task")
         }
 
     /** Nothing is added for the middle level, so the usual answer is as before. */

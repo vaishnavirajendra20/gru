@@ -1,6 +1,6 @@
 {
   "id": "feedback-on-answer",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "status": "draft",
   "subjects": [
     "maths",
@@ -22,9 +22,9 @@
   ],
   "procedure": [
     "Say what is right",
-    "Say what is wrong or missing and why",
-    "Give one next step",
-    "Invite a retry"
+    "Say what is wrong or missing",
+    "Say why",
+    "Give one next step and a chance to apply it"
   ],
   "exampleLanguage": [
     "Right method; the units are missing because..."
@@ -35,7 +35,7 @@
   "expectedResponse": "Retries",
   "successEvaluation": "Retry improves",
   "limitations": [
-    "Small-model grading over-awards; show rubric points"
+    "In the meta-analysis, feedback that only rewards or punishes did little (d 0.24), right-or-wrong with the answer did more (d 0.46) and feedback that also says why and how did most (d 0.99); results vary widely"
   ],
   "testCases": [
     {
@@ -58,6 +58,11 @@
       "title": "American Psychological Association, The APA Guide to College Teaching",
       "url": "https://www.apa.org/ed/precollege/undergrad/college-teaching-guide.pdf",
       "accessed": "2026-12-22"
+    },
+    {
+      "title": "Wisniewski, Zierer and Hattie (2020), The Power of Feedback Revisited, meta-analysis (read)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6987456",
+      "accessed": "2026-12-25"
     }
   ]
 }

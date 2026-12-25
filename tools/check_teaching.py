@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Validates teaching-library strategies against their schema (the parts of JSON Schema it uses)."""
+import hashlib
 import json
 import re
 import sys
@@ -49,5 +50,18 @@ for line in (ROOT / "datasets/tutoring-scenarios/v1/scenarios.jsonl").read_text(
         for name in [row["expectedStrategy"], *row.get("acceptableAlternatives", [])]:
             if name not in ids:
                 errors.append(f"dataset {row['id']}: no strategy '{name}'")
+# A released strategy cannot change without a new version and a new release entry (plan T5.8.5).
+release = json.loads((ROOT / "teaching-library/release.json").read_text(encoding="utf-8"))["strategies"]
+if set(release) != ids:
+    errors.append(f"release.json and strategies differ: {sorted(set(release) ^ ids)}")
+for name in ids & set(release):
+    path = ROOT / f"teaching-library/strategies/{name}.json"
+    digest = hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+    version = json.loads(path.read_text(encoding="utf-8"))["version"]
+    if release[name] != {"version": version, "sha256": digest}:
+        errors.append(f"{name}: changed since its release; bump its version and release it (teaching-library/README.md)")
+for rule in json.loads((ROOT / "teaching-library/rules/selection-v1.json").read_text(encoding="utf-8"))["rules"]:
+    if rule["strategy"] not in ids:
+        errors.append(f"selection rule {rule['when']}: no strategy '{rule['strategy']}'")
 print("\n".join(errors) or f"teaching library OK: {len(ids)} strategies")
 sys.exit(1 if errors else 0)

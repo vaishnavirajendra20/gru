@@ -1,0 +1,119 @@
+{
+  "release": "1.2.0",
+  "date": "2026-12-25",
+  "teacherSignOff": null,
+  "strategies": {
+    "analogy": {
+      "version": "1.0.0",
+      "sha256": "19725609d0b24e0acc17f0f9de8113aaf98278748bbb0dcbd80099c154afa584"
+    },
+    "attempt-before-instruction": {
+      "version": "1.0.0",
+      "sha256": "c94f1a6e544e2729cf658625db08fb2422c0dbdaca5b5fde348d80f09f4c974f"
+    },
+    "check-understanding": {
+      "version": "1.0.0",
+      "sha256": "718bbaaa0da2f197798b23475b9b8133cdca7f45131f8210c2783fa9e134e55d"
+    },
+    "concrete-to-abstract": {
+      "version": "1.0.0",
+      "sha256": "b7a404b0a6e5f8f8d957d6806fb31aeee14a87f268327c233d4c7288d16123e9"
+    },
+    "contrasting-cases": {
+      "version": "1.0.0",
+      "sha256": "16dd9b38cda363b88ba151dd56252845e5f621406b45cdf82c3fed5c6723bac4"
+    },
+    "deep-question": {
+      "version": "1.0.0",
+      "sha256": "e781da1dc61650c7bd2e93dc829ecb6ba4d97f435543a3ff54bec962c9b50384"
+    },
+    "diagnostic-question": {
+      "version": "1.0.0",
+      "sha256": "d0969face5801d376a6246b4d23896261e38a30409f8a8416cbc599d3dc264dd"
+    },
+    "direct-explanation": {
+      "version": "1.0.0",
+      "sha256": "0ad3fad8613e82c3ad5a2b333b6e954e720490f59fd63382e388456c9e842c94"
+    },
+    "error-reflection": {
+      "version": "1.0.0",
+      "sha256": "3979a0ad928dbb1d13f2f1245e549524b5b1b78e8fd28e8d2a2becbe4389b089"
+    },
+    "faded-example": {
+      "version": "1.0.0",
+      "sha256": "399761cb3109542ac9b067d621463dca9cf52f1ec330e8ab2148db86e1d33ee7"
+    },
+    "feedback-on-answer": {
+      "version": "1.1.0",
+      "sha256": "16436c86c4331c8902db8a8504962bb51e533cc86ac587370b4c014ffe6dd0ba"
+    },
+    "goal-and-predict": {
+      "version": "1.1.0",
+      "sha256": "425adc7ee8ce52204265346b19f7564415aa1bbef192861e894328126fb1815c"
+    },
+    "guided-solution": {
+      "version": "1.1.0",
+      "sha256": "e9b4c9f8fb45a606fb8cb8d46a64866cae967515e3726c25ec2795034dd9abbb"
+    },
+    "interleaved-practice": {
+      "version": "1.1.0",
+      "sha256": "e0f1ecd0badbd3e9b77e11ce730061bde2ac8875c5d602f6b83a7cdd9b440b1f"
+    },
+    "misconception-repair": {
+      "version": "1.0.0",
+      "sha256": "2ad3a703892d95b4985f610b6cb239d50f2e983d1ed76d492e420c992ea0c5a9"
+    },
+    "partial-step": {
+      "version": "1.0.0",
+      "sha256": "37612db5d7aa9a7abf39170553c88f542a01e14e9edf003c429b35e10feba98e"
+    },
+    "plausibility-check": {
+      "version": "1.0.0",
+      "sha256": "186fc04c1b8203537efddf0705fff87533d855da5e4c81beaf5631cafe7aa788"
+    },
+    "pre-question": {
+      "version": "1.0.0",
+      "sha256": "14038f4dc8b520e59fcb83432ef4ecf81efe9cb62ed1b2f3336b9ed9639d9ae1"
+    },
+    "prerequisite-check": {
+      "version": "1.0.0",
+      "sha256": "74309b4779ffe566be29ccb23d26e1c299f061f2ac3831866334911f08c52ebb"
+    },
+    "quick-answer": {
+      "version": "1.0.0",
+      "sha256": "d2fb38ff1e49b87783d0939ef0e4897cd0058dcb482a3afc5f714e79e752aca9"
+    },
+    "retrieval-practice": {
+      "version": "1.1.0",
+      "sha256": "ddcfa7b2e0c8241e61ee478543a14fa8d86983e824141cfa5e5a97bdcddec4ae"
+    },
+    "scaffolded-hint": {
+      "version": "1.1.0",
+      "sha256": "831e103012f779db1228580e736d00f66102b7743cb834dc6d757d7dd446e255"
+    },
+    "self-explanation": {
+      "version": "1.1.0",
+      "sha256": "12e85fd0e78933be854d68c12c4c2854d190ecfa1bd971c1d49795bf4fb7599d"
+    },
+    "socratic-questioning": {
+      "version": "1.0.0",
+      "sha256": "a76a1d4f27c0e81ee17cf1a13d976c1455fdf80abc584d8157248a8953e28af6"
+    },
+    "spaced-review": {
+      "version": "1.1.0",
+      "sha256": "1c52e1c945432a99ab01cd3d7fe2326da4a493951e3156c49bbe3d5e9db367ff"
+    },
+    "transfer-problem": {
+      "version": "1.0.0",
+      "sha256": "5ce7c02d3a75071299abfb9ccad00339e93e1ba659fa198405e4a90b0fae3f04"
+    },
+    "visual-with-words": {
+      "version": "1.0.0",
+      "sha256": "d4d1c5c0c61fc00730f494520536855d5abe4df794f3bd70622b6ee5832ba378"
+    },
+    "worked-example": {
+      "version": "1.1.0",
+      "sha256": "72341b74572c3d1fb9e83d9e877583ab4436b01985de2dd41b02f52f4279e6de"
+    }
+  }
+}
