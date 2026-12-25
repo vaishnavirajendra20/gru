@@ -732,3 +732,10 @@ Date: 2026-12-25 | Part: 6.4 | Status: accepted
 - A line that keeps only some roots is allowed for the moment (cases are often written one by one) and is reported only if the root never comes back.
 - The kind of slip is a guess from rules (sign, bracket, cancellation, one wrong number, else "does not follow"); the location is calculated.
 - Unreadable or ambiguous lines (1/2x) are asked about, never marked wrong. Not handled: inequalities, two or more unknowns at once, word problems, trigonometric equations.
+
+## D-072 - Units and quantities
+Date: 2026-12-25 | Part: 6.5 | Status: accepted
+- Own table of school units; compound units as written ("m/s^2", "J/(kg K)"). Degrees Celsius converts with its offset only on its own.
+- A numeric answer within 0.5% counts as right, so g as 9.8 or 9.81 both pass.
+- Constants were read from NIST (physics.nist.gov/cuu/Constants/Table/allascii.txt, 2022 CODATA) on 2026-12-25.
+- Working with units is read only where operators have spaces around them ("5 m/s * 3 s"); other layouts are left unjudged, not marked wrong.
