@@ -20,6 +20,7 @@ import kotlinx.coroutines.flow.last
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertNull
 import org.junit.Test
 
 private class Kept : AttemptStore {
@@ -79,6 +80,28 @@ class TutorHandlerTest {
     }
 
     private fun GroundedResult.level() = (this as GroundedResult.Guided).level
+
+    @Test
+    fun checkingTheStudentsOwnWritingKeepsNothingAgainstAFile() =
+        runTest {
+            val request =
+                ActionRequest(
+                    StudyAction.ASK,
+                    SourceRef("notebook", "Notes", 1, emptyList()),
+                    "",
+                    "",
+                    preferences = mapOf(OWN_WRITING to "true"),
+                    question = "Solve 2x+3=7",
+                    help = HelpMove.CHECK,
+                    tried = "2x=4\nx=3",
+                )
+
+            val result = (tutor.handle(ActionContext(request, RetrievalScope.LIBRARY)).last() as ActionEvent.Done).result
+
+            assertEquals("x=3", (result as GroundedResult.Diagnosed).finding?.location)
+            assertNull(kept.latest(""))
+            assertNull(kept.latest("notebook"))
+        }
 
     @Test
     fun aFactualQuestionAndADirectModeAreAnsweredAtOnce() =

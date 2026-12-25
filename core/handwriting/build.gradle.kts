@@ -9,5 +9,6 @@ dependencies {
     api(project(":core:storage"))
     implementation(libs.kotlinx.coroutines.core)
 
+    testImplementation(project(":core:verification"))
     testImplementation(libs.kotlinx.coroutines.test)
 }

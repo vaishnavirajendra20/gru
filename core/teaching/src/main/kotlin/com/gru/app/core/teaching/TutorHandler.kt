@@ -84,7 +84,11 @@ class TutorHandler(
                 .trim()
                 .replace(SPACE, " ")
         if (request.action != StudyAction.ASK || question.isEmpty()) return null
-        val document = request.source.documentId
+        // A notebook is not a file of the library, so nothing can be kept against it.
+        val document =
+            request.source.documentId
+                .takeUnless { OWN_WRITING in request.preferences }
+                .orEmpty()
         val solvable = TaskClassifier.classify(request.action, question).solvable
         // "Just tell me" after a hint means the problem in hand, not a new question.
         if (request.help == null && !solvable && PolicyEngine.askedOutright(question)) {
@@ -154,7 +158,7 @@ class TutorHandler(
 
             is Verdict.Wrong -> {
                 save(attempt.copy(failed = attempt.failed + 1))
-                recorder.record(attempt.documentId, verdict.finding, true)
+                if (attempt.documentId.isNotEmpty()) recorder.record(attempt.documentId, verdict.finding, true)
                 GroundedResult.Diagnosed(verdict.finding)
             }
 
@@ -270,5 +274,7 @@ class TutorHandler(
         return HintLadder.STRATEGY
     }
 
-    private suspend fun save(attempt: StudentAttempt) = attempts.save(attempt.copy(updatedAt = now()))
+    private suspend fun save(attempt: StudentAttempt) {
+        if (attempt.documentId.isNotEmpty()) attempts.save(attempt.copy(updatedAt = now()))
+    }
 }

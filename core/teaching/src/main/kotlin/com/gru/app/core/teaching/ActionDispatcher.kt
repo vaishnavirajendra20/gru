@@ -99,7 +99,9 @@ class ActionDispatcher(
                 emit(ActionEvent.Done(GroundedResult.Safety(SafetyKind.SUPPORT)))
             } else {
                 val followed = context.copy(request = FollowUp.resolve(context.request, context.recent))
-                val prepared = memory?.prepare(followed) ?: Prepared(followed)
+                // What is remembered and recorded belongs to a file; the student's own writing is in none.
+                val remembering = memory.takeUnless { OWN_WRITING in followed.request.preferences }
+                val prepared = remembering?.prepare(followed) ?: Prepared(followed)
                 if (prepared.reply != null) {
                     emit(ActionEvent.Done(prepared.reply))
                 } else {
@@ -120,7 +122,7 @@ class ActionDispatcher(
         made: ActionContext,
         event: ActionEvent,
     ) {
-        if (event !is ActionEvent.Done) return
+        if (event !is ActionEvent.Done || OWN_WRITING in made.request.preferences) return
         val document = made.request.source.documentId
         for ((strategy, seen) in observations(before, made, event.result)) {
             observe(StrategyOutcome(strategy, seen, document, now()))

@@ -164,7 +164,7 @@ Gate status: NOT PASSED
 | 8.6 | Region selection | DONE | Whole drawing, lasso, whole lines or all pages. Tried on the emulator with finger input; a stylus on a tablet is not tested. |
 | 8.7 | Keep representations separate | DONE | Three layers, never written back to each other; a test checks the stroke file is byte for byte unchanged after reading and correcting. |
 | 8.8 | On-request analysis | DONE | Actions start only on a tap, can be stopped, and work offline. Without a tutor model Summarize says so; answer quality with a model on handwritten words was not measured. |
-| 8.9 | Handwritten solution checking | TODO | |
+| 8.9 | Handwritten solution checking | DONE | Finds and marks the first wrong line (seen on the emulator). Best for equations; chemistry, proofs and integrals are compared with a model's working or said to be uncheckable. No expert review. |
 | 8.10 | Validate recognition quality | TODO | |
 
 ## Stage 9 - VISUAL LEARNING AND VOICE INTELLIGENCE

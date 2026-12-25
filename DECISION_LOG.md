@@ -862,3 +862,7 @@ The stroke file is only read by everything after it. Readings and the app's answ
 ## D-092 - Actions on handwriting run only when tapped
 Date: 2026-12-26 | Part: 8.8 | Status: accepted
 Explain, Summarize, Check and Practice appear only after the student confirms the reading, and go through the same dispatcher and safety check as typed requests. Explain answers from the student's files; Summarize answers from the writing itself; Practice varies an equation by rule and otherwise uses the Testbook's question writer. There is no background analysis and no setting to turn one on.
+
+## D-093 - Checking handwritten solutions
+Date: 2026-12-26 | Part: 8.9 | Status: accepted
+A confirmed reading is put as typed steps and goes through the same check as typed working: by calculation where it can, against a solution from the files otherwise, saying which. The first wrong line is marked on the writing and a question asked, not the answer given. Lines with no typed form are listed as not checked. Nothing is added to progress or memory, which are kept per library file.
