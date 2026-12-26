@@ -95,7 +95,7 @@ private fun MicButton(
         modifier =
             Modifier
                 .heightIn(min = 48.dp)
-                .semantics {
+                .semantics(mergeDescendants = true) {
                     role = Role.Button
                     onClick {
                         onPress()

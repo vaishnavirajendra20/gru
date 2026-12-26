@@ -11,6 +11,8 @@ class AndroidComposeConventionPlugin : Plugin<Project> {
             val bom = dependencies.platform(catalogLibrary("androidx-compose-bom"))
             dependencies.add("implementation", bom)
             dependencies.add("androidTestImplementation", bom)
+            // A module with no device tests still gets a test package, which crashes without a runner.
+            dependencies.add("androidTestImplementation", catalogLibrary("androidx-test-runner"))
             dependencies.add("implementation", catalogLibrary("androidx-compose-ui"))
             dependencies.add("implementation", catalogLibrary("androidx-compose-material3"))
             dependencies.add("implementation", catalogLibrary("androidx-compose-ui-tooling-preview"))

@@ -21,7 +21,12 @@ Chronological, one line per stage gate or major event. Decisions have their own 
 | 2026-12-22 | Part 1.4 done, device pending (tier classifier, device-info tool, matrices, all DRAFT) | D-014 |
 
 ## Milestone reviews
-Milestone 2 (Stages 7-9), Milestone 3 (Stages 10-11): not reached.
+Milestone 3 (Stages 10-11): not reached.
+
+### Milestone 2 (Stages 7-9) - 2026-12-26 - reached on the emulator, with limits
+What works offline: tests from chosen files with marking and a Testbook; handwriting on notebooks read, corrected and checked; mind maps, concept maps, flowcharts, cause-and-effect and comparison diagrams with sources; speaking a question and hearing the answer.
+What is not shown: anything on a tablet, with a stylus or with a live voice; marking, handwriting or diagrams checked by a person. Handwritten maths is often misread and mostly not flagged; diagram rules find about half of the labelled links; one accented word in five is misheard.
+Open: `docs/REVISIT.md` and `docs/device-queue.md`.
 
 ### Milestone 1 (Stages 0-6) - 2026-12-25 - reached on the emulator, with limits
 What works offline: import and read PDFs and pictures, ask questions answered from the files with page citations, notebooks, a tutor that hints before solving, finds a wrong step and remembers, and calculation that checks maths, physics rearranging and chemistry balancing.
@@ -130,3 +135,6 @@ Tests made from chosen files or past papers, nine kinds of question, exam mode, 
 
 ### 2026-12-26 - Stage 8 handwriting; gate passed with limits
 Stroke file with checksum, two on-device readers (words, maths), layout, selection, confirm-then-use, and checking of handwritten working that marks the wrong line. Test questions now written by the 0.8B model (D-085). languageModel 1.2.0 (D-086 to D-095). Words: 12.8% of characters wrong; maths: 52% of formulas exact, on public handwriting. Emulator and PC only.
+
+### 2026-12-26 - Stage 9 diagrams and voice; gate passed with limits
+Diagrams drawn by rules with a source on every link from a file, editing and asking about a box; Whisper base.en speech reader, spoken orders and device voices. Microphone permission added (6 permissions, no INTERNET). languageModel 1.3.0, systemPrompts 1.9.0 (D-096 to D-105). Emulator and PC only.

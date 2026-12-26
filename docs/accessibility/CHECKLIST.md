@@ -8,7 +8,7 @@ on a real device, with TalkBack listening, or by a person who relies on these su
 | 1 | Every control has a name | `AccessibilityTest`, the five rail screens | PASS (test) |
 | 2 | Every control has at least 48 dp to touch | `AccessibilityTest`, the five rail screens | PASS (test) |
 | 3 | Each rail screen has a heading | `AccessibilityTest` | PASS (test) |
-| 4 | Ctrl+1 to Ctrl+5 go to the rail's places | `AccessibilityTest` (Ctrl+5) | PASS (test) |
+| 4 | Ctrl+1 to Ctrl+7 go to the rail's places | `AccessibilityTest` (Ctrl+7) | PASS (test) |
 | 5 | Keyboard focus is plain to see | Tab on Home | PASS (emulator) |
 | 6 | Every screen can be worked by Tab, arrows, Enter and Esc alone | each screen | NOT TRIED beyond Home |
 | 7 | Reader shortcuts; Ctrl+Z and Ctrl+Y on a drawing | keyboard | NOT TRIED in this part |

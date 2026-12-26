@@ -934,3 +934,7 @@ Date: 2026-12-26 | Part: 9.9 | Status: accepted
 Date: 2026-12-26 | Part: 9.10 | Status: accepted
 - The small model's extra links were poor (2 kept from 36 passages, neither matching the labels, about 3 minutes). The option stays, off by default and labelled; whether to remove it is revisited after Stage 11.
 - No feature-matrix cell is promoted: nothing was measured on a tablet (`docs/eval-results/stage9/REPORT.md`).
+
+## D-105 - Stage 9 gate passed with limits
+Date: 2026-12-26 | Part: gate | Status: accepted
+Passed on the emulator (`docs/eval-results/stage9/gate/GATE.md`). Carried forward: nothing measured on a tablet, no live speech, no human review (owner decision: no testing with people), diagram links incomplete, and the known seed-retrieval miss. Known misses are in `docs/REVISIT.md`.
