@@ -29,6 +29,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -37,6 +38,8 @@ import androidx.navigation.compose.rememberNavController
 import com.gru.app.R
 import com.gru.app.feature.dashboard.DashboardActions
 import com.gru.app.feature.dashboard.DashboardScreen
+import com.gru.app.feature.diagram.DiagramScreen
+import com.gru.app.feature.diagram.DiagramsScreen
 import com.gru.app.feature.library.LibraryScreen
 import com.gru.app.feature.notebook.NotePageScreen
 import com.gru.app.feature.notebook.NotePageViewModel
@@ -49,6 +52,9 @@ import com.gru.app.feature.settings.ModelsScreen
 import com.gru.app.feature.testbook.TestbookScreen
 import com.gru.app.feature.tutor.AskScreen
 import kotlinx.coroutines.flow.Flow
+
+/** As much of a sentence as the reader is asked to find. */
+private const val QUOTE_FOUND = 60
 
 /** Navigation host. Feature graphs are added here as feature modules appear. */
 @Composable
@@ -131,6 +137,7 @@ private fun Screens(
             AskScreen(onBack = { navController.popBackStack() }, onOpenModels = { navController.navigate(Routes.MODELS) })
         }
         composable(Routes.TESTBOOK) { TestbookScreen(onBack = { navController.popBackStack() }) }
+        diagrams(navController)
         composable(Routes.LIBRARY) {
             LibraryScreen(
                 onBack = { navController.popBackStack() },
@@ -203,3 +210,19 @@ private fun hinge(): Int? =
         ?.center
         ?.x
         ?.toInt()
+
+private fun NavGraphBuilder.diagrams(navController: NavHostController) {
+    composable(Routes.DIAGRAMS) {
+        DiagramsScreen(
+            onBack = { navController.popBackStack() },
+            onOpen = { id, leftOut -> navController.navigate(Routes.diagram(id, leftOut)) },
+        )
+    }
+    composable(Routes.DIAGRAM) { entry ->
+        DiagramScreen(
+            onBack = { navController.popBackStack() },
+            onOpenSource = { navController.navigate(Routes.reader(it.documentId, it.quote.take(QUOTE_FOUND))) },
+            leftOut = entry.arguments?.getString(LEFT_OUT)?.toIntOrNull() ?: 0,
+        )
+    }
+}

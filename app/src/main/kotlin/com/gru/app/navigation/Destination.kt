@@ -27,6 +27,7 @@ enum class Destination(
     NOTEBOOKS(Routes.NOTEBOOKS, R.string.nav_notebooks, R.drawable.nav_notebooks),
     TUTOR(Routes.ASK, R.string.nav_tutor, R.drawable.nav_tutor),
     TESTBOOK(Routes.TESTBOOK, R.string.nav_testbook, R.drawable.nav_testbook),
+    DIAGRAMS(Routes.DIAGRAMS, R.string.nav_diagrams, R.drawable.nav_diagrams),
     SETTINGS(Routes.SETTINGS, R.string.nav_settings, R.drawable.nav_settings),
 }
 

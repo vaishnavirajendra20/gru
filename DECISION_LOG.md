@@ -889,3 +889,9 @@ Date: 2026-12-26 | Part: 9.2 | Status: accepted
 - Format 1, `docs/data/diagram.schema.json`, saved as JSON. A diagram with any problem is not drawn: missing or shared ids, dangling or self links, a kind or part of itself, a mind map that is not a tree, a claimed cause without causal wording, a link "from the file" without its sentence, more than 60 nodes or 80 characters in an app-written label.
 - Every kind is built by rules. The model may only add links: one is kept when its sentence is in the passage and names both ends, is marked as the app's reading, and a cause without causal wording becomes "related". systemPrompts 1.9.0.
 - The fallback when rules find no links is the mind map built from headings.
+
+## D-098 - Where diagrams live
+Date: 2026-12-26 | Part: 9.3 | Status: accepted
+- Each diagram is a JSON file in the app's private storage, listed in a new Diagrams place. No database change, so it is easy to undo. "Put in a notebook" adds a picture block; the diagram stays editable only in Diagrams.
+- Concept maps are laid out in layers, one group of linked ideas at a time (not force-directed): the same result every time and no lines behind unrelated boxes.
+- Diagrams are not yet part of the app's data export or per-file deletion; a diagram of a removed file keeps its boxes and its quoted sentences. Listed in `docs/REVISIT.md`.

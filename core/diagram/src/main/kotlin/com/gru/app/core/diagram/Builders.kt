@@ -119,9 +119,12 @@ object Builders {
         extraction: Extraction,
     ): Built? {
         val draft = Draft()
-        val centre = draft.node(ROOT, title, NodeType.TOPIC)
         val where = extraction.ideas.groupBy { idea -> idea.sources.first().chunkId }
-        val sections = passages.groupBy { it.headings.lastOrNull()?.takeIf { name -> key(name) != key(title) } }
+        val headed = passages.groupBy { it.headings.lastOrNull() }
+        // One heading over everything is the subject itself, not a branch of it.
+        val only = headed.keys.singleOrNull()
+        val sections = if (headed.size == 1) mapOf<String?, List<Passage>>(null to passages) else headed
+        val centre = draft.node(ROOT, only ?: title, NodeType.TOPIC)
         var shown = 0
         sections.entries.take(BRANCHES).forEach { (heading, inside) ->
             // A thing the file explains makes a better branch than one it only mentions.

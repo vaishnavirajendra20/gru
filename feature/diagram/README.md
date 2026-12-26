@@ -2,6 +2,6 @@
 
 **Purpose:** Diagram screens.
 
-**Public API:** none yet (empty module created in Part 0.2).
+**Public API:** `DiagramsScreen` (saved and new), `DiagramScreen` (one diagram).
 
 **Invariants:** Depends on core modules only.

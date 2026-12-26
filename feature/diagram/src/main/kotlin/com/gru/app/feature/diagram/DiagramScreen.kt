@@ -1,0 +1,179 @@
+package com.gru.app.feature.diagram
+
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts.CreateDocument
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.gru.app.core.diagram.DiagramJson
+import com.gru.app.core.diagram.layout
+import com.gru.app.core.model.Diagram
+import com.gru.app.core.model.DiagramSource
+import java.io.ByteArrayOutputStream
+
+/** One diagram: drawn, or as a list for a screen reader. */
+@Composable
+fun DiagramScreen(
+    onBack: () -> Unit,
+    onOpenSource: (DiagramSource) -> Unit,
+    leftOut: Int = 0,
+    viewModel: DiagramViewModel = hiltViewModel(),
+) {
+    val state by viewModel.state.collectAsStateWithLifecycle()
+    val diagram = state.diagram ?: return
+    var asList by rememberSaveable { mutableStateOf(false) }
+    val boxes = remember(diagram) { layout(diagram) }
+    val context = LocalContext.current
+    val colors = MaterialTheme.colorScheme
+    val palette =
+        Palette(
+            colors.background.toArgb(),
+            colors.surfaceVariant.toArgb(),
+            colors.primaryContainer.toArgb(),
+            colors.onSurface.toArgb(),
+            colors.outline.toArgb(),
+            colors.primary.toArgb(),
+        )
+    val painter = remember(palette) { Painter(palette) { edge -> linkWords(edge, context::getString) } }
+    Column(Modifier.fillMaxSize().safeDrawingPadding()) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            TextButton(onClick = onBack) { Text(stringResource(R.string.diagram_back)) }
+            Text(diagram.title, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium, maxLines = 1)
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            TextButton(onClick = { asList = !asList }) {
+                Text(stringResource(if (asList) R.string.diagram_picture else R.string.diagram_list))
+            }
+            Copies(diagram, painter, palette, viewModel)
+            KeepInNotebook(viewModel) {
+                ByteArrayOutputStream().also { writePng(picture(painter, palette.background, diagram, boxes), it) }.toByteArray()
+            }
+        }
+        state.message?.let { Text(stringResource(it), Modifier.padding(horizontal = 16.dp)) }
+        if (leftOut > 0) Text(stringResource(R.string.diagrams_left_out, leftOut), Modifier.padding(horizontal = 16.dp))
+        Box(Modifier.weight(1f).fillMaxWidth()) {
+            if (asList) {
+                NodeList(diagram, viewModel::pick)
+            } else {
+                DiagramCanvas(diagram, boxes, painter, state.picked, viewModel::pick)
+            }
+        }
+        diagram.nodes.find { it.id == state.picked }?.let { node ->
+            Surface(tonalElevation = 3.dp) {
+                NodeDetails(
+                    diagram,
+                    node,
+                    Modifier
+                        .fillMaxWidth()
+                        .heightIn(max = 260.dp)
+                        .verticalScroll(rememberScrollState())
+                        .padding(16.dp),
+                    viewModel,
+                    onOpenSource,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun Copies(
+    diagram: Diagram,
+    painter: Painter,
+    palette: Palette,
+    viewModel: DiagramViewModel,
+) {
+    var open by remember { mutableStateOf(false) }
+    val resolver = LocalContext.current.contentResolver
+    val name = diagram.title.replace(Regex("[^A-Za-z0-9 _-]"), "").ifBlank { "diagram" }
+    val png =
+        rememberLauncherForActivityResult(CreateDocument("image/png")) { uri ->
+            if (uri != null) {
+                viewModel.export({ resolver.openOutputStream(uri) }) {
+                    writePng(picture(painter, palette.background, diagram, layout(diagram)), it)
+                }
+            }
+        }
+    val pdf =
+        rememberLauncherForActivityResult(CreateDocument("application/pdf")) { uri ->
+            if (uri != null) viewModel.export({ resolver.openOutputStream(uri) }) { writePdf(painter, diagram, layout(diagram), it) }
+        }
+    val json =
+        rememberLauncherForActivityResult(CreateDocument("application/json")) { uri ->
+            if (uri != null) {
+                viewModel.export({ resolver.openOutputStream(uri) }) { it.write(DiagramJson.write(diagram).toByteArray()) }
+            }
+        }
+    Box {
+        TextButton(onClick = { open = true }) { Text(stringResource(R.string.diagram_share)) }
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            listOf(
+                R.string.diagram_save_png to { png.launch("$name.png") },
+                R.string.diagram_save_pdf to { pdf.launch("$name.pdf") },
+                R.string.diagram_save_json to { json.launch("$name.json") },
+            ).forEach { (label, start) ->
+                DropdownMenuItem(
+                    text = { Text(stringResource(label)) },
+                    onClick = {
+                        open = false
+                        start()
+                    },
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun KeepInNotebook(
+    viewModel: DiagramViewModel,
+    picture: () -> ByteArray,
+) {
+    var open by remember { mutableStateOf(false) }
+    val notebooks by remember { viewModel.notebooks() }.collectAsStateWithLifecycle(emptyList())
+    Box {
+        TextButton(onClick = { open = true }) { Text(stringResource(R.string.diagram_to_notebook)) }
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            if (notebooks.isEmpty()) {
+                DropdownMenuItem(text = { Text(stringResource(R.string.diagram_no_notebook)) }, onClick = { open = false })
+            }
+            notebooks.forEach { notebook ->
+                DropdownMenuItem(
+                    text = { Text(notebook.name) },
+                    onClick = {
+                        open = false
+                        viewModel.keep(notebook.id, picture())
+                    },
+                )
+            }
+        }
+    }
+}
