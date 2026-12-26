@@ -39,8 +39,10 @@ class Learning(
         records.documents.documents().filter { it.state == DocumentState.READY }.forEach { document ->
             val gathered = Concepts.gather(Extractor.read(passages(document.id)))
             store.addConcepts(gathered.concepts, gathered.sources)
+            store.addLinks(gathered.links)
         }
         val concepts = store.concepts()
+        store.addLinks(guessedPrerequisites(concepts, store.sources(), store.links().filterNot { it.removed }))
         store.addEvidence(reading() + asked(concepts) + worked(concepts) + tested(concepts))
     }
 

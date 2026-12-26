@@ -1,23 +1,71 @@
 package com.gru.app.feature.progress
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import com.gru.app.core.learning.ConceptGraph
 import com.gru.app.core.learning.Mastery
 import com.gru.app.core.learning.MasteryState
 import com.gru.app.core.learning.Topic
+import com.gru.app.core.model.ConceptLink
+import com.gru.app.core.model.Origin
+
+/** What this topic needs first, saying who says so, each of which the student can take away or add to. */
+@Composable
+private fun Needs(
+    conceptId: String,
+    graph: ConceptGraph,
+    names: Map<String, String>,
+    actions: TopicActions,
+) {
+    graph.prerequisites(conceptId).filter { it.from in names }.forEach { link ->
+        val said =
+            when (link.origin) {
+                Origin.SOURCE -> R.string.progress_need_file
+                Origin.AI_INFERENCE -> R.string.progress_need_guess
+                Origin.STUDENT -> R.string.progress_need_you
+            }
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(stringResource(said, names.getValue(link.from)), Modifier.weight(1f))
+            TextButton(onClick = { actions.unlink(link) }) { Text(stringResource(R.string.progress_need_wrong)) }
+        }
+    }
+    var choosing by remember { mutableStateOf(false) }
+    Box {
+        TextButton(onClick = { choosing = true }) { Text(stringResource(R.string.progress_need_add)) }
+        DropdownMenu(choosing, onDismissRequest = { choosing = false }) {
+            names.filterKeys { it != conceptId && !graph.wouldLoop(it, conceptId) }.forEach { (id, name) ->
+                DropdownMenuItem({ Text(name) }, onClick = {
+                    actions.addNeed(id, conceptId)
+                    choosing = false
+                })
+            }
+        }
+    }
+}
 
 /** One topic with what was seen about it, in counts the student can check. */
 @Composable
 internal fun TopicCard(
     topic: Topic,
-    onForget: () -> Unit,
+    graph: ConceptGraph,
+    names: Map<String, String>,
+    actions: TopicActions,
 ) {
     Column(Modifier.fillMaxWidth()) {
         Text(topic.concept.name, style = MaterialTheme.typography.titleMedium)
@@ -26,7 +74,8 @@ internal fun TopicCard(
         if (topic.seemsHard) {
             Text(stringResource(R.string.progress_seems_hard), color = MaterialTheme.colorScheme.error)
         }
-        TextButton(onClick = onForget) { Text(stringResource(R.string.progress_forget)) }
+        Needs(topic.concept.id, graph, names, actions)
+        TextButton(onClick = { actions.forget(topic.concept.id) }) { Text(stringResource(R.string.progress_forget)) }
     }
 }
 

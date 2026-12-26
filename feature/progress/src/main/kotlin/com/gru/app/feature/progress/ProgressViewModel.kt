@@ -2,12 +2,16 @@ package com.gru.app.feature.progress
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.gru.app.core.learning.ConceptGraph
 import com.gru.app.core.learning.Learning
 import com.gru.app.core.learning.MistakeHistory
 import com.gru.app.core.learning.Profile
 import com.gru.app.core.learning.Topic
 import com.gru.app.core.learning.mistakeHistory
+import com.gru.app.core.model.ConceptLink
 import com.gru.app.core.model.LearningGoal
+import com.gru.app.core.model.LinkKind
+import com.gru.app.core.model.Origin
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -26,6 +30,7 @@ data class ProgressState(
     val goals: List<LearningGoal> = emptyList(),
     val topics: List<Topic> = emptyList(),
     val mistakes: List<MistakeHistory> = emptyList(),
+    val graph: ConceptGraph = ConceptGraph(emptyList()),
 )
 
 @HiltViewModel
@@ -71,6 +76,19 @@ class ProgressViewModel
 
         fun forgetTopic(conceptId: String) = change { learning.store.removeEvidenceOf(conceptId) }
 
+        /** The student says a link is wrong; it is kept as removed so that it does not come back. */
+        fun unlink(link: ConceptLink) = change { learning.store.save(link.copy(removed = true)) }
+
+        /** The student's own link. False when it would have a topic need itself. */
+        fun addNeed(
+            from: String,
+            to: String,
+        ): Boolean {
+            if (state.value.graph.wouldLoop(from, to)) return false
+            change { learning.store.save(ConceptLink(from, to, LinkKind.PREREQUISITE, Origin.STUDENT, 1f)) }
+            return true
+        }
+
         private fun change(action: suspend () -> Unit) {
             viewModelScope.launch(Dispatchers.Default) {
                 action()
@@ -78,7 +96,8 @@ class ProgressViewModel
                 val evidence = learning.store.evidence()
                 val topics = Profile.topics(concepts, evidence, System.currentTimeMillis())
                 val mistakes = mistakeHistory(concepts, evidence).filter { it.recurring }
-                mutable.value = ProgressState(false, learning.store.goals(), topics, mistakes)
+                val graph = ConceptGraph(learning.store.links())
+                mutable.value = ProgressState(false, learning.store.goals(), topics, mistakes, graph)
             }
         }
     }

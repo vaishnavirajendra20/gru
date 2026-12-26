@@ -1,8 +1,13 @@
 package com.gru.app.core.learning
 
 import com.gru.app.core.diagram.Extraction
+import com.gru.app.core.diagram.Found
 import com.gru.app.core.diagram.conceptKey
+import com.gru.app.core.model.ConceptLink
 import com.gru.app.core.model.ConceptSource
+import com.gru.app.core.model.LinkKind
+import com.gru.app.core.model.Origin
+import com.gru.app.core.model.Relation
 import com.gru.app.core.model.StudyConcept
 
 private const val SHORTEST = 3
@@ -13,6 +18,7 @@ private const val MOST_WORDS = 4
 data class Gathered(
     val concepts: List<StudyConcept>,
     val sources: List<ConceptSource>,
+    val links: List<ConceptLink> = emptyList(),
 )
 
 object Concepts {
@@ -30,7 +36,23 @@ object Concepts {
                     ConceptSource(conceptKey(idea.term), it.documentId, it.page, it.quote, it.quote == idea.explanation)
                 }
             }
-        return Gathered(concepts, sources.distinctBy { Triple(it.conceptId, it.documentId, it.quote) })
+        val known = concepts.map { it.id }.toSet()
+        val links = extraction.links.map(::link).filter { it.from in known && it.to in known }
+        return Gathered(concepts, sources.distinctBy { Triple(it.conceptId, it.documentId, it.quote) }, links)
+    }
+
+    /** "A depends on B" makes B a need of A; every other link the file states only relates the two. */
+    private fun link(found: Found): ConceptLink {
+        val needs = found.relation == Relation.DEPENDS_ON
+        return ConceptLink(
+            conceptKey(if (needs) found.to else found.from),
+            conceptKey(if (needs) found.from else found.to),
+            if (needs) LinkKind.PREREQUISITE else LinkKind.RELATED,
+            Origin.SOURCE,
+            found.confidence,
+            found.source.quote,
+            found.source.documentId,
+        )
     }
 }
 

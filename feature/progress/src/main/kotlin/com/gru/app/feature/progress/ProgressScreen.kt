@@ -40,18 +40,19 @@ fun ProgressScreen(
             }
             goals(state.goals, model::addGoal, model::removeGoal)
             mistakes(state.mistakes)
-            topics(state, model::forgetTopic)
+            topics(state, TopicActions(model::forgetTopic, model::unlink, model::addNeed))
         }
     }
 }
 
 private fun LazyListScope.topics(
     state: ProgressState,
-    onForget: (String) -> Unit,
+    actions: TopicActions,
 ) {
     item { Section(R.string.progress_topics) }
     if (!state.loading && state.topics.isEmpty()) item { Text(stringResource(R.string.progress_topics_empty)) }
-    items(state.topics, key = { "topic-" + it.concept.id }) { TopicCard(it) { onForget(it.concept.id) } }
+    val names = state.topics.associate { it.concept.id to it.concept.name }
+    items(state.topics, key = { "topic-" + it.concept.id }) { TopicCard(it, state.graph, names, actions) }
 }
 
 @Composable

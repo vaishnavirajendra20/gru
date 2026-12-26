@@ -957,3 +957,9 @@ Date: 2026-12-26 | Part: 10.3 | Status: accepted
 - Reading and asking stop at "studied". A full answer of the student's own, or two right picks, without help, is needed for "shown on your own"; two different kinds with one at application level or higher for "new setting". Self-marked cards never count as shown.
 - A later wrong answer, or 30 days (60 for "new setting") without one, asks for revision.
 - The numbers are choices, not measurements. On simulated answers they matter: changing the right-answer share or the gap moves about a quarter of borderline cases (`docs/eval-results/stage10/mastery-sensitivity.txt`). No educator has reviewed them (HG-EXPERT skipped: no testing with people).
+
+## D-109 - Concept graph
+Date: 2026-12-26 | Part: 10.5 | Status: accepted
+- One concept per name as compared (case, articles and plurals aside); every file that uses it is kept as a source. Two different ideas with the same name would be merged.
+- "Needs first" comes from the file's own "depends on" wording (marked so), or is guessed when a definition uses another defined topic (marked as a guess, confidence 0.5). No model is used. Loops are refused.
+- A link the student removes is kept as removed so that it is not found again.

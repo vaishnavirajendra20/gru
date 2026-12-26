@@ -48,4 +48,9 @@
     <string name="progress_kind_reasoning">A step of reasoning gone wrong</string>
     <string name="progress_kind_terms">A word used wrongly</string>
     <string name="progress_kind_blank">No answer</string>
+    <string name="progress_need_file">Needs first: %1$s (your file says so)</string>
+    <string name="progress_need_guess">Needs first: %1$s (a guess from the wording)</string>
+    <string name="progress_need_you">Needs first: %1$s (you added this)</string>
+    <string name="progress_need_wrong">Not true</string>
+    <string name="progress_need_add">Add something needed first</string>
 </resources>
