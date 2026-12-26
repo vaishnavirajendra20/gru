@@ -177,7 +177,7 @@ Gate status: NOT PASSED
 | 9.3 | Mind maps and concept maps | DONE | Mind and concept maps drawn natively with zoom, pan, list view, links back to the source sentence, save as PNG/PDF/JSON and into a notebook. Tried on the emulator only; tablet smoothness not measured (HG-DEVICE). |
 | 9.4 | Flowcharts and process diagrams | DONE | Steps, choices, start and end, timelines; square links; a process drawn from start to end must reach it, checked before drawing. Read from written-out wording only; loops are not drawn. |
 | 9.5 | Cause-and-effect and comparison diagrams | DONE | Cause diagrams need causal wording; unsure links drawn broken; comparisons as a two-column table of the file's sentences; audit lists unsupported links. No charts from numbers; no expert review (HG-EXPERT). |
-| 9.6 | Diagram interaction | TODO | |
+| 9.6 | Diagram interaction | DONE | Move, rename, add, link, unlink, remove, hide branches, undo/redo, autosave; student changes marked; a box can be asked about. Tried on the emulator; not with a stylus or a tutor model. |
 | 9.7 | Local speech-to-text | TODO | |
 | 9.8 | Voice-aware context | TODO | |
 | 9.9 | Local text-to-speech | TODO | |

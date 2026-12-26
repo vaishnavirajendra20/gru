@@ -52,4 +52,22 @@
     <string name="relation_depends_on">depends on</string>
     <string name="relation_has">has</string>
     <string name="relation_related">related to</string>
+    <string name="diagram_no_sense">That change would not make sense here, so it was not made.</string>
+    <string name="diagram_undo">Undo</string>
+    <string name="diagram_redo">Redo</string>
+    <string name="diagram_tidy">Tidy</string>
+    <string name="diagram_rename">Rename</string>
+    <string name="diagram_add_under">Add under this</string>
+    <string name="diagram_link_to">Link to…</string>
+    <string name="diagram_remove">Remove</string>
+    <string name="diagram_change">Change</string>
+    <string name="diagram_unlink">Unlink</string>
+    <string name="diagram_done">Done</string>
+    <string name="diagram_how">How are they linked?</string>
+    <string name="diagram_link_words">Your own words (optional)</string>
+    <string name="diagram_question">Ask about this</string>
+    <string name="diagram_explain">Explain this</string>
+    <string name="diagram_ask">Ask</string>
+    <string name="diagram_thinking">Thinking…</string>
+    <string name="diagram_no_answer">The tutor could not answer that from the file. A tutor model is needed for this.</string>
 </resources>

@@ -1,8 +1,6 @@
 package com.gru.app.feature.diagram
 
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.gestures.detectTapGestures
-import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Text
@@ -28,6 +26,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.IntSize
 import androidx.core.graphics.withTranslation
 import com.gru.app.core.model.Diagram
+import com.gru.app.core.model.Point
 import kotlin.math.abs
 import com.gru.app.core.diagram.Box as NodeBox
 
@@ -62,6 +61,7 @@ internal fun DiagramCanvas(
     painter: Painter,
     picked: String?,
     onPick: (String?) -> Unit,
+    onDrag: (String, Point, Boolean) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val density = LocalDensity.current.density
@@ -84,19 +84,25 @@ internal fun DiagramCanvas(
                 .onSizeChanged { size = it }
                 .semantics { contentDescription = described }
                 .pointerInput(Unit) {
-                    detectTapGestures { at ->
-                        val point = toDiagram(at)
-                        val hit =
+                    gestures(
+                        boxAt = { at ->
+                            val point = toDiagram(at)
                             shown.lastOrNull {
                                 abs(point.x - it.center.x) <= it.width / 2 && abs(point.y - it.center.y) <= it.height / 2
                             }
-                        onPick(hit?.node?.id)
-                    }
-                }.pointerInput(Unit) {
-                    detectTransformGestures { _, pan, zoom, _ ->
-                        val next = (latest.zoom * zoom).coerceIn(SMALLEST, LARGEST)
-                        moved = View(next, latest.middle - pan / (next * density))
-                    }
+                        },
+                        unit = { latest.zoom * density },
+                        onPick = onPick,
+                        onDrag = { id, to, done ->
+                            // Held still while a box moves, so that the diagram does not refit under the finger.
+                            if (moved == null) moved = latest
+                            onDrag(id, to, done)
+                        },
+                        onView = { pan, zoom ->
+                            val next = (latest.zoom * zoom).coerceIn(SMALLEST, LARGEST)
+                            moved = View(next, latest.middle - pan / (next * density))
+                        },
+                    )
                 },
         ) {
             drawIntoCanvas {

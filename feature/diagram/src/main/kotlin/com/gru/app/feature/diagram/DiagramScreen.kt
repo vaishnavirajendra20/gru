@@ -5,6 +5,8 @@ import androidx.activity.result.contract.ActivityResultContracts.CreateDocument
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -34,10 +36,12 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.gru.app.core.diagram.DiagramJson
+import com.gru.app.core.diagram.Edits
 import com.gru.app.core.diagram.layout
 import com.gru.app.core.model.Diagram
 import com.gru.app.core.model.DiagramSource
 import com.gru.app.core.model.DiagramType
+import com.gru.app.core.model.Point
 import java.io.ByteArrayOutputStream
 
 /** One diagram: drawn, or as a list for a screen reader. */
@@ -51,7 +55,10 @@ fun DiagramScreen(
     val state by viewModel.state.collectAsStateWithLifecycle()
     val diagram = state.diagram ?: return
     var asList by rememberSaveable { mutableStateOf(false) }
-    val boxes = remember(diagram) { layout(diagram) }
+    // While a box is being dragged it is shown where the finger is; the change is made when the finger lifts.
+    var dragged by remember { mutableStateOf<Pair<String, Point>?>(null) }
+    val shown = dragged?.let { (id, to) -> Edits.move(diagram, id, to) } ?: diagram
+    val boxes = remember(shown) { layout(shown) }
     val context = LocalContext.current
     val colors = MaterialTheme.colorScheme
     val palette =
@@ -70,24 +77,22 @@ fun DiagramScreen(
             TextButton(onClick = onBack) { Text(stringResource(R.string.diagram_back)) }
             Text(diagram.title, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium, maxLines = 1)
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-            TextButton(onClick = { asList = !asList }) {
-                Text(stringResource(if (asList) R.string.diagram_picture else R.string.diagram_list))
-            }
-            Copies(diagram, painter, palette, viewModel)
-            KeepInNotebook(viewModel) {
-                ByteArrayOutputStream().also { writePng(picture(painter, palette.background, diagram, boxes), it) }.toByteArray()
-            }
-        }
-        state.message?.let { Text(stringResource(it), Modifier.padding(horizontal = 16.dp)) }
-        if (leftOut > 0) Text(stringResource(R.string.diagrams_left_out, leftOut), Modifier.padding(horizontal = 16.dp))
+        Toolbar(state, diagram, boxes, painter, palette, viewModel, asList) { asList = !asList }
+        Notices(state.message, leftOut)
         Box(Modifier.weight(1f).fillMaxWidth()) {
             if (asList) {
                 NodeList(diagram, viewModel::pick)
             } else if (diagram.type == DiagramType.COMPARISON) {
                 ComparisonTable(diagram, viewModel::pick)
             } else {
-                DiagramCanvas(diagram, boxes, painter, state.picked, viewModel::pick)
+                DiagramCanvas(shown, boxes, painter, state.picked, viewModel::pick, onDrag = { id, to, done ->
+                    if (done) {
+                        dragged = null
+                        viewModel.change { Edits.move(it, id, to) }
+                    } else {
+                        dragged = id to to
+                    }
+                })
             }
         }
         diagram.nodes.find { it.id == state.picked }?.let { node ->
@@ -97,13 +102,50 @@ fun DiagramScreen(
                     node,
                     Modifier
                         .fillMaxWidth()
-                        .heightIn(max = 260.dp)
+                        .heightIn(max = 320.dp)
                         .verticalScroll(rememberScrollState())
                         .padding(16.dp),
                     viewModel,
                     onOpenSource,
                 )
             }
+        }
+    }
+}
+
+@Composable
+private fun Notices(
+    message: Int?,
+    leftOut: Int,
+) {
+    message?.let { Text(stringResource(it), Modifier.padding(horizontal = 16.dp)) }
+    if (leftOut > 0) Text(stringResource(R.string.diagrams_left_out, leftOut), Modifier.padding(horizontal = 16.dp))
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun Toolbar(
+    state: OpenDiagram,
+    diagram: Diagram,
+    boxes: List<com.gru.app.core.diagram.Box>,
+    painter: Painter,
+    palette: Palette,
+    viewModel: DiagramViewModel,
+    asList: Boolean,
+    onToggle: () -> Unit,
+) {
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+        TextButton(onClick = onToggle) {
+            Text(stringResource(if (asList) R.string.diagram_picture else R.string.diagram_list))
+        }
+        Copies(diagram, painter, palette, viewModel)
+        TextButton(enabled = state.canUndo, onClick = viewModel::undo) { Text(stringResource(R.string.diagram_undo)) }
+        TextButton(enabled = state.canRedo, onClick = viewModel::redo) { Text(stringResource(R.string.diagram_redo)) }
+        if (diagram.nodes.any { it.at != null }) {
+            TextButton(onClick = { viewModel.change(Edits::tidy) }) { Text(stringResource(R.string.diagram_tidy)) }
+        }
+        KeepInNotebook(viewModel) {
+            ByteArrayOutputStream().also { writePng(picture(painter, palette.background, diagram, boxes), it) }.toByteArray()
         }
     }
 }

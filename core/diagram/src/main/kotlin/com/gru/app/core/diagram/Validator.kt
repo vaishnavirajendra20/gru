@@ -85,7 +85,9 @@ private fun unproven(edge: DiagramEdge): Boolean =
 private fun shapeProblems(diagram: Diagram): List<String> =
     buildList {
         if (loops(diagram, setOf(Relation.IS_A, Relation.PART_OF))) add("something is a kind or a part of itself")
-        if (diagram.type == DiagramType.MIND_MAP) {
+        // A mind map the student has rearranged is theirs; the rule is for what the app draws.
+        val theirs = diagram.edges.any { it.origin == Origin.STUDENT }
+        if (diagram.type == DiagramType.MIND_MAP && !theirs) {
             val into = diagram.edges.groupingBy { it.to }.eachCount()
             if (into.values.any { it > 1 }) add("a branch of a mind map has two parents")
             if (diagram.nodes.count { it.id !in into } != 1 && diagram.nodes.isNotEmpty()) add("a mind map needs one centre")

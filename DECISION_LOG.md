@@ -901,3 +901,10 @@ Date: 2026-12-26 | Part: 9.5 | Status: accepted
 - A link the app read for itself, or that only says two things go together, is drawn broken. A cause is a solid arrow only with a sentence that has causal wording; "associated with" becomes "related to".
 - A comparison is a two-column table of the file's sentences about each thing. Its cells are whole sentences, not extracted attributes, so nothing is reworded.
 - Simple charts from numbers in a file (part of T9.5.2) are not built; listed in `docs/REVISIT.md`.
+
+## D-100 - Editing diagrams
+Date: 2026-12-26 | Part: 9.6 | Status: accepted
+- What a student writes is marked as theirs and drops the file's sentence; a change that makes no sense (a loop of "is part of", a thing linked to itself) is refused.
+- Making a diagram again makes a new one, so an edited diagram is never overwritten and no merging is needed.
+- Undo history lasts while the diagram is open; every change is saved at once.
+- A box is asked about through the same dispatcher as marked words in the reader, with its links and source sentences as the surrounding text.
