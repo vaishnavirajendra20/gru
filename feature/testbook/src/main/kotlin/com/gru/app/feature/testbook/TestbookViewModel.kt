@@ -12,6 +12,7 @@ import com.gru.app.core.assessment.memoriesOf
 import com.gru.app.core.database.MemoryStore
 import com.gru.app.core.database.TestStore
 import com.gru.app.core.database.restore
+import com.gru.app.core.learning.Learning
 import com.gru.app.core.memory.LearningMemory
 import com.gru.app.core.model.MistakeKind
 import com.gru.app.core.model.TestAnswer
@@ -71,7 +72,7 @@ sealed interface Place {
     ) : Place
 }
 
-enum class Notice { NOTHING_TO_ASK, BACKUP_SAVED, BACKUP_LOADED, BACKUP_FAILED }
+enum class Notice { NOTHING_TO_ASK, BACKUP_SAVED, BACKUP_LOADED, BACKUP_FAILED, NOTHING_TO_PRACTISE }
 
 data class Testbook(
     val entries: List<Entry> = emptyList(),
@@ -90,6 +91,7 @@ class TestbookViewModel
         private val factory: TestFactory,
         private val generator: StructuredGenerator,
         private val memories: MemoryStore,
+        private val learning: Learning,
         @ApplicationContext private val context: Context,
     ) : ViewModel() {
         private val state = MutableStateFlow(Testbook())
@@ -97,10 +99,6 @@ class TestbookViewModel
         private var work: Job? = null
 
         init {
-            refresh()
-        }
-
-        private fun refresh() {
             viewModelScope.launch { load() }
         }
 
@@ -112,7 +110,7 @@ class TestbookViewModel
         fun go(place: Place) {
             work?.cancel()
             state.update { it.copy(place = place, notice = null) }
-            refresh()
+            viewModelScope.launch { load() }
         }
 
         fun filter(kind: MistakeKind?) = state.update { it.copy(filter = kind) }
@@ -129,6 +127,19 @@ class TestbookViewModel
                         } else {
                             it.copy(place = Place.Taking(made.id))
                         }
+                    }
+                }
+        }
+
+        /** A short test on what the learning record says needs it (T10.7). */
+        fun practise() {
+            work =
+                viewModelScope.launch {
+                    val plan = withContext(Dispatchers.Default) { learning.practice(System.currentTimeMillis()) }
+                    if (plan == null) {
+                        state.update { it.copy(notice = Notice.NOTHING_TO_PRACTISE) }
+                    } else {
+                        make(plan.config)
                     }
                 }
         }

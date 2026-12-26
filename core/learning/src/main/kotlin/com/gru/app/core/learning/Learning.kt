@@ -48,6 +48,22 @@ class Learning(
         store.addItems(cards(concepts, System.currentTimeMillis()))
     }
 
+    /** A practice test from the record as it now stands; null when there is nothing to ask about. */
+    suspend fun practice(now: Long): PracticePlan? {
+        refresh()
+        val concepts = store.concepts()
+        val evidence = store.evidence()
+        val recommendations =
+            Recommender.recommend(
+                Profile.topics(concepts, evidence, now),
+                mistakeHistory(concepts, evidence),
+                ConceptGraph(store.links()),
+                store.goals(),
+                now,
+            )
+        return Practice.plan(recommendations, store.sources(), now)
+    }
+
     /** New things to come back to; one already there, changed or dismissed stays as it is. */
     private suspend fun cards(
         concepts: List<StudyConcept>,

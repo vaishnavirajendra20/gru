@@ -17,6 +17,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -122,6 +123,7 @@ private fun Note(notice: Notice) {
             Notice.BACKUP_SAVED -> R.string.test_backup_saved
             Notice.BACKUP_LOADED -> R.string.test_backup_loaded
             Notice.BACKUP_FAILED -> R.string.test_backup_failed
+            Notice.NOTHING_TO_PRACTISE -> R.string.test_nothing_to_practise
         }
     Text(stringResource(words), Modifier.safeDrawingPadding().padding(16.dp), color = MaterialTheme.colorScheme.primary)
 }
@@ -150,6 +152,7 @@ private fun Shelf(
                         style = MaterialTheme.typography.headlineMedium,
                     )
                     Button(onClick = { viewModel.go(Place.Setup) }) { Text(stringResource(R.string.test_setup_title)) }
+                    OutlinedButton(onClick = viewModel::practise) { Text(stringResource(R.string.test_practise)) }
                     FlowRow {
                         TextButton(onClick = { save.launch("gru-testbook.json") }, enabled = book.entries.isNotEmpty()) {
                             Text(stringResource(R.string.test_backup))

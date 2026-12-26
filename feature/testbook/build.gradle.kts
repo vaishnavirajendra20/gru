@@ -15,6 +15,7 @@ dependencies {
     implementation(project(":core:assessment"))
     implementation(project(":core:common"))
     implementation(project(":core:database"))
+    implementation(project(":core:learning"))
     implementation(project(":core:memory"))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.core.ktx)

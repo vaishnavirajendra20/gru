@@ -8,4 +8,5 @@ dependencies {
     implementation(project(":core:diagram"))
 
     testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(libs.kotlinx.serialization.json)
 }

@@ -64,6 +64,7 @@ object AssessmentJson {
             put("language", config.language)
             config.paperId?.let { put("paperId", it) }
             config.schemeId?.let { put("schemeId", it) }
+            if (config.focus.isNotEmpty()) put("focus", strings(config.focus))
         }.toString()
 
     fun config(text: String): TestConfig {
@@ -79,6 +80,7 @@ object AssessmentJson {
             language = json.text("language"),
             paperId = json["paperId"]?.jsonPrimitive?.content,
             schemeId = json["schemeId"]?.jsonPrimitive?.content,
+            focus = json.texts("focus"),
         )
     }
 

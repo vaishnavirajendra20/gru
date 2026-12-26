@@ -45,6 +45,7 @@ fun planEvidence(
 
 /** More than this is not read for one test. */
 private const val MOST_PASSAGES = 400
+private const val THREE = 3
 
 /**
  * The evidence for [config] (T7.1.2). Each source is read on its own, so that its pages apply to it alone.
@@ -59,5 +60,26 @@ suspend fun evidence(
             val pages = source.first?.let { it..(source.last ?: it) }
             passages(SearchFilter(documents = setOf(source.documentId), pages = pages), MOST_PASSAGES)
         }
-    return planEvidence(found, config.questionCount)
+    return focusedPlan(found, config.questionCount, config.focus)
+}
+
+/**
+ * About two questions in three from passages that name a [focus] topic, the rest spread over the others, so that
+ * practice leans towards what is weak without asking only that.
+ */
+fun focusedPlan(
+    passages: List<SearchHit>,
+    count: Int,
+    focus: List<String>,
+): EvidencePlan {
+    val (about, other) = passages.partition { hit -> focus.any { hit.chunk.text.contains(it, ignoreCase = true) } }
+    if (about.isEmpty() || other.isEmpty()) return planEvidence(passages, count)
+    val focused = planEvidence(about, (count * 2 + 2) / THREE)
+    val rest = planEvidence(other, count - focused.perQuestion.size)
+    val chosen = focused.perQuestion + rest.perQuestion
+    return EvidencePlan(
+        chosen,
+        chosen.map { it.part() }.distinct().size,
+        passages.map { it.part() }.distinct().size,
+    )
 }

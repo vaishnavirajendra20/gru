@@ -969,3 +969,8 @@ Date: 2026-12-26 | Part: 10.6 | Status: accepted
 - Gaps: 1 day, 3 days, then 2.5 times the last; with difficulty 1.2 times; wrong starts again tomorrow; never over half the time left to an exam, nor over 180 days. Chosen, not fitted to any data.
 - Cards: the file's defining sentence for a topic the student has worked on, and each mostly-wrong test answer with its key. The student can change, put off or dismiss any.
 - Reminders are off until turned on, run once a day through WorkManager and name no topic. New permission POST_NOTIFICATIONS, added to the allow list in `tools/check_permissions.py`.
+
+## D-111 - Adaptive practice
+Date: 2026-12-26 | Part: 10.7 | Status: accepted
+- "Practise what needs it" on the Testbook takes up to three recommended topics, resting ones practised in the last 12 hours, and writes a 5-question test from their files. About two questions in three come from passages naming those topics; levels follow how far the first topic has got.
+- Checked on a 12-case set (`datasets/recommendation`) and simulated learners (`docs/eval-results/stage10/adaptive-selection.txt`). Simulated learners answer by the same assumptions the rules make; this shows the rules behave, not that students learn more.

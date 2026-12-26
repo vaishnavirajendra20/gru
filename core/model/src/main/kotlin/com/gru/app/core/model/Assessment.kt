@@ -49,6 +49,8 @@ data class TestConfig(
     /** Past-paper mode: the paper, and its mark scheme when there is one (T7.1.4). */
     val paperId: String? = null,
     val schemeId: String? = null,
+    /** Topics the questions should lean towards; empty spreads them evenly (T10.7). */
+    val focus: List<String> = emptyList(),
 )
 
 /** The words of the student's file that a question rests on. */
