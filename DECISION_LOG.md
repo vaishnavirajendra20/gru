@@ -987,3 +987,9 @@ Date: 2026-12-26 | Part: 10.9 | Status: accepted
 - It never changes the hint level or what may be revealed (tested over every task, mode and level). 12-case set in `datasets/personalization`, all met.
 - Not measured: whether model answers are better or as correct with it. It adds only the depth wording Part 5 already uses. No session logs or testers (owner decision).
 - The record is brought up to date after a test is marked and when the progress, revision or practice screens are used, not on every question.
+
+## D-114 - Learning analytics
+Date: 2026-12-26 | Part: 10.10 | Status: accepted
+- Counts only, no percentages or scores. Right-without-help is compared between the older and newer half of the student's own answers, and only from three each. Every topic can show the rows it rests on (latest ten).
+- Home shows suggested topics, goals and recent marks from what is kept. The record can be saved as JSON.
+- T10.10.4 (do students understand it) skipped: no testing with people (owner decision). Not passed.

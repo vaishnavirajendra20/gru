@@ -21,9 +21,15 @@ import androidx.compose.ui.res.stringResource
 import com.gru.app.core.learning.ConceptGraph
 import com.gru.app.core.learning.Mastery
 import com.gru.app.core.learning.MasteryState
+import com.gru.app.core.learning.RIGHT
 import com.gru.app.core.learning.Topic
 import com.gru.app.core.model.ConceptLink
+import com.gru.app.core.model.EvidenceSource
 import com.gru.app.core.model.Origin
+import java.text.DateFormat
+import java.util.Date
+
+private const val MOST_SHOWN = 10
 
 /** What this topic needs first, saying who says so, each of which the student can take away or add to. */
 @Composable
@@ -59,6 +65,40 @@ private fun Needs(
     }
 }
 
+/** Each thing the state and the counts rest on (T10.10.1). */
+@Composable
+private fun Behind(topic: Topic) {
+    var open by remember(topic.concept.id) { mutableStateOf(false) }
+    TextButton(onClick = { open = !open }) { Text(stringResource(R.string.progress_behind)) }
+    if (!open) return
+    topic.evidence.sortedByDescending { it.at }.take(MOST_SHOWN).forEach { row ->
+        val what =
+            when (row.source) {
+                EvidenceSource.READ -> R.string.behind_read
+                EvidenceSource.ASKED -> R.string.behind_asked
+                EvidenceSource.CARD -> R.string.behind_card
+                EvidenceSource.TUTOR -> R.string.behind_tutor
+                EvidenceSource.TEST -> R.string.behind_test
+            }
+        val outcome =
+            row.share?.let {
+                when {
+                    it >= RIGHT -> R.string.behind_right
+                    it > 0f -> R.string.behind_partly
+                    else -> R.string.behind_wrong
+                }
+            }
+        val parts =
+            listOfNotNull(
+                DateFormat.getDateInstance().format(Date(row.at)),
+                stringResource(what),
+                outcome?.let { stringResource(it) },
+                stringResource(R.string.behind_helped).takeIf { row.helped },
+            )
+        Text(parts.joinToString(" · "), style = MaterialTheme.typography.bodySmall)
+    }
+}
+
 /** One topic with what was seen about it, in counts the student can check. */
 @Composable
 internal fun TopicCard(
@@ -74,6 +114,7 @@ internal fun TopicCard(
         if (topic.seemsHard) {
             Text(stringResource(R.string.progress_seems_hard), color = MaterialTheme.colorScheme.error)
         }
+        Behind(topic)
         Needs(topic.concept.id, graph, names, actions)
         TextButton(onClick = { actions.forget(topic.concept.id) }) { Text(stringResource(R.string.progress_forget)) }
     }

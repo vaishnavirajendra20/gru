@@ -43,9 +43,11 @@ fun ProgressScreen(
                 Button(onClick = onRevise) { Text(stringResource(R.string.revision_open)) }
                 TextButton(onClick = onFiles) { Text(stringResource(R.string.files_open)) }
             }
+            state.overview?.let { item { OverviewCard(it) } }
             goals(state.goals, model::addGoal, model::removeGoal)
             mistakes(state.mistakes)
             topics(state, TopicActions(model::forgetTopic, model::unlink, model::addNeed))
+            item { ExportButton(state.exported, model::export) }
         }
     }
 }

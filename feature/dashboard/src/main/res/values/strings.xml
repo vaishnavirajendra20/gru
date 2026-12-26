@@ -34,12 +34,13 @@
     <string name="dashboard_index_paused">Indexing paused at %1$d of %2$d</string>
     <string name="dashboard_index_keywords">Search finds words only.</string>
     <string name="dashboard_goals">Current goals</string>
-    <string name="dashboard_goals_later">Goals are not available yet.</string>
+    <string name="dashboard_goals_later">No goals yet. Add one in Progress and revision.</string>
     <string name="dashboard_revision">Suggested revision</string>
-    <string name="dashboard_revision_later">Revision suggestions are not available yet.</string>
+    <string name="dashboard_revision_later">Nothing to revise yet.</string>
     <string name="dashboard_tests">Recent tests</string>
-    <string name="dashboard_tests_later">Tests are not available yet.</string>
+    <string name="dashboard_tests_later">No marked tests yet.</string>
     <string name="dashboard_notebooks">Notebooks</string>
     <string name="dashboard_progress">Progress and revision</string>
     <string name="dashboard_model_speech">Speaking questions</string>
+    <string name="dashboard_test_marks">Marks: %1$d / %2$d</string>
 </resources>

@@ -13,6 +13,7 @@ android {
 dependencies {
     implementation(project(":core:database"))
     implementation(project(":core:ingestion"))
+    implementation(project(":core:learning"))
     implementation(project(":core:model"))
     implementation(project(":core:modelmanager"))
     implementation(project(":core:retrieval"))

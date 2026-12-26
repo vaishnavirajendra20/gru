@@ -109,4 +109,25 @@
     <string name="files_in_both">In both</string>
     <string name="files_only_in">Only in %1$s</string>
     <string name="files_nothing">Nothing</string>
+    <string name="overview_title">So far</string>
+    <string name="overview_practised">Topics you have answered on: %1$d</string>
+    <string name="overview_shown">Shown on your own: %1$d</string>
+    <string name="overview_revision">Needing revision: %1$d</string>
+    <string name="overview_no_trend">Too few answers of your own to compare earlier with later.</string>
+    <string name="overview_trend">Right without help, earlier: %1$d of %2$d. Later: %3$d of %4$d.</string>
+    <string name="overview_tests">Recent tests</string>
+    <string name="overview_test">%1$s, marks: %2$d / %3$d</string>
+    <string name="overview_export">Save my learning record</string>
+    <string name="overview_exported">Saved.</string>
+    <string name="overview_export_failed">It could not be saved.</string>
+    <string name="progress_behind">What this rests on</string>
+    <string name="behind_read">read</string>
+    <string name="behind_asked">asked about</string>
+    <string name="behind_card">card, marked by you</string>
+    <string name="behind_tutor">worked with the tutor</string>
+    <string name="behind_test">test answer</string>
+    <string name="behind_right">right</string>
+    <string name="behind_partly">partly right</string>
+    <string name="behind_wrong">wrong</string>
+    <string name="behind_helped">with help</string>
 </resources>

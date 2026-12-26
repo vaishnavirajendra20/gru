@@ -2,6 +2,7 @@ package com.gru.app.di
 
 import com.gru.app.core.database.OutcomeStore
 import com.gru.app.core.learning.Learning
+import com.gru.app.core.learning.personal
 import com.gru.app.core.teaching.ActionContext
 import com.gru.app.core.teaching.TaskClassifier
 import com.gru.app.core.teaching.TaskType

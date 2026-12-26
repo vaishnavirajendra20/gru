@@ -9,5 +9,5 @@ dependencies {
     implementation(project(":core:retrieval"))
 
     testImplementation(libs.kotlinx.coroutines.test)
-    testImplementation(libs.kotlinx.serialization.json)
+    implementation(libs.kotlinx.serialization.json)
 }

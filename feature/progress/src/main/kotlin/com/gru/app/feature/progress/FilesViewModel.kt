@@ -6,6 +6,7 @@ import com.gru.app.core.learning.CrossDocument
 import com.gru.app.core.learning.Learning
 import com.gru.app.core.learning.OtherName
 import com.gru.app.core.learning.SharedDefinition
+import com.gru.app.core.learning.titles
 import com.gru.app.core.model.ConceptSource
 import com.gru.app.core.model.StudyConcept
 import dagger.hilt.android.lifecycle.HiltViewModel

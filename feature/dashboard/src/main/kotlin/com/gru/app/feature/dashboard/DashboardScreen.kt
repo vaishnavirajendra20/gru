@@ -22,6 +22,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -40,12 +41,16 @@ fun DashboardScreen(
     actions: DashboardActions,
     viewModel: DashboardViewModel = hiltViewModel(),
     calm: Boolean = false,
+    study: StudyViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val now by study.state.collectAsStateWithLifecycle()
+    LaunchedEffect(Unit) { study.load() }
     DashboardContent(
         state,
         DashboardActions(actions.open, actions.library, actions.ask, actions.models, viewModel::retry, actions.notebooks, actions.progress),
         calm,
+        now,
     )
 }
 
@@ -54,6 +59,7 @@ fun DashboardContent(
     state: DashboardState,
     actions: DashboardActions,
     calm: Boolean = false,
+    study: StudyNow = StudyNow(),
 ) {
     Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         when (state) {
@@ -69,7 +75,7 @@ fun DashboardContent(
             }
 
             is DashboardState.Content -> {
-                Sections(state, actions, calm)
+                Sections(state, actions, calm, study)
             }
         }
     }
@@ -88,6 +94,7 @@ private fun Sections(
     state: DashboardState.Content,
     actions: DashboardActions,
     calm: Boolean,
+    study: StudyNow,
 ) {
     LazyVerticalGrid(
         columns = GridCells.Adaptive(320.dp),
@@ -99,15 +106,39 @@ private fun Sections(
         item { ContinueCard(state.reading, actions) }
         // Kept short: where the student was, and what to revise (UX spec 7).
         if (calm) {
-            item { Section(R.string.dashboard_revision) { Text(stringResource(R.string.dashboard_revision_later)) } }
+            item { Revision(study) }
         } else {
             item { RecentCard(state, actions) }
             item { StatusCard(state, actions) }
             item { ImportsCard(state, actions) }
-            item { Section(R.string.dashboard_goals) { Text(stringResource(R.string.dashboard_goals_later)) } }
-            item { Section(R.string.dashboard_revision) { Text(stringResource(R.string.dashboard_revision_later)) } }
-            item { Section(R.string.dashboard_tests) { Text(stringResource(R.string.dashboard_tests_later)) } }
+            item { Goals(study) }
+            item { Revision(study) }
+            item { Tests(study) }
         }
+    }
+}
+
+@Composable
+private fun Goals(study: StudyNow) {
+    Section(R.string.dashboard_goals) {
+        if (study.goals.isEmpty()) Text(stringResource(R.string.dashboard_goals_later))
+        study.goals.forEach { Text(it) }
+    }
+}
+
+@Composable
+private fun Revision(study: StudyNow) {
+    Section(R.string.dashboard_revision) {
+        if (study.topics.isEmpty()) Text(stringResource(R.string.dashboard_revision_later))
+        study.topics.forEach { Text(it) }
+    }
+}
+
+@Composable
+private fun Tests(study: StudyNow) {
+    Section(R.string.dashboard_tests) {
+        if (study.tests.isEmpty()) Text(stringResource(R.string.dashboard_tests_later))
+        study.tests.forEach { Text(stringResource(R.string.dashboard_test_marks, it.marks, it.outOf)) }
     }
 }
 

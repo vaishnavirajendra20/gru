@@ -197,7 +197,7 @@ Gate status: NOT PASSED
 | 10.7 | Adaptive question selection | DONE | Daily practice chosen from the record: topics, files, levels, leaning not narrowing. Recommendation set and simulated learners; not tried with students. |
 | 10.8 | Cross-document knowledge | DONE | Definitions per file with citations, disagreement warning, other names, chosen file, compare two files. Gold pairs: no false warning, some misses (see REVISIT). |
 | 10.9 | Personalized teaching | DONE | Record sets depth and repeated-mistake check for named topics only, with the reason shown; hint level unchanged. 12-case set; answer quality with it not measured. |
-| 10.10 | Learning analytics | TODO | |
+| 10.10 | Learning analytics | DONE | Counts and evidence per topic, trend with numbers, test marks, Home suggestions, JSON export. Understanding by students not checked (skipped). |
 
 ## Stage 11 - INTEGRATION, OPTIMIZATION, SECURITY AND BETA
 Gate status: NOT PASSED

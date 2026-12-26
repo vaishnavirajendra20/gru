@@ -14,7 +14,6 @@ import com.gru.app.core.model.Evidence
 import com.gru.app.core.model.RevisionItem
 import com.gru.app.core.model.Role
 import com.gru.app.core.model.SearchFilter
-import com.gru.app.core.model.StrategyOutcome
 import com.gru.app.core.model.StudyConcept
 
 private const val MOST_PASSAGES = 2000
@@ -34,7 +33,7 @@ class Records(
  * already noted is not noted twice, and what the student removed stays removed.
  */
 class Learning(
-    private val records: Records,
+    internal val records: Records,
     val store: LearningStore,
 ) {
     suspend fun refresh() {
@@ -48,21 +47,6 @@ class Learning(
         store.addEvidence(reading() + asked(concepts) + worked(concepts) + tested(concepts))
         store.addItems(cards(concepts, System.currentTimeMillis()))
     }
-
-    /** What the record as it stands says about answering [text]; it is not brought up to date here, to stay quick. */
-    suspend fun personal(
-        text: String,
-        documentId: String,
-        outcomes: List<StrategyOutcome>,
-    ): Personal {
-        val concepts = store.concepts()
-        val evidence = store.evidence()
-        val topics = Profile.topics(concepts, evidence, System.currentTimeMillis())
-        return personalise(text, documentId, topics, mistakeHistory(concepts, evidence), outcomes)
-    }
-
-    /** The files the student has, by id, for naming where a sentence is from. */
-    suspend fun titles(): Map<String, String> = records.documents.documents().associate { it.id to it.title }
 
     /** The student's choice of file for a topic. Its card takes that file's sentence unless the student rewrote it. */
     suspend fun prefer(
@@ -81,17 +65,7 @@ class Learning(
     /** A practice test from the record as it now stands; null when there is nothing to ask about. */
     suspend fun practice(now: Long): PracticePlan? {
         refresh()
-        val concepts = store.concepts()
-        val evidence = store.evidence()
-        val recommendations =
-            Recommender.recommend(
-                Profile.topics(concepts, evidence, now),
-                mistakeHistory(concepts, evidence),
-                ConceptGraph(store.links()),
-                store.goals(),
-                now,
-            )
-        return Practice.plan(recommendations, store.sources(), now)
+        return Practice.plan(recommendations(now), store.sources(), now)
     }
 
     /** New things to come back to; one already there, changed or dismissed stays as it is. */

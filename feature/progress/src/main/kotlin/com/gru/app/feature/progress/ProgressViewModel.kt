@@ -1,22 +1,30 @@
 package com.gru.app.feature.progress
 
+import android.content.Context
+import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.gru.app.core.learning.ConceptGraph
 import com.gru.app.core.learning.Learning
 import com.gru.app.core.learning.MistakeHistory
+import com.gru.app.core.learning.Overview
 import com.gru.app.core.learning.Profile
 import com.gru.app.core.learning.Topic
+import com.gru.app.core.learning.export
 import com.gru.app.core.learning.mistakeHistory
+import com.gru.app.core.learning.overview
+import com.gru.app.core.learning.testScores
 import com.gru.app.core.model.ConceptLink
 import com.gru.app.core.model.LearningGoal
 import com.gru.app.core.model.LinkKind
 import com.gru.app.core.model.Origin
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.time.ZoneId
@@ -31,6 +39,9 @@ data class ProgressState(
     val topics: List<Topic> = emptyList(),
     val mistakes: List<MistakeHistory> = emptyList(),
     val graph: ConceptGraph = ConceptGraph(emptyList()),
+    val overview: Overview? = null,
+    /** Set after an export: whether the file was written. */
+    val exported: Boolean? = null,
 )
 
 @HiltViewModel
@@ -38,6 +49,7 @@ class ProgressViewModel
     @Inject
     constructor(
         private val learning: Learning,
+        @ApplicationContext private val context: Context,
     ) : ViewModel() {
         private val mutable = MutableStateFlow(ProgressState())
         val state: StateFlow<ProgressState> = mutable.asStateFlow()
@@ -89,6 +101,17 @@ class ProgressViewModel
             return true
         }
 
+        fun export(to: Uri) {
+            viewModelScope.launch(Dispatchers.IO) {
+                val text = learning.export()
+                val written =
+                    runCatching {
+                        checkNotNull(context.contentResolver.openOutputStream(to, "wt")).use { it.write(text.toByteArray()) }
+                    }.isSuccess
+                mutable.update { it.copy(exported = written) }
+            }
+        }
+
         private fun change(action: suspend () -> Unit) {
             viewModelScope.launch(Dispatchers.Default) {
                 action()
@@ -97,7 +120,8 @@ class ProgressViewModel
                 val topics = Profile.topics(concepts, evidence, System.currentTimeMillis())
                 val mistakes = mistakeHistory(concepts, evidence).filter { it.recurring }
                 val graph = ConceptGraph(learning.store.links())
-                mutable.value = ProgressState(false, learning.store.goals(), topics, mistakes, graph)
+                val summary = overview(topics, learning.testScores())
+                mutable.value = ProgressState(false, learning.store.goals(), topics, mistakes, graph, summary)
             }
         }
     }
