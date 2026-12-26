@@ -46,6 +46,7 @@ class DiagramTest {
                 val made = Builders.build(type, document, passages, extraction, "atom" to "bond") ?: return@forEach
                 built++
                 assertEquals("$document $type", emptyList<String>(), problems(made.diagram, chunks))
+                assertEquals("$document $type", emptyList<Unsupported>(), audit(made.diagram))
             }
         }
         assertTrue(built > documents.size)
@@ -107,6 +108,13 @@ class DiagramTest {
         val cause = DiagramEdge("e", "a", "b", Relation.CAUSES, sources = listOf(source.copy(quote = "A goes with B.")))
         assertTrue(problems(two(cause)).any { "cause" in it })
         assertEquals(emptyList<String>(), problems(two(cause.copy(sources = listOf(source)))))
+    }
+
+    @Test
+    fun `the audit names a link its sentence does not bear out`() {
+        val wrong = DiagramEdge("e", "a", "b", Relation.PART_OF, sources = listOf(source.copy(quote = "Nothing here.")))
+        val named = two(wrong).copy(nodes = listOf(DiagramNode("a", "Proton"), DiagramNode("b", "Nucleus")))
+        assertEquals(listOf("the sentence names neither end"), audit(named).map { it.reason })
     }
 
     @Test

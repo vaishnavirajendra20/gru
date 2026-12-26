@@ -84,6 +84,8 @@ fun DiagramScreen(
         Box(Modifier.weight(1f).fillMaxWidth()) {
             if (asList) {
                 NodeList(diagram, viewModel::pick)
+            } else if (diagram.type == DiagramType.COMPARISON) {
+                ComparisonTable(diagram, viewModel::pick)
             } else {
                 DiagramCanvas(diagram, boxes, painter, state.picked, viewModel::pick)
             }

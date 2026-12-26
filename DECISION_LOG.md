@@ -895,3 +895,9 @@ Date: 2026-12-26 | Part: 9.3 | Status: accepted
 - Each diagram is a JSON file in the app's private storage, listed in a new Diagrams place. No database change, so it is easy to undo. "Put in a notebook" adds a picture block; the diagram stays editable only in Diagrams.
 - Concept maps are laid out in layers, one group of linked ideas at a time (not force-directed): the same result every time and no lines behind unrelated boxes.
 - Diagrams are not yet part of the app's data export or per-file deletion; a diagram of a removed file keeps its boxes and its quoted sentences. Listed in `docs/REVISIT.md`.
+
+## D-099 - Showing what is not the file's own statement
+Date: 2026-12-26 | Part: 9.5 | Status: accepted
+- A link the app read for itself, or that only says two things go together, is drawn broken. A cause is a solid arrow only with a sentence that has causal wording; "associated with" becomes "related to".
+- A comparison is a two-column table of the file's sentences about each thing. Its cells are whole sentences, not extracted attributes, so nothing is reworded.
+- Simple charts from numbers in a file (part of T9.5.2) are not built; listed in `docs/REVISIT.md`.

@@ -1,6 +1,7 @@
 package com.gru.app.feature.diagram
 
 import android.graphics.Canvas
+import android.graphics.DashPathEffect
 import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.RectF
@@ -13,6 +14,7 @@ import com.gru.app.core.diagram.Box
 import com.gru.app.core.model.Diagram
 import com.gru.app.core.model.DiagramEdge
 import com.gru.app.core.model.NodeType
+import com.gru.app.core.model.Origin
 import com.gru.app.core.model.Relation
 import kotlin.math.abs
 import kotlin.math.atan2
@@ -29,6 +31,7 @@ private const val HEAD = 10f
 private const val HEAD_ANGLE = 0.45
 private const val LOWEST_LINE = 4
 private const val BEND = 20f
+private const val DASH = 8f
 private const val POINT = 14f
 
 /** The colours a diagram is drawn in, as Android colour numbers. */
@@ -75,6 +78,9 @@ class Painter(
         val route = route(edge, from, to)
         stroke.color = palette.line
         stroke.strokeWidth = LINE
+        // Broken lines for what the file does not state: the app's reading, or only that two things go together.
+        val unsure = edge.origin == Origin.AI_INFERENCE || edge.relation == Relation.RELATED
+        stroke.pathEffect = if (unsure) DashPathEffect(floatArrayOf(DASH, DASH), 0f) else null
         route.zipWithNext().forEach { (a, b) -> canvas.drawLine(a.first, a.second, b.first, b.second, stroke) }
         if (edge.directed) head(canvas, route[route.size - 2], route.last())
         // Words go on the last stretch, so that the two ways out of a choice do not share a place.
@@ -154,6 +160,7 @@ class Painter(
                 box.center.x + box.width / 2,
                 box.center.y + box.height / 2,
             )
+        stroke.pathEffect = null
         fill.color = if (box.node.type == NodeType.TOPIC) palette.strong else palette.box
         stroke.color = if (picked) palette.accent else palette.line
         stroke.strokeWidth = if (picked) PICKED else LINE
