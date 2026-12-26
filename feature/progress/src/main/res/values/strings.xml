@@ -33,4 +33,19 @@
     <string name="progress_state_new_context">Shown in a new setting: right without help in different kinds of question</string>
     <string name="progress_state_slipped">Needs revision: a later answer was wrong</string>
     <string name="progress_state_stale">Needs revision: not shown for a while</string>
+    <string name="progress_mistakes">Mistakes that keep coming back</string>
+    <string name="progress_mistake">%1$s, on %2$s</string>
+    <plurals name="progress_times">
+        <item quantity="one">Seen %d time in marked answers</item>
+        <item quantity="other">Seen %d times in marked answers</item>
+    </plurals>
+    <string name="progress_mistake_back">It had been put right, and came back.</string>
+    <string name="progress_kind_missing">Something left out</string>
+    <string name="progress_kind_claim">A wrong statement</string>
+    <string name="progress_kind_contradiction">Saying two things that cannot both be true</string>
+    <string name="progress_kind_calculation">A calculation slip</string>
+    <string name="progress_kind_units">A units mistake</string>
+    <string name="progress_kind_reasoning">A step of reasoning gone wrong</string>
+    <string name="progress_kind_terms">A word used wrongly</string>
+    <string name="progress_kind_blank">No answer</string>
 </resources>

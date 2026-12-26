@@ -39,6 +39,7 @@ fun ProgressScreen(
                 Text(stringResource(if (state.loading) R.string.progress_loading else R.string.progress_note))
             }
             goals(state.goals, model::addGoal, model::removeGoal)
+            mistakes(state.mistakes)
             topics(state, model::forgetTopic)
         }
     }

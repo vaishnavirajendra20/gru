@@ -3,8 +3,10 @@ package com.gru.app.feature.progress
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.gru.app.core.learning.Learning
+import com.gru.app.core.learning.MistakeHistory
 import com.gru.app.core.learning.Profile
 import com.gru.app.core.learning.Topic
+import com.gru.app.core.learning.mistakeHistory
 import com.gru.app.core.model.LearningGoal
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
@@ -23,6 +25,7 @@ data class ProgressState(
     val loading: Boolean = true,
     val goals: List<LearningGoal> = emptyList(),
     val topics: List<Topic> = emptyList(),
+    val mistakes: List<MistakeHistory> = emptyList(),
 )
 
 @HiltViewModel
@@ -71,8 +74,11 @@ class ProgressViewModel
         private fun change(action: suspend () -> Unit) {
             viewModelScope.launch(Dispatchers.Default) {
                 action()
-                val topics = Profile.topics(learning.store.concepts(), learning.store.evidence(), System.currentTimeMillis())
-                mutable.value = ProgressState(false, learning.store.goals(), topics)
+                val concepts = learning.store.concepts()
+                val evidence = learning.store.evidence()
+                val topics = Profile.topics(concepts, evidence, System.currentTimeMillis())
+                val mistakes = mistakeHistory(concepts, evidence).filter { it.recurring }
+                mutable.value = ProgressState(false, learning.store.goals(), topics, mistakes)
             }
         }
     }
