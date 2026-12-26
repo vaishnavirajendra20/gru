@@ -3,7 +3,7 @@
 Live tracker for `AI_BUILD_PLAN.md`. Update after every task. Status codes: TODO | IN_PROGRESS | BLOCKED-HUMAN | BLOCKED-DEP | DONE | DONE-WITH-LIMITS | DONE-DEVICE-PENDING (done on host/emulator; real-device checks queued in `docs/device-queue.md`, decision D-010).
 A part is DONE only when all tasks are done, Accept criteria pass, tests pass and notes are recorded. Do not start a stage until the previous stage gate is PASSED.
 
-**Current position:** Stage 8 gate **passed with limits** (2026-12-26, D-095); next is 9.1. Stages 4 to 8 are measured on the emulator and PC only. Still open: handwriting has not been tried with a stylus, a tablet or the owner's writing (Q-049 to Q-052), and wrong maths readings are mostly not flagged; seed-retrieval refuses 19 of 20 unanswerable questions against a baseline of 20 (rq-unanswerable-12); marking has not been reviewed by a person; no testing with people (owner decision). No device needed until the final round (D-010).
+**Current position:** Stage 8 gate **passed with limits** (2026-12-26, D-095); next is 9.1. Stages 4 to 8 are measured on the emulator and PC only. Still open: handwriting has not been tried with a stylus, a tablet or the owner's writing (Q-049 to Q-052), and wrong maths readings are mostly not flagged; seed-retrieval refuses 19 of 20 unanswerable questions against a baseline of 20 (rq-unanswerable-12); marking has not been reviewed by a person; no testing with people (owner decision). No device needed until the final round (D-010). Known misses are saved for after Stage 11 (owner, 2026-12-26): `docs/REVISIT.md`.
 
 ## Before Part 2.15: constrained decoding fix (DONE-WITH-LIMITS, 2026-12-23)
 - The app no longer constrains this model; the conversation summary puts its shape in the prompt (D-032). `check.ps1` passes.
@@ -172,7 +172,7 @@ Gate status: NOT PASSED
 
 | Part | Title | Status | Notes / blockers / human gates |
 |---|---|---|---|
-| 9.1 | Concept and relationship extraction | TODO | |
+| 9.1 | Concept and relationship extraction | DONE | Ideas and links read from passages by rules, each with its sentence. On agent-labelled documents not used for the rules: 59% of found links right, 47% of stated links found (first run). No expert check (HG-EXPERT). |
 | 9.2 | Structured diagram schema | TODO | |
 | 9.3 | Mind maps and concept maps | TODO | |
 | 9.4 | Flowcharts and process diagrams | TODO | |

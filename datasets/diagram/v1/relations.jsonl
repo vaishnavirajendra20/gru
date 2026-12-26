@@ -1,0 +1,76 @@
+{"document": "atoms-bonding", "split": "dev", "from": "nucleus", "relation": "part_of", "to": "atom"}
+{"document": "atoms-bonding", "split": "dev", "from": "proton", "relation": "part_of", "to": "nucleus"}
+{"document": "atoms-bonding", "split": "dev", "from": "neutron", "relation": "part_of", "to": "nucleus"}
+{"document": "atoms-bonding", "split": "dev", "from": "electron", "relation": "part_of", "to": "atom"}
+{"document": "atoms-bonding", "split": "dev", "from": "isotope", "relation": "is_a", "to": "atom"}
+{"document": "atoms-bonding", "split": "dev", "from": "carbon-14", "relation": "is_a", "to": "isotope"}
+{"document": "atoms-bonding", "split": "dev", "from": "group 1 element", "relation": "is_a", "to": "alkali metal"}
+{"document": "atoms-bonding", "split": "dev", "from": "group 17 element", "relation": "is_a", "to": "halogen"}
+{"document": "atoms-bonding", "split": "dev", "from": "sodium chloride", "relation": "is_a", "to": "ionic compound"}
+{"document": "atoms-bonding", "split": "dev", "from": "ionic bond", "relation": "causes", "to": "ion"}
+{"document": "atoms-bonding", "split": "dev", "from": "free electron", "relation": "causes", "to": "conduct electricity"}
+{"document": "energy-electricity", "split": "dev", "from": "work", "relation": "depends_on", "to": "force"}
+{"document": "energy-electricity", "split": "dev", "from": "work", "relation": "depends_on", "to": "distance"}
+{"document": "energy-electricity", "split": "dev", "from": "kinetic energy", "relation": "is_a", "to": "energy"}
+{"document": "energy-electricity", "split": "dev", "from": "gravitational potential energy", "relation": "causes", "to": "kinetic energy"}
+{"document": "energy-electricity", "split": "dev", "from": "power", "relation": "is_a", "to": "rate"}
+{"document": "energy-electricity", "split": "dev", "from": "power", "relation": "depends_on", "to": "work"}
+{"document": "energy-electricity", "split": "dev", "from": "power", "relation": "depends_on", "to": "time"}
+{"document": "energy-electricity", "split": "dev", "from": "electric current", "relation": "is_a", "to": "rate"}
+{"document": "energy-electricity", "split": "dev", "from": "potential difference", "relation": "is_a", "to": "energy"}
+{"document": "energy-electricity", "split": "dev", "from": "current", "relation": "depends_on", "to": "potential difference"}
+{"document": "energy-electricity", "split": "dev", "from": "series circuit", "relation": "compares", "to": "parallel circuit"}
+{"document": "energy-electricity", "split": "dev", "from": "electrical power", "relation": "depends_on", "to": "potential difference"}
+{"document": "energy-electricity", "split": "dev", "from": "electrical power", "relation": "depends_on", "to": "current"}
+{"document": "algebra-basics", "split": "dev", "from": "variable", "relation": "is_a", "to": "letter"}
+{"document": "algebra-basics", "split": "dev", "from": "substitution", "relation": "is_a", "to": "solve"}
+{"document": "algebra-basics", "split": "dev", "from": "elimination", "relation": "is_a", "to": "solve"}
+{"document": "algebra-basics", "split": "dev", "from": "factorising", "relation": "is_a", "to": "expression"}
+{"document": "algebra-basics", "split": "dev", "from": "linear function", "relation": "is_a", "to": "form"}
+{"document": "geometry-trigonometry", "split": "test", "from": "hypotenuse", "relation": "is_a", "to": "side"}
+{"document": "geometry-trigonometry", "split": "test", "from": "area of a circle", "relation": "depends_on", "to": "radius"}
+{"document": "geometry-trigonometry", "split": "test", "from": "circumference", "relation": "depends_on", "to": "radius"}
+{"document": "geometry-trigonometry", "split": "test", "from": "diameter", "relation": "depends_on", "to": "radius"}
+{"document": "geometry-trigonometry", "split": "test", "from": "area of a triangle", "relation": "depends_on", "to": "base"}
+{"document": "geometry-trigonometry", "split": "test", "from": "area of a triangle", "relation": "depends_on", "to": "height"}
+{"document": "geometry-trigonometry", "split": "test", "from": "area of a trapezium", "relation": "depends_on", "to": "parallel side"}
+{"document": "geometry-trigonometry", "split": "test", "from": "area of a trapezium", "relation": "depends_on", "to": "distance"}
+{"document": "geometry-trigonometry", "split": "test", "from": "sine", "relation": "depends_on", "to": "opposite"}
+{"document": "geometry-trigonometry", "split": "test", "from": "sine", "relation": "depends_on", "to": "hypotenuse"}
+{"document": "geometry-trigonometry", "split": "test", "from": "cosine", "relation": "depends_on", "to": "adjacent"}
+{"document": "geometry-trigonometry", "split": "test", "from": "cosine", "relation": "depends_on", "to": "hypotenuse"}
+{"document": "geometry-trigonometry", "split": "test", "from": "tangent", "relation": "depends_on", "to": "opposite"}
+{"document": "geometry-trigonometry", "split": "test", "from": "tangent", "relation": "depends_on", "to": "adjacent"}
+{"document": "geometry-trigonometry", "split": "test", "from": "radian", "relation": "is_a", "to": "angle"}
+{"document": "geometry-trigonometry", "split": "test", "from": "volume of a cylinder", "relation": "depends_on", "to": "height"}
+{"document": "mechanics", "split": "test", "from": "velocity", "relation": "is_a", "to": "speed"}
+{"document": "mechanics", "split": "test", "from": "velocity", "relation": "is_a", "to": "vector"}
+{"document": "mechanics", "split": "test", "from": "speed", "relation": "is_a", "to": "scalar"}
+{"document": "mechanics", "split": "test", "from": "velocity", "relation": "compares", "to": "speed"}
+{"document": "mechanics", "split": "test", "from": "speed", "relation": "depends_on", "to": "distance"}
+{"document": "mechanics", "split": "test", "from": "speed", "relation": "depends_on", "to": "time"}
+{"document": "mechanics", "split": "test", "from": "acceleration", "relation": "is_a", "to": "rate"}
+{"document": "mechanics", "split": "test", "from": "resultant force", "relation": "depends_on", "to": "mass"}
+{"document": "mechanics", "split": "test", "from": "resultant force", "relation": "depends_on", "to": "acceleration"}
+{"document": "mechanics", "split": "test", "from": "weight", "relation": "is_a", "to": "force"}
+{"document": "mechanics", "split": "test", "from": "weight", "relation": "depends_on", "to": "mass"}
+{"document": "mechanics", "split": "test", "from": "weight", "relation": "depends_on", "to": "gravitational field strength"}
+{"document": "mechanics", "split": "test", "from": "friction", "relation": "is_a", "to": "force"}
+{"document": "mechanics", "split": "test", "from": "maximum friction force", "relation": "depends_on", "to": "coefficient"}
+{"document": "mechanics", "split": "test", "from": "maximum friction force", "relation": "depends_on", "to": "normal reaction"}
+{"document": "mechanics", "split": "test", "from": "momentum", "relation": "depends_on", "to": "mass"}
+{"document": "mechanics", "split": "test", "from": "momentum", "relation": "depends_on", "to": "velocity"}
+{"document": "reactions-moles", "split": "test", "from": "methane", "relation": "causes", "to": "carbon dioxide"}
+{"document": "reactions-moles", "split": "test", "from": "methane", "relation": "causes", "to": "water"}
+{"document": "reactions-moles", "split": "test", "from": "combustion", "relation": "is_a", "to": "reaction"}
+{"document": "reactions-moles", "split": "test", "from": "acid", "relation": "is_a", "to": "substance"}
+{"document": "reactions-moles", "split": "test", "from": "acid", "relation": "causes", "to": "hydrogen ion"}
+{"document": "reactions-moles", "split": "test", "from": "alkali", "relation": "causes", "to": "hydroxide ion"}
+{"document": "reactions-moles", "split": "test", "from": "hydrochloric acid", "relation": "causes", "to": "sodium chloride"}
+{"document": "reactions-moles", "split": "test", "from": "neutralisation", "relation": "causes", "to": "salt"}
+{"document": "reactions-moles", "split": "test", "from": "number of moles", "relation": "depends_on", "to": "mass"}
+{"document": "reactions-moles", "split": "test", "from": "number of moles", "relation": "depends_on", "to": "molar mass"}
+{"document": "reactions-moles", "split": "test", "from": "relative formula mass", "relation": "depends_on", "to": "relative atomic mass"}
+{"document": "reactions-moles", "split": "test", "from": "higher temperature", "relation": "causes", "to": "faster reaction"}
+{"document": "reactions-moles", "split": "test", "from": "catalyst", "relation": "causes", "to": "reaction"}
+{"document": "reactions-moles", "split": "test", "from": "avogadro constant", "relation": "is_a", "to": "number"}

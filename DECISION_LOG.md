@@ -877,3 +877,9 @@ The owner agreed before the run that the gate may pass with limits if reading st
 - Limits: not tried with a stylus, a tablet or anyone's real writing; wrong maths lines are flagged 23% of the time, so Q10 is only partly met; no tutor-model answers on handwriting were tried; no expert review of solution checking (HG-EXPERT).
 - "Add to Testbook answer" is a copy button (D-090). Checks on handwriting are not counted in progress or memory (D-093).
 - The seed-retrieval miss is unchanged since Stage 5; the baseline is not moved.
+
+## D-096 - Links between ideas are read by rules
+Date: 2026-12-26 | Part: 9.1 | Status: accepted (owner, in chat: small local models for now)
+- Ideas and links come from the wording of sentences, each with that sentence as evidence. No model is asked to find links in 9.1, so nothing is inferred and no causal link lacks evidence.
+- On `datasets/diagram/v1` (agent-labelled), documents not used for the rules: precision 22/37, recall 22/47 on the first run. After two fixes seen in that run's output (articles inside a term, "X is the A divided by B" read as a kind): 25/34 and 25/47, which is no longer a held-out figure.
+- An idea's key is its lower-case singular name; this is the `Concept` id Stage 10 can use (T9.1.3).

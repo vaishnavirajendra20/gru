@@ -1,0 +1,27 @@
+# Revisit after Stage 11
+
+The owner decided on 2026-12-26: the known misses wait until all 11 stages are built, and are then taken up again. They are **not** done and **not** passed. Add to this list as later stages leave things behind.
+
+## Stage 8, handwriting (`eval-results/stage8/REPORT.md`)
+- [ ] Wrong maths readings are flagged only 23% of the time (Q10 partly met).
+- [ ] Maths reading is weak: 52% of formulas exact; very shaky lines can break it (D-094).
+- [ ] Not tried with a stylus, a tablet or the owner's own writing (Q-049 to Q-052).
+- [ ] Explain, Summarize and Practice on handwriting not tried with a tutor model installed.
+- [ ] "Add to Testbook answer" is only a copy button (D-090).
+- [ ] Checks on handwriting are not counted in progress or memory (D-093).
+- [ ] Solution checking has no expert review.
+
+## Stage 9, diagrams and voice
+- [ ] Link extraction misses about half of the stated links and about a quarter of what it finds is wrong (D-096); no teacher has judged it.
+
+## Stages 5 to 7
+- [ ] Search refuses 19 of 20 unanswerable questions, not 20 (`rq-unanswerable-12`).
+- [ ] No person has reviewed marking or questions (`eval-results/stage7/OWNER_MARKING_SHEET.csv`); marking target Q9 not met.
+- [ ] Correct answers in the student's own words are often marked too low.
+- [ ] The tutor model writes few usable questions on its own; no picture labelling or syllabus mapping.
+
+## Waiting on people or devices
+- [ ] Testing with people: none for now (owner decision).
+- [ ] Device checks: `device-queue.md`, run in the Device Validation Round (Part 11.1).
+
+This list starts from what was open at the end of Stage 8. Limits of Stages 0 to 4 are in `PROJECT_LOG.md` and `DECISION_LOG.md`; go through them too when revisiting.
