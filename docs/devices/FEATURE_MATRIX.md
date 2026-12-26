@@ -22,3 +22,7 @@ Part 2.10 (2026-12-23): the harness exists and ran on the emulator only, so no c
 Part 8.10 (2026-12-26): handwriting reading works on the emulator and on a PC (`docs/eval-results/stage8/REPORT.md`). Nothing was measured on a tablet, so the handwriting row stays DRAFT: no tier is promised. Reading is only ever on request, never on pen-up.
 
 Part 9.10 (2026-12-26): voice and diagrams work on the emulator (`docs/eval-results/stage9/REPORT.md`). Nothing was measured on a tablet, so both rows stay DRAFT. Diagrams are drawn by rules and need no model, so "Off" on an entry tier would only apply to the model's extra links.
+
+Part 11.2 (2026-12-26): the models screen shows each feature as full, reduced or off with a reason (feature F-004), worked out from the files on the device and what the device can run, not from the table above, which stays DRAFT and is promised nowhere.
+
+Part 11.3 (2026-12-26): no cell changed; nothing was measured on a tablet (`docs/eval-results/stage11/PERF.md`).

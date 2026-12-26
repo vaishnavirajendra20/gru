@@ -14,6 +14,7 @@ import androidx.compose.ui.unit.dp
 import com.gru.app.core.model.HelpMove
 import com.gru.app.core.model.SearchHit
 import com.gru.app.core.retrieval.GroundedResult
+import com.gru.app.ui.common.MathText
 
 private const val FULL_SOLUTION = 6
 

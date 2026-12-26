@@ -52,6 +52,7 @@ import com.gru.app.core.retrieval.Counting
 import com.gru.app.core.retrieval.GroundedResult
 import com.gru.app.core.retrieval.IndexStatus
 import com.gru.app.core.safety.safetyMessage
+import com.gru.app.ui.common.MathText
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable

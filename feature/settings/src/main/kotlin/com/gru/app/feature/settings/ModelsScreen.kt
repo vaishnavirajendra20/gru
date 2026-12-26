@@ -3,6 +3,7 @@ package com.gru.app.feature.settings
 import android.text.format.Formatter
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.annotation.RawRes
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -41,12 +42,16 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.gru.app.core.model.AppError
 import com.gru.app.core.model.ModelPurpose
+import com.gru.app.core.modelmanager.Feature
+import com.gru.app.core.modelmanager.FeatureState
 import com.gru.app.core.modelmanager.Fit
+import com.gru.app.core.modelmanager.Level
 import com.gru.app.core.modelmanager.LifecycleState
 import com.gru.app.core.modelmanager.LifecycleStatus
 import com.gru.app.core.modelmanager.ModelState
 import com.gru.app.core.modelmanager.ModelStatus
 import com.gru.app.core.modelmanager.UnloadReason
+import com.gru.app.core.modelmanager.featureReport
 
 /** Model screen (S-17), the first slice of the model manager of Part 2.9. */
 @Composable
@@ -73,10 +78,55 @@ fun ModelsScreen(
                 stringResource(R.string.models_device, device.totalRamMb, device.availableRamMb, device.freeStorageMb),
                 style = MaterialTheme.typography.bodySmall,
             )
+            val used = Formatter.formatShortFileSize(LocalContext.current, models.sumOf(::bytesOnDevice))
+            Text(stringResource(R.string.models_used, used), style = MaterialTheme.typography.bodySmall)
+            WhatWorks(featureReport(models))
             models.forEach { ModelCard(it, memory, viewModel) }
         }
     }
 }
+
+/** Each part of the app as it is now, and what would change it. */
+@Composable
+private fun WhatWorks(report: List<FeatureState>) {
+    Card(modifier = Modifier.fillMaxWidth()) {
+        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(stringResource(R.string.works_title), style = MaterialTheme.typography.titleLarge)
+            report.forEach { state ->
+                val words = wordsFor(state.feature)
+                val level =
+                    when (state.level) {
+                        Level.FULL -> R.string.works_full
+                        Level.REDUCED -> R.string.works_reduced
+                        Level.OFF -> R.string.works_off
+                    }
+                val line = stringResource(R.string.works_line, stringResource(words.name), stringResource(level))
+                Text(line, style = MaterialTheme.typography.labelLarge)
+                if (state.level != Level.FULL) {
+                    val why = if (state.canRun) words.missing else R.string.works_cannot
+                    Text(stringResource(why), style = MaterialTheme.typography.bodySmall)
+                }
+            }
+            Text(stringResource(R.string.works_rest), style = MaterialTheme.typography.bodySmall)
+        }
+    }
+}
+
+private class FeatureWords(
+    @param:StringRes val name: Int,
+    @param:StringRes val missing: Int,
+)
+
+private fun wordsFor(feature: Feature) =
+    when (feature) {
+        Feature.TUTOR -> FeatureWords(R.string.works_tutor, R.string.works_tutor_missing)
+        Feature.SEARCH -> FeatureWords(R.string.works_search, R.string.works_search_missing)
+        Feature.SCANS -> FeatureWords(R.string.works_scans, R.string.works_scans_missing)
+        Feature.EQUATIONS -> FeatureWords(R.string.works_equations, R.string.works_equations_missing)
+        Feature.HANDWRITING -> FeatureWords(R.string.works_writing, R.string.works_writing_missing)
+        Feature.SPEECH -> FeatureWords(R.string.works_speech, R.string.works_speech_missing)
+        Feature.TEST_WRITING -> FeatureWords(R.string.works_tests, R.string.works_tests_missing)
+    }
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -106,7 +156,10 @@ private fun ModelCard(
             useOf(status.model.asset.purpose)?.let { Text(stringResource(it)) }
             if (status.updateAvailable) Text(stringResource(R.string.models_update, status.model.asset.version))
             Text(stringResource(R.string.models_source, status.model.source), style = MaterialTheme.typography.bodySmall)
-            Text(stringResource(R.string.models_licence), style = MaterialTheme.typography.bodySmall)
+            val needs = Formatter.formatShortFileSize(LocalContext.current, status.model.asset.minRamMb * BYTES_PER_MB)
+            Text(stringResource(R.string.models_needs_memory, needs), style = MaterialTheme.typography.bodySmall)
+            val licence = licenceOf(status.model.asset.licenceId)
+            Text(stringResource(R.string.models_licence, licence.name), style = MaterialTheme.typography.bodySmall)
             // While loaded, what matters is whether it is actually in memory.
             if (status.state == ModelState.Loaded) MemoryLines(memory) else StateLine(status.state, total)
             if (memory.interrupted == id && status.state == ModelState.Installed) {
@@ -130,6 +183,7 @@ private fun ModelCard(
     }
     if (showLicence) {
         LicenceDialog(
+            licenceOf(status.model.asset.licenceId),
             onAccept = {
                 viewModel.acceptLicence(id)
                 showLicence = false
@@ -296,14 +350,15 @@ private fun fitText(fit: Fit): Int =
 
 @Composable
 private fun LicenceDialog(
+    of: Licence,
     onAccept: () -> Unit,
     onClose: () -> Unit,
 ) {
     val resources = LocalResources.current
-    val licence = remember(resources) { resources.openRawResource(R.raw.licence_apache_2_0).bufferedReader().use { it.readText() } }
+    val licence = remember(resources, of) { resources.openRawResource(of.text).bufferedReader().use { it.readText() } }
     AlertDialog(
         onDismissRequest = onClose,
-        title = { Text(stringResource(R.string.models_licence)) },
+        title = { Text(stringResource(R.string.models_licence_title)) },
         text = { Text(licence, modifier = Modifier.verticalScroll(rememberScrollState())) },
         confirmButton = { TextButton(onClick = onAccept) { Text(stringResource(R.string.models_licence_accept)) } },
         dismissButton = { TextButton(onClick = onClose) { Text(stringResource(R.string.models_licence_close)) } },
@@ -324,6 +379,24 @@ private fun messageFor(error: AppError): Int =
     }
 
 private const val PERCENT = 100
+private const val BYTES_PER_MB = 1024L * 1024
+
+private class Licence(
+    val name: String,
+    @param:RawRes val text: Int,
+)
+
+/** The catalogue's test holds its licences to the ones listed here. */
+private fun licenceOf(id: String): Licence =
+    if (id == "mit") Licence("MIT", R.raw.licence_mit) else Licence("Apache 2.0", R.raw.licence_apache_2_0)
+
+/** Every version of a model that is on the device takes room, not only the one in use. */
+private fun bytesOnDevice(status: ModelStatus): Long =
+    if (status.state == ModelState.NotInstalled || status.state is ModelState.Importing) {
+        0L
+    } else {
+        status.active.asset.sizeBytes + (status.other?.asset?.sizeBytes ?: 0L)
+    }
 
 /** What a model that is not the tutor is for. */
 private fun useOf(purpose: ModelPurpose): Int? =

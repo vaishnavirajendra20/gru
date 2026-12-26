@@ -21,6 +21,7 @@ import com.gru.app.core.model.Depth
 import com.gru.app.core.teaching.TeachingMode
 import com.gru.app.core.teaching.TeachingSettings
 import com.gru.app.core.teaching.stepped
+import com.gru.app.ui.common.MathText
 
 private val TeachingMode.label: Int
     get() =

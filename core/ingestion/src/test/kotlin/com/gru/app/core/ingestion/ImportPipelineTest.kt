@@ -171,6 +171,14 @@ class ImportPipelineTest {
         }
 
     @Test
+    fun scannedPagesStillWaitingSurviveTheStartupSweep() =
+        runBlocking {
+            files.write(StorageArea.DOCUMENTS, "incoming/page.jpg", "x".byteInputStream())
+            sweepOrphans(files, MemoryStore())
+            assertEquals("x", file("incoming/page.jpg").readText())
+        }
+
+    @Test
     fun keepsTheOriginalItsPagesAndAVersion() {
         val id = add("Notes.pdf", "%PDF-Plants make glucose.")
         run(id)

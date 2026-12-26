@@ -50,6 +50,8 @@ class ScanViewModel
                 val (bitmap, quad) =
                     withContext(Dispatchers.Default) {
                         val loaded = scans.load(photo)
+                        // The camera's own copy is not needed once it is in memory.
+                        photo.delete()
                         loaded to (loaded?.let(scans::detect) ?: Quad.FULL)
                     }
                 shown.update { it.copy(photo = bitmap, quad = quad, busy = false, failed = bitmap == null) }

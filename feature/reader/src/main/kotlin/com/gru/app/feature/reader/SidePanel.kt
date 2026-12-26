@@ -21,7 +21,7 @@ import androidx.compose.ui.unit.dp
 internal val LocalNotesShown = compositionLocalOf { false }
 
 /**
- * The panel beside (or under) the pages: the tutor, a notebook page, or the place kept for diagrams. Each keeps
+ * The panel beside (or under) the pages: the tutor or a notebook page. Each keeps
  * what was in it while another is shown. [notes] is supplied by the app, since this module knows no notebook screens.
  */
 @Composable
@@ -47,7 +47,6 @@ internal fun SidePanel(
                 when (side) {
                     Side.TUTOR -> tutor(Modifier.fillMaxSize())
                     Side.NOTES -> notes?.invoke(Modifier.fillMaxSize())
-                    Side.DIAGRAM -> Text(stringResource(R.string.side_diagram_later), Modifier.padding(16.dp))
                 }
             }
         }

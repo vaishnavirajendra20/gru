@@ -9,6 +9,9 @@ There is no tablet, and the owner does not want to connect devices repeatedly. E
 - The agent never asks the owner to connect a device before the round. If the owner offers a device earlier, run the whole queue then.
 - Keep every runner script working on the emulator so the round is one command: `tools/run_device_queue.ps1` (created in T11.1.5).
 
+## Emulator round, Stage 11 (2026-12-26)
+The whole queue was run once on the emulator with airplane mode on; each entry's result is in `docs/device-results/emulator-sdk-gphone16k-x86-64-api37/results.md`. Statuses below stay as they are: no threshold that needs real hardware is met by an emulator (D-116).
+
 ## Entry template
 | ID | Part | Check | How to run | Threshold | Needs | Status |
 
@@ -70,6 +73,10 @@ There is no tablet, and the owner does not want to connect devices repeatedly. E
 | Q-053 | 9.7-9.10 | Voice on a real tablet: speak twenty questions from your subjects in a quiet and a noisy room; push to talk and tap; orders ("explain this", "stop", "next step"); read an answer and a page aloud; a call and leaving the app while listening and reading; airplane mode; battery over half an hour | install the two speech reader files; note what was misheard and how long each took | share of questions needing correction, time to text, voices acceptable or not, nothing keeps listening or talking | a tablet with a tutor model; owner (students when testing with people is allowed) | QUEUED (recordings and emulator only) |
 | Q-054 | 9.3-9.6 | Diagrams on a real tablet with a stylus: each kind from a chapter of your own; drag, pinch, rename, link, undo; ask about a box; the list view with TalkBack; an educator checks the links (HG-EXPERT) | Diagrams, New diagram | wrong and missing links noted; editing usable with a finger and a pen | a tablet with a pen; a teacher for correctness | QUEUED (emulator only) |
 | Q-055 | 10.1 | Backup and restore on a real tablet, and onto a second one (HG-DEVICE): a large library, USB or SD card, with and without a passphrase; app killed during saving and before restarting | Settings, Backup and restore | everything comes back; a cut-off backup is refused; time and size recorded | two tablets or a tablet and phone | QUEUED (emulator: small library) |
+| Q-056 | 11.3 | Speed on real hardware: first token and rate with a grounded question, page turn, cold start, search on a large library, frames while indexing | `powershell -File tools\run_device_queue.ps1`, then `adb shell dumpsys gfxinfo com.gru.app` during an import | Q6: first token <= 3 s and >= 8 tokens/s; Q7: page turn <= 200 ms, cold start <= 3 s, keyword search <= 300 ms on 10k passages | tablets of each tier (phone for a first look) | QUEUED (emulator figures in `docs/eval-results/stage11/PERF.md`) |
+| Q-057 | 11.4 | Memory over a long session with the models in use: ask, search, read handwriting and speak for an hour, then `adb shell dumpsys meminfo com.gru.app` every 10 minutes | by hand | no steady growth; the app is not closed by the system | mid tablet | QUEUED (screens and activities checked on the emulator) |
+| Q-058 | 11.5 | Study for 2 to 3 hours: battery drain per hour, thermal status, token rate at the start and the end | by hand with `adb shell dumpsys batterystats` and `dumpsys thermalservice` | no thermal shutdown; profile recorded per tier | tablets of each tier | QUEUED |
+| Q-059 | 11.6 | Airplane mode, every core flow by hand: open, search, explain, follow up, make and sit a test, Testbook, memory, voice, handwriting, diagrams, backup | airplane mode on, then use the app | Q12: all pass; no traffic for the app under Settings > Data usage | every supported device | QUEUED (automated flows run on the emulator, `docs/offline/OFFLINE_REPORT.md`) |
 
 Entries for later parts are appended by the agent working on them.
 

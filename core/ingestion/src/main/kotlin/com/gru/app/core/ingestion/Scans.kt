@@ -13,7 +13,8 @@ import com.gru.app.core.storage.StorageArea
 import java.io.ByteArrayOutputStream
 import java.io.File
 
-private const val INCOMING = "incoming"
+/** Scanned pages wait here, under the documents, until their import has copied them. */
+internal const val INCOMING = "incoming"
 private const val DETECT_SIDE = 240
 private const val MAX_SIDE = 2400
 private const val QUALITY = 90

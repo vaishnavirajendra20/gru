@@ -1,6 +1,6 @@
 # Architecture (Part 1.10, T1.10.1)
 
-Modules exist (mostly empty) in the repository; this describes what goes where. Rules are enforced by `tools/arch-tests`.
+Updated at Part 11.1. It describes what goes where. Rules are enforced by `tools/arch-tests`.
 
 ## Layers
 ```mermaid
@@ -8,6 +8,8 @@ flowchart TD
   APP[app: shell, navigation, dependency injection] --> FEAT[feature/*: screens and view models]
   APP --> AI[ai/*: provider implementations]
   FEAT --> CORE[core/*: domain, data, orchestration]
+  FEAT --> UI[ui/common: screen pieces more than one feature shows]
+  UI --> CORE
   AI --> API[core/ai-api: interfaces]
   CORE --> API
   CORE --> MODEL[core/model: pure types]
@@ -20,21 +22,24 @@ flowchart TD
 ```mermaid
 flowchart LR
   subgraph features
-    dashboard; library; reader; notebook; tutor; testbook; diagram_ui[diagram]; progress; settings; onboarding
+    dashboard; library; reader; notebook; tutor; testbook; diagram_ui[diagram]; voice_ui[voice]; progress; settings
   end
   subgraph core
     ingestion --> retrieval --> memory --> teaching
     teaching --> reliability --> verification
     assessment; handwriting; diagram; voice; learning; safety; backup; device
+    equations; modelmanager
   end
   subgraph ai
-    litert; llamacpp; aicore; embedding; ocr; speech; ink; math
+    litert; embedding; ocr; speech; ink; math
   end
   features --> core
+  features --> ui[ui/common]
+  ui --> core
   ai --> aiapi[core/ai-api]
   core --> aiapi
 ```
-`ai/aicore` stays empty (D-018). `ai/ink` has no chosen recogniser yet.
+The empty `ai/llamacpp`, `ai/aicore` and `feature/onboarding` modules were removed at Part 11.1 (D-117): no provider was built in the first two (D-018), and first-run screens are part of Part 11.9, which can add the module with them. Debug builds hold one test hook, `app/src/debug/.../Workbench.kt`, which gives instrumented tests the app's own wired objects.
 
 ## Import
 ```mermaid

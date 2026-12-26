@@ -21,6 +21,7 @@ import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 private class Kept : AttemptStore {
@@ -103,6 +104,25 @@ class TutorHandlerTest {
             assertEquals("x=3", (result as GroundedResult.Diagnosed).finding?.location)
             assertNull(kept.latest(""))
             assertNull(kept.latest("notebook"))
+        }
+
+    @Test
+    fun aBareNumberIsCheckedAsTheAnswer() =
+        runTest {
+            ask("Solve 2x + 3 = 11")
+            val request =
+                ActionRequest(
+                    StudyAction.ASK,
+                    SourceRef("doc", "Algebra", 1, emptyList()),
+                    "",
+                    "",
+                    teachingMode = TeachingMode.LEARN_WITH_ME.id,
+                    question = "Solve 2x + 3 = 11",
+                    help = HelpMove.CHECK,
+                    tried = "4",
+                )
+            val result = (tutor.handle(ActionContext(request, RetrievalScope.LIBRARY)).last() as ActionEvent.Done).result
+            assertTrue("That is right" in (result as GroundedResult.Guided).text)
         }
 
     @Test

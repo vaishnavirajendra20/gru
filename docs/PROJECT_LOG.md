@@ -141,3 +141,6 @@ Diagrams drawn by rules with a source on every link from a file, editing and ask
 
 ### 2026-12-26 - Stage 10 memory, mastery and revision; gate passed with limits
 Locked backup, learning profile with counted evidence, mastery rules, concept graph, revision cards and reminders, adaptive practice, comparing files, personalised depth with a reason, progress screens. dbSchema 21.0.0, evaluationDatasets 1.2.0; notification permission added (7, no INTERNET) (D-106 to D-115). Emulator only; no testing with people.
+
+### 2026-12-26 - Stage 11, Parts 11.1 to 11.6, emulator only
+One-command device queue, model screen with true licences, performance and storage figures, a lost-scan fault and a bare-answer fault fixed, hot-device notice, offline report. No real device tried (D-116 to D-121). Next: 11.7.

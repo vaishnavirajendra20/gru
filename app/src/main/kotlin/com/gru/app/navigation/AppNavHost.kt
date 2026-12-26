@@ -112,6 +112,7 @@ private fun Frame(
                             bar -> NavigationBarDefaults.windowInsets.only(WindowInsetsSides.Bottom)
                             else -> WindowInsets(0)
                         }
+                    HotNotice()
                     content(Modifier.weight(1f).consumeWindowInsets(taken))
                     if (bar) AppBottomBar(route, onGo)
                 }

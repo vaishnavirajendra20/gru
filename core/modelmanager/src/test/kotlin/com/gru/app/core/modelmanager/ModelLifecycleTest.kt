@@ -76,8 +76,8 @@ class ModelLifecycleTest {
 
     private suspend fun ModelLifecycle.load() = load(asset, File("unused"), LoadConfig(contextLength = 2048))
 
-    private suspend fun ModelLifecycle.ask(): List<GenerationEvent> =
-        (createSession() as AppResult.Ok).value.use { it.generate(request).toList() }
+    private suspend fun ModelLifecycle.ask(asked: GenerationRequest = request): List<GenerationEvent> =
+        (createSession() as AppResult.Ok).value.use { it.generate(asked).toList() }
 
     @Test
     fun aBorrowedModelGivesWayToTheOneThatWasWanted() =
@@ -152,6 +152,23 @@ class ModelLifecycleTest {
             heat.emit(ThermalStatus.CRITICAL)
             runCurrent()
             assertEquals(UnloadReason.HEAT, model.status.value.paused)
+        }
+
+    @Test
+    fun aHotDeviceCutsLongRepliesShorterButNotConstrainedOnes() =
+        runTest {
+            val lifecycle = lifecycle()
+            lifecycle.load()
+            heat.emit(ThermalStatus.SEVERE)
+            runCurrent()
+
+            lifecycle.ask(request.copy(maxTokens = 384))
+            lifecycle.ask(request.copy(maxTokens = 384, outputSchema = "{}"))
+            heat.emit(ThermalStatus.NONE)
+            runCurrent()
+            lifecycle.ask(request.copy(maxTokens = 384))
+
+            assertEquals(listOf(256, 384, 384), runtime.requests.map { it.maxTokens })
         }
 
     @Test

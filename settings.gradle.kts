@@ -59,8 +59,6 @@ include(
 
 include(
     ":ai:litert",
-    ":ai:llamacpp",
-    ":ai:aicore",
     ":ai:embedding",
     ":ai:ocr",
     ":ai:speech",
@@ -79,8 +77,10 @@ include(
     ":feature:voice",
     ":feature:progress",
     ":feature:settings",
-    ":feature:onboarding",
 )
+
+// Screen pieces more than one feature shows; depends on core only.
+include(":ui:common")
 
 include(":tools:arch-tests")
 include(":tools:eval")

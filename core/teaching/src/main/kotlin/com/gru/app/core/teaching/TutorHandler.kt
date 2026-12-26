@@ -24,6 +24,7 @@ private const val GUIDED = 5
 private const val HINT_TRIES = 2
 
 private val LINE_END = Regex("""\n|;|,\s*(?=then\b)|\bthen\b""")
+private val BARE_NUMBER = Regex("""-?\d+([.,]\d+)?( ?/ ?\d+)?""")
 private val SPACE = Regex("""\s+""")
 
 /** A sentence of the file to think about, never one that works the problem. */
@@ -135,7 +136,10 @@ class TutorHandler(
             }
 
             is StepReport.Unclear -> {
-                GroundedResult.Guided(report.ask, attempt.level)
+                // A number on its own is an answer, not a line of working: calculation may still judge it.
+                val answer = lines.singleOrNull()?.takeIf(BARE_NUMBER::matches)
+                answer?.let { calculated(attempt, tried, WorkingCheck.check(attempt.problem, it)) }
+                    ?: GroundedResult.Guided(report.ask, attempt.level)
             }
 
             null -> {

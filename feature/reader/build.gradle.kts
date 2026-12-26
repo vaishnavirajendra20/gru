@@ -13,6 +13,7 @@ android {
 dependencies {
     implementation(project(":core:voice"))
     implementation(project(":core:equations"))
+    implementation(project(":ui:common"))
     implementation(project(":core:database"))
     implementation(project(":core:ingestion"))
     implementation(project(":core:modelmanager"))

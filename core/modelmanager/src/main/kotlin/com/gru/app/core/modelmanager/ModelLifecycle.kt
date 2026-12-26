@@ -5,6 +5,7 @@ import com.gru.app.core.aiapi.ModelSession
 import com.gru.app.core.common.AppResult
 import com.gru.app.core.device.DeviceMonitor
 import com.gru.app.core.device.ThermalStatus
+import com.gru.app.core.device.isHot
 import com.gru.app.core.model.AppError
 import com.gru.app.core.model.GenerationEvent
 import com.gru.app.core.model.GenerationRequest
@@ -58,6 +59,8 @@ class ModelLifecycle(
     @Volatile private var known: ProviderCapabilities? = null
 
     @Volatile private var savingPower = false
+
+    @Volatile private var hot = false
     private var idleTimer: Job? = null
 
     /** Reports the wanted model as available even while it is paused. */
@@ -140,7 +143,10 @@ class ModelLifecycle(
     fun watch() {
         scope.launch { device.memoryPressure.collect { evict(UnloadReason.MEMORY) } }
         scope.launch {
-            device.thermalStatus.collect { if (it == ThermalStatus.CRITICAL) evict(UnloadReason.HEAT) }
+            device.thermalStatus.collect {
+                hot = isHot(it)
+                if (it == ThermalStatus.CRITICAL) evict(UnloadReason.HEAT)
+            }
         }
         scope.launch { device.powerSave.collect { savingPower = it } }
     }
@@ -178,7 +184,7 @@ class ModelLifecycle(
             try {
                 when (val session = runtime.createSession()) {
                     is AppResult.Err -> emit(GenerationEvent.Failed(session.error))
-                    is AppResult.Ok -> session.value.use { emitAll(it.generate(request)) }
+                    is AppResult.Ok -> session.value.use { emitAll(it.generate(cooled(request))) }
                 }
             } finally {
                 mutable.update { it.copy(state = LifecycleState.READY) }
@@ -186,6 +192,14 @@ class ModelLifecycle(
             }
         }
     }
+
+    /** While the device is hot a long reply is cut shorter. A constrained one is not: half of it would be no use. */
+    private fun cooled(request: GenerationRequest) =
+        if (hot && request.outputSchema == null && request.maxTokens > HOT_MAX_TOKENS) {
+            request.copy(maxTokens = HOT_MAX_TOKENS)
+        } else {
+            request
+        }
 
     /** Not cancellable: a half-finished load would leave the state and the runtime disagreeing. */
     private suspend fun bringUp(target: Target): AppResult<Unit> =
@@ -220,5 +234,8 @@ class ModelLifecycle(
 
     private companion object {
         const val BYTES_PER_MB = 1024L * 1024
+
+        /** DRAFT until heat is measured on devices (D-010). */
+        const val HOT_MAX_TOKENS = 256
     }
 }

@@ -1,4 +1,4 @@
-package com.gru.app.feature.reader
+package com.gru.app.ui.common
 
 import android.content.ClipData
 import androidx.compose.foundation.layout.Arrangement
@@ -34,7 +34,7 @@ private const val FIRST_HEIGHT = 48
 
 /** An answer that may hold LaTeX: equations on their own line are drawn, those in a sentence written in symbols. */
 @Composable
-internal fun MathText(text: String) {
+fun MathText(text: String) {
     val parts = remember(text) { Latex.parts(text) }
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         parts.forEach { part ->

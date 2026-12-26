@@ -15,5 +15,6 @@ suspend fun sweepOrphans(
 ) {
     val folders = files.names(StorageArea.DOCUMENTS)
     val known = store.documents().map { it.id }.toSet()
-    folders.filterNot { it in known }.forEach { files.delete(StorageArea.DOCUMENTS, it) }
+    // Scanned pages still waiting to be imported are not a document's folder; [Scans] ages them out itself.
+    folders.filterNot { it in known || it == INCOMING }.forEach { files.delete(StorageArea.DOCUMENTS, it) }
 }

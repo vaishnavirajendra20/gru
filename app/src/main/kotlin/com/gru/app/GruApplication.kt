@@ -40,7 +40,11 @@ class GruApplication :
         importer.refresh()
         RevisionReminders(this).sync()
         CoroutineScope(Dispatchers.Default).launch { indexes.repair() }
-        CoroutineScope(Dispatchers.IO).launch { sweepOrphans(fileStore, documents) }
+        CoroutineScope(Dispatchers.IO).launch {
+            sweepOrphans(fileStore, documents)
+            // A backup cut short by the process ending leaves its copy of the database here.
+            cacheDir.listFiles { file -> file.name.startsWith("backup-database") }?.forEach { it.delete() }
+        }
     }
 
     override val workManagerConfiguration: Configuration

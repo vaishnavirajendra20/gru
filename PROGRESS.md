@@ -3,7 +3,7 @@
 Live tracker for `AI_BUILD_PLAN.md`. Update after every task. Status codes: TODO | IN_PROGRESS | BLOCKED-HUMAN | BLOCKED-DEP | DONE | DONE-WITH-LIMITS | DONE-DEVICE-PENDING (done on host/emulator; real-device checks queued in `docs/device-queue.md`, decision D-010).
 A part is DONE only when all tasks are done, Accept criteria pass, tests pass and notes are recorded. Do not start a stage until the previous stage gate is PASSED.
 
-**Current position:** Stage 10 gate **passed with limits** (2026-12-26, D-115); next is 11.1. Stages 4 to 10 are measured on the emulator and PC only. Still open: the chain from study to suggestion to adjusted teaching has not been run over several real sessions; handwriting has not been tried with a stylus, a tablet or the owner's writing (Q-049 to Q-052); diagrams and voice have not been tried on a tablet or with a live voice (Q-053, Q-054); seed-retrieval refuses 19 of 20 unanswerable questions against a baseline of 20 (rq-unanswerable-12); no testing with people (owner decision). No device needed until the final round (D-010). Known misses are saved for after Stage 11 (owner, 2026-12-26): `docs/REVISIT.md`.
+**Current position:** Stage 10 gate **passed with limits** (2026-12-26, D-115); Parts 11.1 to 11.6 done on the emulator only (D-116); next is 11.7. Stages 4 to 10 are measured on the emulator and PC only. Still open: the chain from study to suggestion to adjusted teaching has not been run over several real sessions; handwriting has not been tried with a stylus, a tablet or the owner's writing (Q-049 to Q-052); diagrams and voice have not been tried on a tablet or with a live voice (Q-053, Q-054); seed-retrieval refuses 19 of 20 unanswerable questions against a baseline of 20 (rq-unanswerable-12); no testing with people (owner decision). No device needed until the final round (D-010). Known misses are saved for after Stage 11 (owner, 2026-12-26): `docs/REVISIT.md`.
 
 ## Before Part 2.15: constrained decoding fix (DONE-WITH-LIMITS, 2026-12-23)
 - The app no longer constrains this model; the conversation summary puts its shape in the prompt (D-032). `check.ps1` passes.
@@ -204,12 +204,12 @@ Gate status: NOT PASSED
 
 | Part | Title | Status | Notes / blockers / human gates |
 |---|---|---|---|
-| 11.1 | Integrate all modules and run the Device Validation Round | TODO | |
-| 11.2 | Finalize model management | TODO | |
-| 11.3 | Optimize inference and retrieval | TODO | |
-| 11.4 | Optimize memory and storage | TODO | |
-| 11.5 | Optimize battery and thermal behaviour | TODO | |
-| 11.6 | Validate full offline operation | TODO | |
+| 11.1 | Integrate all modules and run the Device Validation Round | DONE-DEVICE-PENDING | Modules tidied, student week scripted and the device queue runs as one command. Emulator round: 152 tests, 1 real fault found and fixed (D-121). Re-planning from device results waits (D-116, D-117) |
+| 11.2 | Finalize model management | DONE-WITH-LIMITS | Model screen shows each licence, size, memory needed and what works now; catalogue written. Tiers are DRAFT and unmeasured (D-118) |
+| 11.3 | Optimize inference and retrieval | DONE-DEVICE-PENDING | Emulator figures recorded (docs/eval-results/stage11/PERF.md); no setting changed (D-119); Q-056 |
+| 11.4 | Optimize memory and storage | DONE-DEVICE-PENDING | Pending scans no longer deleted at start; leak and 10,000-passage checks pass on emulator; long session on a device is Q-057 |
+| 11.5 | Optimize battery and thermal behaviour | DONE-DEVICE-PENDING | Hot device shortens long replies and says so (D-120); no battery or heat figure measured (Q-058) |
+| 11.6 | Validate full offline operation | DONE-DEVICE-PENDING | Airplane mode emulator run and network audit (docs/offline/OFFLINE_REPORT.md); by hand on devices is Q-059 |
 | 11.7 | Privacy and security self-review | TODO | |
 | 11.8 | Reliability and recovery tests | TODO | |
 | 11.9 | Tablet compatibility and accessibility testing | TODO | |

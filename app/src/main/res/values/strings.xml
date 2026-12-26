@@ -19,4 +19,5 @@
     <string name="storage_full">No free space on this device. The last change was not saved.</string>
     <string name="reminder_channel">Revision reminders</string>
     <string name="reminder_text">You have revision waiting</string>
+    <string name="device_hot">This device is hot. Gru is keeping answers shorter and has put background work off until it cools.</string>
 </resources>

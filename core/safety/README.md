@@ -2,6 +2,6 @@
 
 **Purpose:** Content safety rules, distress handling and prompt-injection defences.
 
-**Public API:** none yet (empty module created in Part 0.2).
+**Public API:** `SafetyCheck`, `DistressCheck`, `safetyMessage`.
 
 **Invariants:** Works offline. Does not over-refuse legitimate educational content.

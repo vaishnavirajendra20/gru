@@ -31,7 +31,6 @@ internal enum class Side(
 ) {
     TUTOR(R.string.side_tutor),
     NOTES(R.string.side_notes),
-    DIAGRAM(R.string.side_diagram),
 }
 
 /** How much of a narrow window the chat takes from the bottom; [PEEK] is only its title line. */

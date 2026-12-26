@@ -16,7 +16,7 @@ class ModuleDependencyRulesTest {
                 !dir.resolve("build.gradle.kts").exists() || !dir.resolve("README.md").exists()
             }
         assertTrue("Modules without build.gradle.kts or README.md: $missing", missing.isEmpty())
-        assertTrue("Expected the full module list, found ${ModuleGraph.modules.size}", ModuleGraph.modules.size >= 39)
+        assertTrue("Expected the full module list, found ${ModuleGraph.modules.size}", ModuleGraph.modules.size >= 37)
     }
 
     @Test
@@ -43,12 +43,21 @@ class ModuleDependencyRulesTest {
     }
 
     @Test
-    fun featureModulesOnlyDependOnCoreModules() {
+    fun featureModulesOnlyDependOnCoreAndUiModules() {
         val violations =
             violations { module, deps ->
-                layerOf(module) == Layer.FEATURE && deps.any { layerOf(it) != Layer.CORE }
+                layerOf(module) == Layer.FEATURE && deps.any { layerOf(it) != Layer.CORE && layerOf(it) != Layer.UI }
             }
-        assertTrue("feature/* may depend only on core/*: $violations", violations.isEmpty())
+        assertTrue("feature/* may depend only on core/* and ui/*: $violations", violations.isEmpty())
+    }
+
+    @Test
+    fun uiModulesOnlyDependOnCoreModules() {
+        val violations =
+            violations { module, deps ->
+                layerOf(module) == Layer.UI && deps.any { layerOf(it) != Layer.CORE }
+            }
+        assertTrue("ui/* may depend only on core/*: $violations", violations.isEmpty())
     }
 
     @Test

@@ -56,3 +56,9 @@ The owner decided on 2026-12-26: the known misses wait until all 11 stages are b
 - [ ] Device checks: `device-queue.md`, run in the Device Validation Round (Part 11.1).
 
 This list starts from what was open at the end of Stage 8. Limits of Stages 0 to 4 are in `PROJECT_LOG.md` and `DECISION_LOG.md`; go through them too when revisiting.
+
+## Stage 11
+
+- A picture whose note page was deleted stays on disk (and in backups) until the notebook is deleted. No version can show it any more.
+- Memory over a long session with the models in use, battery and heat: device only (Q-057, Q-058).
+- Time to first token was measured with prompts far shorter than a real grounded one.

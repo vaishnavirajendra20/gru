@@ -998,3 +998,34 @@ Date: 2026-12-26 | Part: 10.10 | Status: accepted
 Date: 2026-12-26 | Part: gate | Status: accepted
 - Evidence: `docs/eval-results/stage10/gate/GATE.md`. The checkpoint is shown part by part, not as one run over several sessions; that run belongs to the "student week" test of 11.1.
 - Not done: any check by people (10.3, 10.6 review; 10.10 understanding), tablet checks.
+
+## D-116 - Parts 11.1 to 11.6 are built against the emulator; the device round comes later
+Date: 2026-12-26 | Part: 11.1-11.6 | Status: accepted (owner decision)
+- The owner asked for the emulator now and will check on a real device afterwards, then have changes made.
+- Parts 11.1 to 11.6 are recorded as device-pending. Nothing device-dependent is recorded as passed; thresholds are unchanged.
+- Re-planning from device results (T11.1.7: SPIKE-A/B/C go or no-go, tier matrix, model defaults) waits for those results.
+
+## D-117 - Module and package clean-up
+Date: 2026-12-26 | Part: 11.1, 11.4 | Status: accepted
+- Removed the empty `ai/llamacpp`, `ai/aicore` and `feature/onboarding` modules, and the reader's "Diagram" tab, which only said diagrams were not built.
+- New `ui/common` module for screen pieces two features share (the maths view was copied in both). Features may depend on `core/*` and `ui/*`; `ui/*` only on `core/*`; arch tests hold this.
+- The app package holds `arm64-v8a` and `x86_64` only: 32-bit devices were already refused by the tier rules.
+
+## D-118 - "What works" is worked out from the files present, not from a tier table
+Date: 2026-12-26 | Part: 11.2 | Status: accepted
+- Feature F-004 asks for each feature shown as full, reduced or off with a reason. The tier matrix is all DRAFT and unmeasured, so the screen reports what the installed files allow and what the device can run, and says speed is unmeasured.
+- Each model card shows its own licence. Before this, the MIT equation readers were shown, and accepted, under the Apache 2.0 text.
+
+## D-119 - No inference or retrieval setting changed
+Date: 2026-12-26 | Part: 11.3 | Status: accepted
+- Emulator figures (`docs/eval-results/stage11/PERF.md`) gave no reason to change model, context, retrieval depth or caching, and tier choices need tablet figures.
+
+## D-120 - A hot device: shorter long replies, background work waits, and the student is told
+Date: 2026-12-26 | Part: 11.5 | Status: accepted, values DRAFT
+- At thermal status severe or critical, unconstrained replies are cut to 256 tokens. Structured replies are not cut.
+- One notice in the app frame says so on every screen.
+
+## D-121 - A bare number is checked as the answer again
+Date: 2026-12-26 | Part: 11.1 | Status: accepted
+- The line-by-line step checker met "4" first and asked for an equation, so the calculation that judges a final answer never ran. The emulator round found it.
+- When the checker cannot judge a single line that is just a number, calculation judges it; anything else still gets the checker's question.

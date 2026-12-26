@@ -32,7 +32,7 @@ internal object ModuleGraph {
     val edges: Map<String, Set<String>> by lazy { modules.associateWith(::dependenciesOf) }
 }
 
-internal enum class Layer { APP, BENCHMARK, CORE, AI, FEATURE, TOOLS }
+internal enum class Layer { APP, BENCHMARK, CORE, AI, FEATURE, UI, TOOLS }
 
 internal fun layerOf(module: String): Layer =
     when {
@@ -41,6 +41,7 @@ internal fun layerOf(module: String): Layer =
         module.startsWith(":core:") -> Layer.CORE
         module.startsWith(":ai:") -> Layer.AI
         module.startsWith(":feature:") -> Layer.FEATURE
+        module.startsWith(":ui:") -> Layer.UI
         module.startsWith(":tools:") -> Layer.TOOLS
         else -> error("Unknown layer for $module")
     }

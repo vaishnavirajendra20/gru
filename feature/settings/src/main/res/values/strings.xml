@@ -5,7 +5,10 @@
     <string name="models_intro">The app works offline and downloads nothing. Copy a model file onto this device, then import it here.</string>
     <string name="models_file">File to import: %1$s (%2$s)</string>
     <string name="models_source">From %1$s</string>
-    <string name="models_licence">Licence: Apache 2.0</string>
+    <string name="models_licence">Licence: %1$s</string>
+    <string name="models_licence_title">Model licence</string>
+    <string name="models_needs_memory">Needs a device with at least %1$s of memory</string>
+    <string name="models_used">Models on this device take up %1$s.</string>
     <string name="models_read_licence">Read and accept licence</string>
     <string name="models_licence_accept">Accept</string>
     <string name="models_licence_close">Close</string>
@@ -127,4 +130,25 @@
     <string name="memory_remove_note">The file, its index, its chats and what was remembered about it are deleted. Saved tests stay.</string>
     <string name="memory_remove">Remove</string>
     <string name="memory_clear_general">Clear chats that are about no file</string>
+    <string name="works_title">What works on this device now</string>
+    <string name="works_line">%1$s: %2$s</string>
+    <string name="works_full">full</string>
+    <string name="works_reduced">reduced</string>
+    <string name="works_off">off</string>
+    <string name="works_cannot">This device cannot run it.</string>
+    <string name="works_tutor">Tutor</string>
+    <string name="works_tutor_missing">Add the tutor model to ask questions. Reading and notes work without it.</string>
+    <string name="works_search">Search</string>
+    <string name="works_search_missing">Finds by words only. Add the search model to find by meaning.</string>
+    <string name="works_scans">Scanned pages</string>
+    <string name="works_scans_missing">Add both scan readers to read scans and photos.</string>
+    <string name="works_equations">Equations on scans</string>
+    <string name="works_equations_missing">Add both equation readers to keep fractions and powers.</string>
+    <string name="works_writing">Reading handwriting</string>
+    <string name="works_writing_missing">Add the words reader for notes, and both maths files for working.</string>
+    <string name="works_speech">Spoken questions</string>
+    <string name="works_speech_missing">Add both speech files. Until then, type.</string>
+    <string name="works_tests">Writing tests</string>
+    <string name="works_tests_missing">Add the question writer for better questions. Tests can be made without it.</string>
+    <string name="works_rest">Reading, notes, diagrams, tests, revision and backup need no model. How fast each part is on this device has not been measured.</string>
 </resources>
