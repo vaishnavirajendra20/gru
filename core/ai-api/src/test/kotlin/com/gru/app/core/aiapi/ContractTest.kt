@@ -100,6 +100,8 @@ class ContractTest {
             assertEquals(emptyList<String>(), speechRecognitionContract(recogniser, emptyFlow()))
             val voice =
                 object : SpeechSynthesisProvider {
+                    override suspend fun voices() = emptyList<VoiceId>()
+
                     override fun speak(
                         text: String,
                         voice: VoiceId?,

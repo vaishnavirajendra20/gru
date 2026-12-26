@@ -7,6 +7,9 @@ import com.gru.app.core.aiapi.TranscriptEvent
 import com.gru.app.core.model.AppError
 import com.gru.app.core.voice.MicRecorder
 import com.gru.app.core.voice.MicUnavailable
+import com.gru.app.core.voice.Narrator
+import com.gru.app.core.voice.VoiceCommand
+import com.gru.app.core.voice.VoiceCommands
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -42,6 +45,7 @@ class VoiceViewModel
     @Inject
     constructor(
         private val recognizer: SpeechRecognitionProvider,
+        private val narrator: Narrator,
     ) : ViewModel() {
         private val current = MutableStateFlow<VoiceState>(VoiceState.Idle)
         val state: StateFlow<VoiceState> = current.asStateFlow()
@@ -52,6 +56,8 @@ class VoiceViewModel
 
         fun start() {
             job?.cancel()
+            // Speaking over it silences it (plan T9.9.1), and it is not heard back by the microphone.
+            narrator.stop()
             finished.set(false)
             current.value = VoiceState.Working
             job =
@@ -95,7 +101,21 @@ class VoiceViewModel
 
                     is TranscriptEvent.Final -> {
                         val text = event.text.raw
-                        if (text.isBlank()) VoiceState.Problem(R.string.voice_nothing) else VoiceState.Heard(text, event.unsure)
+                        when {
+                            text.isBlank() -> {
+                                VoiceState.Problem(R.string.voice_nothing)
+                            }
+
+                            // "Say that again" is about the voice, so it is carried out here and nothing is handed on.
+                            VoiceCommands.parse(text) == VoiceCommand.REPEAT -> {
+                                narrator.repeat()
+                                VoiceState.Idle
+                            }
+
+                            else -> {
+                                VoiceState.Heard(text, event.unsure)
+                            }
+                        }
                     }
 
                     is TranscriptEvent.Failed -> {

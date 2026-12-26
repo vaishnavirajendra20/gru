@@ -152,7 +152,10 @@ private fun Transcript(
                     val who = if (message.role == Role.USER) R.string.ask_you else R.string.ask_model
                     Text(stringResource(who), style = MaterialTheme.typography.labelMedium)
                     if (message.role == Role.USER) Text(message.text) else MathText(message.text)
-                    if (message.role != Role.USER) Checks(asked, message.text)
+                    if (message.role != Role.USER) {
+                        Checks(asked, message.text)
+                        LocalSpeaker.current(message.text, false)
+                    }
                     if (onKeep != null && message.role != Role.USER) {
                         TextButton(onClick = { onKeep(message.text) }) { Text(stringResource(R.string.ask_add_to_page)) }
                     }

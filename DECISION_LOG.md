@@ -923,3 +923,9 @@ Date: 2026-12-26 | Part: 9.8 | Status: accepted
 - A spoken question goes into the same box as a typed one, so context, memory and follow-ups work the same and voice and typing mix freely.
 - A small fixed set of orders (`VoiceCommands`) acts only when the whole sentence is the phrase. Explain, summarise and test act on the selected words, or else the page in view.
 - In the reader, a question saying "this" or "that paragraph" also carries the selected words. References to earlier answers use the follow-up handling of Part 5.7.
+
+## D-103 - Reading aloud with the device's own voices
+Date: 2026-12-26 | Part: 9.9 | Status: accepted
+- Android `TextToSpeech`, using only English voices that report they need no network; no voice model is added to the app. Without such a voice the student is told how to add one.
+- The words are given to the device's speech engine, a separate app whose behaviour this app does not control. A bundled voice (Piper or Kokoro with a permissive phonemiser) remains the alternative if that is not good enough.
+- Before speaking, equations and symbols are put into words and citation marks removed (`SpeechText`). The word being said is marked. Speed and voice can be changed; speaking into the microphone, leaving the app or another app taking the audio stops or pauses it.

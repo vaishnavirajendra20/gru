@@ -169,6 +169,7 @@ private fun AskTutor(
             Small(R.string.diagrams_cancel) { tutor.stop() }
         } else {
             Text(text.ifEmpty { stringResource(R.string.diagram_no_answer) })
+            if (text.isNotEmpty()) LocalSpeaker.current(text, false)
             got.pages.forEach {
                 Text(stringResource(R.string.diagram_from_file, it), style = MaterialTheme.typography.labelSmall)
             }

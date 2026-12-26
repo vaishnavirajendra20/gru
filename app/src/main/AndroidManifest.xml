@@ -13,6 +13,13 @@
         android:name="android.hardware.microphone"
         android:required="false" />
 
+    <!-- To find the device's speech engine for reading aloud (Android 11 and later). -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+    </queries>
+
     <application
         android:name=".GruApplication"
         android:allowBackup="false"

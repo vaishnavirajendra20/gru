@@ -26,6 +26,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -78,6 +79,7 @@ internal fun ChatPanel(
                     LevelChooser(viewModel.teaching)
                 }
             }
+            ReadPage(viewModel)
             if (turns.isEmpty()) Text(stringResource(R.string.chat_empty))
             turns.forEach { turn ->
                 Turn(turn, viewModel.notes::offer, viewModel::answerAgain.takeIf { turn === last }) { hit ->
@@ -290,6 +292,7 @@ private fun Explanation(
     } else {
         MathText(result.text)
     }
+    LocalSpeaker.current(result.text, false)
     if (hasNumbers(result.text)) NotChecked()
     if (result.partial) Text(stringResource(R.string.chat_partial), style = MaterialTheme.typography.bodySmall)
     Quotes(result.citations, onShow)
@@ -333,6 +336,14 @@ private fun Searched(
         Text(hit.chunk.text, style = MaterialTheme.typography.bodySmall)
         AssistChip(onClick = { onShow(hit) }, label = { Text(place(hit)) })
     }
+}
+
+/** The selected words, or else the page in view, read aloud (plan T9.9.3). */
+@Composable
+private fun ReadPage(viewModel: ReaderViewModel) {
+    val selection by viewModel.selection.state.collectAsStateWithLifecycle()
+    val words by produceState("", viewModel.place.current.page, selection?.text) { value = viewModel.voice.reading() }
+    LocalSpeaker.current(words, true)
 }
 
 @OptIn(ExperimentalLayoutApi::class)

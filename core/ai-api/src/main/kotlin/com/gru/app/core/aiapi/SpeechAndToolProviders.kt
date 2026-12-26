@@ -45,12 +45,20 @@ sealed interface SpeechEvent {
 
     data object Finished : SpeechEvent
 
+    /** The characters of the text now being said, where the engine tells. */
+    data class Word(
+        val range: IntRange,
+    ) : SpeechEvent
+
     data class Failed(
         val error: AppError,
     ) : SpeechEvent
 }
 
 interface SpeechSynthesisProvider {
+    /** The voices that work without a network; empty when there is none. */
+    suspend fun voices(): List<VoiceId>
+
     /** Starts with [SpeechEvent.Started] unless it fails; ends with [SpeechEvent.Finished] or [SpeechEvent.Failed]. */
     fun speak(
         text: String,

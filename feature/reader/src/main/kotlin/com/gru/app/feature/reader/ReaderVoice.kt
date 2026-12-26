@@ -33,6 +33,9 @@ class ReaderVoice(
         }
     }
 
+    /** What "read aloud" reads when no answer is meant. */
+    suspend fun reading(): String = selected()?.text ?: page().second
+
     private fun follow(command: VoiceCommand) {
         when (command) {
             VoiceCommand.SIMPLER -> {
