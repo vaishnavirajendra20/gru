@@ -66,8 +66,8 @@
                                                               ]
                                            },
                     "evaluationDatasets":  {
-                                               "version":  "1.1.0",
-                                               "notes":  "Stage 7: question-generation and grading sets.",
+                                               "version":  "1.2.0",
+                                               "notes":  "Stage 10: recommendation, cross-document and personalization sets.",
                                                "regression":  [
                                                                   "all"
                                                               ]

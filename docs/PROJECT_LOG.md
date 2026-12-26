@@ -138,3 +138,6 @@ Stroke file with checksum, two on-device readers (words, maths), layout, selecti
 
 ### 2026-12-26 - Stage 9 diagrams and voice; gate passed with limits
 Diagrams drawn by rules with a source on every link from a file, editing and asking about a box; Whisper base.en speech reader, spoken orders and device voices. Microphone permission added (6 permissions, no INTERNET). languageModel 1.3.0, systemPrompts 1.9.0 (D-096 to D-105). Emulator and PC only.
+
+### 2026-12-26 - Stage 10 memory, mastery and revision; gate passed with limits
+Locked backup, learning profile with counted evidence, mastery rules, concept graph, revision cards and reminders, adaptive practice, comparing files, personalised depth with a reason, progress screens. dbSchema 21.0.0, evaluationDatasets 1.2.0; notification permission added (7, no INTERNET) (D-106 to D-115). Emulator only; no testing with people.

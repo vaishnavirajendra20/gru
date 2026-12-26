@@ -993,3 +993,8 @@ Date: 2026-12-26 | Part: 10.10 | Status: accepted
 - Counts only, no percentages or scores. Right-without-help is compared between the older and newer half of the student's own answers, and only from three each. Every topic can show the rows it rests on (latest ten).
 - Home shows suggested topics, goals and recent marks from what is kept. The record can be saved as JSON.
 - T10.10.4 (do students understand it) skipped: no testing with people (owner decision). Not passed.
+
+## D-115 - Stage 10 gate passed with limits
+Date: 2026-12-26 | Part: gate | Status: accepted
+- Evidence: `docs/eval-results/stage10/gate/GATE.md`. The checkpoint is shown part by part, not as one run over several sessions; that run belongs to the "student week" test of 11.1.
+- Not done: any check by people (10.3, 10.6 review; 10.10 understanding), tablet checks.

@@ -325,6 +325,8 @@ private class MemoryAttempts : AttemptStore {
 
     override suspend fun latest(documentId: String) = all.values.lastOrNull { it.documentId == documentId }
 
+    override suspend fun all() = all.values.toList()
+
     override suspend fun save(attempt: StudentAttempt) {
         all[attempt.documentId to attempt.problem] = attempt
     }

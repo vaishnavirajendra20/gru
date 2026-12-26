@@ -3,7 +3,7 @@
 Live tracker for `AI_BUILD_PLAN.md`. Update after every task. Status codes: TODO | IN_PROGRESS | BLOCKED-HUMAN | BLOCKED-DEP | DONE | DONE-WITH-LIMITS | DONE-DEVICE-PENDING (done on host/emulator; real-device checks queued in `docs/device-queue.md`, decision D-010).
 A part is DONE only when all tasks are done, Accept criteria pass, tests pass and notes are recorded. Do not start a stage until the previous stage gate is PASSED.
 
-**Current position:** Stage 9 gate **passed with limits** (2026-12-26, D-105); next is 10.1. Stages 4 to 9 are measured on the emulator and PC only. Still open: handwriting has not been tried with a stylus, a tablet or the owner's writing (Q-049 to Q-052); diagrams and voice have not been tried on a tablet or with a live voice (Q-053, Q-054), and wrong maths readings are mostly not flagged; seed-retrieval refuses 19 of 20 unanswerable questions against a baseline of 20 (rq-unanswerable-12); marking has not been reviewed by a person; no testing with people (owner decision). No device needed until the final round (D-010). Known misses are saved for after Stage 11 (owner, 2026-12-26): `docs/REVISIT.md`.
+**Current position:** Stage 10 gate **passed with limits** (2026-12-26, D-115); next is 11.1. Stages 4 to 10 are measured on the emulator and PC only. Still open: the chain from study to suggestion to adjusted teaching has not been run over several real sessions; handwriting has not been tried with a stylus, a tablet or the owner's writing (Q-049 to Q-052); diagrams and voice have not been tried on a tablet or with a live voice (Q-053, Q-054); seed-retrieval refuses 19 of 20 unanswerable questions against a baseline of 20 (rq-unanswerable-12); no testing with people (owner decision). No device needed until the final round (D-010). Known misses are saved for after Stage 11 (owner, 2026-12-26): `docs/REVISIT.md`.
 
 ## Before Part 2.15: constrained decoding fix (DONE-WITH-LIMITS, 2026-12-23)
 - The app no longer constrains this model; the conversation summary puts its shape in the prompt (D-032). `check.ps1` passes.
@@ -184,7 +184,7 @@ Gate status: PASSED-WITH-LIMITS (2026-12-26, D-105; `docs/eval-results/stage9/ga
 | 9.10 | Offline visual and voice evaluation | DONE | docs/eval-results/stage9/REPORT.md; offline spoken question answered and read back; sources of 71 links checked. Emulator and PC only; no tablet, live voice, student or teacher (Q-053, Q-054). |
 
 ## Stage 10 - ADAPTIVE LEARNING, LONG-TERM MEMORY AND REVISION
-Gate status: NOT PASSED
+Gate status: PASSED-WITH-LIMITS (2026-12-26, D-115; `docs/eval-results/stage10/gate/`)
 
 | Part | Title | Status | Notes / blockers / human gates |
 |---|---|---|---|
