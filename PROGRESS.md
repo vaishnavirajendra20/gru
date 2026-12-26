@@ -196,7 +196,7 @@ Gate status: NOT PASSED
 | 10.6 | Revision scheduler | DONE | Expanding-gap scheduler, cards from definitions and mistakes, reasons shown, exam countdown, opt-in content-free reminder. Unit tests; screen tried on emulator; reminder delivery not observed. |
 | 10.7 | Adaptive question selection | DONE | Daily practice chosen from the record: topics, files, levels, leaning not narrowing. Recommendation set and simulated learners; not tried with students. |
 | 10.8 | Cross-document knowledge | DONE | Definitions per file with citations, disagreement warning, other names, chosen file, compare two files. Gold pairs: no false warning, some misses (see REVISIT). |
-| 10.9 | Personalized teaching | TODO | |
+| 10.9 | Personalized teaching | DONE | Record sets depth and repeated-mistake check for named topics only, with the reason shown; hint level unchanged. 12-case set; answer quality with it not measured. |
 | 10.10 | Learning analytics | TODO | |
 
 ## Stage 11 - INTEGRATION, OPTIMIZATION, SECURITY AND BETA

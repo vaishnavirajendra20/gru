@@ -1,0 +1,12 @@
+{"id": "per-01", "question": "Explain the mole.", "history": [{"topic": "mole", "share": 0.0}, {"topic": "mole", "share": 0.0}], "askedSimpler": 0, "level": "BEGINNER", "checksStep": true}
+{"id": "per-02", "question": "Explain force.", "history": [{"topic": "mole", "share": 0.0}, {"topic": "mole", "share": 0.0}], "askedSimpler": 0, "level": null, "checksStep": false}
+{"id": "per-03", "question": "Explain force.", "history": [{"topic": "force", "share": 1.0}, {"topic": "force", "share": 1.0, "level": "APPLICATION", "type": "PROBLEM"}], "askedSimpler": 0, "level": "ADVANCED", "checksStep": false}
+{"id": "per-04", "question": "Explain the mole.", "history": [{"topic": "force", "share": 1.0}, {"topic": "force", "share": 1.0, "level": "APPLICATION", "type": "PROBLEM"}], "askedSimpler": 0, "level": null, "checksStep": false}
+{"id": "per-05", "question": "How do I balance an equation?", "history": [{"topic": "mole", "share": 0.0}, {"topic": "mole", "share": 0.0}, {"topic": "force", "share": 1.0}, {"topic": "force", "share": 1.0, "level": "APPLICATION", "type": "PROBLEM"}], "askedSimpler": 0, "level": null, "checksStep": false}
+{"id": "per-06", "question": "Explain the mole.", "history": [], "askedSimpler": 0, "level": null, "checksStep": false}
+{"id": "per-07", "question": "Explain atoms.", "history": [{"topic": "atom", "share": 1.0}], "askedSimpler": 0, "level": null, "checksStep": false}
+{"id": "per-08", "question": "Explain force.", "history": [{"topic": "force", "share": 0.0}, {"topic": "force", "share": 1.0}], "askedSimpler": 0, "level": null, "checksStep": false}
+{"id": "per-09", "question": "Explain the photoelectric effect.", "history": [], "askedSimpler": 2, "level": "BEGINNER", "checksStep": false}
+{"id": "per-10", "question": "Explain force.", "history": [{"topic": "force", "share": 1.0}, {"topic": "force", "share": 1.0, "level": "APPLICATION", "type": "PROBLEM"}], "askedSimpler": 3, "level": "ADVANCED", "checksStep": false}
+{"id": "per-11", "question": "What is momentum?", "history": [{"topic": "mole", "share": 0.0}, {"topic": "mole", "share": 0.0}, {"topic": "force", "share": 1.0}, {"topic": "force", "share": 1.0, "level": "APPLICATION", "type": "PROBLEM"}], "askedSimpler": 0, "level": null, "checksStep": false}
+{"id": "per-12", "question": "How many moles are in 18 g of water?", "history": [{"topic": "mole", "share": 0.0}, {"topic": "mole", "share": 0.0}], "askedSimpler": 0, "level": "BEGINNER", "checksStep": true}

@@ -14,6 +14,7 @@ import com.gru.app.core.model.Evidence
 import com.gru.app.core.model.RevisionItem
 import com.gru.app.core.model.Role
 import com.gru.app.core.model.SearchFilter
+import com.gru.app.core.model.StrategyOutcome
 import com.gru.app.core.model.StudyConcept
 
 private const val MOST_PASSAGES = 2000
@@ -46,6 +47,18 @@ class Learning(
         store.addLinks(guessedPrerequisites(concepts, store.sources(), store.links().filterNot { it.removed }))
         store.addEvidence(reading() + asked(concepts) + worked(concepts) + tested(concepts))
         store.addItems(cards(concepts, System.currentTimeMillis()))
+    }
+
+    /** What the record as it stands says about answering [text]; it is not brought up to date here, to stay quick. */
+    suspend fun personal(
+        text: String,
+        documentId: String,
+        outcomes: List<StrategyOutcome>,
+    ): Personal {
+        val concepts = store.concepts()
+        val evidence = store.evidence()
+        val topics = Profile.topics(concepts, evidence, System.currentTimeMillis())
+        return personalise(text, documentId, topics, mistakeHistory(concepts, evidence), outcomes)
     }
 
     /** The files the student has, by id, for naming where a sentence is from. */

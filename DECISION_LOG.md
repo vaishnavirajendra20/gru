@@ -980,3 +980,10 @@ Date: 2026-12-26 | Part: 10.8 | Status: accepted
 - Each file's defining sentence is shown apart with its file and page. "These do not agree" uses the narrow check of Part 3.9 (same words, different number or a "not"), so that a warning is not wrong; other differences read "worded differently".
 - The student's choice of file is used for the topic's card and for practice. It does not change how answers to questions are searched.
 - On 12 gold pairs: no false warning, 2 of 6 disagreements shown only as "worded differently", 3 pairs not read as two definitions (`docs/eval-results/stage10/cross-document.txt`). Cross-document search with per-source citations is Stage 3 and 4's and was not changed.
+
+## D-113 - Personalised teaching
+Date: 2026-12-26 | Part: 10.9 | Status: accepted
+- After remembered preferences, the learning record may set the depth (only if the student chose none) and mark a repeated mistake, only for topics named in the words in hand; fact look-ups are left alone. Each change is stated under "Why this answer?".
+- It never changes the hint level or what may be revealed (tested over every task, mode and level). 12-case set in `datasets/personalization`, all met.
+- Not measured: whether model answers are better or as correct with it. It adds only the depth wording Part 5 already uses. No session logs or testers (owner decision).
+- The record is brought up to date after a test is marked and when the progress, revision or practice screens are used, not on every question.

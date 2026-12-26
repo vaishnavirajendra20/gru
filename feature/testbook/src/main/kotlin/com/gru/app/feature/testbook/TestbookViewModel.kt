@@ -167,7 +167,10 @@ class TestbookViewModel
                         val answer = attempt.answers.firstOrNull { it.questionId == question.id } ?: TestAnswer(question.id)
                         tests.saveEvaluation(attemptId, grader.grade(question, answer))
                     }
-                    if (left.isNotEmpty()) remember(test, attemptId)
+                    if (left.isNotEmpty()) {
+                        remember(test, attemptId)
+                        withContext(Dispatchers.Default) { learning.refresh() }
+                    }
                     load()
                     state.update { it.copy(place = Place.Result(testId, attemptId)) }
                 }

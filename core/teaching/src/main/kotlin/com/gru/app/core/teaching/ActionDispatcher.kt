@@ -76,6 +76,8 @@ class ActionDispatcher(
     private val now: () -> Long = System::currentTimeMillis,
     private val observe: suspend (StrategyOutcome) -> Unit = {},
     private val memory: LearningMemory? = null,
+    /** Adds what the learning record says about a request, after what is remembered (T10.9). */
+    private val learned: suspend (ActionContext) -> ActionContext = { it },
 ) {
     private val handlers = mutableMapOf<StudyAction, ActionHandler>()
 
@@ -105,7 +107,7 @@ class ActionDispatcher(
                 if (prepared.reply != null) {
                     emit(ActionEvent.Done(prepared.reply))
                 } else {
-                    val made = prepared.context
+                    val made = if (remembering == null) prepared.context else learned(prepared.context)
                     emitAll(carriedOut(made).map { telling(it, made) }.onEach { note(context, made, it) })
                 }
             }

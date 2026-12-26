@@ -8,6 +8,7 @@ import com.gru.app.core.database.AttemptStore
 import com.gru.app.core.database.ChunkContext
 import com.gru.app.core.database.MemoryStore
 import com.gru.app.core.database.OutcomeStore
+import com.gru.app.core.learning.Learning
 import com.gru.app.core.memory.LearningMemory
 import com.gru.app.core.model.SearchHit
 import com.gru.app.core.model.StudyAction
@@ -65,6 +66,7 @@ object TeachingModule {
         router: RoutedRetriever,
         @ApplicationContext context: Context,
         generator: StructuredGenerator,
+        learning: Learning,
         memories: MemoryStore,
         writer: WritingModel,
     ): ActionDispatcher {
@@ -84,7 +86,9 @@ object TeachingModule {
         // Content-free: that it happened, nothing of what was asked.
         val disagreed = { logger.event("tool_disagreement", id = "solution") }
         val outcomes = OutcomeStore.open(context)
-        return ActionDispatcher(SafetyClassifier(generator), observe = outcomes::add, memory = memory, trace = { trace ->
+        return ActionDispatcher(SafetyClassifier(generator), observe = outcomes::add, memory = memory, learned = {
+            fromRecord(learning, outcomes, it)
+        }, trace = { trace ->
             val id = "${trace.action.name.lowercase()}.${trace.outcome}"
             logger.event("action", id = id, numbers = mapOf("ms" to trace.millis))
         })

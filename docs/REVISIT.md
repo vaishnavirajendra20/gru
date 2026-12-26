@@ -39,6 +39,8 @@ The owner decided on 2026-12-26: the known misses wait until all 11 stages are b
 - [ ] Two files that disagree in different words are not warned about (2 of 6 test pairs); 3 of 12 definition pairs were not read as definitions.
 - [ ] The chosen file for a topic does not yet steer question answering.
 - [ ] Comparing is by whole file, not by chapter.
+- [ ] Personalised answers not measured for correctness or appropriateness with the real model or with students.
+- [ ] The learning record re-reads every file each time it is brought up to date; may be slow with a large library.
 
 ## Stages 5 to 7
 - [ ] Search refuses 19 of 20 unanswerable questions, not 20 (`rq-unanswerable-12`).
