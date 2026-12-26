@@ -87,3 +87,6 @@ internal fun sentences(text: String): List<String> =
         .split(Regex("(?<=[.!?])\\s+(?=[A-Z0-9(])"))
         .map { it.trim() }
         .filter { it.isNotEmpty() }
+
+/** A term as it is compared, so that the same idea in two places is one idea. */
+fun conceptKey(term: String): String = key(term)

@@ -42,8 +42,14 @@ import java.io.File
         TestAttemptEntity::class,
         TestAnswerEntity::class,
         TestEvaluationEntity::class,
+        GoalEntity::class,
+        ConceptEntity::class,
+        ConceptSourceEntity::class,
+        ConceptLinkEntity::class,
+        EvidenceEntity::class,
+        RevisionEntity::class,
     ],
-    version = 20,
+    version = 21,
     exportSchema = true,
 )
 // One accessor for each DAO is all this class holds.
@@ -84,6 +90,8 @@ internal abstract class GruDatabase : RoomDatabase() {
     abstract fun tests(): TestDao
 
     abstract fun testAttempts(): TestAttemptDao
+
+    abstract fun learning(): LearningDao
 
     companion object {
         /** Inside the app-private `database` folder of `core/storage`. */
@@ -126,6 +134,7 @@ internal abstract class GruDatabase : RoomDatabase() {
                     MIGRATION_17_18,
                     MIGRATION_18_19,
                     MIGRATION_19_20,
+                    MIGRATION_20_21,
                 ).addCallback(createChunkIndex)
                 .build()
         }

@@ -2,6 +2,6 @@
 
 **Purpose:** Progress, revision and analytics screens.
 
-**Public API:** none yet (empty module created in Part 0.2).
+**Public API:** `ProgressScreen`.
 
-**Invariants:** Depends on core modules only.
+**Invariants:** Depends on core modules only. No scores or percentages; every statement comes from counted evidence.

@@ -945,3 +945,9 @@ Date: 2026-12-26 | Part: 10.1 | Status: accepted
 - A restore is checked whole, then applied at the next start, before anything opens the database. It replaces; it does not merge.
 - Moving devices is this file through the system file picker (USB, SD card or wherever the student chooses). No separate share button.
 - The JSON copy of memory is export only. Language preference is left out: the app is English only.
+
+## D-107 - Learning record (dbSchema 21.0.0)
+Date: 2026-12-26 | Part: 10.2 | Status: accepted
+- One migration adds all of Stage 10's tables (goals, concepts and their sources and links, evidence, revision).
+- The record is gathered from what is already kept (reading place, chats, tutor problems, marked tests) by `Learning.refresh`, rather than written from each screen; rows are added once and what the student removes is flagged, not deleted, so it is not gathered again.
+- A topic is an idea the file's own wording defines or links (the Stage 9 rules), not every word of a question.

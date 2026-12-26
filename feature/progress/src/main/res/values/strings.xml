@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="progress_title">Progress and revision</string>
+    <string name="progress_back">Back</string>
+    <string name="progress_loading">Looking at what you have done…</string>
+    <string name="progress_note">Worked out on this device from what you read, asked and answered. Counts are what was seen; anything about how hard a topic is for you is a guess from them.</string>
+    <string name="progress_goals">Your goals</string>
+    <string name="progress_goal_title">What you are working towards</string>
+    <string name="progress_goal_when">Exam date as year-month-day (optional)</string>
+    <string name="progress_goal_important">Important</string>
+    <string name="progress_goal_add">Add goal</string>
+    <string name="progress_goal_date">Exam on %1$s</string>
+    <string name="progress_goal_remove">Remove goal</string>
+    <string name="progress_topics">Topics</string>
+    <string name="progress_topics_empty">Nothing yet. Read a file, ask about it or take a test.</string>
+    <string name="progress_read">On pages you have reached</string>
+    <plurals name="progress_asked">
+        <item quantity="one">asked about %d time</item>
+        <item quantity="other">asked about %d times</item>
+    </plurals>
+    <plurals name="progress_answered">
+        <item quantity="one">%d answer</item>
+        <item quantity="other">%d answers</item>
+    </plurals>
+    <string name="progress_right">right: %1$d, without help: %2$d</string>
+    <string name="progress_seems_hard">Guess: this seems hard, as two of your last three answers were mostly wrong.</string>
+    <string name="progress_forget">Forget what was noted</string>
+</resources>

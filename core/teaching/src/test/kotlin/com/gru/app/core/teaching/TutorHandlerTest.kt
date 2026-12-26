@@ -33,6 +33,8 @@ private class Kept : AttemptStore {
 
     override suspend fun latest(documentId: String) = all.values.lastOrNull()
 
+    override suspend fun all() = all.values.toList()
+
     override suspend fun save(attempt: StudentAttempt) {
         all[attempt.problem] = attempt
     }

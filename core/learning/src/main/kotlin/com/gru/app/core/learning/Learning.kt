@@ -1,0 +1,75 @@
+package com.gru.app.core.learning
+
+import com.gru.app.core.database.AttemptStore
+import com.gru.app.core.database.ChunkContext
+import com.gru.app.core.database.ConversationStore
+import com.gru.app.core.database.DocumentStore
+import com.gru.app.core.database.LearningStore
+import com.gru.app.core.database.LibraryFeed
+import com.gru.app.core.database.TestStore
+import com.gru.app.core.diagram.Extractor
+import com.gru.app.core.diagram.Passage
+import com.gru.app.core.model.DocumentState
+import com.gru.app.core.model.Evidence
+import com.gru.app.core.model.Role
+import com.gru.app.core.model.SearchFilter
+import com.gru.app.core.model.StudyConcept
+
+private const val MOST_PASSAGES = 2000
+
+/** Where what the student does is read from. */
+class Records(
+    val documents: DocumentStore,
+    val chunks: ChunkContext,
+    val feed: LibraryFeed,
+    val conversations: ConversationStore,
+    val attempts: AttemptStore,
+    val tests: TestStore,
+)
+
+/**
+ * Keeps the learning record up to date with what the student has done (Stage 10). It can be run at any time: what was
+ * already noted is not noted twice, and what the student removed stays removed.
+ */
+class Learning(
+    private val records: Records,
+    val store: LearningStore,
+) {
+    suspend fun refresh() {
+        records.documents.documents().filter { it.state == DocumentState.READY }.forEach { document ->
+            val gathered = Concepts.gather(Extractor.read(passages(document.id)))
+            store.addConcepts(gathered.concepts, gathered.sources)
+        }
+        val concepts = store.concepts()
+        store.addEvidence(reading() + asked(concepts) + worked(concepts) + tested(concepts))
+    }
+
+    private suspend fun passages(documentId: String): List<Passage> =
+        records.chunks.passages(SearchFilter(documents = setOf(documentId)), MOST_PASSAGES).map { hit ->
+            val chunk = hit.chunk
+            val headings = chunk.sectionPath.split(" > ").filter(String::isNotBlank)
+            Passage(documentId, chunk.page, chunk.id, chunk.text, headings.ifEmpty { listOfNotNull(chunk.heading) })
+        }
+
+    private suspend fun reading(): List<Evidence> {
+        val sources = store.sources()
+        return records.documents.documents().flatMap { document ->
+            val place = records.feed.progressOf(document.id) ?: return@flatMap emptyList()
+            Collector.read(sources, document.id, place.page, place.openedAt)
+        }
+    }
+
+    private suspend fun asked(concepts: List<StudyConcept>): List<Evidence> =
+        records.conversations.conversations().flatMap { chat ->
+            records.conversations.messages(chat.id).filter { it.role == Role.USER }.flatMap {
+                Collector.asked(concepts, it.id, it.text, chat.documentId, chat.updatedAt)
+            }
+        }
+
+    private suspend fun worked(concepts: List<StudyConcept>) = records.attempts.all().flatMap { Collector.tutor(concepts, it) }
+
+    private suspend fun tested(concepts: List<StudyConcept>) =
+        records.tests.tests().flatMap { test ->
+            records.tests.attempts(test.id).flatMap { Collector.test(concepts, test, it) }
+        }
+}

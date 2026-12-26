@@ -44,7 +44,7 @@ fun DashboardScreen(
     val state by viewModel.state.collectAsStateWithLifecycle()
     DashboardContent(
         state,
-        DashboardActions(actions.open, actions.library, actions.ask, actions.models, viewModel::retry, actions.notebooks),
+        DashboardActions(actions.open, actions.library, actions.ask, actions.models, viewModel::retry, actions.notebooks, actions.progress),
         calm,
     )
 }
@@ -124,6 +124,7 @@ private fun Header(actions: DashboardActions) {
             Button(onClick = actions.library) { Text(stringResource(R.string.dashboard_library)) }
             OutlinedButton(onClick = actions.ask) { Text(stringResource(R.string.dashboard_ask)) }
             OutlinedButton(onClick = actions.notebooks) { Text(stringResource(R.string.dashboard_notebooks)) }
+            OutlinedButton(onClick = actions.progress) { Text(stringResource(R.string.dashboard_progress)) }
         }
     }
 }

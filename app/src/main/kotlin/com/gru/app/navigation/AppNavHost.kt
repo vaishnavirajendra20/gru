@@ -48,6 +48,7 @@ import com.gru.app.feature.library.LibraryScreen
 import com.gru.app.feature.notebook.NotePageScreen
 import com.gru.app.feature.notebook.NotePageViewModel
 import com.gru.app.feature.notebook.NotebooksScreen
+import com.gru.app.feature.progress.ProgressScreen
 import com.gru.app.feature.reader.ReaderScreen
 import com.gru.app.feature.settings.BackupScreen
 import com.gru.app.feature.settings.DisplayPrefs
@@ -134,6 +135,7 @@ private fun Screens(
                     ask = { navController.navigate(Routes.ASK) },
                     models = { navController.navigate(Routes.MODELS) },
                     notebooks = { navController.navigate(Routes.NOTEBOOKS) },
+                    progress = { navController.navigate(Routes.PROGRESS) },
                 ),
                 calm = prefs.calm,
             )
@@ -177,8 +179,7 @@ private fun Screens(
                 { navController.navigate(Routes.BACKUP) },
             )
         }
-        composable(Routes.MEMORY) { MemoryScreen(onBack = { navController.popBackStack() }) }
-        backup(navController)
+        study(navController)
         composable(Routes.MODELS) { ModelsScreen(onBack = { navController.popBackStack() }) }
     }
 }
@@ -234,7 +235,9 @@ private fun NavGraphBuilder.diagrams(navController: NavHostController) {
     }
 }
 
-private fun NavGraphBuilder.backup(navController: NavHostController) {
+private fun NavGraphBuilder.study(navController: NavHostController) {
+    composable(Routes.MEMORY) { MemoryScreen(onBack = { navController.popBackStack() }) }
+    composable(Routes.PROGRESS) { ProgressScreen(onBack = { navController.popBackStack() }) }
     composable(Routes.BACKUP) {
         val context = LocalContext.current
         BackupScreen(onBack = { navController.popBackStack() }, onRestart = { restart(context) })

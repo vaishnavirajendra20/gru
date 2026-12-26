@@ -335,3 +335,64 @@ internal val MIGRATION_19_20 =
             )
         }
     }
+
+/** Goals, the concept graph, mastery evidence and revision (Stage 10). */
+internal val MIGRATION_20_21 =
+    object : Migration(20, 21) {
+        override fun migrate(connection: SQLiteConnection) {
+            connection.execSQL(
+                "CREATE TABLE IF NOT EXISTS `learning_goal` (`id` TEXT NOT NULL, `title` TEXT NOT NULL, " +
+                    "`examDate` INTEGER, `priority` INTEGER NOT NULL, `createdAt` INTEGER NOT NULL, PRIMARY " +
+                    "KEY(`id`))",
+            )
+            connection.execSQL(
+                "CREATE TABLE IF NOT EXISTS `concept` (`id` TEXT NOT NULL, `name` TEXT NOT NULL, " +
+                    "`preferredDocumentId` TEXT, PRIMARY KEY(`id`))",
+            )
+            connection.execSQL(
+                "CREATE TABLE IF NOT EXISTS `concept_source` (`conceptId` TEXT NOT NULL, `documentId` TEXT " +
+                    "NOT NULL, `page` INTEGER NOT NULL, `quote` TEXT NOT NULL, `defines` INTEGER NOT NULL, " +
+                    "PRIMARY KEY(`conceptId`, `documentId`, `quote`), FOREIGN KEY(`documentId`) REFERENCES " +
+                    "`document`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+            )
+            connection.execSQL(
+                "CREATE INDEX IF NOT EXISTS `index_concept_source_documentId` ON `concept_source` " +
+                    "(`documentId`)",
+            )
+            connection.execSQL(
+                "CREATE TABLE IF NOT EXISTS `concept_link` (`fromId` TEXT NOT NULL, `toId` TEXT NOT NULL, " +
+                    "`kind` TEXT NOT NULL, `origin` TEXT NOT NULL, `confidence` REAL NOT NULL, `quote` TEXT " +
+                    "NOT NULL, `documentId` TEXT, `removed` INTEGER NOT NULL, PRIMARY KEY(`fromId`, `toId`, " +
+                    "`kind`), FOREIGN KEY(`documentId`) REFERENCES `document`(`id`) ON UPDATE NO ACTION ON " +
+                    "DELETE CASCADE )",
+            )
+            connection.execSQL(
+                "CREATE INDEX IF NOT EXISTS `index_concept_link_documentId` ON `concept_link` " +
+                    "(`documentId`)",
+            )
+            connection.execSQL(
+                "CREATE TABLE IF NOT EXISTS `mastery_evidence` (`conceptId` TEXT NOT NULL, `source` TEXT " +
+                    "NOT NULL, `sourceId` TEXT NOT NULL, `at` INTEGER NOT NULL, `documentId` TEXT, " +
+                    "`questionType` TEXT, `level` TEXT, `helped` INTEGER NOT NULL, `share` REAL, `confidence` " +
+                    "REAL NOT NULL, `mistakes` TEXT NOT NULL, `removed` INTEGER NOT NULL, PRIMARY " +
+                    "KEY(`conceptId`, `source`, `sourceId`), FOREIGN KEY(`documentId`) REFERENCES " +
+                    "`document`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+            )
+            connection.execSQL(
+                "CREATE INDEX IF NOT EXISTS `index_mastery_evidence_documentId` ON `mastery_evidence` " +
+                    "(`documentId`)",
+            )
+            connection.execSQL(
+                "CREATE TABLE IF NOT EXISTS `revision_item` (`id` TEXT NOT NULL, `conceptId` TEXT NOT " +
+                    "NULL, `kind` TEXT NOT NULL, `front` TEXT NOT NULL, `back` TEXT NOT NULL, `documentId` " +
+                    "TEXT, `due` INTEGER NOT NULL, `intervalDays` INTEGER NOT NULL, `streak` INTEGER NOT NULL, " +
+                    "`lapses` INTEGER NOT NULL, `status` TEXT NOT NULL, `reviewedAt` INTEGER, PRIMARY " +
+                    "KEY(`id`), FOREIGN KEY(`documentId`) REFERENCES `document`(`id`) ON UPDATE NO ACTION ON " +
+                    "DELETE CASCADE )",
+            )
+            connection.execSQL(
+                "CREATE INDEX IF NOT EXISTS `index_revision_item_documentId` ON `revision_item` " +
+                    "(`documentId`)",
+            )
+        }
+    }

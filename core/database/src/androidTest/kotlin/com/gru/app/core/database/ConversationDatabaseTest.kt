@@ -13,6 +13,8 @@ import com.gru.app.core.model.DocumentPage
 import com.gru.app.core.model.DocumentState
 import com.gru.app.core.model.ElementType
 import com.gru.app.core.model.EmbeddingSet
+import com.gru.app.core.model.Evidence
+import com.gru.app.core.model.EvidenceSource
 import com.gru.app.core.model.ImportJob
 import com.gru.app.core.model.ImportStage
 import com.gru.app.core.model.PageBlock
@@ -216,6 +218,23 @@ class ConversationDatabaseTest {
         runBlocking {
             helper.createDatabase(19).close()
             helper.runMigrationsAndValidate(20, listOf(MIGRATION_19_20)).close()
+        }
+
+    @Test
+    fun migratesFromVersion20AndAddsWhatStage10Learns() =
+        runBlocking {
+            helper.createDatabase(20).close()
+            helper.runMigrationsAndValidate(21, listOf(MIGRATION_20_21)).close()
+            val database = GruDatabase.open(instrumentation.targetContext, file)
+            val learning = RoomLearningStore(database.learning())
+            val documents = RoomDocumentStore(database.documents(), database.chunks())
+            documents.insert(Document("d", "Motion", "hash", 10, 1, DocumentState.READY))
+            learning.addEvidence(listOf(Evidence("force", EvidenceSource.READ, "d:1", 1, "d")))
+            learning.addEvidence(listOf(Evidence("force", EvidenceSource.TEST, "a:1", 2, share = 1f)))
+            documents.delete("d")
+            // What a file taught goes with it; a test's marking stays.
+            assertEquals(listOf(EvidenceSource.TEST), learning.evidence().map { it.source })
+            database.close()
         }
 
     @Test

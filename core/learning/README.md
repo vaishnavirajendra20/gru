@@ -1,7 +1,8 @@
 # :core:learning
 
-**Purpose:** Mastery evidence, concept graph, revision scheduler and analytics.
+**Purpose:** Mastery evidence, concept graph, revision scheduler and analytics (Stage 10).
 
-**Public API:** none yet (empty module created in Part 0.2).
+**Public API:** `Learning` (keeps the record up to date), `Collector` (what counts as evidence), `Profile` (topics).
 
-**Invariants:** Only meaningful evidence raises mastery. No unvalidated percentages.
+**Invariants:** Every claim about the student traces to evidence rows. Only an answer says how well something is known.
+No unvalidated percentages. What the student removes is not gathered again.

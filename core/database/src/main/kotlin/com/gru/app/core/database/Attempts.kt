@@ -38,6 +38,9 @@ internal interface AttemptDao {
     @Query("SELECT * FROM student_attempt WHERE documentId = :documentId ORDER BY updatedAt DESC LIMIT 1")
     suspend fun latest(documentId: String): AttemptEntity?
 
+    @Query("SELECT * FROM student_attempt ORDER BY updatedAt")
+    suspend fun all(): List<AttemptEntity>
+
     @Upsert
     suspend fun save(attempt: AttemptEntity)
 }
@@ -54,6 +57,9 @@ interface AttemptStore {
 
     suspend fun save(attempt: StudentAttempt)
 
+    /** Every problem of every file, oldest first. */
+    suspend fun all(): List<StudentAttempt>
+
     companion object {
         fun open(context: Context): AttemptStore = RoomAttemptStore(GruDatabase.shared(context).attempts())
     }
@@ -68,6 +74,8 @@ internal class RoomAttemptStore(
     ) = dao.find(documentId, problem)?.toModel()
 
     override suspend fun latest(documentId: String) = dao.latest(documentId)?.toModel()
+
+    override suspend fun all() = dao.all().map { it.toModel() }
 
     override suspend fun save(attempt: StudentAttempt) =
         with(attempt) {

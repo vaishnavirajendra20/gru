@@ -8,4 +8,5 @@ class DashboardActions(
     val models: () -> Unit = {},
     val retry: () -> Unit = {},
     val notebooks: () -> Unit = {},
+    val progress: () -> Unit = {},
 )

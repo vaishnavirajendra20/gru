@@ -73,6 +73,8 @@ dependencies {
     implementation(project(":ai:math"))
     implementation(project(":core:assessment"))
     implementation(project(":core:backup"))
+    implementation(project(":core:learning"))
+    implementation(project(":feature:progress"))
     implementation(project(":core:handwriting"))
     implementation(project(":ai:ocr"))
     implementation(libs.androidx.work.runtime.ktx)
