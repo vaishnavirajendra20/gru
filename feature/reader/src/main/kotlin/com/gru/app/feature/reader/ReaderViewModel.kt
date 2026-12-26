@@ -166,6 +166,12 @@ class ReaderViewModel
 
         val actions = ChatDispatcher(chat, dispatcher::handles)
 
+        val voice =
+            ReaderVoice(viewModelScope, chat, actions, { selection.state.value }) {
+                val number = place.current.page
+                SourceRef(documentId, opened.value.title, number, emptyList()) to storedText(number)
+            }
+
         /** A typed question is a request too; one about marked words carries them. */
         private suspend fun contextFor(turn: ChatTurn): ActionContext {
             val request =

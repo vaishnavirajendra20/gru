@@ -32,6 +32,8 @@ import com.gru.app.core.model.DiagramEdge
 import com.gru.app.core.model.DiagramNode
 import com.gru.app.core.model.DiagramSource
 import com.gru.app.core.model.Origin
+import com.gru.app.core.voice.VoiceCommand
+import com.gru.app.core.voice.VoiceCommands
 
 /** The links of a node as sentences: "Proton is part of Nucleus". */
 internal fun linkLines(
@@ -149,7 +151,13 @@ private fun AskTutor(
         Modifier.fillMaxWidth(),
         label = { Text(stringResource(R.string.diagram_question)) },
     )
-    LocalMic.current { said -> question = said }
+    LocalMic.current { said ->
+        when (VoiceCommands.parse(said)) {
+            VoiceCommand.EXPLAIN -> ask(null)
+            VoiceCommand.STOP -> tutor.stop()
+            else -> question = said
+        }
+    }
     Row {
         Small(R.string.diagram_explain) { ask(null) }
         if (question.isNotBlank()) Small(R.string.diagram_ask) { ask(question) }

@@ -917,3 +917,9 @@ Date: 2026-12-26 | Part: 9.7 | Status: accepted (owner approved comparing models
 - The app now asks for `RECORD_AUDIO` (permissions 5 to 6), on the first tap of Speak. Audio is held in memory only, never written; the recording limit is 30 seconds; leaving the app stops it.
 - What is heard goes into the question box to be checked; it is never sent by itself. Words the model was unsure of are named under the button.
 - The model is closed after each use so that it never sits beside the tutor model (T9.7.4).
+
+## D-102 - Spoken questions and orders
+Date: 2026-12-26 | Part: 9.8 | Status: accepted
+- A spoken question goes into the same box as a typed one, so context, memory and follow-ups work the same and voice and typing mix freely.
+- A small fixed set of orders (`VoiceCommands`) acts only when the whole sentence is the phrase. Explain, summarise and test act on the selected words, or else the page in view.
+- In the reader, a question saying "this" or "that paragraph" also carries the selected words. References to earlier answers use the follow-up handling of Part 5.7.

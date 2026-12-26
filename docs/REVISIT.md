@@ -27,6 +27,8 @@ The owner decided on 2026-12-26: the known misses wait until all 11 stages are b
 - [ ] Speech: about 1 word in 5 wrong for accented speakers on the test clips; study terms such as "Avogadro" and "sine" are misheard. Speed and accuracy on a real tablet with a real voice are not measured.
 - [ ] Speech: English only; one recording is at most 30 seconds.
 
+- [ ] Spoken orders are tested by unit tests only, not by speaking to the app; a spoken "this paragraph" with nothing selected carries no paragraph.
+
 ## Stages 5 to 7
 - [ ] Search refuses 19 of 20 unanswerable questions, not 20 (`rq-unanswerable-12`).
 - [ ] No person has reviewed marking or questions (`eval-results/stage7/OWNER_MARKING_SHEET.csv`); marking target Q9 not met.

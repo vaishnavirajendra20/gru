@@ -39,6 +39,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.gru.app.core.model.AppError
 import com.gru.app.core.model.Role
 import com.gru.app.core.safety.safetyMessage
+import com.gru.app.core.voice.VoiceCommand
+import com.gru.app.core.voice.VoiceCommands
 
 @Composable
 fun AskScreen(
@@ -87,7 +89,22 @@ private fun Composer(
     onOpenModels: () -> Unit,
 ) {
     var question by rememberSaveable { mutableStateOf("") }
-    LocalMic.current { said -> question = listOf(question, said).filter(String::isNotBlank).joinToString(" ") }
+    LocalMic.current { said ->
+        when (VoiceCommands.parse(said)) {
+            VoiceCommand.STOP -> {
+                viewModel.stop()
+            }
+
+            VoiceCommand.SEND -> {
+                viewModel.send(question)
+                question = ""
+            }
+
+            else -> {
+                question = listOf(question, said).filter(String::isNotBlank).joinToString(" ")
+            }
+        }
+    }
     OutlinedTextField(
         value = question,
         onValueChange = { question = it },

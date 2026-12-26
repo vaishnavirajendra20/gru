@@ -18,6 +18,7 @@ dependencies {
     implementation(project(":core:reliability"))
     implementation(project(":core:retrieval"))
     implementation(project(":core:teaching"))
+    implementation(project(":core:voice"))
     implementation(project(":core:storage"))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.core.ktx)

@@ -86,7 +86,7 @@ internal fun ChatPanel(
             }
             (last?.result as? GroundedResult.Guided)?.let { HelpButtons(viewModel.chat, last.question, it) }
         }
-        Composer(viewModel.chat, last)
+        Composer(viewModel.chat, last, viewModel.voice::heard)
     }
 }
 
@@ -340,6 +340,7 @@ private fun Searched(
 private fun Composer(
     chat: ReaderChat,
     last: ChatTurn?,
+    onSaid: (String) -> Unit,
 ) {
     val about by chat.about.collectAsStateWithLifecycle()
     val wanted by chat.wantsQuestion.collectAsStateWithLifecycle()
@@ -365,7 +366,7 @@ private fun Composer(
         modifier = Modifier.fillMaxWidth().focusRequester(field),
         maxLines = 4,
     )
-    LocalMic.current { said -> chat.draft = listOf(chat.draft, said).filter(String::isNotBlank).joinToString(" ") }
+    LocalMic.current(onSaid)
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         if (last?.running == true) {
             Button(onClick = chat::stop) { Text(stringResource(R.string.chat_stop)) }
