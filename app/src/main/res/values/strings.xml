@@ -17,4 +17,6 @@
     </plurals>
     <string name="break_ok">OK</string>
     <string name="storage_full">No free space on this device. The last change was not saved.</string>
+    <string name="reminder_channel">Revision reminders</string>
+    <string name="reminder_text">You have revision waiting</string>
 </resources>

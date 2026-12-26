@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -24,6 +25,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 @Composable
 fun ProgressScreen(
     onBack: () -> Unit,
+    onRevise: () -> Unit,
     model: ProgressViewModel = hiltViewModel(),
 ) {
     val state by model.state.collectAsStateWithLifecycle()
@@ -37,6 +39,7 @@ fun ProgressScreen(
                     style = MaterialTheme.typography.headlineMedium,
                 )
                 Text(stringResource(if (state.loading) R.string.progress_loading else R.string.progress_note))
+                Button(onClick = onRevise) { Text(stringResource(R.string.revision_open)) }
             }
             goals(state.goals, model::addGoal, model::removeGoal)
             mistakes(state.mistakes)

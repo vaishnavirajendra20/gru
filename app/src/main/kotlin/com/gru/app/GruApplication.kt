@@ -38,6 +38,7 @@ class GruApplication :
         // Six mkdirs and a sweep of leftover temp files; cheap enough to finish before anything else writes.
         fileStore.ensureLayout()
         importer.refresh()
+        RevisionReminders(this).sync()
         CoroutineScope(Dispatchers.Default).launch { indexes.repair() }
         CoroutineScope(Dispatchers.IO).launch { sweepOrphans(fileStore, documents) }
     }

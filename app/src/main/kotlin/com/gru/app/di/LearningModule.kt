@@ -1,6 +1,7 @@
 package com.gru.app.di
 
 import android.content.Context
+import com.gru.app.RevisionReminders
 import com.gru.app.core.database.AttemptStore
 import com.gru.app.core.database.ChunkContext
 import com.gru.app.core.database.ConversationStore
@@ -10,6 +11,7 @@ import com.gru.app.core.database.LibraryFeed
 import com.gru.app.core.database.TestStore
 import com.gru.app.core.learning.Learning
 import com.gru.app.core.learning.Records
+import com.gru.app.core.learning.Reminders
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -21,6 +23,11 @@ import javax.inject.Singleton
 @Module
 @InstallIn(SingletonComponent::class)
 object LearningModule {
+    @Provides
+    fun reminders(
+        @ApplicationContext context: Context,
+    ): Reminders = RevisionReminders(context)
+
     @Provides
     @Singleton
     fun learning(

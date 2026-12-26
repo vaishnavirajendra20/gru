@@ -9,6 +9,8 @@
 
     <!-- Asked for when the student first taps Speak; audio stays in memory and is never saved (D-101). -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- Only asked for when the student turns on revision reminders (Part 10.6). -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-feature
         android:name="android.hardware.microphone"
         android:required="false" />

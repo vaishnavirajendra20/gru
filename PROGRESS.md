@@ -193,7 +193,7 @@ Gate status: NOT PASSED
 | 10.3 | Concept mastery evidence | DONE | Evidence records and transparent mastery states with the rule shown; simulated students and a sensitivity check. No educator review (owner decision). |
 | 10.4 | Misconception history | DONE | Mistakes grouped by topic and kind, corrected and relapsed from evidence; only related ones brought up. Unit tests. |
 | 10.5 | Concept relationship graph | DONE | Concept graph across files with stated and guessed prerequisites, correctable; order and gap queries. Unit tests; guesses unreviewed. |
-| 10.6 | Revision scheduler | TODO | |
+| 10.6 | Revision scheduler | DONE | Expanding-gap scheduler, cards from definitions and mistakes, reasons shown, exam countdown, opt-in content-free reminder. Unit tests; screen tried on emulator; reminder delivery not observed. |
 | 10.7 | Adaptive question selection | TODO | |
 | 10.8 | Cross-document knowledge | TODO | |
 | 10.9 | Personalized teaching | TODO | |

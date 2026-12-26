@@ -963,3 +963,9 @@ Date: 2026-12-26 | Part: 10.5 | Status: accepted
 - One concept per name as compared (case, articles and plurals aside); every file that uses it is kept as a source. Two different ideas with the same name would be merged.
 - "Needs first" comes from the file's own "depends on" wording (marked so), or is guessed when a definition uses another defined topic (marked as a guess, confidence 0.5). No model is used. Loops are refused.
 - A link the student removes is kept as removed so that it is not found again.
+
+## D-110 - Revision scheduler and reminders
+Date: 2026-12-26 | Part: 10.6 | Status: accepted
+- Gaps: 1 day, 3 days, then 2.5 times the last; with difficulty 1.2 times; wrong starts again tomorrow; never over half the time left to an exam, nor over 180 days. Chosen, not fitted to any data.
+- Cards: the file's defining sentence for a topic the student has worked on, and each mostly-wrong test answer with its key. The student can change, put off or dismiss any.
+- Reminders are off until turned on, run once a day through WorkManager and name no topic. New permission POST_NOTIFICATIONS, added to the allow list in `tools/check_permissions.py`.

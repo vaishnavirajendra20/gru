@@ -53,4 +53,45 @@
     <string name="progress_need_you">Needs first: %1$s (you added this)</string>
     <string name="progress_need_wrong">Not true</string>
     <string name="progress_need_add">Add something needed first</string>
+    <string name="revision_open">Revise now</string>
+    <string name="revision_title">Revision</string>
+    <string name="revision_time">How long do you have?</string>
+    <string name="revision_minutes">%1$d min</string>
+    <string name="revision_done">Nothing is waiting. New cards appear as you study and take tests.</string>
+    <plurals name="revision_left">
+        <item quantity="one">%d card in this sitting</item>
+        <item quantity="other">%d cards in this sitting</item>
+    </plurals>
+    <string name="revision_what_is">In your own words, what is this?</string>
+    <string name="revision_show">Show answer</string>
+    <string name="revision_again">Did not have it</string>
+    <string name="revision_hard">With difficulty</string>
+    <string name="revision_good">Had it</string>
+    <string name="revision_later">Later</string>
+    <string name="revision_dismiss">Stop showing this</string>
+    <string name="revision_edit">Change the card</string>
+    <string name="revision_front">Question</string>
+    <string name="revision_back">Answer</string>
+    <string name="revision_save">Save</string>
+    <string name="revision_cancel">Cancel</string>
+    <plurals name="revision_days">
+        <item quantity="one">%d day to go</item>
+        <item quantity="other">%d days to go</item>
+    </plurals>
+    <plurals name="revision_per_day">
+        <item quantity="one">%d card a day gets through them all once</item>
+        <item quantity="other">%d cards a day get through them all once</item>
+    </plurals>
+    <string name="revision_why">Why these topics</string>
+    <string name="revision_dismissed">Not shown any more</string>
+    <string name="revision_bring_back">Show again</string>
+    <string name="revision_remind">Remind me once a day</string>
+    <string name="revision_remind_note">A notification when cards are waiting. It names no topic.</string>
+    <string name="reason_mistake">a mistake keeps coming back</string>
+    <string name="reason_slipped">a later answer was wrong</string>
+    <string name="reason_stale">not shown for a while</string>
+    <string name="reason_hard">recent answers were mostly wrong</string>
+    <string name="reason_not_shown">not yet answered on your own</string>
+    <string name="reason_needed">needed for another weak topic</string>
+    <string name="reason_exam">named in a goal</string>
 </resources>

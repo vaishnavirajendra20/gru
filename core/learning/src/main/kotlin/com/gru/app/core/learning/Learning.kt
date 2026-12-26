@@ -11,6 +11,7 @@ import com.gru.app.core.diagram.Extractor
 import com.gru.app.core.diagram.Passage
 import com.gru.app.core.model.DocumentState
 import com.gru.app.core.model.Evidence
+import com.gru.app.core.model.RevisionItem
 import com.gru.app.core.model.Role
 import com.gru.app.core.model.SearchFilter
 import com.gru.app.core.model.StudyConcept
@@ -44,6 +45,20 @@ class Learning(
         val concepts = store.concepts()
         store.addLinks(guessedPrerequisites(concepts, store.sources(), store.links().filterNot { it.removed }))
         store.addEvidence(reading() + asked(concepts) + worked(concepts) + tested(concepts))
+        store.addItems(cards(concepts, System.currentTimeMillis()))
+    }
+
+    /** New things to come back to; one already there, changed or dismissed stays as it is. */
+    private suspend fun cards(
+        concepts: List<StudyConcept>,
+        now: Long,
+    ): List<RevisionItem> {
+        val topics = Profile.topics(concepts, store.evidence(), now)
+        val missed =
+            records.tests.tests().flatMap { test ->
+                records.tests.attempts(test.id).flatMap { Cards.fromMistakes(topics, test, it, now) }
+            }
+        return Cards.fromConcepts(topics, store.sources(), now) + missed
     }
 
     private suspend fun passages(documentId: String): List<Passage> =

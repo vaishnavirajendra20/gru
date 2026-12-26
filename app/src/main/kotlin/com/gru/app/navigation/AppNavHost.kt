@@ -49,6 +49,7 @@ import com.gru.app.feature.notebook.NotePageScreen
 import com.gru.app.feature.notebook.NotePageViewModel
 import com.gru.app.feature.notebook.NotebooksScreen
 import com.gru.app.feature.progress.ProgressScreen
+import com.gru.app.feature.progress.RevisionScreen
 import com.gru.app.feature.reader.ReaderScreen
 import com.gru.app.feature.settings.BackupScreen
 import com.gru.app.feature.settings.DisplayPrefs
@@ -237,7 +238,10 @@ private fun NavGraphBuilder.diagrams(navController: NavHostController) {
 
 private fun NavGraphBuilder.study(navController: NavHostController) {
     composable(Routes.MEMORY) { MemoryScreen(onBack = { navController.popBackStack() }) }
-    composable(Routes.PROGRESS) { ProgressScreen(onBack = { navController.popBackStack() }) }
+    composable(Routes.PROGRESS) {
+        ProgressScreen(onBack = { navController.popBackStack() }, onRevise = { navController.navigate(Routes.REVISION) })
+    }
+    composable(Routes.REVISION) { RevisionScreen(onBack = { navController.popBackStack() }) }
     composable(Routes.BACKUP) {
         val context = LocalContext.current
         BackupScreen(onBack = { navController.popBackStack() }, onRestart = { restart(context) })
