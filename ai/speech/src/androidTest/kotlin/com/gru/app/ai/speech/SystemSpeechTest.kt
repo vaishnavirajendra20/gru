@@ -1,5 +1,7 @@
 package com.gru.app.ai.speech
 
+import android.media.AudioFocusRequest
+import android.media.AudioManager
 import androidx.test.platform.app.InstrumentationRegistry
 import com.gru.app.core.aiapi.SpeechEvent
 import kotlinx.coroutines.flow.toList
@@ -32,6 +34,38 @@ class SystemSpeechTest {
             assertEquals(SpeechEvent.Started, events.first())
             assertEquals(SpeechEvent.Finished, events.last())
             assertTrue("words are named in order", words.zipWithNext().all { (a, b) -> a.range.first < b.range.first })
+        }
+
+    /** Something else taking the sound, as a call does, pauses the reading; it can then be carried on to the end. */
+    @Test
+    fun anotherSoundPausesAndItCarriesOn() =
+        runBlocking {
+            val context = InstrumentationRegistry.getInstrumentation().targetContext
+            val provider = SystemSpeechProvider(context)
+            assumeTrue("no offline English voice", withTimeout(TIMEOUT) { provider.voices() }.isNotEmpty())
+            val audio = context.getSystemService(AudioManager::class.java)
+            val other =
+                AudioFocusRequest
+                    .Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT)
+                    .setOnAudioFocusChangeListener { }
+                    .build()
+            val events = mutableListOf<SpeechEvent>()
+            var asked = false
+            withTimeout(TIMEOUT) {
+                provider.speak("One two three four five six. Seven eight nine ten.", null, 1f).collect {
+                    events += it
+                    if (!asked && it is SpeechEvent.Word) {
+                        asked = true
+                        audio.requestAudioFocus(other)
+                    }
+                    if (it == SpeechEvent.Interrupted) {
+                        audio.abandonAudioFocusRequest(other)
+                        provider.resume()
+                    }
+                }
+            }
+            assertEquals(1, events.count { it == SpeechEvent.Interrupted })
+            assertEquals(SpeechEvent.Finished, events.last())
         }
 
     private companion object {

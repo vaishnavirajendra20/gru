@@ -53,6 +53,7 @@ class Narrator(
                     when (event) {
                         is SpeechEvent.Word -> current.update { it?.copy(word = event.range) }
                         is SpeechEvent.Failed -> current.update { it?.copy(failed = event.error, word = null) }
+                        SpeechEvent.Interrupted -> current.update { it?.copy(paused = true) }
                         SpeechEvent.Finished -> current.value = null
                         SpeechEvent.Started -> Unit
                     }

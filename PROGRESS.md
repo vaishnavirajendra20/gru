@@ -181,7 +181,7 @@ Gate status: NOT PASSED
 | 9.7 | Local speech-to-text | DONE | Whisper base.en on device; matched the reference on 28 of 30 recordings on the emulator (about 1.4 s each). Word errors 10 % read, 23 % accented. Not tried with a live voice or a tablet. |
 | 9.8 | Voice-aware context | DONE | Spoken questions use the typed path; a small set of orders; "this" carries the selected words. Unit tested; not tried with a live voice. |
 | 9.9 | Local text-to-speech | DONE | Offline device voices with pause, speed, voice and the word marked; equations said in words. On the emulator: 9 voices, about 1 s to the first word. Battery not measured; not heard by a student. |
-| 9.10 | Offline visual and voice evaluation | TODO | |
+| 9.10 | Offline visual and voice evaluation | DONE | docs/eval-results/stage9/REPORT.md; offline spoken question answered and read back; sources of 71 links checked. Emulator and PC only; no tablet, live voice, student or teacher (Q-053, Q-054). |
 
 ## Stage 10 - ADAPTIVE LEARNING, LONG-TERM MEMORY AND REVISION
 Gate status: NOT PASSED

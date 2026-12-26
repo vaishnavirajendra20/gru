@@ -45,6 +45,9 @@ sealed interface SpeechEvent {
 
     data object Finished : SpeechEvent
 
+    /** Stopped by something else, such as a call; [SpeechSynthesisProvider.resume] carries on. */
+    data object Interrupted : SpeechEvent
+
     /** The characters of the text now being said, where the engine tells. */
     data class Word(
         val range: IntRange,

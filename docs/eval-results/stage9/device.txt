@@ -1,0 +1,7 @@
+STAGE9 link right=false Pythagoras' theorem | PART_OF | right-angled triangles
+STAGE9 link right=false Newton's first law | IS_A | inertia
+STAGE9 links passages=36 kept=2 matchingLabels=0 notFoundByRules=2 seconds=191
+STAGE9 peakPssKb=1307973
+STAGE9 heard ms=2472 text=What is the difference between speed and velocity?
+STAGE9 answered ms=13009 result=Answered text=Velocity is a vector quantity that includes both speed and direction.
+STAGE9 spoken ms=5862 end=true

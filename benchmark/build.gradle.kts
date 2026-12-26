@@ -13,6 +13,9 @@ android {
 dependencies {
     androidTestImplementation(project(":ai:litert"))
     androidTestImplementation(project(":ai:math"))
+    androidTestImplementation(project(":ai:speech"))
+    androidTestImplementation(project(":core:diagram"))
+    androidTestImplementation(project(":core:voice"))
     androidTestImplementation(project(":ai:ocr"))
     androidTestImplementation(libs.pdfbox.android)
     androidTestImplementation(project(":core:device"))

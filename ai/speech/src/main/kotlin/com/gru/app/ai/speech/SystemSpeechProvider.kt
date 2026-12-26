@@ -47,7 +47,7 @@ class SystemSpeechProvider(
     private val attributes =
         AudioAttributes
             .Builder()
-            .setUsage(AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY)
+            .setUsage(AudioAttributes.USAGE_MEDIA)
             .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
             .build()
 
@@ -56,8 +56,12 @@ class SystemSpeechProvider(
         AudioFocusRequest
             .Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT)
             .setAudioAttributes(attributes)
-            .setOnAudioFocusChangeListener { if (it < 0) pause() }
-            .build()
+            .setOnAudioFocusChangeListener {
+                if (it < 0) {
+                    pause()
+                    reading?.out?.trySend(SpeechEvent.Interrupted)
+                }
+            }.build()
 
     private suspend fun engine(): TextToSpeech? {
         if (engine == null) {

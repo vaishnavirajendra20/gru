@@ -929,3 +929,8 @@ Date: 2026-12-26 | Part: 9.9 | Status: accepted
 - Android `TextToSpeech`, using only English voices that report they need no network; no voice model is added to the app. Without such a voice the student is told how to add one.
 - The words are given to the device's speech engine, a separate app whose behaviour this app does not control. A bundled voice (Piper or Kokoro with a permissive phonemiser) remains the alternative if that is not good enough.
 - Before speaking, equations and symbols are put into words and citation marks removed (`SpeechText`). The word being said is marked. Speed and voice can be changed; speaking into the microphone, leaving the app or another app taking the audio stops or pauses it.
+
+## D-104 - Stage 9 measurements
+Date: 2026-12-26 | Part: 9.10 | Status: accepted
+- The small model's extra links were poor (2 kept from 36 passages, neither matching the labels, about 3 minutes). The option stays, off by default and labelled; whether to remove it is revisited after Stage 11.
+- No feature-matrix cell is promoted: nothing was measured on a tablet (`docs/eval-results/stage9/REPORT.md`).
