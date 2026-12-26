@@ -3,6 +3,7 @@ package com.gru.app.di
 import android.content.Context
 import android.util.Log
 import com.gru.app.core.aiapi.LanguageModelProvider
+import com.gru.app.core.backup.BackupService
 import com.gru.app.core.common.AndroidDispatchers
 import com.gru.app.core.common.Clock
 import com.gru.app.core.common.ContentFreeLogger
@@ -49,6 +50,11 @@ object CoreModule {
     fun fileStore(
         @ApplicationContext context: Context,
     ): FileStore = FileStore(context.filesDir)
+
+    @Provides
+    fun backupService(
+        @ApplicationContext context: Context,
+    ): BackupService = BackupService(context)
 
     @Provides
     @Singleton

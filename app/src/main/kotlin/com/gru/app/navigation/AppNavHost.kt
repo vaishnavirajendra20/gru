@@ -1,5 +1,8 @@
 package com.gru.app.navigation
 
+import android.content.Context
+import android.content.Intent
+import android.os.Process
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -26,6 +29,7 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -45,6 +49,7 @@ import com.gru.app.feature.notebook.NotePageScreen
 import com.gru.app.feature.notebook.NotePageViewModel
 import com.gru.app.feature.notebook.NotebooksScreen
 import com.gru.app.feature.reader.ReaderScreen
+import com.gru.app.feature.settings.BackupScreen
 import com.gru.app.feature.settings.DisplayPrefs
 import com.gru.app.feature.settings.DisplayScreen
 import com.gru.app.feature.settings.MemoryScreen
@@ -169,9 +174,11 @@ private fun Screens(
                 { navController.navigate(Routes.MODELS) },
                 { navController.popBackStack() },
                 { navController.navigate(Routes.MEMORY) },
+                { navController.navigate(Routes.BACKUP) },
             )
         }
         composable(Routes.MEMORY) { MemoryScreen(onBack = { navController.popBackStack() }) }
+        backup(navController)
         composable(Routes.MODELS) { ModelsScreen(onBack = { navController.popBackStack() }) }
     }
 }
@@ -225,4 +232,18 @@ private fun NavGraphBuilder.diagrams(navController: NavHostController) {
             leftOut = entry.arguments?.getString(LEFT_OUT)?.toIntOrNull() ?: 0,
         )
     }
+}
+
+private fun NavGraphBuilder.backup(navController: NavHostController) {
+    composable(Routes.BACKUP) {
+        val context = LocalContext.current
+        BackupScreen(onBack = { navController.popBackStack() }, onRestart = { restart(context) })
+    }
+}
+
+/** Closes the app and opens it again in a new process, so that a prepared restore is put in place first. */
+private fun restart(context: Context) {
+    val open = context.packageManager.getLaunchIntentForPackage(context.packageName) ?: return
+    context.startActivity(Intent.makeRestartActivityTask(open.component))
+    Process.killProcess(Process.myPid())
 }

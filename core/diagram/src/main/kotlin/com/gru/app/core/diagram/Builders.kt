@@ -120,11 +120,10 @@ object Builders {
     ): Built? {
         val draft = Draft()
         val where = extraction.ideas.groupBy { idea -> idea.sources.first().chunkId }
-        val headed = passages.groupBy { it.headings.lastOrNull() }
-        // One heading over everything is the subject itself, not a branch of it.
-        val only = headed.keys.singleOrNull()
-        val sections = if (headed.size == 1) mapOf<String?, List<Passage>>(null to passages) else headed
-        val centre = draft.node(ROOT, only ?: title, NodeType.TOPIC)
+        // A heading over everything is the file's own title: it is the middle, not a branch beside the file's name.
+        val over = passages.map { it.headings.firstOrNull() }.distinct().singleOrNull()
+        val sections = passages.groupBy { passage -> passage.headings.lastOrNull()?.takeIf { it != over } }
+        val centre = draft.node(ROOT, over ?: title, NodeType.TOPIC)
         var shown = 0
         sections.entries.take(BRANCHES).forEach { (heading, inside) ->
             // A thing the file explains makes a better branch than one it only mentions.
@@ -132,7 +131,7 @@ object Builders {
                 inside
                     .flatMap { where[it.chunkId].orEmpty() }
                     .sortedByDescending { it.explanation != null }
-                    .take(if (heading == null) MAP_NODES else LEAVES)
+                    .take(if (sections.size == 1) MAP_NODES else LEAVES)
             val parent =
                 if (heading == null) centre else draft.node("h:$heading", heading, NodeType.TOPIC, sources = first(inside))
             if (heading != null) draft.link(centre, parent, Relation.HAS)

@@ -188,7 +188,7 @@ Gate status: NOT PASSED
 
 | Part | Title | Status | Notes / blockers / human gates |
 |---|---|---|---|
-| 10.1 | Durable preference memory and memory controls (backup included) | TODO | |
+| 10.1 | Durable preference memory and memory controls (backup included) | DONE | Backup and restore (checked, optional passphrase, applied at restart), memory and privacy screen, memory export. Round trip tested on the emulator; no real device (Q-055). |
 | 10.2 | Learning profile | TODO | |
 | 10.3 | Concept mastery evidence | TODO | |
 | 10.4 | Misconception history | TODO | |

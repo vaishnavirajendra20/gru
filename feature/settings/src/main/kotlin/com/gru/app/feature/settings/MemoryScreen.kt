@@ -1,5 +1,7 @@
 package com.gru.app.feature.settings
 
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -9,6 +11,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
@@ -26,6 +29,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.gru.app.core.model.Document
+import com.gru.app.core.model.DocumentState
 import com.gru.app.core.model.MemoryCategory
 import com.gru.app.core.model.MemoryRecord
 
@@ -35,6 +40,13 @@ fun MemoryScreen(
     model: MemoryViewModel = hiltViewModel(),
 ) {
     val records by model.records.collectAsStateWithLifecycle()
+    val files by model.files.collectAsStateWithLifecycle()
+    val saved by model.saved.collectAsStateWithLifecycle()
+    var removing by remember { mutableStateOf<Document?>(null) }
+    val export =
+        rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
+            if (uri != null) model.export(uri)
+        }
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         LazyColumn(Modifier.safeDrawingPadding().padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             item {
@@ -48,8 +60,64 @@ fun MemoryScreen(
             }
             items(records, key = { it.id }) { record -> Remembered(record, model::edit, model::delete) }
             if (records.isNotEmpty()) {
-                item { TextButton(onClick = model::deleteAll) { Text(stringResource(R.string.memory_delete_all)) } }
+                item {
+                    TextButton(onClick = { export.launch("gru-memory.json") }) { Text(stringResource(R.string.memory_export)) }
+                    if (saved) Text(stringResource(R.string.memory_exported))
+                    TextButton(onClick = model::deleteAll) { Text(stringResource(R.string.memory_delete_all)) }
+                }
             }
+            item {
+                Section(R.string.memory_stays_title)
+                Text(stringResource(R.string.memory_stays))
+            }
+            item {
+                Section(R.string.memory_files_title)
+                TextButton(onClick = { model.clearChats(null) }) { Text(stringResource(R.string.memory_clear_general)) }
+            }
+            items(files, key = { "file-" + it.id }) { file ->
+                File(file, { model.clearChats(file.id) }) { removing = file }
+            }
+        }
+    }
+    removing?.let { file ->
+        AlertDialog(
+            onDismissRequest = { removing = null },
+            title = { Text(stringResource(R.string.memory_remove_title, file.title)) },
+            text = { Text(stringResource(R.string.memory_remove_note)) },
+            confirmButton = {
+                TextButton(onClick = {
+                    model.removeFile(file.id)
+                    removing = null
+                }) { Text(stringResource(R.string.memory_remove)) }
+            },
+            dismissButton = { TextButton(onClick = { removing = null }) { Text(stringResource(R.string.backup_cancel)) } },
+        )
+    }
+}
+
+@Composable
+private fun Section(title: Int) {
+    Text(stringResource(title), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge)
+}
+
+@Composable
+private fun File(
+    file: Document,
+    onClearChats: () -> Unit,
+    onRemove: () -> Unit,
+) {
+    val state =
+        when (file.state) {
+            DocumentState.READY -> R.string.memory_file_ready
+            DocumentState.IMPORTING -> R.string.memory_file_importing
+            DocumentState.FAILED -> R.string.memory_file_failed
+        }
+    Column(Modifier.fillMaxWidth()) {
+        Text(file.title, style = MaterialTheme.typography.titleMedium)
+        Text(stringResource(state), style = MaterialTheme.typography.bodySmall)
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            TextButton(onClick = onClearChats) { Text(stringResource(R.string.memory_clear_chats)) }
+            TextButton(onClick = onRemove) { Text(stringResource(R.string.memory_remove_file)) }
         }
     }
 }

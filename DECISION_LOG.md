@@ -938,3 +938,10 @@ Date: 2026-12-26 | Part: 9.10 | Status: accepted
 ## D-105 - Stage 9 gate passed with limits
 Date: 2026-12-26 | Part: gate | Status: accepted
 Passed on the emulator (`docs/eval-results/stage9/gate/GATE.md`). Carried forward: nothing measured on a tablet, no live speech, no human review (owner decision: no testing with people), diagram links incomplete, and the known seed-retrieval miss. Known misses are in `docs/REVISIT.md`.
+
+## D-106 - Backup, restore and memory controls
+Date: 2026-12-26 | Part: 10.1 | Status: accepted
+- One backup file: app files (not models or exports), a `VACUUM INTO` copy of the database, three settings files, a checksummed list last. Optional passphrase: PBKDF2-SHA256 (600,000 rounds) and AES-256-GCM in pieces; no Keystore, as the file must open on another device.
+- A restore is checked whole, then applied at the next start, before anything opens the database. It replaces; it does not merge.
+- Moving devices is this file through the system file picker (USB, SD card or wherever the student chooses). No separate share button.
+- The JSON copy of memory is export only. Language preference is left out: the app is English only.

@@ -3,6 +3,7 @@ package com.gru.app
 import android.app.Application
 import androidx.hilt.work.HiltWorkerFactory
 import androidx.work.Configuration
+import com.gru.app.core.backup.BackupService
 import com.gru.app.core.database.DocumentStore
 import com.gru.app.core.ingestion.DocumentImporter
 import com.gru.app.core.ingestion.sweepOrphans
@@ -30,6 +31,8 @@ class GruApplication :
     @Inject lateinit var documents: DocumentStore
 
     override fun onCreate() {
+        // Before anything, injected or not, opens the database or the files that a restore replaces.
+        BackupService(this).applyPending()
         super.onCreate()
         guardAgainstFullDisk(this)
         // Six mkdirs and a sweep of leftover temp files; cheap enough to finish before anything else writes.

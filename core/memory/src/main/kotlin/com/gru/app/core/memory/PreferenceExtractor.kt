@@ -28,6 +28,12 @@ object PreferenceExtractor {
     const val DEPTH = "depth"
     const val SIMPLE = "simple"
     const val DETAILED = "detailed"
+    const val EXAMPLES = "examples"
+    const val REAL_LIFE = "real-life examples"
+    const val WORKED = "worked examples"
+    const val DIAGRAMS = "diagrams"
+    const val WANTED = "diagrams where they help"
+    const val NOTATION = "notation"
 
     private val PREFERENCES =
         listOf(
@@ -51,7 +57,18 @@ object PreferenceExtractor {
                 DETAILED,
                 rule("""\b($SAYS (more )?(detailed|in-depth) (explanations?|answers?)|$ALWAYS explain (things |it )?in detail)\b"""),
             ),
+            Triple(
+                EXAMPLES,
+                REAL_LIFE,
+                rule(
+                    """\b($SAYS (real[- ]life|real[- ]world|everyday) examples|$ALWAYS (use|give me) (real[- ]life|everyday) examples)\b""",
+                ),
+            ),
+            Triple(EXAMPLES, WORKED, rule("""\b($SAYS worked examples|$ALWAYS (use|give me) worked examples)\b""")),
+            Triple(DIAGRAMS, WANTED, rule("""\b($SAYS (diagrams|pictures|a diagram)|$ALWAYS (use|draw|show me) (a )?diagrams?)\b""")),
         )
+
+    private val NOTATION_SAID = rule("""\b(i (use|write)|$ALWAYS use) ([a-z0-9 -]{2,30}?) notation\b""")
 
     private val GOAL = rule("""\b(my ([a-z]+ )?(exam|test) is (on|in|next) [^.?!,]{2,30}|i am (preparing|studying) for [^.?!,]{2,40})""")
 
@@ -63,6 +80,10 @@ object PreferenceExtractor {
                 for ((key, value, pattern) in PREFERENCES) {
                     val match = pattern.find(plain) ?: continue
                     add(said(MemoryCategory.PREFERENCE, key, value, match.value))
+                    rest = rest.replace(match.value, " ")
+                }
+                NOTATION_SAID.find(plain)?.let { match ->
+                    add(said(MemoryCategory.PREFERENCE, NOTATION, match.groupValues[3].trim() + " notation", match.value))
                     rest = rest.replace(match.value, " ")
                 }
                 GOAL.find(plain)?.let { match ->

@@ -5,7 +5,9 @@ plugins {
 }
 
 dependencies {
+    implementation(project(":core:backup"))
     implementation(project(":core:database"))
+    implementation(project(":core:ingestion"))
     implementation(project(":core:modelmanager"))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.hilt.navigation.compose)

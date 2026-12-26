@@ -53,6 +53,18 @@ class DiagramTest {
     }
 
     @Test
+    fun `a title heading over other headings is the middle and is not repeated`() {
+        val pieces =
+            listOf(
+                Passage("d", 1, "c1", "An atom is the smallest part of an element.", listOf("Atoms and bonding")),
+                Passage("d", 1, "c2", "A covalent bond is a shared pair of electrons.", listOf("Atoms and bonding", "Bonds")),
+            )
+        val map = Builders.build(DiagramType.MIND_MAP, "atoms-bonding", pieces, Extractor.read(pieces))!!.diagram
+        assertEquals("Atoms and bonding", map.nodes.first().label)
+        assertEquals(1, map.nodes.count { it.label.startsWith("Atoms") && "bonding" in it.label })
+    }
+
+    @Test
     fun `written steps become a flowchart with a choice`() {
         val text =
             "First, weigh the flask. Then add water. " +

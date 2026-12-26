@@ -14,6 +14,7 @@ object Routes {
     const val HOME = "home"
     const val MODELS = "models"
     const val MEMORY = "memory"
+    const val BACKUP = "backup"
     const val SETTINGS = "settings"
     const val ASK = "ask"
     const val TESTBOOK = "testbook"
