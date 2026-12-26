@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Gru diagram, format 1",
+  "type": "object",
+  "required": ["format", "id", "type", "title", "createdAt", "updatedAt", "nodes", "edges"],
+  "properties": {
+    "format": {"const": 1},
+    "id": {"type": "string"},
+    "type": {"enum": ["MIND_MAP", "CONCEPT_MAP", "FLOWCHART", "CAUSE_EFFECT", "COMPARISON", "TIMELINE"]},
+    "title": {"type": "string"},
+    "documentId": {"type": "string"},
+    "createdAt": {"type": "integer"},
+    "updatedAt": {"type": "integer"},
+    "nodes": {"type": "array", "items": {"$ref": "#/$defs/node"}},
+    "edges": {"type": "array", "items": {"$ref": "#/$defs/edge"}}
+  },
+  "$defs": {
+    "origin": {"enum": ["SOURCE", "AI_INFERENCE", "STUDENT"]},
+    "source": {
+      "type": "object",
+      "required": ["documentId", "page", "chunkId", "quote"],
+      "properties": {"documentId": {"type": "string"}, "page": {"type": "integer"}, "chunkId": {"type": "string"}, "quote": {"type": "string"}}
+    },
+    "node": {
+      "type": "object",
+      "required": ["id", "label", "type", "origin", "collapsed", "sources"],
+      "properties": {
+        "id": {"type": "string"},
+        "label": {"type": "string"},
+        "type": {"enum": ["TOPIC", "IDEA", "STEP", "DECISION", "START", "END", "ATTRIBUTE"]},
+        "explanation": {"type": "string"},
+        "origin": {"$ref": "#/$defs/origin"},
+        "x": {"type": "number", "description": "Set, with y, once the student has moved the node."},
+        "y": {"type": "number"},
+        "collapsed": {"type": "boolean"},
+        "sources": {"type": "array", "items": {"$ref": "#/$defs/source"}}
+      }
+    },
+    "edge": {
+      "type": "object",
+      "required": ["id", "from", "to", "relation", "label", "directed", "origin", "sources"],
+      "properties": {
+        "id": {"type": "string"},
+        "from": {"type": "string"},
+        "to": {"type": "string"},
+        "relation": {"enum": ["IS_A", "PART_OF", "CAUSES", "PRECEDES", "COMPARES", "DEPENDS_ON", "HAS", "RELATED"]},
+        "label": {"type": "string"},
+        "directed": {"type": "boolean"},
+        "origin": {"$ref": "#/$defs/origin"},
+        "sources": {"type": "array", "items": {"$ref": "#/$defs/source"}}
+      }
+    }
+  }
+}

@@ -50,8 +50,8 @@
                                                          ]
                                       },
                     "systemPrompts":  {
-                                          "version":  "1.8.0",
-                                          "notes":  "Stage 7: question writing and point grading prompts.",
+                                          "version":  "1.9.0",
+                                          "notes":  "Stage 9: diagram link prompt.",
                                           "regression":  [
                                                              "tutoring-scenarios",
                                                              "structured-output",

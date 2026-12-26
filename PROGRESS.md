@@ -173,7 +173,7 @@ Gate status: NOT PASSED
 | Part | Title | Status | Notes / blockers / human gates |
 |---|---|---|---|
 | 9.1 | Concept and relationship extraction | DONE | Ideas and links read from passages by rules, each with its sentence. On agent-labelled documents not used for the rules: 59% of found links right, 47% of stated links found (first run). No expert check (HG-EXPERT). |
-| 9.2 | Structured diagram schema | TODO | |
+| 9.2 | Structured diagram schema | DONE | Format 1 with JSON Schema, checks that stop a broken diagram reaching the screen, builders by rules for six kinds, model links kept only with their sentence. Unit tests on the six seed documents. |
 | 9.3 | Mind maps and concept maps | TODO | |
 | 9.4 | Flowcharts and process diagrams | TODO | |
 | 9.5 | Cause-and-effect and comparison diagrams | TODO | |

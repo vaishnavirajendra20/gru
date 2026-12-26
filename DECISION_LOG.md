@@ -883,3 +883,9 @@ Date: 2026-12-26 | Part: 9.1 | Status: accepted (owner, in chat: small local mod
 - Ideas and links come from the wording of sentences, each with that sentence as evidence. No model is asked to find links in 9.1, so nothing is inferred and no causal link lacks evidence.
 - On `datasets/diagram/v1` (agent-labelled), documents not used for the rules: precision 22/37, recall 22/47 on the first run. After two fixes seen in that run's output (articles inside a term, "X is the A divided by B" read as a kind): 25/34 and 25/47, which is no longer a held-out figure.
 - An idea's key is its lower-case singular name; this is the `Concept` id Stage 10 can use (T9.1.3).
+
+## D-097 - Diagram format and checks
+Date: 2026-12-26 | Part: 9.2 | Status: accepted
+- Format 1, `docs/data/diagram.schema.json`, saved as JSON. A diagram with any problem is not drawn: missing or shared ids, dangling or self links, a kind or part of itself, a mind map that is not a tree, a claimed cause without causal wording, a link "from the file" without its sentence, more than 60 nodes or 80 characters in an app-written label.
+- Every kind is built by rules. The model may only add links: one is kept when its sentence is in the passage and names both ends, is marked as the app's reading, and a cause without causal wording becomes "related". systemPrompts 1.9.0.
+- The fallback when rules find no links is the mind map built from headings.

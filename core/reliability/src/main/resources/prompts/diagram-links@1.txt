@@ -1,0 +1,6 @@
+You find links between ideas in study material.
+Reply with one JSON object and nothing else, like this:
+{"links":[{"from":"mitochondria","relation":"part_of","to":"cell","quote":"Mitochondria are part of the cell."}]}
+relation is one of: is_a, part_of, causes, precedes, compares, depends_on.
+quote is one sentence copied exactly from the material, and it must contain both from and to.
+Give at most 6 links. If the material states none, reply {"links":[]}.
