@@ -2,6 +2,6 @@
 
 **Purpose:** Recording, speech-to-text and text-to-speech orchestration and voice context.
 
-**Public API:** none yet (empty module created in Part 0.2).
+**Public API:** `MicRecorder`.
 
-**Invariants:** Audio is not stored or uploaded by default.
+**Invariants:** Audio is not stored or uploaded. The microphone is open only while the student is being listened to.

@@ -178,7 +178,7 @@ Gate status: NOT PASSED
 | 9.4 | Flowcharts and process diagrams | DONE | Steps, choices, start and end, timelines; square links; a process drawn from start to end must reach it, checked before drawing. Read from written-out wording only; loops are not drawn. |
 | 9.5 | Cause-and-effect and comparison diagrams | DONE | Cause diagrams need causal wording; unsure links drawn broken; comparisons as a two-column table of the file's sentences; audit lists unsupported links. No charts from numbers; no expert review (HG-EXPERT). |
 | 9.6 | Diagram interaction | DONE | Move, rename, add, link, unlink, remove, hide branches, undo/redo, autosave; student changes marked; a box can be asked about. Tried on the emulator; not with a stylus or a tutor model. |
-| 9.7 | Local speech-to-text | TODO | |
+| 9.7 | Local speech-to-text | DONE | Whisper base.en on device; matched the reference on 28 of 30 recordings on the emulator (about 1.4 s each). Word errors 10 % read, 23 % accented. Not tried with a live voice or a tablet. |
 | 9.8 | Voice-aware context | TODO | |
 | 9.9 | Local text-to-speech | TODO | |
 | 9.10 | Offline visual and voice evaluation | TODO | |

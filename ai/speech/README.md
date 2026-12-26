@@ -2,6 +2,8 @@
 
 **Purpose:** Speech-to-text and text-to-speech providers.
 
-**Public API:** none yet (empty module created in Part 0.2).
+**Public API:** `WhisperRecognitionProvider` (`SpeechRecognitionProvider`, Whisper base.en on ONNX Runtime).
 
-**Invariants:** Implements core:ai-api only.
+**Invariants:** Implements core:ai-api only. Audio is never written to a file.
+
+`assets/whisper-en-tokens.json` is the vocabulary of `openai/whisper-base.en` (Apache-2.0).

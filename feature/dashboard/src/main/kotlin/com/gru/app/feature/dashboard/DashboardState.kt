@@ -12,7 +12,7 @@ import com.gru.app.core.retrieval.IndexStatus
 private const val RECENT = 5
 
 /** Readers that work only with all their files. */
-private val NEEDS_EVERY_FILE = setOf(ModelPurpose.READING, ModelPurpose.FORMULA)
+private val NEEDS_EVERY_FILE = setOf(ModelPurpose.READING, ModelPurpose.FORMULA, ModelPurpose.SPEECH)
 
 /** The document to go on with. */
 data class Reading(

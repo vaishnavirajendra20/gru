@@ -7,6 +7,12 @@
         android:name="android.permission.INTERNET"
         tools:node="remove" />
 
+    <!-- Asked for when the student first taps Speak; audio stays in memory and is never saved (D-101). -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-feature
+        android:name="android.hardware.microphone"
+        android:required="false" />
+
     <application
         android:name=".GruApplication"
         android:allowBackup="false"

@@ -1,7 +1,7 @@
 package com.gru.app.core.model
 
 /** LANGUAGE models answer and are loaded by the student; SEARCH models only turn text into vectors. */
-enum class ModelPurpose { LANGUAGE, SEARCH, READING, FORMULA, QUESTIONS, HANDWRITING }
+enum class ModelPurpose { LANGUAGE, SEARCH, READING, FORMULA, QUESTIONS, HANDWRITING, SPEECH }
 
 /** Where inference runs. */
 enum class Accelerator { CPU, GPU, NPU }

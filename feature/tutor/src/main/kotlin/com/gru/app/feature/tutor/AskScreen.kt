@@ -87,6 +87,7 @@ private fun Composer(
     onOpenModels: () -> Unit,
 ) {
     var question by rememberSaveable { mutableStateOf("") }
+    LocalMic.current { said -> question = listOf(question, said).filter(String::isNotBlank).joinToString(" ") }
     OutlinedTextField(
         value = question,
         onValueChange = { question = it },

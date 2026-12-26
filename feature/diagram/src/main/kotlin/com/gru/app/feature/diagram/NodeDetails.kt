@@ -149,6 +149,7 @@ private fun AskTutor(
         Modifier.fillMaxWidth(),
         label = { Text(stringResource(R.string.diagram_question)) },
     )
+    LocalMic.current { said -> question = said }
     Row {
         Small(R.string.diagram_explain) { ask(null) }
         if (question.isNotBlank()) Small(R.string.diagram_ask) { ask(question) }

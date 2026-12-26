@@ -1,6 +1,6 @@
 # Licence inventory (Part 1.8, T1.8.6)
 
-Updated 2026-12-22. Libraries are listed automatically in `dependencies.md` (`tools\check.ps1`, denylist in `tools/licence_denylist.txt`). This file covers what that report cannot see: models, voices, engines and assets. "Card" means the licence tag or card was read, not the LICENSE file. **No model file is bundled; the app's catalogue lists Qwen3 0.6B only (D-021).**
+Updated 2026-12-26. Libraries are listed automatically in `dependencies.md` (`tools\check.ps1`, denylist in `tools/licence_denylist.txt`). This file covers what that report cannot see: models, voices, engines and assets. "Card" means the licence tag or card was read, not the LICENSE file. **No model file is bundled; the app's catalogue lists Qwen3 0.6B only (D-021).**
 
 | Component | Status | Licence | Commercial use | Redistribute | Attribution / conditions | Checked |
 |---|---|---|---|---|---|---|
@@ -14,7 +14,9 @@ Updated 2026-12-22. Libraries are listed automatically in `dependencies.md` (`to
 | Pix2Text-MFR 1.5 (`breezedeus/pix2text-mfr-1.5`) | catalogue, optional (D-073); not bundled, its token list is | MIT | yes | yes | keep notice; training data not named by the card | card |
 | KaTeX 0.19.1 (script, styles, fonts) | bundled (D-073) | MIT | yes | yes | licence copy bundled | LICENSE file in the npm package |
 | ONNX Runtime | planned | MIT | yes | yes | keep notice | package listing |
-| Whisper tiny.en, whisper.cpp | pick | MIT | yes | yes | keep notice | card |
+| Whisper base.en int8 (`onnx-community/whisper-base.en`, from `openai/whisper-base.en`) | catalogue, optional (D-101); not bundled, its vocabulary is (`ai/speech`) | Apache-2.0 (base model card); the conversion states none; Whisper's code and weights are also released MIT | yes | yes | keep notice | base model card; the conversion's own terms UNVERIFIED |
+| Moonshine tiny and base, Whisper tiny.en | compared, not used (D-101) | MIT / Apache-2.0 | yes | yes | - | card |
+| Speech test recordings (LibriSpeech sample, Common Voice accents) | test only, never in the repository or the app | CC BY 4.0 / CC0 as published upstream | - | not shipped | credited in `datasets/speech/v1/README.md` | upstream terms; the mirrors used were not checked separately |
 | Kokoro-82M, sherpa-onnx | TTS alternative | Apache-2.0 | yes | yes | espeak-ng (GPL) dependency UNCONFIRMED: do not ship | card |
 | LiteRT-LM | runtime | Apache-2.0 | yes | yes | licence copy | dependency report |
 | llama.cpp | fallback runtime | MIT | yes | yes | keep notice | D-015 |

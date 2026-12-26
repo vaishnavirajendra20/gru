@@ -40,8 +40,8 @@
                                                        ]
                                     },
                     "languageModel":  {
-                                          "version":  "1.2.0",
-                                          "notes":  "Handwriting readers added to the catalogue: PP-OCRv6 medium and TexTeller 3 int8 (D-087). The tutor model is unchanged.",
+                                          "version":  "1.3.0",
+                                          "notes":  "Speech reader added to the catalogue: Whisper base.en int8 (D-101). The tutor model is unchanged.",
                                           "regression":  [
                                                              "tutoring-scenarios",
                                                              "structured-output",

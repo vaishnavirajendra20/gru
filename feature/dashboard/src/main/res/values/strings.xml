@@ -40,4 +40,5 @@
     <string name="dashboard_tests">Recent tests</string>
     <string name="dashboard_tests_later">Tests are not available yet.</string>
     <string name="dashboard_notebooks">Notebooks</string>
+    <string name="dashboard_model_speech">Speaking questions</string>
 </resources>

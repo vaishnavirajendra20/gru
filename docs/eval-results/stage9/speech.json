@@ -1,0 +1,70 @@
+{
+ "moonshine-tiny": {
+  "librispeech": {
+   "clips": 73,
+   "wordErrorRate": 0.1043,
+   "realTimeFactor": 0.027
+  },
+  "accented": {
+   "clips": 93,
+   "wordErrorRate": 0.3251,
+   "realTimeFactor": 0.02
+  },
+  "study": {
+   "clips": 60,
+   "wordErrorRate": 0.0455,
+   "realTimeFactor": 0.027
+  }
+ },
+ "moonshine-base": {
+  "librispeech": {
+   "clips": 73,
+   "wordErrorRate": 0.0826,
+   "realTimeFactor": 0.045
+  },
+  "accented": {
+   "clips": 93,
+   "wordErrorRate": 0.2731,
+   "realTimeFactor": 0.033
+  },
+  "study": {
+   "clips": 60,
+   "wordErrorRate": 0.0431,
+   "realTimeFactor": 0.042
+  }
+ },
+ "whisper-tiny.en": {
+  "librispeech": {
+   "clips": 73,
+   "wordErrorRate": 0.1183,
+   "realTimeFactor": 0.057
+  },
+  "accented": {
+   "clips": 93,
+   "wordErrorRate": 0.3284,
+   "realTimeFactor": 0.052
+  },
+  "study": {
+   "clips": 60,
+   "wordErrorRate": 0.0694,
+   "realTimeFactor": 0.087
+  }
+ },
+ "whisper-base.en": {
+  "librispeech": {
+   "clips": 73,
+   "wordErrorRate": 0.1017,
+   "realTimeFactor": 0.091
+  },
+  "accented": {
+   "clips": 93,
+   "wordErrorRate": 0.2257,
+   "realTimeFactor": 0.086
+  },
+  "study": {
+   "clips": 60,
+   "wordErrorRate": 0.0622,
+   "realTimeFactor": 0.143
+  }
+ }
+}

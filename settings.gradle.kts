@@ -76,6 +76,7 @@ include(
     ":feature:tutor",
     ":feature:testbook",
     ":feature:diagram",
+    ":feature:voice",
     ":feature:progress",
     ":feature:settings",
     ":feature:onboarding",

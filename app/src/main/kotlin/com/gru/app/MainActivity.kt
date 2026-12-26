@@ -44,7 +44,7 @@ class MainActivity : ComponentActivity() {
                 }
             }
             GruTheme(dark, prefs.highContrast, prefs.widerSpacing, prefs.dyslexiaFont) {
-                AppNavHost(prefs, display::save, shortcuts.receiveAsFlow())
+                WithMicrophone { AppNavHost(prefs, display::save, shortcuts.receiveAsFlow()) }
                 BreakReminder(prefs.breakMinutes)
             }
         }

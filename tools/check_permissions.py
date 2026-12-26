@@ -9,6 +9,7 @@ import sys
 from pathlib import Path
 
 ALLOWED = {
+    "android.permission.RECORD_AUDIO",  # speaking a question; audio is never saved (D-101)
     "android.permission.ACCESS_NETWORK_STATE",  # WorkManager; reads connectivity, cannot send anything
     "android.permission.FOREGROUND_SERVICE",  # WorkManager
     "android.permission.RECEIVE_BOOT_COMPLETED",  # WorkManager

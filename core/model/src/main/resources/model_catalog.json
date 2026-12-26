@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "catalogVersion": "1.4.0",
+  "catalogVersion": "1.5.0",
   "models": [
     {
       "id": "qwen3-0.6b-int8",
@@ -218,6 +218,50 @@
           "fileName": "en_PP-OCRv5_mobile_rec.onnx",
           "sizeBytes": 7848423,
           "sha256": "b5f833dfc5d0eb71da397b4efa06ebeee9b431b690a47d6af40d77d8eabc557f"
+        }
+      ]
+    },
+    {
+      "id": "whisper-base-en-encoder",
+      "name": "Speech reader 1 of 2: listens",
+      "family": "whisper",
+      "quantization": "int8",
+      "source": "huggingface.co/onnx-community/whisper-base.en (onnx/encoder_model_quantized.onnx), from openai/whisper-base.en",
+      "licenceId": "apache-2.0",
+      "purpose": "SPEECH",
+      "contextLength": 1,
+      "languages": ["en"],
+      "minRamMb": 3000,
+      "providers": ["onnx"],
+      "accelerators": ["CPU"],
+      "releases": [
+        {
+          "version": "51eefc0a",
+          "fileName": "encoder_model_quantized.onnx",
+          "sizeBytes": 23201320,
+          "sha256": "6e8001198c490bbae018c0044f630c2915efb826bad957006ce36152d0ab2a10"
+        }
+      ]
+    },
+    {
+      "id": "whisper-base-en-decoder",
+      "name": "Speech reader 2 of 2: writes it out",
+      "family": "whisper",
+      "quantization": "int8",
+      "source": "huggingface.co/onnx-community/whisper-base.en (onnx/decoder_model_merged_quantized.onnx), from openai/whisper-base.en",
+      "licenceId": "apache-2.0",
+      "purpose": "SPEECH",
+      "contextLength": 1,
+      "languages": ["en"],
+      "minRamMb": 3000,
+      "providers": ["onnx"],
+      "accelerators": ["CPU"],
+      "releases": [
+        {
+          "version": "51eefc0a",
+          "fileName": "decoder_model_merged_quantized.onnx",
+          "sizeBytes": 53692803,
+          "sha256": "dd4761a3f7add26afda3512abff4706920404c2517e85a9f2ff090b0c0987909"
         }
       ]
     }

@@ -87,4 +87,5 @@
     <string name="memory_save">Save</string>
     <string name="memory_delete">Delete</string>
     <string name="memory_delete_all">Delete everything remembered</string>
+    <string name="models_speech_use">Optional. Lets you speak a question instead of typing it. Needs both files.</string>
 </resources>

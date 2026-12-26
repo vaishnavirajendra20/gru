@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="voice_speak">Speak</string>
+    <string name="voice_listening">● Listening… tap to stop</string>
+    <string name="voice_working">Reading what you said…</string>
+    <string name="voice_check">Check the underlined words:</string>
+    <string name="voice_denied">Speaking needs the microphone. You can allow it in the tablet’s settings.</string>
+    <string name="voice_no_mic">The microphone could not be used. Another app may be using it.</string>
+    <string name="voice_no_model">Speaking needs the two speech reader files. Add them in Settings, under Models.</string>
+    <string name="voice_nothing">No words were heard. Try again, closer to the tablet.</string>
+    <string name="voice_failed">What you said could not be read.</string>
+</resources>

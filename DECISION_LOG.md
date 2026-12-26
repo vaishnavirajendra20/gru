@@ -908,3 +908,12 @@ Date: 2026-12-26 | Part: 9.6 | Status: accepted
 - Making a diagram again makes a new one, so an edited diagram is never overwritten and no merging is needed.
 - Undo history lasts while the diagram is open; every change is saved at once.
 - A box is asked about through the same dispatcher as marked words in the reader, with its links and source sentences as the surrounding text.
+
+## D-101 - Speaking a question: Whisper base.en, microphone permission
+Date: 2026-12-26 | Part: 9.7 | Status: accepted (owner approved comparing models and the permission for this stage)
+- Four int8 ONNX models were compared on this computer with `tools/eval_speech.py` (`docs/eval-results/stage9/speech.json`), word error rate on read / accented / study sentences: Moonshine tiny 10.4 / 32.5 / 4.6 %, Moonshine base 8.3 / 27.3 / 4.3 %, Whisper tiny.en 11.8 / 32.8 / 6.9 %, Whisper base.en 10.2 / 22.6 / 6.2 %.
+- Whisper base.en is used: clearly the best on accented speakers, who are the likely users, and it keeps the earlier choice of Whisper. Moonshine base is about twice as fast and a little better on clear reading; change to it if speed on real devices is too poor.
+- It runs on ONNX Runtime, already in the app, not whisper.cpp. About 77 MB in two files the student imports; optional.
+- The app now asks for `RECORD_AUDIO` (permissions 5 to 6), on the first tap of Speak. Audio is held in memory only, never written; the recording limit is 30 seconds; leaving the app stops it.
+- What is heard goes into the question box to be checked; it is never sent by itself. Words the model was unsure of are named under the button.
+- The model is closed after each use so that it never sits beside the tutor model (T9.7.4).

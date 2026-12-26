@@ -19,6 +19,8 @@ sealed interface TranscriptEvent {
     data class Final(
         val text: UntrustedText,
         val confidence: Float,
+        /** Words the recognizer was not sure of, for the student to check. */
+        val unsure: List<String> = emptyList(),
     ) : TranscriptEvent
 
     data class Failed(
