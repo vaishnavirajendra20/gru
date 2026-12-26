@@ -26,6 +26,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 fun ProgressScreen(
     onBack: () -> Unit,
     onRevise: () -> Unit,
+    onFiles: () -> Unit,
     model: ProgressViewModel = hiltViewModel(),
 ) {
     val state by model.state.collectAsStateWithLifecycle()
@@ -40,6 +41,7 @@ fun ProgressScreen(
                 )
                 Text(stringResource(if (state.loading) R.string.progress_loading else R.string.progress_note))
                 Button(onClick = onRevise) { Text(stringResource(R.string.revision_open)) }
+                TextButton(onClick = onFiles) { Text(stringResource(R.string.files_open)) }
             }
             goals(state.goals, model::addGoal, model::removeGoal)
             mistakes(state.mistakes)

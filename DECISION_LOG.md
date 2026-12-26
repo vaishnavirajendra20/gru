@@ -974,3 +974,9 @@ Date: 2026-12-26 | Part: 10.6 | Status: accepted
 Date: 2026-12-26 | Part: 10.7 | Status: accepted
 - "Practise what needs it" on the Testbook takes up to three recommended topics, resting ones practised in the last 12 hours, and writes a 5-question test from their files. About two questions in three come from passages naming those topics; levels follow how far the first topic has got.
 - Checked on a 12-case set (`datasets/recommendation`) and simulated learners (`docs/eval-results/stage10/adaptive-selection.txt`). Simulated learners answer by the same assumptions the rules make; this shows the rules behave, not that students learn more.
+
+## D-112 - Knowledge across files
+Date: 2026-12-26 | Part: 10.8 | Status: accepted
+- Each file's defining sentence is shown apart with its file and page. "These do not agree" uses the narrow check of Part 3.9 (same words, different number or a "not"), so that a warning is not wrong; other differences read "worded differently".
+- The student's choice of file is used for the topic's card and for practice. It does not change how answers to questions are searched.
+- On 12 gold pairs: no false warning, 2 of 6 disagreements shown only as "worded differently", 3 pairs not read as two definitions (`docs/eval-results/stage10/cross-document.txt`). Cross-document search with per-source citations is Stage 3 and 4's and was not changed.

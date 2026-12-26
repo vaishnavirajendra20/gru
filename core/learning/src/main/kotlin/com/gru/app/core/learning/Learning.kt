@@ -48,6 +48,23 @@ class Learning(
         store.addItems(cards(concepts, System.currentTimeMillis()))
     }
 
+    /** The files the student has, by id, for naming where a sentence is from. */
+    suspend fun titles(): Map<String, String> = records.documents.documents().associate { it.id to it.title }
+
+    /** The student's choice of file for a topic. Its card takes that file's sentence unless the student rewrote it. */
+    suspend fun prefer(
+        conceptId: String,
+        documentId: String,
+    ) {
+        store.prefer(conceptId, documentId)
+        val said = store.sources().filter { it.conceptId == conceptId && it.defines }
+        val chosen = said.firstOrNull { it.documentId == documentId } ?: return
+        store
+            .items()
+            .firstOrNull { it.id == "concept:$conceptId" && it.back in said.map { source -> source.quote } }
+            ?.let { store.save(it.copy(back = chosen.quote, documentId = documentId)) }
+    }
+
     /** A practice test from the record as it now stands; null when there is nothing to ask about. */
     suspend fun practice(now: Long): PracticePlan? {
         refresh()

@@ -1,0 +1,13 @@
+xd-01 expected SAME_WORDS got SAME_WORDS [(velocity, true), (velocity, true)]
+xd-02 expected SAME_WORDS got SAME_WORDS [(mole, true), (amount of substance, false), (mole, true), (amount of substance, false)]
+xd-03 expected DIFFERENT_WORDS got NOT READ [(velocity, true)]
+xd-04 expected DIFFERENT_WORDS got DIFFERENT_WORDS [(acceleration, true), (acceleration, true), (change, false), (time taken, false)]
+xd-05 expected DIFFERENT_WORDS got NOT READ [(isotope, true), (atom, false)]
+xd-06 expected DISAGREE got DISAGREE [(catalyst, true), (substance, false), (catalyst, true), (substance, false)]
+xd-07 expected DISAGREE got DISAGREE [(alkane, true), (hydrocarbon, false), (alkane, true), (hydrocarbon, false)]
+xd-08 expected DISAGREE got DISAGREE [(mole, true), (amount of substance, false), (mole, true), (amount of substance, false)]
+xd-09 expected DISAGREE got DISAGREE [(noble gas, true), (element, false), (noble gas, true), (element, false)]
+xd-10 expected DISAGREE got DIFFERENT_WORDS [(scalar, true), (quantity, false), (scalar, true), (quantity, false)]
+xd-11 expected DISAGREE got DIFFERENT_WORDS [(vector, true), (quantity, false), (vector, true), (quantity, false)]
+xd-12 expected DIFFERENT_WORDS got NOT READ [(momentum, true), (product of mass, false), (mass, false), (velocity, false), (momentum, false), (mass, false), (velocity, false)]
+disagreements missed: 2; pairs not read as two definitions: 3 of 12

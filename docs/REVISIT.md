@@ -36,6 +36,9 @@ The owner decided on 2026-12-26: the known misses wait until all 11 stages are b
 
 ## Stage 10
 - [ ] Backup and restore tried only on the emulator with a small library; no progress bar while it works.
+- [ ] Two files that disagree in different words are not warned about (2 of 6 test pairs); 3 of 12 definition pairs were not read as definitions.
+- [ ] The chosen file for a topic does not yet steer question answering.
+- [ ] Comparing is by whole file, not by chapter.
 
 ## Stages 5 to 7
 - [ ] Search refuses 19 of 20 unanswerable questions, not 20 (`rq-unanswerable-12`).

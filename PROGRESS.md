@@ -195,7 +195,7 @@ Gate status: NOT PASSED
 | 10.5 | Concept relationship graph | DONE | Concept graph across files with stated and guessed prerequisites, correctable; order and gap queries. Unit tests; guesses unreviewed. |
 | 10.6 | Revision scheduler | DONE | Expanding-gap scheduler, cards from definitions and mistakes, reasons shown, exam countdown, opt-in content-free reminder. Unit tests; screen tried on emulator; reminder delivery not observed. |
 | 10.7 | Adaptive question selection | DONE | Daily practice chosen from the record: topics, files, levels, leaning not narrowing. Recommendation set and simulated learners; not tried with students. |
-| 10.8 | Cross-document knowledge | TODO | |
+| 10.8 | Cross-document knowledge | DONE | Definitions per file with citations, disagreement warning, other names, chosen file, compare two files. Gold pairs: no false warning, some misses (see REVISIT). |
 | 10.9 | Personalized teaching | TODO | |
 | 10.10 | Learning analytics | TODO | |
 

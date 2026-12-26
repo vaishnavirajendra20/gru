@@ -1,0 +1,12 @@
+{"id": "xd-01", "term": "velocity", "first": "Velocity is the rate of change of displacement.", "second": "Velocity is the rate of change of displacement.", "expect": "SAME_WORDS"}
+{"id": "xd-02", "term": "mole", "first": "A mole is the amount of substance with 6.02 times 10 to the 23 particles.", "second": "A mole is an amount of substance with 6.02 times 10 to the 23 particles.", "expect": "SAME_WORDS"}
+{"id": "xd-03", "term": "velocity", "first": "Velocity is the rate of change of displacement.", "second": "Velocity is how quickly position changes in a given direction.", "expect": "DIFFERENT_WORDS"}
+{"id": "xd-04", "term": "acceleration", "first": "Acceleration is the rate of change of velocity.", "second": "Acceleration is the change in velocity divided by the time taken.", "expect": "DIFFERENT_WORDS"}
+{"id": "xd-05", "term": "isotope", "first": "An isotope is an atom with the same protons and different neutrons.", "second": "An isotope is one of two forms of an element that differ in mass.", "expect": "DIFFERENT_WORDS"}
+{"id": "xd-06", "term": "catalyst", "first": "A catalyst is a substance that is not used up in the reaction.", "second": "A catalyst is a substance that is used up in the reaction.", "expect": "DISAGREE"}
+{"id": "xd-07", "term": "alkane", "first": "An alkane is a hydrocarbon with only single bonds between 2 carbon atoms.", "second": "An alkane is a hydrocarbon with only single bonds between 3 carbon atoms.", "expect": "DISAGREE"}
+{"id": "xd-08", "term": "mole", "first": "The mole is the amount of substance with 6.02 times 10 to the 23 particles.", "second": "The mole is the amount of substance with 6.20 times 10 to the 23 particles.", "expect": "DISAGREE"}
+{"id": "xd-09", "term": "noble gas", "first": "A noble gas is an element in group 0 of the table.", "second": "A noble gas is an element in group 1 of the table.", "expect": "DISAGREE"}
+{"id": "xd-10", "term": "scalar", "first": "A scalar is a quantity that has size only.", "second": "A scalar is a quantity that has size and direction.", "expect": "DISAGREE"}
+{"id": "xd-11", "term": "vector", "first": "A vector is a quantity that has size and direction.", "second": "A vector is a quantity with no direction.", "expect": "DISAGREE"}
+{"id": "xd-12", "term": "momentum", "first": "Momentum is the product of mass and velocity.", "second": "Momentum is mass multiplied by velocity.", "expect": "DIFFERENT_WORDS"}

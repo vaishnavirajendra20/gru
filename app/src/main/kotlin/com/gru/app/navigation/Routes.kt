@@ -17,6 +17,7 @@ object Routes {
     const val BACKUP = "backup"
     const val PROGRESS = "progress"
     const val REVISION = "revision"
+    const val FILES = "files"
     const val SETTINGS = "settings"
     const val ASK = "ask"
     const val TESTBOOK = "testbook"

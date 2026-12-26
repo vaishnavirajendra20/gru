@@ -94,4 +94,19 @@
     <string name="reason_not_shown">not yet answered on your own</string>
     <string name="reason_needed">needed for another weak topic</string>
     <string name="reason_exam">named in a goal</string>
+    <string name="files_open">Compare my files</string>
+    <string name="files_title">Across your files</string>
+    <string name="files_defined_twice">Defined in more than one file</string>
+    <string name="files_none">No topic is defined by two of your files.</string>
+    <string name="files_same">The files say the same.</string>
+    <string name="files_different">Worded differently. Read both.</string>
+    <string name="files_disagree">These do not agree. Check which is right.</string>
+    <string name="files_cited">%1$s, page %2$d</string>
+    <string name="files_choose">Use this file for this topic</string>
+    <string name="files_chosen">You chose this one.</string>
+    <string name="files_other_name">%1$s and %2$s are given the same definition: they may be two names for one thing.</string>
+    <string name="files_compare">Compare two files</string>
+    <string name="files_in_both">In both</string>
+    <string name="files_only_in">Only in %1$s</string>
+    <string name="files_nothing">Nothing</string>
 </resources>
