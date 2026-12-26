@@ -35,7 +35,9 @@ data class Event(
 object Sequences {
     /** The longest process written out: numbered lines, "first … then", or one sentence with "then". */
     fun steps(passages: List<Passage>): List<Step> {
-        val candidates = passages.flatMap { listOfNotNull(numbered(it), worded(it)) } + passages.flatMap(::chained)
+        // A file is read in small pieces, so a process is followed from one piece into the next under its heading.
+        val sections = passages.groupBy { it.documentId to it.headings }.values
+        val candidates = sections.flatMap { listOfNotNull(numbered(it), worded(it)) } + passages.flatMap(::chained)
         return candidates.filter { it.size >= FEWEST_STEPS }.maxByOrNull { it.size }.orEmpty()
     }
 
@@ -47,32 +49,41 @@ object Sequences {
                 }
             }.sortedBy { it.year }
 
-    private fun numbered(passage: Passage): List<Step>? {
+    private fun numbered(passages: List<Passage>): List<Step>? {
         val steps = mutableListOf<Step>()
-        passage.text.lines().forEach { line ->
-            val match = NUMBERED.find(line) ?: return@forEach
-            if (match.groupValues[1].toInt() == steps.size + 1) steps += step(match.groupValues[2], passage)
-        }
-        return steps.takeIf { it.isNotEmpty() }
-    }
-
-    private fun worded(passage: Passage): List<Step>? {
-        val steps = mutableListOf<Step>()
-        sentences(passage.text).forEach { sentence ->
-            val opening = OPENING.find(sentence)
-            if (opening != null) {
-                steps.clear()
-                steps += step(opening.groupValues[1], passage, sentence)
-            } else if (steps.isNotEmpty()) {
-                val next = NEXT.find(sentence)
-                if (next != null) {
-                    steps += step(next.groupValues[1], passage, sentence)
-                } else if (CHOICE.containsMatchIn(sentence)) {
-                    steps += step(sentence, passage)
+        passages.forEach { passage ->
+            passage.text.lines().forEach { line ->
+                val match = NUMBERED.find(line)
+                if (match != null && match.groupValues[1].toInt() == steps.size + 1) {
+                    steps += step(match.groupValues[2], passage)
                 }
             }
         }
         return steps.takeIf { it.isNotEmpty() }
+    }
+
+    private fun worded(passages: List<Passage>): List<Step>? {
+        val steps = mutableListOf<Step>()
+        passages.forEach { passage -> sentences(passage.text).forEach { follow(steps, passage, it) } }
+        return steps.takeIf { it.isNotEmpty() }
+    }
+
+    /** Adds [sentence] to the process if it opens one or carries one on. */
+    private fun follow(
+        steps: MutableList<Step>,
+        passage: Passage,
+        sentence: String,
+    ) {
+        val opening = OPENING.find(sentence)
+        val next = NEXT.find(sentence)
+        if (opening != null) {
+            steps.clear()
+            steps += step(opening.groupValues[1], passage, sentence)
+        } else if (steps.isNotEmpty() && next != null) {
+            steps += step(next.groupValues[1], passage, sentence)
+        } else if (steps.isNotEmpty() && CHOICE.containsMatchIn(sentence)) {
+            steps += step(sentence, passage)
+        }
     }
 
     private fun chained(passage: Passage): List<List<Step>> =

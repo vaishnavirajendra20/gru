@@ -13,6 +13,7 @@ import com.gru.app.core.diagram.Box
 import com.gru.app.core.model.Diagram
 import com.gru.app.core.model.DiagramEdge
 import com.gru.app.core.model.NodeType
+import com.gru.app.core.model.Relation
 import kotlin.math.abs
 import kotlin.math.atan2
 import kotlin.math.cos
@@ -27,6 +28,8 @@ private const val INSET = 8f
 private const val HEAD = 10f
 private const val HEAD_ANGLE = 0.45
 private const val LOWEST_LINE = 4
+private const val BEND = 20f
+private const val POINT = 14f
 
 /** The colours a diagram is drawn in, as Android colour numbers. */
 data class Palette(
@@ -41,6 +44,7 @@ data class Palette(
 /** Draws a diagram on any Android canvas, so the screen, the picture and the PDF are the same. */
 class Painter(
     private val palette: Palette,
+    private val square: Boolean = false,
     private val words: (DiagramEdge) -> String,
 ) {
     private val fill = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
@@ -68,13 +72,30 @@ class Painter(
         from: Box,
         to: Box,
     ) {
-        val start = edgeOf(from, to.center.x, to.center.y)
-        val end = edgeOf(to, from.center.x, from.center.y)
+        val route = route(edge, from, to)
         stroke.color = palette.line
         stroke.strokeWidth = LINE
-        canvas.drawLine(start.first, start.second, end.first, end.second, stroke)
-        if (edge.directed) head(canvas, start, end)
-        label(canvas, words(edge), (start.first + end.first) / 2, (start.second + end.second) / 2)
+        route.zipWithNext().forEach { (a, b) -> canvas.drawLine(a.first, a.second, b.first, b.second, stroke) }
+        if (edge.directed) head(canvas, route[route.size - 2], route.last())
+        // Words go on the last stretch, so that the two ways out of a choice do not share a place.
+        val (a, b) = if (route.size == 2) route[0] to route[1] else route[route.size - 2] to route.last()
+        label(canvas, words(edge), (a.first + b.first) / 2, (a.second + b.second) / 2)
+    }
+
+    /** The points a link passes through: straight, or in a process down, across and down again. */
+    private fun route(
+        edge: DiagramEdge,
+        from: Box,
+        to: Box,
+    ): List<Pair<Float, Float>> {
+        val below = to.center.y - to.height / 2 > from.center.y + from.height / 2
+        if (!square || !below || edge.relation != Relation.PRECEDES) {
+            return listOf(edgeOf(from, to.center.x, to.center.y), edgeOf(to, from.center.x, from.center.y))
+        }
+        val start = from.center.x to from.center.y + from.height / 2
+        val end = to.center.x to to.center.y - to.height / 2
+        val turn = end.second - BEND
+        return listOf(start, start.first to turn, end.first to turn, end)
     }
 
     /** Where the line from a box's centre towards a point leaves the box. */
@@ -136,10 +157,38 @@ class Painter(
         fill.color = if (box.node.type == NodeType.TOPIC) palette.strong else palette.box
         stroke.color = if (picked) palette.accent else palette.line
         stroke.strokeWidth = if (picked) PICKED else LINE
-        canvas.drawRoundRect(area, CORNER, CORNER, fill)
-        canvas.drawRoundRect(area, CORNER, CORNER, stroke)
+        val shape = shape(box.node.type, area)
+        canvas.drawPath(shape, fill)
+        canvas.drawPath(shape, stroke)
         words(canvas, box.node.label, box)
     }
+
+    /** A start or end is rounded, a choice has pointed sides, everything else is a box. */
+    private fun shape(
+        type: NodeType,
+        area: RectF,
+    ): Path =
+        Path().apply {
+            when (type) {
+                NodeType.DECISION -> {
+                    moveTo(area.left - POINT, area.centerY())
+                    lineTo(area.left + POINT, area.top)
+                    lineTo(area.right - POINT, area.top)
+                    lineTo(area.right + POINT, area.centerY())
+                    lineTo(area.right - POINT, area.bottom)
+                    lineTo(area.left + POINT, area.bottom)
+                    close()
+                }
+
+                NodeType.START, NodeType.END -> {
+                    addRoundRect(area, area.height() / 2, area.height() / 2, Path.Direction.CW)
+                }
+
+                else -> {
+                    addRoundRect(area, CORNER, CORNER, Path.Direction.CW)
+                }
+            }
+        }
 
     private fun words(
         canvas: Canvas,

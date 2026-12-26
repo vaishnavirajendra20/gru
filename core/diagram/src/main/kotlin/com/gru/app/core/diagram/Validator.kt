@@ -3,6 +3,7 @@ package com.gru.app.core.diagram
 import com.gru.app.core.model.Diagram
 import com.gru.app.core.model.DiagramEdge
 import com.gru.app.core.model.DiagramType
+import com.gru.app.core.model.NodeType
 import com.gru.app.core.model.Origin
 import com.gru.app.core.model.Relation
 
@@ -27,7 +28,7 @@ fun statesCause(quote: String): Boolean = CAUSAL_WORDS.containsMatchIn(quote)
 fun problems(
     diagram: Diagram,
     chunks: Set<String>? = null,
-): List<String> = nodeProblems(diagram, chunks) + edgeProblems(diagram, chunks) + shapeProblems(diagram)
+): List<String> = nodeProblems(diagram, chunks) + edgeProblems(diagram, chunks) + shapeProblems(diagram) + flowProblems(diagram)
 
 private fun nodeProblems(
     diagram: Diagram,
@@ -91,6 +92,40 @@ private fun shapeProblems(diagram: Diagram): List<String> =
             if (loops(diagram, Relation.entries.toSet())) add("a mind map goes round in a circle")
         }
     }
+
+/**
+ * A process the app drew from start to end must get there from every step (plan T9.4.2). A chart the student has
+ * changed is theirs, and one made of "comes before" links alone has no start or end to check.
+ */
+private fun flowProblems(diagram: Diagram): List<String> {
+    val start = diagram.nodes.find { it.type == NodeType.START }
+    val theirs = diagram.nodes.any { it.origin == Origin.STUDENT } || diagram.edges.any { it.origin == Origin.STUDENT }
+    if (start == null || theirs) return emptyList()
+    val next = diagram.edges.groupBy { it.from }
+    val back = diagram.edges.groupBy({ it.to }, { it.from })
+    val end = diagram.nodes.filter { it.type == NodeType.END }.map { it.id }
+    val reached = reach(listOf(start.id)) { id -> next[id].orEmpty().map { it.to } }
+    val finishes = reach(end) { id -> back[id].orEmpty() }
+    return buildList {
+        if (end.isEmpty()) add("the process has no end")
+        if (diagram.nodes.any { it.id !in reached }) add("a step cannot be got to from the start")
+        if (diagram.nodes.any { it.id !in finishes }) add("a step leads nowhere")
+        val choices = diagram.nodes.filter { it.type == NodeType.DECISION }.map { next[it.id].orEmpty() }
+        if (choices.any { out -> out.size < 2 || out.any { it.label.isBlank() } }) {
+            add("a choice needs two labelled ways out")
+        }
+    }
+}
+
+private fun reach(
+    from: List<String>,
+    next: (String) -> List<String>,
+): Set<String> {
+    val seen = from.toMutableSet()
+    val queue = ArrayDeque(from)
+    while (queue.isNotEmpty()) next(queue.removeFirst()).filter(seen::add).forEach(queue::add)
+    return seen
+}
 
 /** True when following the links of these kinds from some node comes back to it. */
 internal fun loops(

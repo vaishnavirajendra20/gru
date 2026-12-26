@@ -17,6 +17,8 @@ The owner decided on 2026-12-26: the known misses wait until all 11 stages are b
 - [ ] Diagrams are not in the data export, and are kept when their file is removed (D-098).
 - [ ] Diagrams not tried on a tablet or with a stylus.
 
+- [ ] Flowcharts: both ways out of a choice go on to the next step, so a repeat loop is not drawn.
+
 ## Stages 5 to 7
 - [ ] Search refuses 19 of 20 unanswerable questions, not 20 (`rq-unanswerable-12`).
 - [ ] No person has reviewed marking or questions (`eval-results/stage7/OWNER_MARKING_SHEET.csv`); marking target Q9 not met.

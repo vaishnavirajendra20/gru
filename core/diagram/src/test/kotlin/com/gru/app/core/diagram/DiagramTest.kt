@@ -73,6 +73,23 @@ class DiagramTest {
     }
 
     @Test
+    fun `a process that stops half way is refused`() {
+        val start = DiagramNode("a", "Start", NodeType.START)
+        val step = DiagramNode("b", "Heat", NodeType.STEP)
+        val end = DiagramNode("c", "End", NodeType.END)
+        val link = DiagramEdge("e", "a", "b", Relation.PRECEDES, sources = listOf(source))
+        val chart = Diagram("x", DiagramType.FLOWCHART, "T", listOf(start, step, end), listOf(link))
+        assertTrue(problems(chart).any { "nowhere" in it })
+        assertEquals(emptyList<String>(), problems(chart.copy(edges = listOf(link, link.copy(id = "f", from = "b", to = "c")))))
+    }
+
+    @Test
+    fun `a process is followed from one piece of the file into the next`() {
+        val pieces = listOf(passage("First, weigh it. Then heat it."), Passage("d", 1, "c2", "Finally, weigh it again."))
+        assertEquals(3, Sequences.steps(pieces).size)
+    }
+
+    @Test
     fun `dated sentences become a timeline in order`() {
         val passages = listOf(passage("Rutherford found the nucleus in 1911. Thomson found the electron in 1897."))
         val made = Builders.build(DiagramType.TIMELINE, "Atoms", passages, Extractor.read(passages))!!.diagram

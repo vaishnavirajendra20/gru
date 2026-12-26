@@ -224,7 +224,9 @@ object Builders {
         var before: String? = null
         events.take(MOST_EVENTS).forEachIndexed { index, event ->
             val source = listOf(sourceOf(event.passage, event.sentence))
-            val id = draft.node("t$index", "${event.year}: ${event.text}", NodeType.STEP, event.sentence, source)
+            // The year leads the box, so it is not said again inside it.
+            val what = event.text.replace(Regex("\\s+in ${event.year}\\b"), "").trimEnd('.')
+            val id = draft.node("t$index", "${event.year}: $what", NodeType.STEP, event.sentence, source)
             before?.let { draft.link(it, id, Relation.PRECEDES, sources = source) }
             before = id
         }

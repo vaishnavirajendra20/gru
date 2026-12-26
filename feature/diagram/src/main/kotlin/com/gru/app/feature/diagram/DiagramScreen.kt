@@ -37,6 +37,7 @@ import com.gru.app.core.diagram.DiagramJson
 import com.gru.app.core.diagram.layout
 import com.gru.app.core.model.Diagram
 import com.gru.app.core.model.DiagramSource
+import com.gru.app.core.model.DiagramType
 import java.io.ByteArrayOutputStream
 
 /** One diagram: drawn, or as a list for a screen reader. */
@@ -62,7 +63,8 @@ fun DiagramScreen(
             colors.outline.toArgb(),
             colors.primary.toArgb(),
         )
-    val painter = remember(palette) { Painter(palette) { edge -> linkWords(edge, context::getString) } }
+    val square = diagram.type == DiagramType.FLOWCHART || diagram.type == DiagramType.TIMELINE
+    val painter = remember(palette, square) { Painter(palette, square) { edge -> linkWords(edge, context::getString) } }
     Column(Modifier.fillMaxSize().safeDrawingPadding()) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             TextButton(onClick = onBack) { Text(stringResource(R.string.diagram_back)) }

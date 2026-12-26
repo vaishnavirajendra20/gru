@@ -175,7 +175,7 @@ Gate status: NOT PASSED
 | 9.1 | Concept and relationship extraction | DONE | Ideas and links read from passages by rules, each with its sentence. On agent-labelled documents not used for the rules: 59% of found links right, 47% of stated links found (first run). No expert check (HG-EXPERT). |
 | 9.2 | Structured diagram schema | DONE | Format 1 with JSON Schema, checks that stop a broken diagram reaching the screen, builders by rules for six kinds, model links kept only with their sentence. Unit tests on the six seed documents. |
 | 9.3 | Mind maps and concept maps | DONE | Mind and concept maps drawn natively with zoom, pan, list view, links back to the source sentence, save as PNG/PDF/JSON and into a notebook. Tried on the emulator only; tablet smoothness not measured (HG-DEVICE). |
-| 9.4 | Flowcharts and process diagrams | TODO | |
+| 9.4 | Flowcharts and process diagrams | DONE | Steps, choices, start and end, timelines; square links; a process drawn from start to end must reach it, checked before drawing. Read from written-out wording only; loops are not drawn. |
 | 9.5 | Cause-and-effect and comparison diagrams | TODO | |
 | 9.6 | Diagram interaction | TODO | |
 | 9.7 | Local speech-to-text | TODO | |
