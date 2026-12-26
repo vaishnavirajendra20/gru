@@ -951,3 +951,9 @@ Date: 2026-12-26 | Part: 10.2 | Status: accepted
 - One migration adds all of Stage 10's tables (goals, concepts and their sources and links, evidence, revision).
 - The record is gathered from what is already kept (reading place, chats, tutor problems, marked tests) by `Learning.refresh`, rather than written from each screen; rows are added once and what the student removes is flagged, not deleted, so it is not gathered again.
 - A topic is an idea the file's own wording defines or links (the Stage 9 rules), not every word of a question.
+
+## D-108 - Mastery rules
+Date: 2026-12-26 | Part: 10.3 | Status: accepted
+- Reading and asking stop at "studied". A full answer of the student's own, or two right picks, without help, is needed for "shown on your own"; two different kinds with one at application level or higher for "new setting". Self-marked cards never count as shown.
+- A later wrong answer, or 30 days (60 for "new setting") without one, asks for revision.
+- The numbers are choices, not measurements. On simulated answers they matter: changing the right-answer share or the gap moves about a quarter of borderline cases (`docs/eval-results/stage10/mastery-sensitivity.txt`). No educator has reviewed them (HG-EXPERT skipped: no testing with people).

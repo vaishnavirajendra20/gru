@@ -25,4 +25,12 @@
     <string name="progress_right">right: %1$d, without help: %2$d</string>
     <string name="progress_seems_hard">Guess: this seems hard, as two of your last three answers were mostly wrong.</string>
     <string name="progress_forget">Forget what was noted</string>
+    <string name="progress_state_none">Not met yet</string>
+    <string name="progress_state_encountered">Come across: it is on pages you reached</string>
+    <string name="progress_state_studied">Studied: you asked or tried, with no right answer yet</string>
+    <string name="progress_state_helped">Practised with help: no full answer of your own yet</string>
+    <string name="progress_state_alone">Shown on your own: a right answer without help</string>
+    <string name="progress_state_new_context">Shown in a new setting: right without help in different kinds of question</string>
+    <string name="progress_state_slipped">Needs revision: a later answer was wrong</string>
+    <string name="progress_state_stale">Needs revision: not shown for a while</string>
 </resources>

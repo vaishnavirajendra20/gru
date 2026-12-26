@@ -15,6 +15,7 @@ const val RIGHT = 0.8f
 data class Topic(
     val concept: StudyConcept,
     val evidence: List<Evidence>,
+    val mastery: Mastery,
 ) {
     val read = evidence.count { it.source == EvidenceSource.READ }
     val asked = evidence.count { it.source == EvidenceSource.ASKED }
@@ -33,8 +34,12 @@ object Profile {
     fun topics(
         concepts: List<StudyConcept>,
         evidence: List<Evidence>,
+        now: Long,
     ): List<Topic> {
         val by = evidence.filterNot { it.removed }.groupBy { it.conceptId }
-        return concepts.mapNotNull { concept -> by[concept.id]?.let { Topic(concept, it) } }.sortedByDescending { it.lastSeen }
+        return concepts
+            .mapNotNull { concept ->
+                by[concept.id]?.let { Topic(concept, it, mastery(it, now)) }
+            }.sortedByDescending { it.lastSeen }
     }
 }

@@ -55,8 +55,8 @@ class CollectorTest {
             share: Float,
             removed: Boolean = false,
         ) = Evidence("mass", EvidenceSource.TEST, id, id.toLong(), share = share, removed = removed)
-        assertFalse(Profile.topics(concepts, listOf(answer("1", 0f))).single().seemsHard)
-        assertTrue(Profile.topics(concepts, listOf(answer("1", 0f), answer("2", 0.2f), answer("3", 1f))).single().seemsHard)
-        assertTrue(Profile.topics(concepts, listOf(answer("1", 1f, removed = true))).isEmpty())
+        assertFalse(Profile.topics(concepts, listOf(answer("1", 0f)), 9).single().seemsHard)
+        assertTrue(Profile.topics(concepts, listOf(answer("1", 0f), answer("2", 0.2f), answer("3", 1f)), 9).single().seemsHard)
+        assertTrue(Profile.topics(concepts, listOf(answer("1", 1f, removed = true)), 9).isEmpty())
     }
 }

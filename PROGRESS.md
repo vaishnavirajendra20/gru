@@ -190,7 +190,7 @@ Gate status: NOT PASSED
 |---|---|---|---|
 | 10.1 | Durable preference memory and memory controls (backup included) | DONE | Backup and restore (checked, optional passphrase, applied at restart), memory and privacy screen, memory export. Round trip tested on the emulator; no real device (Q-055). |
 | 10.2 | Learning profile | DONE | Goals (student-supplied), topics from files with counted evidence, guesses labelled; Home, Progress and revision. Unit and migration tests; emulator only. |
-| 10.3 | Concept mastery evidence | TODO | |
+| 10.3 | Concept mastery evidence | DONE | Evidence records and transparent mastery states with the rule shown; simulated students and a sensitivity check. No educator review (owner decision). |
 | 10.4 | Misconception history | TODO | |
 | 10.5 | Concept relationship graph | TODO | |
 | 10.6 | Revision scheduler | TODO | |

@@ -71,7 +71,7 @@ class ProgressViewModel
         private fun change(action: suspend () -> Unit) {
             viewModelScope.launch(Dispatchers.Default) {
                 action()
-                val topics = Profile.topics(learning.store.concepts(), learning.store.evidence())
+                val topics = Profile.topics(learning.store.concepts(), learning.store.evidence(), System.currentTimeMillis())
                 mutable.value = ProgressState(false, learning.store.goals(), topics)
             }
         }
