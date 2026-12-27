@@ -1,5 +1,6 @@
 package com.gru.app.feature.library
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.gestures.detectDragGestures
@@ -14,6 +15,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -22,7 +24,10 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -44,6 +49,10 @@ internal fun ScanScreen(
     onPhoto: () -> Unit,
 ) {
     val name = stringResource(R.string.library_scan_name)
+    var leaving by rememberSaveable { mutableStateOf(false) }
+    val leave = { if (state.pages.isEmpty()) viewModel.cancel() else leaving = true }
+    BackHandler(onBack = leave)
+    if (leaving) Discard(onKeep = { leaving = false }, onThrow = viewModel::cancel)
     Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         Column(
             modifier = Modifier.safeDrawingPadding().padding(24.dp),
@@ -74,11 +83,25 @@ internal fun ScanScreen(
                     Button(onClick = { viewModel.finish(name) }, enabled = !state.busy && state.pages.isNotEmpty()) {
                         Text(stringResource(R.string.library_scan_done))
                     }
-                    TextButton(onClick = viewModel::cancel) { Text(stringResource(R.string.library_cancel)) }
+                    TextButton(onClick = leave) { Text(stringResource(R.string.library_cancel)) }
                 }
             }
         }
     }
+}
+
+@Composable
+private fun Discard(
+    onKeep: () -> Unit,
+    onThrow: () -> Unit,
+) {
+    AlertDialog(
+        onDismissRequest = onKeep,
+        title = { Text(stringResource(R.string.library_scan_discard_title)) },
+        text = { Text(stringResource(R.string.library_scan_discard_note)) },
+        confirmButton = { TextButton(onClick = onThrow) { Text(stringResource(R.string.library_scan_throw)) } },
+        dismissButton = { TextButton(onClick = onKeep) { Text(stringResource(R.string.library_scan_keep)) } },
+    )
 }
 
 /** The outline of the page; dragging moves the nearest corner. */

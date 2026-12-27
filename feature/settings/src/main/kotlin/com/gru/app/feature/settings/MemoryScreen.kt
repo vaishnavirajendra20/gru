@@ -43,6 +43,8 @@ fun MemoryScreen(
     val files by model.files.collectAsStateWithLifecycle()
     val saved by model.saved.collectAsStateWithLifecycle()
     var removing by remember { mutableStateOf<Document?>(null) }
+    // What a tap would delete, held until it is agreed to.
+    var confirming by remember { mutableStateOf<Pair<String, () -> Unit>?>(null) }
     val export =
         rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
             if (uri != null) model.export(uri)
@@ -63,7 +65,7 @@ fun MemoryScreen(
                 item {
                     TextButton(onClick = { export.launch("gru-memory.json") }) { Text(stringResource(R.string.memory_export)) }
                     if (saved) Text(stringResource(R.string.memory_exported))
-                    TextButton(onClick = model::deleteAll) { Text(stringResource(R.string.memory_delete_all)) }
+                    DeleteAll { confirming = it to model::deleteAll }
                 }
             }
             item {
@@ -72,27 +74,65 @@ fun MemoryScreen(
             }
             item {
                 Section(R.string.memory_files_title)
-                TextButton(onClick = { model.clearChats(null) }) { Text(stringResource(R.string.memory_clear_general)) }
+                val note = stringResource(R.string.memory_confirm_general)
+                TextButton(onClick = { confirming = note to { model.clearChats(null) } }) {
+                    Text(stringResource(R.string.memory_clear_general))
+                }
             }
             items(files, key = { "file-" + it.id }) { file ->
-                File(file, { model.clearChats(file.id) }) { removing = file }
+                val note = stringResource(R.string.memory_confirm_file, file.title)
+                File(file, { confirming = note to { model.clearChats(file.id) } }) { removing = file }
             }
         }
     }
-    removing?.let { file ->
-        AlertDialog(
-            onDismissRequest = { removing = null },
-            title = { Text(stringResource(R.string.memory_remove_title, file.title)) },
-            text = { Text(stringResource(R.string.memory_remove_note)) },
-            confirmButton = {
-                TextButton(onClick = {
-                    model.removeFile(file.id)
-                    removing = null
-                }) { Text(stringResource(R.string.memory_remove)) }
-            },
-            dismissButton = { TextButton(onClick = { removing = null }) { Text(stringResource(R.string.backup_cancel)) } },
-        )
-    }
+    confirming?.let { (note, delete) -> Confirm(note, delete) { confirming = null } }
+    removing?.let { file -> RemoveFile(file, { model.removeFile(file.id) }) { removing = null } }
+}
+
+@Composable
+private fun RemoveFile(
+    file: Document,
+    onRemove: () -> Unit,
+    onDone: () -> Unit,
+) {
+    AlertDialog(
+        onDismissRequest = onDone,
+        title = { Text(stringResource(R.string.memory_remove_title, file.title)) },
+        text = { Text(stringResource(R.string.memory_remove_note)) },
+        confirmButton = {
+            TextButton(onClick = {
+                onRemove()
+                onDone()
+            }) { Text(stringResource(R.string.memory_remove)) }
+        },
+        dismissButton = { TextButton(onClick = onDone) { Text(stringResource(R.string.backup_cancel)) } },
+    )
+}
+
+@Composable
+private fun Confirm(
+    note: String,
+    onDelete: () -> Unit,
+    onDone: () -> Unit,
+) {
+    AlertDialog(
+        onDismissRequest = onDone,
+        title = { Text(stringResource(R.string.memory_confirm_title)) },
+        text = { Text(note) },
+        confirmButton = {
+            TextButton(onClick = {
+                onDelete()
+                onDone()
+            }) { Text(stringResource(R.string.memory_delete)) }
+        },
+        dismissButton = { TextButton(onClick = onDone) { Text(stringResource(R.string.backup_cancel)) } },
+    )
+}
+
+@Composable
+private fun DeleteAll(onAsk: (note: String) -> Unit) {
+    val note = stringResource(R.string.memory_confirm_all)
+    TextButton(onClick = { onAsk(note) }) { Text(stringResource(R.string.memory_delete_all)) }
 }
 
 @Composable

@@ -12,6 +12,7 @@ import com.gru.app.core.ingestion.DocumentImporter
 import com.gru.app.core.model.Document
 import com.gru.app.core.model.MemoryRecord
 import com.gru.app.core.model.Provenance
+import com.gru.app.core.model.SessionChats
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
@@ -32,6 +33,7 @@ class MemoryViewModel
         private val conversations: ConversationStore,
         private val importer: DocumentImporter,
         @ApplicationContext private val context: Context,
+        private val open: SessionChats,
     ) : ViewModel() {
         private val listed = MutableStateFlow(emptyList<Document>())
         val files: StateFlow<List<Document>> = listed.asStateFlow()
@@ -64,6 +66,7 @@ class MemoryViewModel
         /** Null clears the chats that are about no particular file. */
         fun clearChats(documentId: String?) =
             change {
+                documentId?.let(open::forget)
                 conversations.conversations().filter { it.documentId == documentId }.forEach { conversations.delete(it.id) }
             }
 

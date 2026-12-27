@@ -62,9 +62,12 @@ fun List<ChatTurn>.exchanges(): List<Exchange> =
  */
 class ReaderChat(
     private val scope: CoroutineScope,
+    /** Turns from an earlier visit to the file. */
+    earlier: List<ChatTurn> = emptyList(),
     private val answer: suspend (ChatTurn) -> GroundedResult,
 ) {
-    private val mutable = MutableStateFlow(emptyList<ChatTurn>())
+    // A reply that was still being made when the file was left can be asked for again.
+    private val mutable = MutableStateFlow(earlier.map { if (it.running) it.copy(stopped = true) else it })
     val turns: StateFlow<List<ChatTurn>> = mutable.asStateFlow()
     private var job: Job? = null
 
@@ -101,11 +104,12 @@ class ReaderChat(
         question: String,
         help: HelpMove? = null,
         tried: String? = null,
-    ) {
-        if (question.isBlank() || running) return
+    ): Boolean {
+        if (question.isBlank() || running) return false
         val words = attached.value
         detach()
         begin(ChatTurn(question.trim(), about = words, help = help, tried = tried))
+        return true
     }
 
     /** An action on selected words. It takes the place of a reply still being made. */

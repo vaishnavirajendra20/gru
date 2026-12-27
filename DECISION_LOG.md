@@ -1029,3 +1029,12 @@ Date: 2026-12-26 | Part: 11.5 | Status: accepted, values DRAFT
 Date: 2026-12-26 | Part: 11.1 | Status: accepted
 - The line-by-line step checker met "4" first and asked for an equation, so the calculation that judges a final answer never ran. The emulator round found it.
 - When the checker cannot judge a single line that is just a number, calculation judges it; anything else still gets the checker's question.
+
+## D-122 - Behaviour changes made while fixing the bug hunt
+Date: 2026-12-28 | Part: 11.6 | Status: accepted by default, owner to review
+- Marking: an answer is read as the number it arrives at, with its sign and unit. One root of a quadratic is "there is another", not wrong. Rounding is accepted to the places written. Writing the question out again does not finish it.
+- Written answers: a different number, or a word of an opposite pair, is marked as not agreeing.
+- "Test me" on selected words makes practice questions from them; "Visualize" draws a diagram of their page.
+- A prepared restore is dropped when the backup screen is left without restarting.
+- A file's chat is kept while the app runs, not on disk.
+- What cannot be undone takes a second tap or a dialog.

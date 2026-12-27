@@ -23,6 +23,9 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
@@ -136,8 +139,10 @@ private fun ReminderSwitch(
     on: Boolean,
     onChange: (Boolean) -> Unit,
 ) {
+    var refused by rememberSaveable { mutableStateOf(false) }
     val ask =
         rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            refused = !granted
             if (granted) onChange(true)
         }
     val change = { wanted: Boolean ->
@@ -158,6 +163,7 @@ private fun ReminderSwitch(
         }
         Switch(on, onCheckedChange = null)
     }
+    if (refused && !on) Text(stringResource(R.string.revision_remind_refused), color = MaterialTheme.colorScheme.error)
 }
 
 private fun text(reason: Reason) =

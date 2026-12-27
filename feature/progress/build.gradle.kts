@@ -5,6 +5,7 @@ plugins {
 }
 
 dependencies {
+    implementation(project(":ui:common"))
     implementation(project(":core:database"))
     implementation(project(":core:learning"))
     implementation(project(":core:model"))

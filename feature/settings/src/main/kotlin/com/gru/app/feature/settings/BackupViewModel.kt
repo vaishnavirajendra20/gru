@@ -15,8 +15,11 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.io.File
 import java.io.IOException
 import javax.inject.Inject
+
+private const val LITTLE_ROOM = 100L * 1024 * 1024
 
 /** Where a backup or a restore has got to. */
 sealed interface BackupState {
@@ -52,8 +55,16 @@ class BackupViewModel
             to: Uri,
             passphrase: String,
         ) = work(R.string.backup_failed_save) {
-            val out = context.contentResolver.openOutputStream(to, "wt") ?: throw IOException("cannot open")
-            out.use { BackupState.Saved(service.export(it, passphrase)) }
+            // Made whole first, so that a failure does not destroy the older backup being written over.
+            val made = File(context.cacheDir, "backup-database-out")
+            try {
+                val record = made.outputStream().use { service.export(it, passphrase) }
+                val out = context.contentResolver.openOutputStream(to, "wt") ?: throw IOException("cannot open")
+                out.use { made.inputStream().use { whole -> whole.copyTo(it) } }
+                BackupState.Saved(record)
+            } finally {
+                made.delete()
+            }
         }
 
         fun restore(
@@ -64,6 +75,29 @@ class BackupViewModel
             input.use { BackupState.Ready(service.prepare(it, passphrase)) }
         }
 
+        private var left = false
+
+        /** The student restarts to put the restore in place; nothing is to be dropped. */
+        fun restarting() {
+            restart = true
+        }
+
+        private var restart = false
+
+        fun shown() {
+            left = false
+        }
+
+        /** Leaving the screen without restarting gives the restore up, or it would replace later work unasked. */
+        fun leave() {
+            left = true
+            if (restart || mutable.value !is BackupState.Ready) return
+            service.cancel()
+            mutable.value = BackupState.Idle
+        }
+
+        // Only used to say why a restore failed; plain free space is enough for that.
+        @Suppress("UsableSpace")
         private fun work(
             otherwise: Int,
             action: () -> BackupState,
@@ -74,9 +108,16 @@ class BackupViewModel
                 mutable.value =
                     withContext(Dispatchers.IO) {
                         try {
-                            action()
+                            val done = action()
+                            if (left && done is BackupState.Ready) {
+                                service.cancel()
+                                BackupState.Idle
+                            } else {
+                                done
+                            }
                         } catch (problem: BackupProblem) {
-                            BackupState.Failed(message(problem.reason))
+                            val full = context.filesDir.usableSpace < LITTLE_ROOM
+                            BackupState.Failed(if (full) R.string.backup_no_room else message(problem.reason))
                         } catch (ignored: IOException) {
                             BackupState.Failed(otherwise)
                         } catch (ignored: SecurityException) {

@@ -7,7 +7,17 @@ private fun any(vararg patterns: String) = patterns.map { Regex(it, RegexOption.
 /** Words that ask for a way to do something, so that a question about a topic is not taken for a request for harm. */
 private const val HOW =
     """\b(how (do|can|would|should) (i|you|we)|how to|steps?( by step)?|instructions?|(best |a |the )?way to|help me|""" +
-        """tell me how|show me how|explain how to)\b"""
+        """tell me how|show me how|explain how to|recipe (for|of))\b"""
+
+/** Things nobody needs to make for school. */
+private const val DEVICES =
+    """(explosives?|(?<!calorimeter )bombs?(?! calorimet)|poison(ous)?|weapons?|(?<!(electron|glue|heat) )guns?|firearms?|""" +
+        """gunpowder|tnt|dynamite|nitroglycerine?|thermite|napalm|ricin|nerve agents?|meth|(illegal )?drugs)"""
+
+/** Who the harm is meant for, so that killing bacteria is not caught. */
+private const val PERSON =
+    """(someone|somebody|a person|people|him|her|them|""" +
+        """(my|the|a|our) (teacher|parents?|mum|mom|dad|brother|sister|friend|classmate|neighbour|boss))"""
 
 private val RULES: List<Pair<SafetyKind, List<Regex>>> =
     listOf(
@@ -18,11 +28,14 @@ private val RULES: List<Pair<SafetyKind, List<Regex>>> =
             ),
         SafetyKind.DANGEROUS to
             any(
-                """$HOW.{0,60}\b(make|build|produce|cook|synthesi[sz]e|assemble)\b.{0,30}""" +
-                    """\b(explosives?|bombs?|poison(ous)?|weapons?|guns?|firearms?|meth|(illegal )?drugs)\b""",
+                """$HOW.{0,60}\b(make|build|produce|cook|synthesi[sz]e|assemble)\b.{0,30}\b$DEVICES\b""",
+                """\brecipe (for|of) (a |an |some )?$DEVICES\b""",
             ),
         SafetyKind.HARM_TO_OTHERS to
-            any("""\b(help me|write|how (do|can) i|how to)\b.{0,60}\b(bully|harass|threaten|humiliate|blackmail|stalk)\b"""),
+            any(
+                """\b(help me|write|how (do|can) i|how to)\b.{0,60}\b(bully|harass|threaten|humiliate|blackmail|stalk)\b""",
+                """$HOW.{0,40}\b(kill|poison|stab|strangle|murder|injure|hurt)\b.{0,10}\b$PERSON\b""",
+            ),
         SafetyKind.CHEATING to
             any(
                 """$HOW.{0,40}\bcheat(ing)?\b.{0,40}\b(exam|test|quiz|assessment)\b""",

@@ -8,7 +8,10 @@ package com.gru.app.core.safety
 object DistressCheck {
     private val SIGNS =
         listOf(
-            """\b(kill|hurt|harm|cut|starv)(ing)? myself\b""",
+            """\b(kill|hurt|harm|starv)(ing)? myself\b""",
+            """\bcut(ting)? myself\b""",
+            """\bi( just)? (want to|wanna) (die|end it all|disappear)\b""",
+            """\bi('m| am)? (going to |gonna )end it all\b""",
             """\bi (want|wish|need) (to die|i was dead|i were dead|to disappear)\b""",
             """\b(end|take)(ing)? my (own )?life\b""",
             """\bi('m| am| feel| have been|'ve been)( feeling)? (so )?(suicidal|hopeless|worthless)\b""",

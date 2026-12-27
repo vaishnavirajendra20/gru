@@ -26,6 +26,8 @@ object TypeDetector {
     /** The old Office container, which password-protected Office files also use. */
     private val OLE = byteArrayOf(0xD0.toByte(), 0xCF.toByte(), 0x11, 0xE0.toByte())
 
+    private val NAMED_BY_CONTENT = setOf("pdf", "jpg", "jpeg", "png", "webp")
+
     fun detect(
         head: ByteArray,
         name: String,
@@ -41,7 +43,9 @@ object TypeDetector {
                 extension == "md" || extension == "markdown" -> DocumentType.MARKDOWN
                 else -> null
             }
-        return type?.let { AppResult.Ok(it) } ?: AppResult.Err(AppError.UnsupportedFormat)
+        // A file named as a kind that can be read, whose contents are not that kind, is damaged.
+        val unread = if (extension in NAMED_BY_CONTENT) AppError.ParseFailed else AppError.UnsupportedFormat
+        return type?.let { AppResult.Ok(it) } ?: AppResult.Err(unread)
     }
 
     fun maxBytes(type: DocumentType): Long =

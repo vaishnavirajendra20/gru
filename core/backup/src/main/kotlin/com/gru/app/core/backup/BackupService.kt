@@ -1,6 +1,7 @@
 package com.gru.app.core.backup
 
 import android.content.Context
+import android.database.SQLException
 import androidx.core.content.edit
 import com.gru.app.core.database.DatabaseCopy
 import com.gru.app.core.storage.PendingRestore
@@ -36,7 +37,11 @@ class BackupService(
             BackupWriter(out, passphrase).use { writer ->
                 val database = File(files, DatabaseCopy.PATH)
                 if (database.isFile) {
-                    DatabaseCopy.snapshot(database, copy)
+                    try {
+                        DatabaseCopy.snapshot(database, copy)
+                    } catch (e: SQLException) {
+                        throw IOException("the database could not be copied", e)
+                    }
                     writer.file(DatabaseCopy.PATH, copy)
                 }
                 val areas = (ALWAYS + files.list().orEmpty()).distinct().filterNot { it in LEFT_OUT }
@@ -83,6 +88,9 @@ class BackupService(
             pending.discard()
             throw damaged(e)
         }
+
+    /** Drops a prepared restore that the student did not go through with. */
+    fun cancel() = pending.discard()
 
     /** Puts a prepared restore in place. Call at start-up before anything opens the database or the files. */
     fun applyPending(): Boolean =

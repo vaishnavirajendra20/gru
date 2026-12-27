@@ -66,7 +66,10 @@ fun DiagramsScreen(
             Text(stringResource(R.string.diagrams_title), style = MaterialTheme.typography.headlineSmall)
         }
         if (adding) {
-            NewDiagram(state, onMake = viewModel::make, onCancel = { adding = false })
+            NewDiagram(state, onMake = viewModel::make, onCancel = {
+                viewModel.stop()
+                adding = false
+            })
         } else {
             Button(onClick = { adding = true }) { Text(stringResource(R.string.diagrams_new)) }
             if (state.saved.isEmpty()) Text(stringResource(R.string.diagrams_none))

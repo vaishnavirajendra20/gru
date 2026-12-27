@@ -1,6 +1,6 @@
 # Licence inventory (Part 1.8, T1.8.6)
 
-Updated 2026-12-26. Libraries are listed automatically in `dependencies.md` (`tools\check.ps1`, denylist in `tools/licence_denylist.txt`). This file covers what that report cannot see: models, voices, engines and assets. "Card" means the licence tag or card was read, not the LICENSE file. **No model file is bundled; the app's catalogue lists Qwen3 0.6B only (D-021).**
+Updated 2026-12-28. Libraries are listed automatically in `dependencies.md` (`tools\check.ps1`, denylist in `tools/licence_denylist.txt`). This file covers what that report cannot see: models, voices, engines and assets. "Card" means the licence tag or card was read, not the LICENSE file. **No model file is bundled. The models the app accepts are listed in `docs/models/CATALOGUE.md`.**
 
 | Component | Status | Licence | Commercial use | Redistribute | Attribution / conditions | Checked |
 |---|---|---|---|---|---|---|

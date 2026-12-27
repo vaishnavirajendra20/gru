@@ -38,7 +38,8 @@ internal fun Guided(
         } else {
             stringResource(R.string.chat_hint_level, result.level)
         }
-    Text(heading, style = MaterialTheme.typography.labelMedium)
+    // Level 0 is not a hint at all: practice questions or a note that a diagram was drawn.
+    if (result.level > 0) Text(heading, style = MaterialTheme.typography.labelMedium)
     result.checked?.let { Checked(it) }
     MathText(result.text)
     // The badge covers the answer only, so a written solution with numbers says so either way.

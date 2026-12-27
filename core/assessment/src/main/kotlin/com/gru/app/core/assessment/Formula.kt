@@ -8,7 +8,9 @@ import com.gru.app.core.verification.MathResult
 import com.gru.app.core.verification.shown
 import com.gru.app.core.verification.significant
 
-private val RELATION = Regex("\\b([A-Za-z]) ?= ?([A-Za-z]) ?([*×/÷]) ?([A-Za-z])\\b")
+// Only the whole of a relation: the "E = m*c" of "E = m*c^2" says something else.
+private val RELATION =
+    Regex("\\b([A-Za-z]) ?= ?([A-Za-z]) ?([*×/÷]) ?([A-Za-z])(?![A-Za-z0-9_(])(?!\\s*[\\^*×/÷²³])(?!\\s*[+\\-]\\s*\\w)")
 private const val FIGURES = 3
 private val VALUES = listOf(2, 3, 4, 5, 6, 8)
 

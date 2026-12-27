@@ -11,6 +11,8 @@ private const val STAGING = "restore-staging"
 private const val FILES = "files"
 private const val EXTRAS = "extras"
 private const val READY = "ready"
+private const val SPARE_BYTES = 50L * 1024 * 1024
+private const val CHUNK = 64 * 1024
 
 /**
  * A restore in two halves. The files of a backup are first put beside the app's own, and nothing changes until
@@ -84,11 +86,32 @@ class PendingRestore(
         val digest = MessageDigest.getInstance("SHA-256")
         val bytes =
             FileOutputStream(target).use { output ->
-                val copied = DigestInputStream(source, digest).copyTo(output)
+                val copied = copyLeavingRoom(DigestInputStream(source, digest), output)
                 output.fd.sync()
                 copied
             }
         return digest.digest().joinToString("") { "%02x".format(it) } to bytes
+    }
+
+    /**
+     * Stops before a huge or hostile backup has filled the device. Plain free space is the floor: allocatable bytes
+     * counts cache that may not be freed in time.
+     */
+    @Suppress("UsableSpace")
+    private fun copyLeavingRoom(
+        source: InputStream,
+        output: FileOutputStream,
+    ): Long {
+        val buffer = ByteArray(CHUNK)
+        var total = 0L
+        var read = source.read(buffer)
+        while (read >= 0) {
+            if (root.usableSpace < SPARE_BYTES) throw IOException("no room for the restore")
+            output.write(buffer, 0, read)
+            total += read
+            read = source.read(buffer)
+        }
+        return total
     }
 
     private fun inside(

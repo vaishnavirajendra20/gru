@@ -79,10 +79,13 @@ fun AppNavHost(
             ?.destination
             ?.route
     val go = { to: Destination ->
-        navController.navigate(to.route) {
-            popUpTo(Routes.HOME) { saveState = true }
-            launchSingleTop = true
-            restoreState = true
+        // Home is under everything else: going there is going back, not restoring what was opened from it.
+        if (to.route != Routes.HOME || !navController.popBackStack(Routes.HOME, inclusive = false)) {
+            navController.navigate(to.route) {
+                popUpTo(Routes.HOME) { saveState = true }
+                launchSingleTop = true
+                restoreState = true
+            }
         }
     }
     val latest by rememberUpdatedState(go)

@@ -11,6 +11,7 @@ dependencies {
     implementation(project(":core:reliability"))
     implementation(project(":core:memory"))
     implementation(project(":core:safety"))
+    implementation(project(":core:teaching"))
     implementation(project(":core:voice"))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.hilt.navigation.compose)

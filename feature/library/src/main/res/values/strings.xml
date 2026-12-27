@@ -38,7 +38,7 @@
     <string name="library_keep">Keep</string>
     <string name="library_remove_warning">Remove \"%1$s\" and its text from the app? The file you imported from is not touched.</string>
     <string name="library_error_format">This kind of file cannot be imported. PDF, pictures, text, Markdown, Word (.docx) and slides (.pptx) can.</string>
-    <string name="library_error_large">This file is too large or has too many pages.</string>
+    <string name="library_error_large">This file is too large or has too many pages. The most is 100 MB for a PDF, 50 MB for Word and slides, 30 MB for a picture, 5 MB for text, and 2000 pages.</string>
     <string name="library_error_protected">This file is protected by a password, or is in an old Office format. Save an unprotected .pdf, .docx or .pptx copy and import that.</string>
     <string name="library_error_damaged">This file could not be read. It may be damaged or empty.</string>
     <string name="library_error_storage">Not enough free space on this device.</string>
@@ -81,6 +81,20 @@
     <string name="library_exported">Exported.</string>
     <string name="library_export_failed">The export could not be written.</string>
     <string name="library_not_in_questions">Not used in questions</string>
-    <string name="library_remove_counts">Deleted with it: the stored copy, its text (pages: %1$d), passages: %2$d, search vectors: %3$d, its contents list and summary.</string>
-    <string name="library_remove_kept">Your conversations are not deleted. Files you exported stay where you saved them.</string>
+    <string name="library_remove_counts">Deleted with it: the stored copy, its text (pages: %1$d), its search index (passages: %2$d, entries: %3$d), its contents list and summary.</string>
+    <string name="library_remove_kept">Also deleted: your highlights and notes on it, its revision cards (ones you wrote too) and its progress. Your conversations and saved tests stay. Files you exported stay where you saved them.</string>
+    <string name="library_scan_discard_title">Throw the scan away?</string>
+    <string name="library_scan_discard_note">The pages photographed so far are lost.</string>
+    <string name="library_scan_keep">Keep scanning</string>
+    <string name="library_scan_throw">Throw away</string>
+    <plurals name="library_folder_cut">
+        <item quantity="one">Only the first %1$d file of that folder was added. Import the rest from a smaller folder.</item>
+        <item quantity="other">Only the first %1$d files of that folder were added. Import the rest from a smaller folder.</item>
+    </plurals>
+    <string name="library_type_pdf">PDF</string>
+    <string name="library_type_picture">Picture</string>
+    <string name="library_type_text">Text</string>
+    <string name="library_type_markdown">Markdown</string>
+    <string name="library_type_word">Word</string>
+    <string name="library_type_slides">Slides</string>
 </resources>

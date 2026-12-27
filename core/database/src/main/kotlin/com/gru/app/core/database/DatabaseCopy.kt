@@ -12,6 +12,7 @@ object DatabaseCopy {
     /** Where the database sits inside the app's files. */
     const val PATH = "database/gru.db"
     const val SCHEMA = 21
+    private const val BUSY_MILLIS = 15_000
 
     /** A whole, consistent copy of [database] in the new file [into], safe while the app is writing. */
     fun snapshot(
@@ -20,7 +21,11 @@ object DatabaseCopy {
     ) {
         into.parentFile?.mkdirs()
         into.delete()
-        open(database) { it.execSQL("VACUUM INTO '${into.absolutePath.replace("'", "''")}'") }
+        open(database) {
+            // The app may be in the middle of writing: wait for it instead of failing at once.
+            it.execSQL("PRAGMA busy_timeout = $BUSY_MILLIS")
+            it.execSQL("VACUUM INTO '${into.absolutePath.replace("'", "''")}'")
+        }
     }
 
     /** True when [database] is sound, keeps its own rules and is not from a newer version of the app. */

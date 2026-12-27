@@ -15,8 +15,10 @@ import com.gru.app.core.model.StoredMessage
 import com.gru.app.core.reliability.PromptRunner
 import com.gru.app.core.reliability.PromptSpec
 import com.gru.app.core.reliability.Prompts
+import com.gru.app.core.reliability.StructuredGenerator
 import com.gru.app.core.reliability.batchTokens
 import com.gru.app.core.safety.SafetyCheck
+import com.gru.app.core.teaching.SafetyClassifier
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
@@ -59,7 +61,10 @@ class AskViewModel
         private val runner: PromptRunner,
         private val sessions: SessionManager,
         private val context: ContextBuilder,
+        generator: StructuredGenerator,
     ) : ViewModel() {
+        private val classifier = SafetyClassifier(generator)
+
         private val mutable = MutableStateFlow(AskState())
         val state: StateFlow<AskState> = mutable.asStateFlow()
 
@@ -71,23 +76,30 @@ class AskViewModel
             job = viewModelScope.launch { show(sessions.conversations().firstOrNull()?.id) }
         }
 
-        fun send(question: String) {
-            if (question.isBlank() || mutable.value.running) return
+        /** False when the question was not taken, so that it is not thrown away. */
+        fun send(question: String): Boolean {
+            if (question.isBlank() || mutable.value.running) return false
             // Neither stored nor sent to the model (safety rules, section 3).
             val safety = SafetyCheck.classify(question)
             if (safety != null) {
                 mutable.update { it.copy(phase = AskPhase.DONE, safety = safety, error = null) }
-                return
+                return true
             }
             val previous = job
             mutable.update { it.copy(phase = AskPhase.THINKING, error = null, cutOff = false, safety = null) }
             job =
                 viewModelScope.launch {
                     previous?.join()
+                    // Wording the rules cannot judge gets the model's second look before anything is kept.
+                    if (classifier.doubtful(question) && classifier.distressed(question)) {
+                        mutable.update { it.copy(phase = AskPhase.DONE, safety = SafetyKind.SUPPORT) }
+                        return@launch
+                    }
                     val id = mutable.value.conversationId ?: sessions.start(question).id
                     sessions.add(id, Role.USER, question)
                     reply(id)
                 }
+            return true
         }
 
         /** Keeps what was written so far. */

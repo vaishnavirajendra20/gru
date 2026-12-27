@@ -26,6 +26,10 @@ internal fun tokens(text: String): List<String> = TOKEN.findAll(text.lowercase()
 
 internal fun String.isNumber() = first().isDigit()
 
+private val NEGATIVE = Regex("""(?<![\p{L}\d)])[-−](\d+(?:\.\d+)?)""")
+
+private fun negatives(text: String) = NEGATIVE.findAll(text).map { it.groupValues[1] }.toSet()
+
 private fun mostly(
     words: List<String>,
     source: Set<String>,
@@ -44,6 +48,8 @@ internal fun supported(
 ): Supported? {
     val source = tokens(cited.joinToString(" ")).toSet()
     val asked = tokens(question).filter { it.isNumber() }.toSet()
+    // "-4" is not supported by a passage that only says 4.
+    val below = negatives(cited.joinToString(" ") + " " + question)
     // A small model can go round in circles; a sentence said again adds nothing.
     val all = sentences(answer).distinctBy { tokens(it) }
     val kept =
@@ -53,6 +59,7 @@ internal fun supported(
             val words = tokens(plain.replace(PAGE_NAMED, " "))
             val long = words.filter { !it.isNumber() && it.length >= LONG_WORD }
             words.filter { it.isNumber() }.all { it in source || it in asked } &&
+                below.containsAll(negatives(plain)) &&
                 pages.containsAll(named) &&
                 mostly(long, source) &&
                 mostly(long.filterNot { it in FILLER }, source)

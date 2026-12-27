@@ -144,3 +144,6 @@ Locked backup, learning profile with counted evidence, mastery rules, concept gr
 
 ### 2026-12-26 - Stage 11, Parts 11.1 to 11.6, emulator only
 One-command device queue, model screen with true licences, performance and storage figures, a lost-scan fault and a bare-answer fault fixed, hot-device notice, offline report. No real device tried (D-116 to D-121). Next: 11.7.
+
+## 2026-12-28 - Bug hunt fixes
+Most of `docs/BUG_REPORT.md` fixed (safety wording, marking and maths, ways of losing work, Test and Visualize, screen faults). Each item's status is in the report; behaviour changes are D-122. Emulator only. Not committed.

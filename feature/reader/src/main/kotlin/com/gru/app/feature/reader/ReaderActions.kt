@@ -18,13 +18,17 @@ internal fun actionRequest(
     section = sections.lastOrNull { it.startPage <= selection.page }?.title,
 )
 
+/** Actions that make something instead of answering, and what the chat says was asked. */
+private val MADE =
+    mapOf(StudyAction.TEST to "Ask me questions about this.", StudyAction.VISUALIZE to "Draw this as a diagram.")
+
 /** Puts an action chosen on the page into the chat, which carries it out through the dispatcher. */
 class ChatDispatcher(
     private val chat: ReaderChat,
     private val handles: (StudyAction) -> Boolean = { it.instruction != null },
 ) {
     fun dispatch(request: ActionRequest) {
-        val instruction = request.action.instruction
+        val instruction = request.action.instruction ?: MADE[request.action]
         when {
             request.action == StudyAction.ASK -> {
                 chat.attach(request.text)

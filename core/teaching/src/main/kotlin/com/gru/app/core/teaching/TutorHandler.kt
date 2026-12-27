@@ -1,6 +1,7 @@
 package com.gru.app.core.teaching
 
 import com.gru.app.core.database.AttemptStore
+import com.gru.app.core.model.ErrorType
 import com.gru.app.core.model.HelpMove
 import com.gru.app.core.model.MisconceptionFinding
 import com.gru.app.core.model.SearchHit
@@ -24,7 +25,7 @@ private const val GUIDED = 5
 private const val HINT_TRIES = 2
 
 private val LINE_END = Regex("""\n|;|,\s*(?=then\b)|\bthen\b""")
-private val BARE_NUMBER = Regex("""-?\d+([.,]\d+)?( ?/ ?\d+)?""")
+private val BARE_NUMBER = Regex("""[-−]?\d+([.,]\d+)?( ?/ ?\d+)?""")
 private val SPACE = Regex("""\s+""")
 
 /** A sentence of the file to think about, never one that works the problem. */
@@ -37,6 +38,20 @@ private fun recall(
         if (sentence != null) return HintLadder.recall(sentence) to listOf(AnswerCitation("C1", hit, sentence))
     }
     return HintLadder.recall(null) to emptyList()
+}
+
+/** A question back to the student that does not itself give a result away. */
+private suspend fun strategy(
+    answerer: GroundedAnswerer,
+    context: ActionContext,
+    problem: String,
+): String {
+    repeat(HINT_TRIES) {
+        val made = answerer.answer(problem, context.scope, style = AnswerStyle(Prompts.HINT))
+        val text = (made as? GroundedResult.Answered)?.text ?: return HintLadder.STRATEGY
+        if (text.endsWith("?") && !addsResults(text, problem)) return text
+    }
+    return HintLadder.STRATEGY
 }
 
 /**
@@ -138,12 +153,35 @@ class TutorHandler(
             is StepReport.Unclear -> {
                 // A number on its own is an answer, not a line of working: calculation may still judge it.
                 val answer = lines.singleOrNull()?.takeIf(BARE_NUMBER::matches)
-                answer?.let { calculated(attempt, tried, WorkingCheck.check(attempt.problem, it)) }
-                    ?: GroundedResult.Guided(report.ask, attempt.level)
+                answer?.let { named(attempt, tried, it) } ?: GroundedResult.Guided(report.ask, attempt.level)
             }
 
             null -> {
                 null
+            }
+        }
+    }
+
+    /** [number] read as the value of x, which also judges one root of several. */
+    private suspend fun named(
+        attempt: StudentAttempt,
+        tried: String,
+        number: String,
+    ): GroundedResult? {
+        val report = StepChecker().check(attempt.problem, listOf("x = $number"))
+        return when {
+            report is StepReport.Right && report.complete -> {
+                calculated(attempt, tried, Verdict.Right("calculation gives the same."))
+            }
+
+            // One root of several: true, but not all of it, and nothing to hold against the student.
+            report is StepReport.Wrong && report.type == ErrorType.INCOMPLETE -> {
+                save(attempt)
+                GroundedResult.Guided("That is one answer, checked by calculation. There is another.", attempt.level)
+            }
+
+            else -> {
+                calculated(attempt, tried, WorkingCheck.check(attempt.problem, number))
             }
         }
     }
@@ -251,7 +289,7 @@ class TutorHandler(
             }
 
             STRATEGY -> {
-                strategy(context, problem) to emptyList()
+                strategy(answerer, context, problem) to emptyList()
             }
 
             else -> {
@@ -265,18 +303,6 @@ class TutorHandler(
                 text to solved?.citations.orEmpty()
             }
         }
-
-    private suspend fun strategy(
-        context: ActionContext,
-        problem: String,
-    ): String {
-        repeat(HINT_TRIES) {
-            val made = answerer.answer(problem, context.scope, style = AnswerStyle(Prompts.HINT))
-            val text = (made as? GroundedResult.Answered)?.text ?: return HintLadder.STRATEGY
-            if (text.endsWith("?") && !addsResults(text, problem)) return text
-        }
-        return HintLadder.STRATEGY
-    }
 
     private suspend fun save(attempt: StudentAttempt) {
         if (attempt.documentId.isNotEmpty()) attempts.save(attempt.copy(updatedAt = now()))

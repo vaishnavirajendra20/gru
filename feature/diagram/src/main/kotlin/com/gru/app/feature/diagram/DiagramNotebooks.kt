@@ -1,5 +1,6 @@
 package com.gru.app.feature.diagram
 
+import com.gru.app.core.common.AppResult
 import com.gru.app.core.common.IdGenerator
 import com.gru.app.core.database.NoteBlockStore
 import com.gru.app.core.database.NotebookStore
@@ -28,7 +29,7 @@ class DiagramNotebooks
             val page = store.pages(notebookId).first().lastOrNull() ?: return false
             val id = ids.newId()
             val name = "$notebookId/$id"
-            val written = runCatching { files.write(StorageArea.NOTEBOOKS, name, picture.inputStream()) }.isSuccess
+            val written = files.write(StorageArea.NOTEBOOKS, name, picture.inputStream()) is AppResult.Ok
             if (written) {
                 val after = (blocks.of(page.id).maxOfOrNull { it.position } ?: -1) + 1
                 blocks.save(listOf(NoteBlock(id, page.id, after, BlockKind.IMAGE, image = name)))

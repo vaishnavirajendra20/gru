@@ -35,6 +35,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -74,13 +75,13 @@ fun LibraryScreen(
     var cameraMissing by rememberSaveable { mutableStateOf(false) }
     val photograph = rememberCamera(scanner::photographed) { cameraMissing = true }
     if (scan.open) {
-        BackHandler(onBack = scanner::cancel)
         ScanScreen(scan, scanner, photograph)
         return
     }
     val documents by viewModel.documents.collectAsStateWithLifecycle()
     val jobs by viewModel.jobs.collectAsStateWithLifecycle()
     val notice by viewModel.notice.collectAsStateWithLifecycle()
+    val folderCut by viewModel.cut.collectAsStateWithLifecycle()
     val index by viewModel.index.collectAsStateWithLifecycle()
     val state by browse.state.collectAsStateWithLifecycle()
     val exported by browse.export.collectAsStateWithLifecycle()
@@ -105,10 +106,9 @@ fun LibraryScreen(
                         style = MaterialTheme.typography.headlineMedium,
                     )
                     AddButtons(add, photograph)
-                    if (cameraMissing) {
-                        Text(stringResource(R.string.library_no_camera), color = MaterialTheme.colorScheme.error)
-                    }
+                    if (cameraMissing) NoCamera()
                     notice?.let { Notice(it) }
+                    FolderCut(folderCut)
                     Tools(state, browse, { naming = true }, documents.isNotEmpty(), { export(null) })
                     ExportNotice(exported)
                     IndexNotice(index)
@@ -404,20 +404,7 @@ private fun DocumentCard(
             DocumentLines(document, job)
             FiledLine(filing, state.folders)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                when {
-                    job != null && job.error == null -> {
-                        TextButton(onClick = actions.cancel) { Text(stringResource(R.string.library_cancel)) }
-                    }
-
-                    document.state == DocumentState.FAILED -> {
-                        if (job != null) Button(onClick = actions.retry) { Text(stringResource(R.string.library_retry)) }
-                    }
-
-                    job != null -> {
-                        Button(onClick = actions.retry) { Text(stringResource(R.string.library_retry)) }
-                        TextButton(onClick = actions.cancel) { Text(stringResource(R.string.library_dismiss)) }
-                    }
-                }
+                ImportButtons(document, job, actions)
                 if (document.state == DocumentState.READY) {
                     Button(onClick = actions.open) { Text(stringResource(R.string.library_open)) }
                     if (job == null && document.textPages < document.pageCount) {
@@ -437,6 +424,43 @@ private fun DocumentCard(
     }
     if (asking) RemoveDialog(document, { browse.footprint(document.id) }, { asking = false }, actions.remove)
     if (organising) OrganiseDialog(document.title, filing, state.folders, { organising = false }, browse::file)
+}
+
+@Composable
+private fun NoCamera() {
+    Text(stringResource(R.string.library_no_camera), color = MaterialTheme.colorScheme.error)
+}
+
+@Composable
+private fun FolderCut(cut: Boolean) {
+    if (cut) Text(pluralStringResource(R.plurals.library_folder_cut, MAX_FOLDER_FILES, MAX_FOLDER_FILES))
+}
+
+/** Stopping an import that is running, or trying a failed one again. */
+@Composable
+private fun ImportButtons(
+    document: Document,
+    job: ImportJob?,
+    actions: DocumentActions,
+) {
+    when {
+        job != null && job.error == null -> {
+            TextButton(onClick = actions.cancel) { Text(stringResource(R.string.library_cancel)) }
+        }
+
+        document.state == DocumentState.FAILED -> {
+            if (job != null && canRetry(document.error)) {
+                Button(onClick = actions.retry) { Text(stringResource(R.string.library_retry)) }
+            }
+        }
+
+        job != null -> {
+            if (canRetry(job.error)) {
+                Button(onClick = actions.retry) { Text(stringResource(R.string.library_retry)) }
+            }
+            TextButton(onClick = actions.cancel) { Text(stringResource(R.string.library_dismiss)) }
+        }
+    }
 }
 
 @Composable
@@ -485,6 +509,10 @@ private fun DocumentLines(
         Text(stringResource(messageFor(error)), color = MaterialTheme.colorScheme.error)
     }
 }
+
+/** The same file would fail the same way for these, so trying again is not offered. */
+private fun canRetry(error: AppError?) =
+    error !in setOf(AppError.UnsupportedFormat, AppError.FileTooLarge, AppError.FileProtected, AppError.ParseFailed)
 
 @StringRes
 private fun stepName(stage: ImportStage): Int =

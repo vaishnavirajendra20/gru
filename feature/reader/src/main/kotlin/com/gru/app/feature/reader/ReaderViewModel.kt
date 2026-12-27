@@ -22,6 +22,7 @@ import com.gru.app.core.model.PageBox
 import com.gru.app.core.model.ReadingProgress
 import com.gru.app.core.model.RetrievalScope
 import com.gru.app.core.model.SearchHit
+import com.gru.app.core.model.SessionChats
 import com.gru.app.core.model.SourceRef
 import com.gru.app.core.model.StudyAction
 import com.gru.app.core.model.included
@@ -109,6 +110,7 @@ class ReaderViewModel
         ids: IdGenerator,
         notebooks: NotebookStore,
         noteBlocks: NoteBlockStore,
+        private val history: SessionChats,
     ) : ViewModel() {
         private val documentId: String = checkNotNull(saved[DOCUMENT_ID])
         internal val pages = ReaderPages(store)
@@ -162,7 +164,10 @@ class ReaderViewModel
         /** Documents to open because an answer pointed into them. */
         val open: Flow<String> = elsewhere.receiveAsFlow()
 
-        val chat = ReaderChat(viewModelScope) { turn -> dispatcher.result(contextFor(turn)) }
+        val chat =
+            ReaderChat(viewModelScope, history.of(documentId).filterIsInstance<ChatTurn>()) { turn ->
+                dispatcher.result(contextFor(turn))
+            }
 
         val actions = ChatDispatcher(chat, dispatcher::handles)
 
@@ -301,6 +306,7 @@ class ReaderViewModel
         }
 
         override fun onCleared() {
+            history.keep(documentId, chat.turns.value)
             pages.close()
             // viewModelScope is already cancelled here.
             CoroutineScope(Dispatchers.Default).launch { indexer.release() }

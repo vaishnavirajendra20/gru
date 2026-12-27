@@ -19,7 +19,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /** How many earlier versions of a page are kept. */
-private const val KEPT = 10
+private const val KEPT = 50
 
 @Entity(
     tableName = "note_block",

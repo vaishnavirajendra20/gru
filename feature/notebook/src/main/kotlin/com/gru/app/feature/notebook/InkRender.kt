@@ -11,10 +11,13 @@ import com.gru.app.core.model.InkPen
 import com.gru.app.core.model.InkSheet
 import com.gru.app.core.model.InkStroke
 import com.gru.app.core.model.InkTool
+import kotlin.math.sqrt
 
 private const val SEE_THROUGH = 102
 private const val BELOW_INK = 40f
 private const val SHORTEST_SHOWN = 300f
+
+private const val MOST_PIXELS = 8_000_000f
 
 /** Draws strokes in sheet units: the one drawing code for the screen, the PDF and the picture. */
 internal fun Canvas.drawInk(strokes: List<InkStroke>) {
@@ -56,8 +59,11 @@ internal fun inkPicture(
     sheet: InkSheet,
     width: Int,
 ): Bitmap {
-    val scale = width / InkSheet.WIDTH
-    val bitmap = createBitmap(width, (sheet.height * scale).toInt())
+    // A very tall sheet is drawn smaller, or the picture would not fit in memory.
+    val fits = sqrt(MOST_PIXELS * InkSheet.WIDTH / sheet.height).toInt()
+    val wide = minOf(width, fits)
+    val scale = wide / InkSheet.WIDTH
+    val bitmap = createBitmap(wide, (sheet.height * scale).toInt())
     Canvas(bitmap).apply {
         drawColor(Color.WHITE)
         scale(scale, scale)

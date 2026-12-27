@@ -25,7 +25,10 @@ private class Statement(
 
     fun contradicts(other: Statement): Boolean =
         id != other.id && words.size >= FEWEST_WORDS && words == other.words &&
-            (negated != other.negated || (numbers.isNotEmpty() && other.numbers.isNotEmpty() && numbers != other.numbers))
+            (negated != other.negated || oneNumberDiffers(other))
+
+    /** Two worked examples differ in several numbers; sources that disagree differ in one. */
+    private fun oneNumberDiffers(other: Statement) = (numbers - other.numbers).size == 1 && (other.numbers - numbers).size == 1
 }
 
 /**

@@ -110,8 +110,10 @@ private fun sameKind(
     val power = if (ratio > 0) log10(ratio) else 0.0
     val tenfold = abs(power - power.roundToInt()) < CLOSE_ENOUGH && power.roundToInt() != 0 && given.si * expected.si > 0
     val short = given.unit == expected.unit && significant(expected.number, given.figures).toDouble() == given.number
+    // Compared in the unit of the right answer, so that half a percent of 25 °C is not half a percent of 298 K.
+    val there = (given.si - expected.measure.offset) / expected.measure.factor
     return when {
-        near(given.si, expected.si) -> {
+        near(there, expected.number) -> {
             QuantityVerdict(Fit.CORRECT, "Right.")
         }
 

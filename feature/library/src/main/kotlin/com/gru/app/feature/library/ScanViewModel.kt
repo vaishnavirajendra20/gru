@@ -2,6 +2,7 @@ package com.gru.app.feature.library
 
 import android.graphics.Bitmap
 import android.net.Uri
+import androidx.core.net.toUri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.gru.app.core.ingestion.DocumentImporter
@@ -41,7 +42,13 @@ class ScanViewModel
         val state: StateFlow<ScanState> = shown.asStateFlow()
 
         init {
-            viewModelScope.launch(Dispatchers.IO) { scans.sweep(System.currentTimeMillis()) }
+            viewModelScope.launch(Dispatchers.IO) {
+                // A scan whose import failed can still be tried again, however old it is.
+                val waiting =
+                    importer.jobs.value.values
+                        .flatMap { it.sources }
+                scans.sweep(System.currentTimeMillis(), waiting.mapNotNull { it.toUri().lastPathSegment }.toSet())
+            }
         }
 
         fun photographed(photo: File) {

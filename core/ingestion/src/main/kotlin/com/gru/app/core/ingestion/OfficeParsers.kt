@@ -34,7 +34,8 @@ private fun parseXml(
     handler: DefaultHandler,
 ) {
     // Office files have no document type; one would only be there to expand entities.
-    if (String(xml, Charsets.ISO_8859_1).contains("<!DOCTYPE")) throw Unreadable(AppError.ParseFailed)
+    // The zeros between the letters of UTF-16 are taken out, or it would slip past.
+    if (String(xml, Charsets.ISO_8859_1).replace("\u0000", "").contains("<!DOCTYPE")) throw Unreadable(AppError.ParseFailed)
     SAXParserFactory.newInstance().newSAXParser().parse(InputSource(xml.inputStream()), handler)
 }
 

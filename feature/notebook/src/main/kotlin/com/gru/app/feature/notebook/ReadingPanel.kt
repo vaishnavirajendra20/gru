@@ -29,6 +29,7 @@ import com.gru.app.core.model.AppError
 import com.gru.app.core.model.Latex
 import com.gru.app.core.model.ReadLine
 import com.gru.app.core.model.ReadingKind
+import com.gru.app.ui.common.SureButton
 
 /** Below this the student is asked to look at the line. */
 private const val SURE = 0.85f
@@ -121,7 +122,7 @@ private fun Lines(
     } else if (state.drawings.any { it.reading.lines.isNotEmpty() }) {
         Button(onClick = viewModel::confirm) { Text(stringResource(R.string.read_confirm)) }
     }
-    TextButton(onClick = viewModel::delete) { Text(stringResource(R.string.read_delete)) }
+    SureButton(stringResource(R.string.read_delete), onSure = viewModel::delete)
 }
 
 @Composable

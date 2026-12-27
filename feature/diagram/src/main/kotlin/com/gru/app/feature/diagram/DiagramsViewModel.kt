@@ -9,6 +9,7 @@ import com.gru.app.core.model.Diagram
 import com.gru.app.core.model.Document
 import com.gru.app.core.model.DocumentState
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -54,14 +55,22 @@ class DiagramsViewModel
             }
         }
 
+        private var making: Job? = null
+
+        fun stop() {
+            making?.cancel()
+            current.update { it.copy(making = false) }
+        }
+
         fun make(wanted: Wanted) {
             if (current.value.making) return
             current.update { it.copy(making = true, nothing = false) }
-            viewModelScope.launch {
-                val built = withContext(dispatchers.default) { maker.make(wanted) }
-                current.update { it.copy(making = false, nothing = built == null) }
-                if (built != null) opened.send(Made(built.diagram.id, built.leftOut))
-            }
+            making =
+                viewModelScope.launch {
+                    val built = withContext(dispatchers.default) { maker.make(wanted) }
+                    current.update { it.copy(making = false, nothing = built == null) }
+                    if (built != null) opened.send(Made(built.diagram.id, built.leftOut))
+                }
         }
 
         fun delete(id: String) {

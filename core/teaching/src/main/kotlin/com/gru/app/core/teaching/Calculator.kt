@@ -85,7 +85,7 @@ class Calculator(
         return when {
             report is StepReport.Wrong -> Agreement.DISAGREES
             report is StepReport.Right && report.complete -> Agreement.AGREES
-            value != null && value !in answer && !roundsTo(answer, value) -> Agreement.DISAGREES
+            value != null && value !in numbers(answer) && !roundsTo(answer, value) -> Agreement.DISAGREES
             else -> Agreement.SILENT
         }
     }

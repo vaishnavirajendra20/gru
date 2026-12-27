@@ -55,13 +55,16 @@ class Scans(
         return (written as? AppResult.Ok)?.value?.file
     }
 
-    /** Removes pages of scans that were abandoned long ago. */
-    fun sweep(now: Long) {
+    /** Removes pages of scans that were abandoned long ago; those named in [waiting] are still to be imported. */
+    fun sweep(
+        now: Long,
+        waiting: Set<String> = emptySet(),
+    ) {
         val folder = files.resolve(StorageArea.DOCUMENTS, INCOMING)
         folder
             .listFiles()
             .orEmpty()
-            .filter { now - it.lastModified() > STALE_MILLIS }
+            .filter { now - it.lastModified() > STALE_MILLIS && it.name !in waiting }
             .forEach { it.delete() }
     }
 }

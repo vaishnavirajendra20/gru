@@ -52,6 +52,7 @@ import com.gru.app.core.modelmanager.ModelState
 import com.gru.app.core.modelmanager.ModelStatus
 import com.gru.app.core.modelmanager.UnloadReason
 import com.gru.app.core.modelmanager.featureReport
+import com.gru.app.ui.common.SureButton
 
 /** Model screen (S-17), the first slice of the model manager of Part 2.9. */
 @Composable
@@ -266,7 +267,7 @@ private fun Actions(
         ModelState.Installed -> {
             // A search model is used when needed; there is nothing to load.
             if (status.model.asset.purpose == ModelPurpose.LANGUAGE) LoadButton(status.fit) { viewModel.load(id, it) }
-            OutlinedButton(onClick = { viewModel.remove(id) }) { Text(stringResource(R.string.models_remove)) }
+            SureButton(stringResource(R.string.models_remove)) { viewModel.remove(id) }
         }
 
         ModelState.Loaded -> {
@@ -332,9 +333,7 @@ private fun VersionActions(
             OutlinedButton(onClick = { viewModel.switchVersion(id) }) {
                 Text(stringResource(R.string.models_switch, other.asset.version))
             }
-            TextButton(onClick = { viewModel.removeOther(id) }) {
-                Text(stringResource(R.string.models_remove_other, other.asset.version))
-            }
+            SureButton(stringResource(R.string.models_remove_other, other.asset.version)) { viewModel.removeOther(id) }
         }
     }
 }

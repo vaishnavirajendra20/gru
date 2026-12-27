@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="ask_title">Ask the model</string>
+    <string name="ask_title">Ask a question</string>
     <string name="ask_back">Back</string>
-    <string name="ask_note">A test screen. Answers come from the model alone, not from your books, and may be wrong.</string>
+    <string name="ask_note">Answers here come from the study model alone, not from your books, and may be wrong. To ask about a book, open it.</string>
     <string name="ask_question">Your question</string>
     <string name="ask_send">Send</string>
     <string name="ask_stop">Stop</string>

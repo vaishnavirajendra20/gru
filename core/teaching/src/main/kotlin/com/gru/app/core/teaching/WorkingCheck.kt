@@ -79,8 +79,22 @@ private data class Sides(
     /** Says outright what x is. */
     val solves get() = left == Line(1.0, 0.0) && right.a == 0.0
 
-    fun holds(x: Double) = abs(left.at(x) - right.at(x)) <= CLOSE
+    fun holds(x: Double) = abs(left.at(x) - right.at(x)) <= tolerance
 }
+
+private val ROUNDED = Regex("""(?:^|=)\s*-?\d+\.(\d+)\s*$""")
+
+/** Half of the last decimal written, where a side is a plain decimal such as the 3.33 of "10/3 = 3.33". */
+private val Sides.tolerance: Double
+    get() {
+        val places =
+            ROUNDED
+                .find(written)
+                ?.groupValues
+                ?.get(1)
+                ?.length ?: return CLOSE
+        return maxOf(CLOSE, 0.5 * Math.pow(10.0, -places.toDouble()))
+    }
 
 /** What calculation says of a student's working. */
 sealed interface Verdict {
@@ -103,7 +117,13 @@ sealed interface Verdict {
 object WorkingCheck {
     /** The value of x that solves the first equation of [problem], if it is one this can solve. */
     fun solution(problem: String): Double? {
-        val sides = EXPRESSION.findAll(problem).map { it.value.split('=') }.firstOrNull { it.size == 2 } ?: return null
+        // Only a whole equation: the "2 - 5x + 6 = 0" left over from "x^2 - 5x + 6 = 0" is not one.
+        val sides =
+            EXPRESSION
+                .findAll(problem)
+                .filter { whole(problem, it.range) }
+                .map { it.value.split('=') }
+                .firstOrNull { it.size == 2 } ?: return null
         val left = side(sides[0]) ?: return null
         val right = side(sides[1]) ?: return null
         val a = left.a - right.a

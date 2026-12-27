@@ -37,6 +37,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.gru.app.core.model.MistakeKind
 import com.gru.app.core.model.TestAttempt
+import com.gru.app.ui.common.SureButton
 
 /** Plan Part 7.9: the saved tests, and everything from choosing one to reading its marking. */
 @Composable
@@ -139,7 +140,6 @@ private fun Shelf(
             uri?.let(viewModel::export)
         }
     val load = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> uri?.let(viewModel::restore) }
-    var removing by remember { mutableStateOf<String?>(null) }
     val kinds = stringArrayResource(R.array.test_mistakes)
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         LazyColumn(Modifier.safeDrawingPadding().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -167,7 +167,7 @@ private fun Shelf(
                 }
             }
             items(book.shown, key = { it.test.id }) { entry ->
-                Saved(entry, viewModel, removing == entry.test.id) { removing = entry.test.id }
+                Saved(entry, viewModel)
             }
         }
     }
@@ -191,8 +191,6 @@ private fun Mistakes(
 private fun Saved(
     entry: Entry,
     viewModel: TestbookViewModel,
-    removing: Boolean,
-    onRemove: () -> Unit,
 ) {
     val id = entry.test.id
     Card(Modifier.fillMaxWidth()) {
@@ -212,9 +210,7 @@ private fun Saved(
             FlowRow {
                 TextButton(onClick = { viewModel.go(Place.Taking(id)) }) { Text(stringResource(R.string.test_take)) }
                 TextButton(onClick = { viewModel.another(entry) }) { Text(stringResource(R.string.test_another)) }
-                TextButton(onClick = { if (removing) viewModel.delete(id) else onRemove() }) {
-                    Text(stringResource(if (removing) R.string.test_delete_sure else R.string.test_delete))
-                }
+                SureButton(stringResource(R.string.test_delete)) { viewModel.delete(id) }
             }
         }
     }

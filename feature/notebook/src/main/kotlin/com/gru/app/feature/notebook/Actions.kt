@@ -54,6 +54,7 @@ internal fun Actions(
     var problem by rememberSaveable { mutableStateOf("") }
     val clipboard = LocalClipboard.current
     val scope = rememberCoroutineScope()
+    LaunchedEffect(read.drawings) { viewModel.showing(read.drawings) }
     LaunchedEffect(state.answer) { drawing.highlight = state.answer?.at }
     OutlinedTextField(
         problem,

@@ -10,18 +10,21 @@ private fun read(text: String) = sides(text)
 
 private fun words(line: String) = if (line.any(Char::isDigit) || '=' in line) Judged.Ask(NOT_MATHS) else Judged.Skip
 
+/** A plain decimal, with its sign, as it stands on a line; empty for anything else. */
+private fun asWritten(expr: Expr): String =
+    when (expr) {
+        is Expr.Num -> expr.value.toDouble().toString()
+        is Expr.Neg -> asWritten(expr.of).let { if (it.isEmpty()) it else "-$it" }
+        else -> ""
+    }
+
 /** Which of [roots] the value found for [claim] is, allowing for a rounded decimal; -1 when none. */
 private fun indexAmong(
     roots: List<Double>,
     value: Double,
     claim: Claim,
 ): Int {
-    val written =
-        (claim.right as? Expr.Num)
-            ?.value
-            ?.toDouble()
-            ?.toString()
-            .orEmpty()
+    val written = asWritten(claim.right)
     return roots.indexOfFirst { matches(value, it, written) }
 }
 
@@ -207,11 +210,22 @@ internal class ExpressionTask(
     }
 
     private fun weigh(parts: List<Expr>): Judged {
-        val differs = parts.firstOrNull { sampled(problem, it) == Sameness.DIFFERENT }
+        val differs = parts.firstOrNull { sampled(problem, it) == Sameness.DIFFERENT && !rounds(it) }
         if (differs != null) return bad(differs)
         last = parts.last()
-        done = Fraction.of(parts.last())?.value() != null || problem.variables().isNotEmpty()
+        // Writing the question out again is not working it.
+        val reached = Fraction.of(parts.last())?.value() != null || problem.variables().isNotEmpty()
+        done = parts.last() != problem && (reached || asWritten(parts.last()).isNotEmpty())
         return Judged.Fine(done)
+    }
+
+    /** A decimal that is the value of a sum of numbers, rounded as far as it is written. */
+    private fun rounds(part: Expr): Boolean {
+        val written = asWritten(part)
+        if (written.isEmpty() || problem.variables().isNotEmpty()) return false
+        val given = evaluate(part, emptyMap()) ?: return false
+        val truth = evaluate(problem, emptyMap()) ?: return false
+        return matches(given, truth, written)
     }
 
     private fun bad(part: Expr): Judged.Bad {

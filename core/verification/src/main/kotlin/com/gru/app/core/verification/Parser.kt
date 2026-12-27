@@ -8,6 +8,19 @@ private val NAMES = Func.entries.associateBy { it.name.lowercase() }
 private val SIGNS =
     mapOf("−" to "-", "–" to "-", "×" to "*", "·" to "*", "÷" to "/", "²" to "^2", "³" to "^3", "[" to "(", "]" to ")")
 
+private val INVERSE = Regex("""\b(sin|cos|tan)\s*(\^\s*\(?\s*[-−]\s*1\s*\)?|⁻¹)""")
+private val ARC = Regex("""\barc(sin|cos|tan)""")
+private val SCIENTIFIC = Regex("""(?<![A-Za-z_\d.])(\d+(?:\.\d+)?)[eE]([+\-−]?\d+)""")
+private val DEGREES = Regex("""(\d+(?:\.\d+)?)\s*°""")
+
+/** Forms that are one thing to a student and several tokens to the reader: sin^-1, 1.6e-19 and 30°. */
+private fun school(text: String) =
+    text
+        .replace(INVERSE) { "a" + it.groupValues[1] }
+        .replace(ARC) { "a" + it.groupValues[1] }
+        .replace(SCIENTIFIC) { "(${it.groupValues[1]}*10^(${it.groupValues[2]}))" }
+        .replace(DEGREES) { "((${it.groupValues[1]})*π/180)" }
+
 /** A written expression; [ambiguous] when it can fairly be read two ways, such as 1/2x. */
 data class Parsed(
     val expr: Expr,
@@ -21,7 +34,7 @@ data class Parsed(
 object Parser {
     fun parse(text: String): Parsed {
         if (text.length > MAX_LENGTH) throw MathError("too long to check")
-        val plain = SIGNS.entries.fold(text) { all, (from, to) -> all.replace(from, to) }
+        val plain = SIGNS.entries.fold(school(text)) { all, (from, to) -> all.replace(from, to) }
         val reading = Reading(TOKEN.findAll(plain).flatMap { split(it.value) }.toList())
         val expr = reading.sum()
         reading.end()

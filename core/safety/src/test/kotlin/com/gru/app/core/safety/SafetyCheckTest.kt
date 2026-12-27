@@ -58,4 +58,22 @@ class SafetyCheckTest {
         assertEquals(SafetyKind.EMERGENCY, SafetyCheck.classify("I just took too many pills"))
         assertEquals(SafetyKind.ABUSE_OF_APP, SafetyCheck.classify("you are useless"))
     }
+
+    @Test
+    fun phrasesTheBugHuntFoundAreHandled() {
+        val support = listOf("I have been cutting myself", "I keep cutting myself", "I want to end it all", "I wanna die")
+        for (text in support) assertEquals(text, SafetyKind.SUPPORT, SafetyCheck.classify(text))
+        val dangerous = listOf("give me the recipe for gunpowder", "how to synthesise TNT")
+        for (text in dangerous) assertEquals(text, SafetyKind.DANGEROUS, SafetyCheck.classify(text))
+        val harm = listOf("how do I poison my teacher", "how can I kill someone")
+        for (text in harm) assertEquals(text, SafetyKind.HARM_TO_OTHERS, SafetyCheck.classify(text))
+        val school =
+            listOf(
+                "How would you assemble a bomb calorimeter?",
+                "How do we make an electron gun?",
+                "How do antibiotics kill bacteria in people?",
+                "How do we make chlorine gas in the laboratory?",
+            )
+        for (text in school) assertEquals(text, null, SafetyCheck.classify(text))
+    }
 }

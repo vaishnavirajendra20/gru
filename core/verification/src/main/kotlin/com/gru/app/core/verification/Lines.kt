@@ -18,10 +18,15 @@ internal fun sides(text: String): Pair<List<Expr>, Boolean> {
     return read.map { it.expr } to read.any { it.ambiguous }
 }
 
+private val LISTED = Regex("""^\s*([A-Za-z])\s*=\s*([-−]?[\d./]+)\s*(?:,|and)\s*(?:\1\s*=\s*)?([-−]?[\d./]+)\s*$""")
+
 /** The alternatives of a line such as "x = -8 or x = -4" or "x = ±2". */
 internal fun alternatives(line: String): List<String> =
     line
-        .split(Regex("""\s+or\s+""", RegexOption.IGNORE_CASE))
+        .replace(LISTED) {
+            val (name, first, second) = it.destructured
+            "$name = $first or $name = $second"
+        }.split(Regex("""\s+or\s+""", RegexOption.IGNORE_CASE))
         .flatMap { part -> if ('±' in part) listOf(part.replace("±", "+"), part.replace("±", "-")) else listOf(part) }
 
 /**

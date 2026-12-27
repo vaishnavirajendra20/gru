@@ -1,6 +1,7 @@
 package com.gru.app.core.teaching
 
-private val NUMBER = Regex("""\d+(?:\.\d+)?""")
+// A sign belongs to its number when it is written against it: "-4", but not the "- 4" of "2x - 4".
+private val NUMBER = Regex("""(?:(?<![\p{L}\d)])-)?\d+(?:\.\d+)?""")
 
 // Powers and coefficients belong to a formula, such as b^2 - 4ac; they are not results.
 private val PART_OF_FORMULA = Regex("""\^\s*\d+|\d+(?=\p{L})|[²³]""")
@@ -10,7 +11,9 @@ private val ASSIGNED = Regex("""(?<![\p{L}\d])\p{L}\s*=\s*-?\s*\d+(?:\.\d+)?(?![
 // An answer given in words rather than as an equation.
 private val STATED = Regex("""(?i)\banswer (?:is|=)\s*(-?\s*\d+(?:\.\d+)?)""")
 
-private fun numbers(text: String) = NUMBER.findAll(text).map { it.value }.toList()
+private val SET_NEGATIVE = Regex("""=\s*[-−]\s*""")
+
+internal fun numbers(text: String) = NUMBER.findAll(text.replace(SET_NEGATIVE, "=-").replace('−', '-')).map { it.value }.toList()
 
 private fun squeeze(text: String) = text.filterNot(Char::isWhitespace).lowercase()
 

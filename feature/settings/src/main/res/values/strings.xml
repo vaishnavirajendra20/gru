@@ -2,7 +2,7 @@
 <resources>
     <string name="models_title">AI models</string>
     <string name="models_back">Back</string>
-    <string name="models_intro">The app works offline and downloads nothing. Copy a model file onto this device, then import it here.</string>
+    <string name="models_intro">The app works offline and downloads nothing. Copy a model file onto this device, then import it here. To start, you need only the tutor model (Qwen3 0.6B) and the search model (MiniLM); add the others when you want what they do.</string>
     <string name="models_file">File to import: %1$s (%2$s)</string>
     <string name="models_source">From %1$s</string>
     <string name="models_licence">Licence: %1$s</string>
@@ -96,7 +96,10 @@
     <string name="backup_back">Back</string>
     <string name="backup_note">A backup holds your files, notebooks, tests, diagrams, chats, what Gru remembers and your settings, in one file you choose where to keep. Study models are not in it; add them again on a new tablet. Gru sends it nowhere.</string>
     <string name="backup_passphrase">Passphrase (optional)</string>
-    <string name="backup_passphrase_note">Locks the backup. A forgotten passphrase cannot be recovered.</string>
+    <string name="backup_passphrase_note">Locks the backup. A forgotten passphrase cannot be recovered. Without one, anyone who gets the file can read it.</string>
+    <string name="backup_passphrase_again">Type the passphrase again</string>
+    <string name="backup_leave_cancels">Leaving this screen without restarting cancels the restore.</string>
+    <string name="backup_no_room">There is not enough free space. Nothing was changed.</string>
     <string name="backup_save">Save a backup</string>
     <string name="backup_restore">Restore from a backup</string>
     <string name="backup_working">Working. Keep Gru open.</string>
@@ -116,6 +119,10 @@
     <string name="backup_needs_passphrase">This backup is locked. Type its passphrase above, then choose it again.</string>
     <string name="backup_damaged">The passphrase is wrong or the file is damaged. Nothing was changed.</string>
     <string name="backup_newer">This backup is from a newer Gru. Update the app first. Nothing was changed.</string>
+    <string name="memory_confirm_title">Delete for good?</string>
+    <string name="memory_confirm_all">Everything Gru remembers about you is deleted.</string>
+    <string name="memory_confirm_general">Every chat that is about no file is deleted, the Tutor tab\'s chats included.</string>
+    <string name="memory_confirm_file">The chats about %1$s are deleted.</string>
     <string name="memory_export">Save a copy of what is remembered</string>
     <string name="memory_exported">Saved.</string>
     <string name="memory_stays_title">What stays on this device</string>
@@ -127,7 +134,7 @@
     <string name="memory_clear_chats">Clear its chats</string>
     <string name="memory_remove_file">Remove file</string>
     <string name="memory_remove_title">Remove %1$s?</string>
-    <string name="memory_remove_note">The file, its index, its chats and what was remembered about it are deleted. Saved tests stay.</string>
+    <string name="memory_remove_note">The file, its index, its chats, your highlights and notes on it, its revision cards, its progress and what was remembered about it are deleted. Saved tests stay.</string>
     <string name="memory_remove">Remove</string>
     <string name="memory_clear_general">Clear chats that are about no file</string>
     <string name="works_title">What works on this device now</string>

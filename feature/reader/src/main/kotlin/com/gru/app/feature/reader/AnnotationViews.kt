@@ -38,6 +38,7 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.gru.app.core.model.AnnotationType
 import com.gru.app.core.model.BlockKind
@@ -107,6 +108,8 @@ internal fun AnnotationDialog(
     var sure by rememberSaveable(annotation.id) { mutableStateOf(false) }
     AlertDialog(
         onDismissRequest = viewModel.annotations::close,
+        // A stray tap outside must not lose a note being typed.
+        properties = DialogProperties(dismissOnClickOutside = false),
         title = { Text(stringResource(R.string.mark_title, stringResource(annotation.type.label), annotation.page)) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {

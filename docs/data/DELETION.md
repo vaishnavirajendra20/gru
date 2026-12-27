@@ -14,3 +14,5 @@ The app shows this summary before deleting, with counts.
 - Clearing history removes conversations and summaries; learning evidence stays unless also selected.
 - "Erase everything" removes database, files, imported models (optional) and keys.
 - Deletion is one transaction for database rows, then file removal, then an orphan sweep on next start. Backups already exported by the student are outside the app and are not changed; the app says so.
+
+**As built (2026-12-28):** removing a file also removes its highlights, the notes on it, all its revision cards (written ones too) and its mastery evidence, and the removal dialog says so. Conversations and saved tests stay. The table above is the target; keeping that learning data needs a database change and an owner decision.

@@ -21,6 +21,12 @@ private const val NONE = "No sound practice question could be made from this wri
  * Practice from the student's own writing (plan T8.8.2): an equation is varied by rule; anything else goes to the
  * question writer of the Testbook, which keeps only questions it can back from the words.
  */
+private val WORDS = Regex("""\p{L}{4,}""")
+private const val MOST_WORDS_IN_A_PROBLEM = 2
+
+/** "Solve 2x + 3 = 7" is a problem to vary; a sentence that happens to hold "F = ma" is not. */
+private fun isProblem(line: String) = WORDS.findAll(line).count() <= MOST_WORDS_IN_A_PROBLEM
+
 class PracticeHandler(
     private val generator: StructuredGenerator,
     private val writer: WritingModel,
@@ -28,7 +34,7 @@ class PracticeHandler(
     override fun handle(context: ActionContext) =
         flow {
             val request = context.request
-            val equation = request.text.lineSequence().firstOrNull { '=' in it }
+            val equation = request.text.lineSequence().firstOrNull { '=' in it && isProblem(it) }
             val similar = equation?.let { HintLadder.similar(it) }
             val text =
                 if (similar != null) {

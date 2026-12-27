@@ -23,9 +23,21 @@ private val AGAINST =
         listOf("larger", "bigger", "greater") to listOf("smaller"),
         listOf("speeds", "faster") to listOf("slows", "slower"),
         listOf("towards") to listOf("away"),
+        listOf("directly") to listOf("inversely"),
+        listOf("exothermic") to listOf("endothermic"),
+        listOf("anode") to listOf("cathode"),
+        listOf("oxidation", "oxidised", "oxidized") to listOf("reduction", "reduced"),
+        listOf("positive") to listOf("negative"),
+        listOf("parallel") to listOf("perpendicular"),
+        listOf("maximum") to listOf("minimum"),
+        listOf("converging", "convergent") to listOf("diverging", "divergent"),
     )
 
 private fun stem(word: String) = SUFFIX.replace(word, "").takeIf { it.length >= SHORTEST_STEM } ?: word
+
+private val FIGURE = Regex("(?<![\\p{L}\\d.])\\d+(?:\\.\\d+)?")
+
+private fun numbers(text: String) = FIGURE.findAll(text).map { it.value }.toSet()
 
 private fun words(text: String) = WORD.findAll(text.lowercase()).map { it.value }.toList()
 
@@ -67,9 +79,14 @@ fun match(
     val closest = sentences.maxBy { sentence -> stems(sentence).toSet().let { said -> wanted.count { it in said } } }
     val all = stems(answer).toSet()
     val share = wanted.count { it in all }.toDouble() / wanted.size
+    // Numbers are too short to be content words, so they are held to separately.
+    val asked = numbers(statement)
+    val given = numbers(answer)
+    val otherNumbers = asked.isNotEmpty() && given.isNotEmpty() && !given.containsAll(asked)
     val opposite =
-        opposed(words(statement).toSet(), words(closest).toSet()) || negated(statement) != negated(closest)
-    val turnLost = words(statement).any { it in REVERSING } && words(answer).none { it in REVERSING }
+        otherNumbers || opposed(words(statement).toSet(), words(closest).toSet()) || negated(statement) != negated(closest)
+    val numberLost = asked.isNotEmpty() && given.isEmpty()
+    val turnLost = numberLost || (words(statement).any { it in REVERSING } && words(answer).none { it in REVERSING })
     return Match(share, closest.trim(), opposite, turnLost)
 }
 

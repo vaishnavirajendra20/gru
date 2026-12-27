@@ -17,7 +17,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -34,7 +34,7 @@ internal fun RevisionCard(
     shown: Boolean,
     model: RevisionViewModel,
 ) {
-    var editing by remember(item.id) { mutableStateOf(false) }
+    var editing by rememberSaveable(item.id) { mutableStateOf(false) }
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             if (item.kind == RevisionKind.CONCEPT) Text(stringResource(R.string.revision_what_is))
@@ -74,8 +74,8 @@ private fun Rewrite(
     onClose: () -> Unit,
     onSave: (String, String) -> Unit,
 ) {
-    var front by remember { mutableStateOf(item.front) }
-    var back by remember { mutableStateOf(item.back) }
+    var front by rememberSaveable { mutableStateOf(item.front) }
+    var back by rememberSaveable { mutableStateOf(item.back) }
     AlertDialog(
         onDismissRequest = onClose,
         title = { Text(stringResource(R.string.revision_edit)) },

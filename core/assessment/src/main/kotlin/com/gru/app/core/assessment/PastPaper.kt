@@ -10,7 +10,22 @@ import com.gru.app.core.model.RubricPoint
 
 private val QUESTION = Regex("""^\s*(?:Q\.?\s*)?(\d{1,2})[.)]\s+(.*)$""")
 private val OPTION = Regex("""^\s*\(?([a-dA-D])\)\s+(.*)$""")
-private val MARKS = Regex("""[\[(]\s*(\d{1,2})\s*(?:marks?)?\s*[\])]\s*$""", RegexOption.IGNORE_CASE)
+
+// "[2]", "(2 marks)" or a "(2)" set apart from the words; the "(2)" of "f(2)" is not marks.
+private val MARKS =
+    Regex(
+        """(?:\[\s*(\d{1,2})\s*(?:marks?)?\s*]|""" +
+            """\(\s*(\d{1,2})\s*marks?\s*\)|""" +
+            """(?<=\s)\(\s*(\d{1,2})\s*\))\s*$""",
+        RegexOption.IGNORE_CASE,
+    )
+
+/** What a part of a question begins with, which a choice of answers does not. */
+private val COMMAND =
+    Regex(
+        """(?i)^(find|calculate|explain|state|describe|show|determine|work out|solve|""" +
+            """write|give|draw|prove|derive|name|define|why|how|what)\b.*""",
+    )
 private val MINUTES = Regex("""(?i)\btime\b[^\n\d]*(\d{1,3})\s*(min|hour|hr)""")
 private val SECTION = Regex("""(?i)^\s*(section|part)\s+[A-Z0-9]\b.*$""")
 private val ANSWER_LETTER = Regex("""^\s*\(?([a-dA-D])\)?(?:\s|$)""")
@@ -26,11 +41,17 @@ private class Item(
     val text: StringBuilder = StringBuilder(),
     val options: MutableList<String> = mutableListOf(),
     var marks: Int? = null,
+    /** The marks of lettered lines, which make them parts of the question and not choices. */
+    var partMarks: Int = 0,
 )
 
 private fun marksAtEnd(line: String): Pair<String, Int?> {
     val found = MARKS.find(line) ?: return line.trim() to null
-    return line.substring(0, found.range.first).trim() to found.groupValues[1].toInt()
+    return line.substring(0, found.range.first).trim() to
+        found.groupValues
+            .drop(1)
+            .first(String::isNotEmpty)
+            .toInt()
 }
 
 private fun items(text: String): List<Item> {
@@ -49,9 +70,29 @@ private fun items(text: String): List<Item> {
                     if (option != null) it.options += option.groupValues[2] else it.text.append('\n').append(words)
                 }
             }
-        if (marks != null) item?.marks = marks
+        if (option != null && marks != null) {
+            item?.apply { partMarks += marks }
+        } else if (marks != null) {
+            item?.marks = marks
+        }
     }
+    all.forEach(::joinParts)
     return all
+}
+
+/** Lettered lines that carry marks, or all ask for something, are parts: they stay in the question. */
+private fun joinParts(item: Item) {
+    val parts = item.partMarks > 0 || (item.options.isNotEmpty() && item.options.all(COMMAND::matches))
+    if (!parts) return
+    item.options.forEachIndexed { at, part ->
+        item.text
+            .append("\n(")
+            .append('a' + at)
+            .append(") ")
+            .append(part)
+    }
+    item.options.clear()
+    if (item.partMarks > 0) item.marks = item.partMarks
 }
 
 /** The time a paper gives, in minutes, when it says one. */

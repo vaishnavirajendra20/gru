@@ -1,6 +1,7 @@
 package com.gru.app.core.storage
 
 import java.io.File
+import java.io.FileOutputStream
 import java.nio.file.Files
 import java.nio.file.StandardCopyOption
 
@@ -18,7 +19,11 @@ class NoteJournal(
     ) {
         folder.mkdirs()
         val temp = File(folder, "$key$PART")
-        temp.writeText(text)
+        // On disk before the move, or a power cut could leave the new name with nothing in it.
+        FileOutputStream(temp).use {
+            it.write(text.toByteArray())
+            it.fd.sync()
+        }
         // Moving puts the whole new text in place at once, never half of it.
         Files.move(temp.toPath(), File(folder, key).toPath(), StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING)
     }

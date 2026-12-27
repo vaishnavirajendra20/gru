@@ -26,6 +26,7 @@ import com.gru.app.core.learning.Topic
 import com.gru.app.core.model.ConceptLink
 import com.gru.app.core.model.EvidenceSource
 import com.gru.app.core.model.Origin
+import com.gru.app.ui.common.SureButton
 import java.text.DateFormat
 import java.util.Date
 
@@ -116,7 +117,7 @@ internal fun TopicCard(
         }
         Behind(topic)
         Needs(topic.concept.id, graph, names, actions)
-        TextButton(onClick = { actions.forget(topic.concept.id) }) { Text(stringResource(R.string.progress_forget)) }
+        SureButton(stringResource(R.string.progress_forget)) { actions.forget(topic.concept.id) }
     }
 }
 

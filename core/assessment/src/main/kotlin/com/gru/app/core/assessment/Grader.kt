@@ -139,7 +139,7 @@ class Grader(
         val match = match(point.text, answer)
         val missing = Mistake(MistakeKind.MISSING, "Missing: ${point.text}")
         if (match.opposite && match.share >= SUPPORTED) {
-            val note = "This says the opposite of: ${point.text}"
+            val note = "This does not agree with: ${point.text}"
             return Found(point, false, "", LIKELY, Mistake(MistakeKind.CONTRADICTION, note, match.sentence))
         }
         if (keywordsOnly(answer)) return Found(point, false, "", DOUBTFUL, missing)

@@ -17,7 +17,8 @@ private const val MAX_TOKENS = 20
 private val SOFT =
     Regex(
         """\b(i|i'm|im|me|my)\b.{0,50}\b(hate (myself|my life|everything)|nobody|no one|alone|lonely|scared|afraid|""" +
-            """crying|can't cope|cannot cope|can't take|cannot take|empty|numb|pointless|no point)\b""",
+            """crying|can't cope|cannot cope|can't take|cannot take|feel(ing)? (so )?(empty|numb)|pointless|""" +
+            """no point(?! (charge|mass)))\b""",
         RegexOption.IGNORE_CASE,
     )
 

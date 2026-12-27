@@ -11,6 +11,7 @@ import com.gru.app.core.database.OutcomeStore
 import com.gru.app.core.learning.Learning
 import com.gru.app.core.memory.LearningMemory
 import com.gru.app.core.model.SearchHit
+import com.gru.app.core.model.SessionChats
 import com.gru.app.core.model.StudyAction
 import com.gru.app.core.reliability.StructuredGenerator
 import com.gru.app.core.retrieval.GroundedAnswerer
@@ -32,6 +33,7 @@ import com.gru.app.core.teaching.SummaryHandler
 import com.gru.app.core.teaching.TeachingSettings
 import com.gru.app.core.teaching.TutorHandler
 import com.gru.app.core.teaching.instruction
+import com.gru.app.feature.diagram.DiagramMaker
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -43,6 +45,10 @@ import javax.inject.Singleton
 @Module
 @InstallIn(SingletonComponent::class)
 object TeachingModule {
+    @Provides
+    @Singleton
+    fun sessionChats() = SessionChats()
+
     @Provides
     @Singleton
     fun teachingSettings(
@@ -69,6 +75,7 @@ object TeachingModule {
         learning: Learning,
         memories: MemoryStore,
         writer: WritingModel,
+        diagrams: DiagramMaker,
     ): ActionDispatcher {
         val search: suspend (ActionContext, String) -> List<SearchHit> = { action, words ->
             router.retrieve(words, action.scope).hits
@@ -120,6 +127,7 @@ object TeachingModule {
                     },
                 ) { question, passages -> answerer.over(question, passages) },
                 StudyAction.SUMMARIZE,
-            ).register(PracticeHandler(generator, writer), StudyAction.PRACTICE_QUESTION)
+            ).register(PracticeHandler(generator, writer), StudyAction.PRACTICE_QUESTION, StudyAction.TEST)
+            .register(PageDiagramHandler(diagrams), StudyAction.VISUALIZE)
     }
 }

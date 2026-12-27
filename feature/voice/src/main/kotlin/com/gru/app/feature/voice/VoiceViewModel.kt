@@ -32,6 +32,8 @@ sealed interface VoiceState {
     data class Heard(
         val text: String,
         val unsure: List<String>,
+        /** Handed on already; a turn of the screen must not hand it on again. */
+        val taken: Boolean = false,
     ) : VoiceState
 
     data class Problem(
@@ -90,6 +92,11 @@ class VoiceViewModel
 
         fun denied() {
             current.value = VoiceState.Problem(R.string.voice_denied)
+        }
+
+        fun taken() {
+            val heard = current.value as? VoiceState.Heard ?: return
+            current.value = heard.copy(taken = true)
         }
 
         private fun receive(event: TranscriptEvent) {

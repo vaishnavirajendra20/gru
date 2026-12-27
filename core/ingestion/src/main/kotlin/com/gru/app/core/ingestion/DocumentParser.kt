@@ -4,6 +4,9 @@ import com.gru.app.core.model.AppError
 import com.gru.app.core.model.DocumentType
 import java.io.File
 import java.io.IOException
+import java.nio.ByteBuffer
+import java.nio.charset.CharacterCodingException
+import java.nio.charset.Charset
 
 /** Raised to [ImportPipeline] by a parser for a file it cannot read. */
 internal class Unreadable(
@@ -55,6 +58,27 @@ class ImageParser : DocumentParser {
     }
 }
 
+/** UTF-8, or UTF-16 when it says so; anything else is taken for the Windows code page that older editors write. */
+internal fun decodeText(bytes: ByteArray): String {
+    val unicode =
+        when {
+            bytes.size > 1 && bytes[0] == 0xFF.toByte() && bytes[1] == 0xFE.toByte() -> Charsets.UTF_16LE
+            bytes.size > 1 && bytes[0] == 0xFE.toByte() && bytes[1] == 0xFF.toByte() -> Charsets.UTF_16BE
+            else -> null
+        }
+    if (unicode != null) return String(bytes, unicode).removePrefix("\uFEFF")
+    val text =
+        try {
+            Charsets.UTF_8
+                .newDecoder()
+                .decode(ByteBuffer.wrap(bytes))
+                .toString()
+        } catch (ignored: CharacterCodingException) {
+            String(bytes, Charset.forName("windows-1252"))
+        }
+    return text.removePrefix("\uFEFF")
+}
+
 /** Plain text and Markdown. Neither has pages, so the text is cut into pages of a screenful. */
 class TextParser : DocumentParser {
     override val types = setOf(DocumentType.TEXT, DocumentType.MARKDOWN)
@@ -64,7 +88,7 @@ class TextParser : DocumentParser {
         fromPage: Int,
         onPage: suspend (number: Int, total: Int, page: ParsedPage) -> Unit,
     ): AppError? {
-        val text = files.first().readText().removePrefix("\uFEFF")
+        val text = decodeText(files.first().readBytes())
         if (text.any { it == '\u0000' }) return AppError.ParseFailed
         return emit(Paginator.pages(text), fromPage, onPage)
     }

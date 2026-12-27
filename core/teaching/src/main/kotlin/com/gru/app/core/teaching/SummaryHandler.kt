@@ -9,6 +9,8 @@ private const val MOST_PARTS = 6
 private const val MOST_PASSAGES_A_PART = 4
 private const val ASKED = "What do these passages say? Give the main points in one or two sentences."
 
+private const val SAMPLED = "This is drawn from a few passages of each part, not from every page."
+
 /** The most passages read for one summary. */
 const val MOST_SUMMARY_PASSAGES = 400
 
@@ -22,7 +24,10 @@ class SummaryHandler(
 ) : ActionHandler {
     override fun handle(context: ActionContext) =
         flow {
-            val parts = parts(passages(context))
+            val all = passages(context)
+            val parts = parts(all)
+            // Said outright, so that a summary of a few passages is not taken for one of every page.
+            val sampled = all.size >= MOST_SUMMARY_PASSAGES || parts.sumOf { it.size } < all.size
             val made = mutableListOf<Pair<List<SearchHit>, GroundedResult.Answered>>()
             var failed: GroundedResult.Failed? = null
             var done = 0
@@ -38,7 +43,7 @@ class SummaryHandler(
             }
             val result =
                 when {
-                    made.isNotEmpty() -> together(made, complete = made.size == parts.size)
+                    made.isNotEmpty() -> together(made, complete = made.size == parts.size, sampled)
                     parts.isEmpty() -> GroundedResult.NotInFiles(byModel = false, emptyList())
                     else -> failed ?: GroundedResult.Unverified(parts.flatten())
                 }
@@ -68,6 +73,7 @@ class SummaryHandler(
     private fun together(
         made: List<Pair<List<SearchHit>, GroundedResult.Answered>>,
         complete: Boolean,
+        sampled: Boolean,
     ): GroundedResult.Answered {
         val citations = mutableListOf<AnswerCitation>()
         val lines =
@@ -82,7 +88,7 @@ class SummaryHandler(
                 "${answer.text} (p. ${pages.joinToString(", ")})"
             }
         return GroundedResult.Answered(
-            lines.joinToString("\n\n"),
+            (lines + listOfNotNull(SAMPLED.takeIf { sampled })).joinToString("\n\n"),
             citations,
             made.flatMap { it.first },
             partial = !complete || made.any { it.second.partial },

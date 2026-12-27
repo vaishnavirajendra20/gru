@@ -44,7 +44,7 @@ class ModelManager(
     private val versions = InstalledVersions(store, files)
     private val board = ModelBoard(catalogue, services.logger)
     private val loading = ModelLoading(files, board, runtime, device, services)
-    private var importJob: Job? = null
+    private val importJobs = mutableListOf<Job>()
 
     val models: StateFlow<List<ModelStatus>> = board.models
 
@@ -85,13 +85,16 @@ class ModelManager(
                     status.state != ModelState.Loaded -> copyIn(status, open)
                 }
             }
-        importJob = job
+        synchronized(importJobs) {
+            importJobs.removeAll { it.isCompleted }
+            importJobs.add(job)
+        }
         return job
     }
 
-    /** Stops a running import; the partial copy is deleted. */
+    /** Stops every import still running; the partial copies are deleted. */
     fun cancelImport() {
-        importJob?.cancel()
+        synchronized(importJobs) { importJobs.forEach(Job::cancel) }
     }
 
     /** [anyway] overrides a memory warning, never an unsupported device. */

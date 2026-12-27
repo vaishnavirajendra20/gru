@@ -54,6 +54,8 @@ import com.gru.app.core.retrieval.IndexStatus
 import com.gru.app.core.safety.safetyMessage
 import com.gru.app.ui.common.MathText
 
+private val MAKES = setOf(StudyAction.TEST, StudyAction.VISUALIZE, StudyAction.PRACTICE_QUESTION)
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun ChatPanel(
@@ -87,7 +89,10 @@ internal fun ChatPanel(
                     if (viewModel.show(hit)) onShown()
                 }
             }
-            (last?.result as? GroundedResult.Guided)?.let { HelpButtons(viewModel.chat, last.question, it) }
+            // Hints belong to a problem being solved, not to questions or a diagram made from a selection.
+            (last?.result as? GroundedResult.Guided)
+                ?.takeUnless { last.action in MAKES }
+                ?.let { HelpButtons(viewModel.chat, last.question, it) }
         }
         Composer(viewModel.chat, last, viewModel.voice::heard)
     }

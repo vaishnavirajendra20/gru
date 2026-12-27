@@ -21,6 +21,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.gru.app.core.model.LearningGoal
+import com.gru.app.ui.common.SureButton
 import java.time.Instant
 import java.time.ZoneId
 
@@ -37,7 +38,7 @@ internal fun LazyListScope.goals(
                 val day = Instant.ofEpochMilli(it).atZone(ZoneId.systemDefault()).toLocalDate()
                 Text(stringResource(R.string.progress_goal_date, day.toString()))
             }
-            TextButton(onClick = { onRemove(goal.id) }) { Text(stringResource(R.string.progress_goal_remove)) }
+            SureButton(stringResource(R.string.progress_goal_remove)) { onRemove(goal.id) }
         }
     }
     item { NewGoal(onAdd) }
@@ -61,7 +62,7 @@ private fun NewGoal(onAdd: (String, String, Boolean) -> Boolean) {
         )
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             FilterChip(important, { important = !important }, { Text(stringResource(R.string.progress_goal_important)) })
-            Button(onClick = {
+            Button(enabled = title.isNotBlank(), onClick = {
                 wrong = !onAdd(title, date, important)
                 if (!wrong) {
                     title = ""

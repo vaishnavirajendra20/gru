@@ -136,7 +136,7 @@ object Builders {
                 if (heading == null) centre else draft.node("h:$heading", heading, NodeType.TOPIC, sources = first(inside))
             if (heading != null) draft.link(centre, parent, Relation.HAS)
             ideas.forEach { idea ->
-                val known = key(idea.term) in draft.nodes
+                val known = key(idea.term) in draft.nodes || listOfNotNull(over ?: title, heading).any { key(it) == key(idea.term) }
                 if (!known && draft.nodes.size < MOST_NODES) {
                     val child = draft.node(key(idea.term), idea.term, NodeType.IDEA, idea.explanation, idea.sources.take(1))
                     draft.link(parent, child, Relation.HAS)

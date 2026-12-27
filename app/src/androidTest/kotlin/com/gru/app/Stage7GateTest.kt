@@ -111,6 +111,8 @@ class Stage7GateTest {
         val second = test.questions[1]
         tap(second.options[(second.correct!! + 1) % second.options.size])
         tap("Submit")
+        // A second tap straight after the first is ignored, as a double tap would be.
+        android.os.SystemClock.sleep(600)
         tap("Submit now")
 
         await("Hide marks")

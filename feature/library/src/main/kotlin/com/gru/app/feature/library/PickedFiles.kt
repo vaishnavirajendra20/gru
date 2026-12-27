@@ -21,7 +21,7 @@ internal val PICKABLE =
     )
 
 private val EXTENSIONS = setOf("pdf", "jpg", "jpeg", "png", "webp", "txt", "md", "markdown", "docx", "pptx")
-private const val MAX_FOLDER_FILES = 200
+internal const val MAX_FOLDER_FILES = 200
 
 /** Keeps the right to read [uri], so that an import can finish after the app is closed. */
 internal fun ContentResolver.keep(uri: Uri) {

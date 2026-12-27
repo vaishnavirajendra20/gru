@@ -15,6 +15,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -55,7 +56,7 @@ internal fun Words(
     onClose: () -> Unit,
     onDone: (String) -> Unit,
 ) {
-    var text by remember { mutableStateOf(start) }
+    var text by rememberSaveable { mutableStateOf(start) }
     Ask(title, text.isNotBlank(), onClose, { onDone(text) }) {
         OutlinedTextField(text, { text = it }, Modifier.fillMaxWidth())
     }
@@ -90,7 +91,7 @@ internal fun LinkTo(
     onDone: (String, Relation) -> Unit,
 ) {
     var to by remember { mutableStateOf<String?>(null) }
-    var relation by remember { mutableStateOf(usualRelation(diagram.type)) }
+    var relation by rememberSaveable { mutableStateOf(usualRelation(diagram.type)) }
     Ask(R.string.diagram_link_to, to != null, onClose, { to?.let { onDone(it, relation) } }) {
         diagram.nodes.filter { it.id != node.id }.forEach { Choice(it.label, to == it.id) { to = it.id } }
         Text(stringResource(R.string.diagram_how))
@@ -105,8 +106,8 @@ internal fun Relink(
     onClose: () -> Unit,
     onDone: (Relation, String) -> Unit,
 ) {
-    var relation by remember { mutableStateOf(edge.relation) }
-    var label by remember { mutableStateOf(edge.label) }
+    var relation by rememberSaveable { mutableStateOf(edge.relation) }
+    var label by rememberSaveable { mutableStateOf(edge.label) }
     Ask(R.string.diagram_change, true, onClose, { onDone(relation, label) }) {
         OutlinedTextField(label, { label = it }, label = { Text(stringResource(R.string.diagram_link_words)) })
         Kinds(relation) { relation = it }

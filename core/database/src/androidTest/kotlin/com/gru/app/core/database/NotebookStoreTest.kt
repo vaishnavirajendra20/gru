@@ -136,19 +136,19 @@ class NotebookStoreTest {
         }
 
     @Test
-    fun earlierVersionsCanBeBroughtBackAndOnlyTenAreKept() =
+    fun earlierVersionsCanBeBroughtBackAndOnlyFiftyAreKept() =
         runBlocking {
             start()
             val page = firstPage(notebook())
             blocks.snapshot(page.id, 0)
             assertTrue(blocks.snapshots(page.id).isEmpty())
             blocks.append(page.id, listOf(text("a", "version 0")))
-            repeat(12) {
+            repeat(52) {
                 blocks.setText("a", "version $it")
                 blocks.snapshot(page.id, it.toLong())
                 blocks.snapshot(page.id, it + 100L)
             }
-            assertEquals((11 downTo 2).map { "version $it" }, blocks.snapshots(page.id).map { it.blocks.single().text })
+            assertEquals((51 downTo 2).map { "version $it" }, blocks.snapshots(page.id).map { it.blocks.single().text })
 
             blocks.setText("a", "now")
             blocks.restore(page.id, blocks.snapshots(page.id).last().id, 50)

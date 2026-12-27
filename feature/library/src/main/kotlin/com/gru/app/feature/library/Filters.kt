@@ -34,7 +34,8 @@ internal fun Filters(
         Choice(stringResource(R.string.library_sort), filters.sort, LibrarySort.entries, { stringResource(sortName(it)) }) {
             onChange(filters.copy(sort = it))
         }
-        Choice(stringResource(R.string.library_type), filters.type, listOf(null) + DocumentType.entries, { it?.name ?: any }) {
+        val types = DocumentType.entries.associateWith { stringResource(typeName(it)) }
+        Choice(stringResource(R.string.library_type), filters.type, listOf(null) + DocumentType.entries, { types[it] ?: any }) {
             onChange(filters.copy(type = it))
         }
         if (subjects.isNotEmpty() || filters.subject != null) {
@@ -60,4 +61,14 @@ private fun sortName(sort: LibrarySort) =
         LibrarySort.NEWEST -> R.string.library_sort_newest
         LibrarySort.NAME -> R.string.library_sort_name
         LibrarySort.LONGEST -> R.string.library_sort_longest
+    }
+
+private fun typeName(type: DocumentType) =
+    when (type) {
+        DocumentType.PDF -> R.string.library_type_pdf
+        DocumentType.IMAGE -> R.string.library_type_picture
+        DocumentType.TEXT -> R.string.library_type_text
+        DocumentType.MARKDOWN -> R.string.library_type_markdown
+        DocumentType.DOCX -> R.string.library_type_word
+        DocumentType.SLIDES -> R.string.library_type_slides
     }

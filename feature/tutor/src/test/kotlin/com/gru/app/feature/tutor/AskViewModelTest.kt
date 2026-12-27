@@ -45,7 +45,7 @@ class AskViewModelTest {
     private fun viewModel(): AskViewModel {
         val runner = PromptRunner(provider)
         val context = ContextBuilder(store, provider, StructuredGenerator(runner), { 1L }, { "s${next++}" })
-        return AskViewModel(runner, SessionManager(store, { 1L }, { "id${next++}" }), context)
+        return AskViewModel(runner, SessionManager(store, { 1L }, { "id${next++}" }), context, StructuredGenerator(runner))
     }
 
     private fun AskViewModel.texts() = state.value.messages.map { it.text }

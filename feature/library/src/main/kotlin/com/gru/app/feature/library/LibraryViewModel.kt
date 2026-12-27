@@ -13,6 +13,8 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -56,8 +58,17 @@ class LibraryViewModel
             viewModelScope.launch(Dispatchers.IO) { importer.import(uris.map { resolver.request(it, fallback) }) }
         }
 
+        private val folderCut = MutableStateFlow(false)
+
+        /** True when a folder held more files than are taken in one go. */
+        val cut: StateFlow<Boolean> = folderCut
+
         fun importFolder(tree: Uri) {
-            viewModelScope.launch(Dispatchers.IO) { importer.import(context.contentResolver.filesIn(tree)) }
+            viewModelScope.launch(Dispatchers.IO) {
+                val found = context.contentResolver.filesIn(tree)
+                folderCut.value = found.size >= MAX_FOLDER_FILES
+                importer.import(found)
+            }
         }
 
         /** A changed copy of a file becomes the next version of the document [id]. */

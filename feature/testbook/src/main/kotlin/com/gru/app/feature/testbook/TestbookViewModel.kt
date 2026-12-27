@@ -133,6 +133,8 @@ class TestbookViewModel
 
         /** A short test on what the learning record says needs it (T10.7). */
         fun practise() {
+            // A double tap must not make two tests.
+            if (work?.isActive == true) return
             work =
                 viewModelScope.launch {
                     val plan = withContext(Dispatchers.Default) { learning.practice(System.currentTimeMillis()) }
@@ -146,6 +148,8 @@ class TestbookViewModel
 
         /** A new test on the same choice, a level up or down when the last results call for it. */
         fun another(entry: Entry) {
+            // A double tap must not make two tests.
+            if (work?.isActive == true) return
             val scores = entry.marked.mapNotNull { attempt -> attempt.outOf.takeIf { it > 0 }?.let { attempt.marks.toDouble() / it } }
             make(entry.test.config.adjusted(scores))
         }

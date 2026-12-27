@@ -63,7 +63,12 @@ fun VoiceInput(
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) {
         if (activity?.isChangingConfigurations != true) viewModel.cancel()
     }
-    LaunchedEffect(state) { (state as? VoiceState.Heard)?.let { heard(it.text) } }
+    LaunchedEffect(state) {
+        (state as? VoiceState.Heard)?.takeUnless { it.taken }?.let {
+            viewModel.taken()
+            heard(it.text)
+        }
+    }
 
     val listening by rememberUpdatedState(state == VoiceState.Listening)
     val press = {

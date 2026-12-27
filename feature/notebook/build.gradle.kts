@@ -11,6 +11,7 @@ android {
 }
 
 dependencies {
+    implementation(project(":ui:common"))
     implementation(project(":core:assessment"))
     implementation(project(":core:common"))
     implementation(project(":core:database"))

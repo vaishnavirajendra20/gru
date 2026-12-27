@@ -97,8 +97,7 @@ private fun Composer(
             }
 
             VoiceCommand.SEND -> {
-                viewModel.send(question)
-                question = ""
+                if (viewModel.send(question)) question = ""
             }
 
             else -> {

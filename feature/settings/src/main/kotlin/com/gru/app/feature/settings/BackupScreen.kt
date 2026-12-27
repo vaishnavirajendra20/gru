@@ -1,5 +1,6 @@
 package com.gru.app.feature.settings
 
+import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
@@ -21,6 +22,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -49,6 +51,12 @@ fun BackupScreen(
     val state by model.state.collectAsStateWithLifecycle()
     // Not saved over a restart of the screen: a passphrase stays in memory only.
     val typed = rememberTextFieldState()
+    val again = rememberTextFieldState()
+    val activity = LocalActivity.current
+    DisposableEffect(model) {
+        model.shown()
+        onDispose { if (activity?.isChangingConfigurations != true) model.leave() }
+    }
     var asking by remember { mutableStateOf(false) }
     val save =
         rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/octet-stream")) { uri ->
@@ -74,11 +82,15 @@ fun BackupScreen(
             Text(stringResource(R.string.backup_note))
             Actions(
                 typed,
+                again,
                 !busy,
                 onSave = { save.launch(FILE_NAME) },
                 onRestore = { asking = true },
             )
-            Outcome(state, onRestart)
+            Outcome(state) {
+                model.restarting()
+                onRestart()
+            }
         }
     }
     if (asking) {
@@ -100,6 +112,7 @@ fun BackupScreen(
 @Composable
 private fun Actions(
     typed: TextFieldState,
+    again: TextFieldState,
     enabled: Boolean,
     onSave: () -> Unit,
     onRestore: () -> Unit,
@@ -111,13 +124,23 @@ private fun Actions(
         label = { Text(stringResource(R.string.backup_passphrase)) },
         supportingText = { Text(stringResource(R.string.backup_passphrase_note)) },
     )
+    val differs = typed.text.toString() != again.text.toString()
+    if (typed.text.isNotEmpty()) {
+        OutlinedSecureTextField(
+            again,
+            Modifier.fillMaxWidth(),
+            label = { Text(stringResource(R.string.backup_passphrase_again)) },
+            isError = differs && again.text.isNotEmpty(),
+        )
+    }
     // The keyboard is put away first, or it would hide what happens next.
     Button(
         onClick = {
             focus.clearFocus()
             onSave()
         },
-        enabled = enabled,
+        // A mistyped passphrase would lock the backup for good.
+        enabled = enabled && (typed.text.isEmpty() || !differs),
     ) { Text(stringResource(R.string.backup_save)) }
     OutlinedButton(
         onClick = {
@@ -148,6 +171,7 @@ private fun Outcome(
 
         is BackupState.Ready -> {
             Text(stringResource(R.string.backup_ready), announced)
+            Text(stringResource(R.string.backup_leave_cancels))
             Button(onClick = onRestart) { Text(stringResource(R.string.backup_restart)) }
         }
 

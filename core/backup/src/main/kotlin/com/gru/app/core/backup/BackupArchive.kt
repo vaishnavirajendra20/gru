@@ -2,6 +2,7 @@ package com.gru.app.core.backup
 
 import com.gru.app.core.storage.PendingRestore
 import java.io.BufferedInputStream
+import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.IOException
 import java.io.InputStream
@@ -15,6 +16,7 @@ import java.util.zip.ZipOutputStream
 private const val PLAIN = "GRUBK1P\n"
 private const val SEALED = "GRUBK1E\n"
 private const val MANIFEST = "manifest"
+private const val MAX_MANIFEST = 8 * 1024 * 1024
 private const val FILES = "files/"
 private const val SETTINGS = "settings/"
 private const val HEADER = "gru-backup 1"
@@ -118,7 +120,7 @@ internal fun stage(
             val name = entry.name
             when {
                 manifest != null -> fail(BackupProblem.Reason.DAMAGED_OR_WRONG_PASSPHRASE)
-                name == MANIFEST -> manifest = String(zip.readBytes())
+                name == MANIFEST -> manifest = String(zip.readAtMost(MAX_MANIFEST))
                 else -> seen += stageEntry(name, zip, pending)
             }
         }
@@ -156,6 +158,18 @@ private fun record(
     if (schema > newestSchema) fail(BackupProblem.Reason.NEWER_APP)
     val bytes = listed.sumOf { it.split(' ')[2].toLong() }
     return BackupRecord(created, schema, listed.size, bytes, values("area"))
+}
+
+private fun InputStream.readAtMost(limit: Int): ByteArray {
+    val out = ByteArrayOutputStream()
+    val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
+    var read = read(buffer)
+    while (read >= 0) {
+        if (out.size() + read > limit) fail(BackupProblem.Reason.DAMAGED_OR_WRONG_PASSPHRASE)
+        out.write(buffer, 0, read)
+        read = read(buffer)
+    }
+    return out.toByteArray()
 }
 
 private fun fail(reason: BackupProblem.Reason): Nothing = throw BackupProblem(reason)

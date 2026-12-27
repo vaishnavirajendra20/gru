@@ -51,8 +51,7 @@ class ReaderVoice(
             }
 
             VoiceCommand.SEND -> {
-                chat.ask(chat.draft)
-                chat.draft = ""
+                if (chat.ask(chat.draft)) chat.draft = ""
             }
 
             VoiceCommand.STOP -> {

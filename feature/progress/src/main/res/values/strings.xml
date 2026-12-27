@@ -130,4 +130,5 @@
     <string name="behind_partly">partly right</string>
     <string name="behind_wrong">wrong</string>
     <string name="behind_helped">with help</string>
+    <string name="revision_remind_refused">Gru is not allowed to show notifications, so no reminder can be given. Allow them in the device settings.</string>
 </resources>

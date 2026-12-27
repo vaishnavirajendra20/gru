@@ -83,7 +83,6 @@
     <string name="test_take">Take it</string>
     <string name="test_another">New test like this</string>
     <string name="test_delete">Delete</string>
-    <string name="test_delete_sure">Delete for good</string>
     <string name="test_total">Marks: %1$d of %2$d</string>
     <string name="test_hide_marks">Hide marks</string>
     <string name="test_show_marks">Show marks</string>
@@ -109,4 +108,9 @@
     </string-array>
     <string name="test_practise">Practise what needs it</string>
     <string name="test_nothing_to_practise">Nothing to practise yet. Study a file or take a test first.</string>
+    <string name="test_leave_timed">Leave (the clock keeps running)</string>
+    <plurals name="test_fewer">
+        <item quantity="one">Only %1$d of the %2$d question asked for could be made from these pages.</item>
+        <item quantity="other">Only %1$d of the %2$d questions asked for could be made from these pages.</item>
+    </plurals>
 </resources>

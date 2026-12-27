@@ -70,6 +70,17 @@ class AnalysisViewModel
         val shown: StateFlow<AnalysisState> = state.asStateFlow()
         private var work: Job? = null
 
+        private var shownFor: List<ReadDrawing>? = null
+
+        /** Drops an answer that was made about other writing. */
+        fun showing(drawings: List<ReadDrawing>) {
+            if (shownFor != null && shownFor != drawings) {
+                work?.cancel()
+                state.value = AnalysisState()
+            }
+            shownFor = drawings
+        }
+
         /** [drawings] have been confirmed. [problem] is what was being solved; empty means the first line says it. */
         fun run(
             action: StudyAction,
