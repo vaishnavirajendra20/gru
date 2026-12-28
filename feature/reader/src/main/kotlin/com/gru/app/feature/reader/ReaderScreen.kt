@@ -62,6 +62,7 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.gru.app.core.model.DocumentSection
 import com.gru.app.core.model.StudyAction
+import com.gru.app.ui.common.CountsAsStudy
 
 // Widths and shares from the UX spec, sections 2 and 5.3.
 private val SIDE_BY_SIDE = 600.dp
@@ -361,6 +362,7 @@ private fun Actions(
 /** What happens as the screen is left or covered. */
 @Composable
 private fun ScreenEffects(viewModel: ReaderViewModel) {
+    CountsAsStudy()
     // Time on screen is counted from each return to it.
     LifecycleResumeEffect(viewModel) {
         val since = SystemClock.elapsedRealtime()

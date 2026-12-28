@@ -17,6 +17,7 @@ dependencies {
     implementation(project(":core:model"))
     implementation(project(":core:modelmanager"))
     implementation(project(":core:retrieval"))
+    implementation(project(":ui:common"))
     implementation(libs.androidx.hilt.navigation.compose)
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.lifecycle.viewmodel.compose)

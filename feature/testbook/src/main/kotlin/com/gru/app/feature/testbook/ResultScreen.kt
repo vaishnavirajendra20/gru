@@ -1,12 +1,19 @@
 package com.gru.app.feature.testbook
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -19,12 +26,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.gru.app.core.model.Question
 import com.gru.app.core.model.TestAttempt
 import com.gru.app.core.model.TestPaper
+import com.gru.app.ui.common.ScreenHeader
+import com.gru.app.ui.common.Space
+import com.gru.app.ui.common.readableWidth
 
 /** Each question with what was written, what was wrong or missing, and only then the marks, which can be hidden. */
 @Composable
@@ -36,22 +44,58 @@ fun ResultScreen(
     var marksShown by rememberSaveable { mutableStateOf(true) }
     val events = stringArrayResource(R.array.test_events)
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-        LazyColumn(Modifier.safeDrawingPadding().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
+        LazyColumn(
+            Modifier.safeDrawingPadding().padding(horizontal = Space.medium).readableWidth(),
+            contentPadding = PaddingValues(bottom = Space.large),
+            verticalArrangement = Arrangement.spacedBy(Space.medium),
+        ) {
             item {
-                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    TextButton(onClick = onBack) { Text(stringResource(R.string.test_back)) }
-                    Text(test.title, Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineMedium)
-                    if (marksShown) Text(stringResource(R.string.test_total, attempt.marks, attempt.outOf))
-                    TextButton(onClick = { marksShown = !marksShown }) {
-                        Text(stringResource(if (marksShown) R.string.test_hide_marks else R.string.test_show_marks))
-                    }
+                Column(verticalArrangement = Arrangement.spacedBy(Space.small)) {
+                    ScreenHeader(test.title, stringResource(R.string.test_back), onBack)
+                    Score(attempt, marksShown) { marksShown = !marksShown }
                     if (attempt.flags.isNotEmpty()) {
                         Text(stringResource(R.string.test_noticed, attempt.flags.joinToString { events[it.event.ordinal] }))
                     }
                 }
             }
             itemsIndexed(test.questions, key = { _, question -> question.id }) { index, question ->
-                Marked(index + 1, question, attempt, marksShown)
+                Card(
+                    Modifier.fillMaxWidth(),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+                ) {
+                    Box(Modifier.padding(Space.medium)) { Marked(index + 1, question, attempt, marksShown) }
+                }
+            }
+        }
+    }
+}
+
+/** The total, which can be hidden. It is stated plainly, with nothing said about whether it is good or bad. */
+@Composable
+private fun Score(
+    attempt: TestAttempt,
+    shown: Boolean,
+    onToggle: () -> Unit,
+) {
+    Card(
+        Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
+    ) {
+        Column(Modifier.padding(Space.large), verticalArrangement = Arrangement.spacedBy(Space.small)) {
+            if (shown && attempt.outOf > 0) {
+                Text(
+                    stringResource(R.string.test_total, attempt.marks, attempt.outOf),
+                    style = MaterialTheme.typography.headlineSmall,
+                )
+                LinearProgressIndicator({ attempt.marks.toFloat() / attempt.outOf }, Modifier.fillMaxWidth())
+            } else if (shown) {
+                Text(stringResource(R.string.test_nothing_marked))
+            }
+            TextButton(
+                onClick = onToggle,
+                colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onPrimaryContainer),
+            ) {
+                Text(stringResource(if (shown) R.string.test_hide_marks else R.string.test_show_marks))
             }
         }
     }

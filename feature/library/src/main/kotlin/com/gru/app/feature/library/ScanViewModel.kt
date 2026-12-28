@@ -44,9 +44,7 @@ class ScanViewModel
         init {
             viewModelScope.launch(Dispatchers.IO) {
                 // A scan whose import failed can still be tried again, however old it is.
-                val waiting =
-                    importer.jobs.value.values
-                        .flatMap { it.sources }
+                val waiting = importer.sourcesStillNeeded()
                 scans.sweep(System.currentTimeMillis(), waiting.mapNotNull { it.toUri().lastPathSegment }.toSet())
             }
         }

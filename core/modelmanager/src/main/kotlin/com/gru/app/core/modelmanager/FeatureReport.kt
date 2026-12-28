@@ -18,20 +18,29 @@ data class FeatureState(
  * What works now, from what is on the device and what the device can run (feature F-004). It says nothing about
  * speed: no tier has been measured (D-010). Reading, notes, search by words, diagrams and revision need no model and
  * are not listed.
+ * With [cloud] on, the tutor and test writing work whether or not their files are here.
  */
-fun featureReport(models: List<ModelStatus>): List<FeatureState> {
+fun featureReport(
+    models: List<ModelStatus>,
+    cloud: Boolean = false,
+): List<FeatureState> {
     val files = Files(models)
-    return listOf(
-        files.needs(Feature.TUTOR, ModelPurpose.LANGUAGE),
-        // Search by words is always there.
-        FeatureState(Feature.SEARCH, files.fullElse(ModelPurpose.SEARCH, Level.REDUCED), files.runs(ModelPurpose.SEARCH)),
-        files.needs(Feature.SCANS, ModelPurpose.READING),
-        files.needs(Feature.EQUATIONS, ModelPurpose.FORMULA),
-        FeatureState(Feature.HANDWRITING, files.writing(), files.runs(ModelPurpose.HANDWRITING)),
-        files.needs(Feature.SPEECH, ModelPurpose.SPEECH),
-        // Without its own model the tutor writes the questions, and without either they are made by rules.
-        FeatureState(Feature.TEST_WRITING, files.fullElse(ModelPurpose.QUESTIONS, Level.REDUCED)),
-    )
+    val report =
+        listOf(
+            files.needs(Feature.TUTOR, ModelPurpose.LANGUAGE),
+            // Search by words is always there.
+            FeatureState(Feature.SEARCH, files.fullElse(ModelPurpose.SEARCH, Level.REDUCED), files.runs(ModelPurpose.SEARCH)),
+            files.needs(Feature.SCANS, ModelPurpose.READING),
+            files.needs(Feature.EQUATIONS, ModelPurpose.FORMULA),
+            FeatureState(Feature.HANDWRITING, files.writing(), files.runs(ModelPurpose.HANDWRITING)),
+            files.needs(Feature.SPEECH, ModelPurpose.SPEECH),
+            // Without its own model the tutor writes the questions, and without either they are made by rules.
+            FeatureState(Feature.TEST_WRITING, files.fullElse(ModelPurpose.QUESTIONS, Level.REDUCED)),
+        )
+    if (!cloud) return report
+    return report.map {
+        if (it.feature == Feature.TUTOR || it.feature == Feature.TEST_WRITING) FeatureState(it.feature, Level.FULL) else it
+    }
 }
 
 /** The model files as the report asks about them. */

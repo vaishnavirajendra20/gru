@@ -14,7 +14,13 @@ data class StoredMessage(
     val position: Int,
     val role: Role,
     val text: String,
-)
+    /** Who wrote a reply when not simply the local model: a cloud company's name, or [ON_DEVICE_FALLBACK]. */
+    val source: String? = null,
+) {
+    companion object {
+        const val ON_DEVICE_FALLBACK = "device-fallback"
+    }
+}
 
 /**
  * Stands in for the messages up to [coveredUpTo] when they no longer fit the model's window. [byModel] is false when

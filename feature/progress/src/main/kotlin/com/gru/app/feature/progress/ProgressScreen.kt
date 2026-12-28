@@ -1,6 +1,8 @@
 package com.gru.app.feature.progress
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
@@ -21,6 +23,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.gru.app.ui.common.ScreenHeader
+import com.gru.app.ui.common.Space
+import com.gru.app.ui.common.readableWidth
 
 @Composable
 fun ProgressScreen(
@@ -31,17 +36,22 @@ fun ProgressScreen(
 ) {
     val state by model.state.collectAsStateWithLifecycle()
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-        LazyColumn(Modifier.safeDrawingPadding().padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        LazyColumn(
+            Modifier.safeDrawingPadding().padding(horizontal = Space.medium).readableWidth(),
+            contentPadding = PaddingValues(vertical = Space.medium),
+            verticalArrangement = Arrangement.spacedBy(Space.medium),
+        ) {
             item {
-                TextButton(onClick = onBack) { Text(stringResource(R.string.progress_back)) }
-                Text(
-                    stringResource(R.string.progress_title),
-                    Modifier.semantics { heading() },
-                    style = MaterialTheme.typography.headlineMedium,
-                )
-                Text(stringResource(if (state.loading) R.string.progress_loading else R.string.progress_note))
-                Button(onClick = onRevise) { Text(stringResource(R.string.revision_open)) }
-                TextButton(onClick = onFiles) { Text(stringResource(R.string.files_open)) }
+                Column(verticalArrangement = Arrangement.spacedBy(Space.small)) {
+                    ScreenHeader(
+                        stringResource(R.string.progress_title),
+                        stringResource(R.string.progress_back),
+                        onBack,
+                        stringResource(if (state.loading) R.string.progress_loading else R.string.progress_note),
+                    )
+                    Button(onClick = onRevise) { Text(stringResource(R.string.revision_open)) }
+                    TextButton(onClick = onFiles) { Text(stringResource(R.string.files_open)) }
+                }
             }
             state.overview?.let { item { OverviewCard(it) } }
             goals(state.goals, model::addGoal, model::removeGoal)

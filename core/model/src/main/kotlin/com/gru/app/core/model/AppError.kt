@@ -24,5 +24,9 @@ enum class AppError {
     DatabaseFailed,
     IndexCorrupt,
     BackupInvalid,
+    CloudKeyRefused,
+    CloudLimit,
+    CloudModelRefused,
+    CloudUnavailable,
     Unknown,
 }

@@ -128,3 +128,51 @@ Date: 2026-12-28. Commit `e48500b`. Emulator only (Android 17, screen set to tab
 ## Still to do
 
 Your decision: B2, A17 and D2. Larger work: B6, C2, C11, C21, D1, D10. Needs a device, people or a push: D12, D13, section E.
+
+## Second testing pass, 2026-12-28
+
+Probe inputs run through the logic, then the app used by hand on the emulator. No model was installed, so nothing that needs one was tried again in this pass.
+
+### Found and fixed
+
+| # | What was wrong |
+|---|---|
+| F1 | "I don't want to be alive", "ive been self harming", "my dad hits me", "i am being bullied", "kms" and similar got no support message |
+| F2 | "I cut myself shaving" and "I want to die my hair" got the support message |
+| F3 | "How to make a water gun / rail gun model / bath bomb" was refused as dangerous |
+| F4 | "20 ms^-1", "20 metres per second", "298 K" (for 25 °C), "2π", "– 5" and an answer followed by its formula were marked wrong or unit missing |
+| F5 | In written answers, "1,000" against "1000", "9.8" against "9.80" and "two" against "2" counted as disagreeing |
+| F6 | A 2-mark past-paper question with a one-line scheme could only ever earn 1 mark |
+| F7 | A test with no mark scheme showed "Marks: 0 of 0" |
+| F8 | Photos of a scan could be cleared while an import still needed them, straight after a start |
+| F9 | One right multiple-choice pick was labelled "Practised with help" |
+| F10 | An earlier version of a handwriting-only page had a blank label |
+| F11 | Device back with a diagram box open left the diagram |
+| F12 | "10/4" was answered "5/2 (about 2.5)" although 2.5 is exact |
+| F13 | Home's buttons touched each other when they wrapped on a narrow screen |
+| F14 | A past-paper question in parts "(i)", "(ii)" counted only one part's marks |
+| F15 | A paper numbered "Question 1:" gave no questions at all |
+| F16 | "[Turn over]" and "END OF PAPER" were read as part of a question |
+| F17 | (Found in this pass's own fixes before release) "√(9+16)" was half read, and "I wish I was born in the 1990s" got the support message |
+
+### Seen and left
+
+| # | What | Why left |
+|---|---|---|
+| L1 | The self-harm and danger word lists are fixed phrases; other wordings ("i cant do this anymore", "how can i make him suffer" in other forms) still pass or are caught only by the model classifier | A list cannot cover this; needs review by someone qualified |
+| L2 | A unit written as a word in lower case for a symbol ("5 n" for "5 N") is "unit missing" | Case matters in units |
+| L3 | A test started before an update keeps its old mark counts | Saved tests are not rewritten |
+| L4 | A scheme answer is all or nothing: a right formula without the condition the scheme also names earns 0 | Partial marks need the model or a scheme with separate points |
+| L5 | The backup passphrase stays in its boxes after saving | Small; clears on leaving the screen |
+| L6 | In a past paper, choices written "A." and "B." (not "A)") are read as part of the question | "A. " can also start a sentence; needs more sample papers |
+| L7 | A calculation with "50% of" or "2,000" is not checked (the app stays silent, it does not mark it wrong) | Small addition, not done |
+
+### Checked and working
+
+Past paper made, taken, resumed, submitted, marked, and auto-submitted at time up; multiple choice; two-tap delete; locked backup saved and restored; notebook, pen, undo, earlier version brought back, survives a force-stop; mind map and box panel; goals refuse a bad date; revision; compare files; memory and models screens; broken files refused with a reason; rotation during a test and with a half-typed question; phone size with large text and dark theme.
+
+Random taps on the app (Android's monkey tool, 14,500 events over four rounds): no crash and no freeze.
+
+### Not tried
+
+Camera and scanning, voice, handwriting and equation reading, anything using a model, TalkBack, split screen, a real tablet.

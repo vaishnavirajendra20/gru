@@ -6,6 +6,8 @@ import kotlin.math.abs
 import kotlin.math.log10
 import kotlin.math.roundToInt
 
+private const val KELVIN_ROUNDING = 0.2
+
 private const val CLOSE_ENOUGH = 0.005
 private const val TEN = 10.0
 
@@ -102,6 +104,12 @@ private fun withoutUnit(
     QuantityVerdict(Fit.WRONG_VALUE, "The number is not right, and it needs a unit.")
 }
 
+/** 298 K is 25 °C as closely as anyone writes it. */
+private fun sameTemperature(
+    given: Quantity,
+    expected: Quantity,
+) = given.measure.offset != expected.measure.offset && abs(given.si - expected.si) <= KELVIN_ROUNDING
+
 private fun sameKind(
     given: Quantity,
     expected: Quantity,
@@ -113,7 +121,7 @@ private fun sameKind(
     // Compared in the unit of the right answer, so that half a percent of 25 °C is not half a percent of 298 K.
     val there = (given.si - expected.measure.offset) / expected.measure.factor
     return when {
-        near(there, expected.number) -> {
+        near(there, expected.number) || sameTemperature(given, expected) -> {
             QuantityVerdict(Fit.CORRECT, "Right.")
         }
 

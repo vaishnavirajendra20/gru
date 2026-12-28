@@ -92,6 +92,9 @@ class DocumentImporter(
             jobs.values.filter { it.error == null }.forEach { scheduler.enqueue(it.documentId) }
         }
 
+    /** The files that unfinished imports still need, read from disk so that it is right straight after a start. */
+    val sourcesStillNeeded: suspend () -> List<String> = { imports.jobs().flatMap { it.sources } }
+
     /** Each request becomes one document. */
     fun import(requests: List<ImportRequest>): Job =
         action {

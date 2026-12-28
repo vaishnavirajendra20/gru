@@ -15,6 +15,7 @@ import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedSecureTextField
@@ -32,12 +33,14 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.gru.app.ui.common.ScreenHeader
+import com.gru.app.ui.common.Space
+import com.gru.app.ui.common.readableWidth
 
 private const val FILE_NAME = "gru-backup.grubackup"
 
@@ -70,16 +73,19 @@ fun BackupScreen(
 
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         Column(
-            Modifier.safeDrawingPadding().verticalScroll(rememberScrollState()).padding(24.dp),
+            Modifier
+                .safeDrawingPadding()
+                .verticalScroll(rememberScrollState())
+                .padding(Space.medium)
+                .readableWidth(),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            TextButton(onClick = onBack) { Text(stringResource(R.string.backup_back)) }
-            Text(
+            ScreenHeader(
                 stringResource(R.string.backup_title),
-                Modifier.semantics { heading() },
-                style = MaterialTheme.typography.headlineMedium,
+                stringResource(R.string.backup_back),
+                onBack,
+                stringResource(R.string.backup_note),
             )
-            Text(stringResource(R.string.backup_note))
             Actions(
                 typed,
                 again,
@@ -94,19 +100,26 @@ fun BackupScreen(
         }
     }
     if (asking) {
-        AlertDialog(
-            onDismissRequest = { asking = false },
-            title = { Text(stringResource(R.string.backup_replace_title)) },
-            text = { Text(stringResource(R.string.backup_replace_note)) },
-            confirmButton = {
-                TextButton(onClick = {
-                    asking = false
-                    open.launch(arrayOf("*/*"))
-                }) { Text(stringResource(R.string.backup_choose)) }
-            },
-            dismissButton = { TextButton(onClick = { asking = false }) { Text(stringResource(R.string.backup_cancel)) } },
-        )
+        ConfirmReplace(onDismiss = { asking = false }) {
+            asking = false
+            open.launch(arrayOf("*/*"))
+        }
     }
+}
+
+/** A restore replaces what is here, so it is said before a file is even chosen. */
+@Composable
+private fun ConfirmReplace(
+    onDismiss: () -> Unit,
+    onChoose: () -> Unit,
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.backup_replace_title)) },
+        text = { Text(stringResource(R.string.backup_replace_note)) },
+        confirmButton = { TextButton(onClick = onChoose) { Text(stringResource(R.string.backup_choose)) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.backup_cancel)) } },
+    )
 }
 
 @Composable
@@ -118,6 +131,7 @@ private fun Actions(
     onRestore: () -> Unit,
 ) {
     val focus = LocalFocusManager.current
+    Text(stringResource(R.string.backup_make), style = MaterialTheme.typography.titleMedium)
     OutlinedSecureTextField(
         typed,
         Modifier.fillMaxWidth(),
@@ -142,6 +156,8 @@ private fun Actions(
         // A mistyped passphrase would lock the backup for good.
         enabled = enabled && (typed.text.isEmpty() || !differs),
     ) { Text(stringResource(R.string.backup_save)) }
+    HorizontalDivider()
+    Text(stringResource(R.string.backup_bring), style = MaterialTheme.typography.titleMedium)
     OutlinedButton(
         onClick = {
             focus.clearFocus()

@@ -142,7 +142,7 @@ Master 1A.4: supports are settings, not diagnoses. The app never infers or label
 | Touch alternatives | Every stylus or gesture action has a button and keyboard equivalent |
 
 ## 8. Visual design rules **[DECIDED]**
-Material 3 (already in the app), a calm neutral palette with one accent. AI content uses a tinted band and an "AI" label; source quotes use a quote style with the page number; the student's notes use the plain surface colour. Icons always carry a text label on rail and toolbar except where the space is under 48 dp wide. Corner radius 12 dp, standard elevation. No dark patterns: no streak counters, no guilt notifications.
+Material 3 (already in the app), a fixed warm palette with a terracotta accent and serif headings (D-125). AI content uses a tinted band and an "AI" label; source quotes use a quote style with the page number; the student's notes use the plain surface colour. Icons always carry a text label on rail and toolbar except where the space is under 48 dp wide. Corner radius 16 dp on cards, standard elevation. No dark patterns: no streak counters, no guilt notifications.
 
 ## 9. Empty, loading and error states **[DECIDED]**
 | Situation | What the student sees |

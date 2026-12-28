@@ -396,3 +396,26 @@ internal val MIGRATION_20_21 =
             )
         }
     }
+
+/** Study time by day and the chosen daily goal. Nothing that was there is touched. */
+internal val MIGRATION_21_22 =
+    object : Migration(21, 22) {
+        override fun migrate(connection: SQLiteConnection) {
+            connection.execSQL(
+                "CREATE TABLE IF NOT EXISTS `study_day` (`day` INTEGER NOT NULL, `seconds` INTEGER NOT NULL, " +
+                    "PRIMARY KEY(`day`))",
+            )
+            connection.execSQL(
+                "CREATE TABLE IF NOT EXISTS `study_goal` (`id` INTEGER NOT NULL, `minutes` INTEGER NOT NULL, " +
+                    "PRIMARY KEY(`id`))",
+            )
+        }
+    }
+
+/** Who wrote each reply. Earlier replies were all written on the device, which null already says. */
+internal val MIGRATION_22_23 =
+    object : Migration(22, 23) {
+        override fun migrate(connection: SQLiteConnection) {
+            connection.execSQL("ALTER TABLE `conversation_message` ADD COLUMN `source` TEXT")
+        }
+    }

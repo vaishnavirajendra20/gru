@@ -1,6 +1,6 @@
 # Offline and privacy requirements (Part 1.8, T1.8.1 and T1.8.2)
 
-Status: 2026-12-22. Fully offline (D-018, owner decision): the app has no network use at all.
+Status: 2026-12-22. Offline by default (D-018). Since 2026-12-28 (D-128) there is one exception: a cloud model the user adds their own key for and switches on.
 
 ## 1. Offline requirements
 "Never uploaded" means the app never sends it anywhere, with no setting that turns sending on.
@@ -21,7 +21,7 @@ Status: 2026-12-22. Fully offline (D-018, owner decision): the app has no networ
 | Crisis-help message, safety rules | Required, built in | none | the triggering text |
 
 Rules:
-- No network use. No INTERNET permission; nothing is downloaded or sent by the app.
+- No network use unless the cloud model is switched on (D-128); then questions, recent chat, the passages used, and for help or practice the student's answers and noted difficulties go to the chosen company. Nothing is downloaded otherwise.
 - No cloud AI provider in the first release. A feature that cannot run on a device says so; it never falls back to a server.
 - No accounts, ads, analytics, crash-report upload or remote configuration. Any future feedback or diagnostics export is opt-in, content-free and sent by the user.
 - Android cloud backup and device transfer stay disabled (`allowBackup="false"`, exclude rules).

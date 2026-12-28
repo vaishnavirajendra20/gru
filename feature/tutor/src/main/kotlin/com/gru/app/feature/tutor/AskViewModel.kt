@@ -17,6 +17,7 @@ import com.gru.app.core.reliability.PromptSpec
 import com.gru.app.core.reliability.Prompts
 import com.gru.app.core.reliability.StructuredGenerator
 import com.gru.app.core.reliability.batchTokens
+import com.gru.app.core.safety.ReplyCheck
 import com.gru.app.core.safety.SafetyCheck
 import com.gru.app.core.teaching.SafetyClassifier
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -25,6 +26,7 @@ import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.takeWhile
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -40,6 +42,8 @@ data class AskState(
     val messages: List<StoredMessage> = emptyList(),
     val earlier: SessionSummary? = null,
     val answer: String = "",
+    /** Who is writing [answer]; see [StoredMessage.source]. */
+    val source: String? = null,
     val error: AppError? = null,
     val cutOff: Boolean = false,
     /** Set when the last message got a built-in reply (safety rules): the model was not asked. */
@@ -164,12 +168,16 @@ class AskViewModel
                 val prompt = context.build(id, Prompts.TUTOR_BASIC, MAX_ANSWER_TOKENS)
                 mutable.update { it.copy(earlier = prompt.earlier) }
                 val spec = PromptSpec(Prompts.TUTOR_BASIC, prompt.turns, MAX_ANSWER_TOKENS)
-                runner.run(spec).batchTokens(FRAME_MS).collect(::receive)
+                runner
+                    .run(spec)
+                    .batchTokens(FRAME_MS)
+                    .takeWhile(::fit)
+                    .collect(::receive)
             } finally {
                 // Also after Stop or leaving the screen: what was written is kept.
                 withContext(NonCancellable) {
                     val written = mutable.value.answer
-                    if (written.isNotBlank()) sessions.add(id, Role.ASSISTANT, written)
+                    if (written.isNotBlank()) sessions.add(id, Role.ASSISTANT, written, mutable.value.source)
                     refresh(id)
                 }
             }
@@ -185,8 +193,17 @@ class AskViewModel
                     messages = session.messages,
                     earlier = session.earlier,
                     answer = "",
+                    source = null,
                 )
             }
+        }
+
+        /** False, which stops the model, once the reply holds something a young student should not read. */
+        private fun fit(event: GenerationEvent): Boolean {
+            if (event !is GenerationEvent.Token || !ReplyCheck.unfit(mutable.value.answer + event.text)) return true
+            // Emptied before it is saved, so that none of it is kept.
+            mutable.update { it.copy(phase = AskPhase.DONE, answer = "", safety = SafetyKind.UNSUITABLE_REPLY) }
+            return false
         }
 
         private fun receive(event: GenerationEvent) {
@@ -194,6 +211,10 @@ class AskViewModel
                 when (event) {
                     is GenerationEvent.Token -> {
                         it.copy(phase = AskPhase.ANSWERING, answer = it.answer + event.text)
+                    }
+
+                    is GenerationEvent.AnsweredBy -> {
+                        it.copy(source = event.cloud ?: StoredMessage.ON_DEVICE_FALLBACK)
                     }
 
                     is GenerationEvent.Metrics -> {

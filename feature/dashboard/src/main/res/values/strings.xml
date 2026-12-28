@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="dashboard_title">Home</string>
+    <string name="dashboard_morning">Good morning</string>
+    <string name="dashboard_afternoon">Good afternoon</string>
+    <string name="dashboard_evening">Good evening</string>
+    <string name="dashboard_device">Files and device</string>
     <string name="dashboard_library">My files</string>
     <string name="dashboard_ask">Ask a question</string>
     <string name="dashboard_failed">Your library could not be read.</string>
@@ -12,7 +15,7 @@
     <string name="dashboard_recent">Recent files</string>
     <string name="dashboard_no_files">No files yet. Add one in My files.</string>
     <string name="dashboard_status">AI models and connection</string>
-    <string name="dashboard_offline">Works offline: nothing leaves this device.</string>
+    <string name="dashboard_offline">Works offline.</string>
     <string name="dashboard_model">%1$s: %2$s</string>
     <string name="dashboard_model_language">Tutor</string>
     <string name="dashboard_model_search">Search by meaning</string>
@@ -43,4 +46,29 @@
     <string name="dashboard_progress">Progress and revision</string>
     <string name="dashboard_model_speech">Speaking questions</string>
     <string name="dashboard_test_marks">Marks: %1$d / %2$d</string>
+    <string name="dashboard_today">Today</string>
+    <string name="dashboard_today_of">%1$d of %2$d min</string>
+    <string name="dashboard_goal_met">Goal reached for today.</string>
+    <string name="dashboard_goal_own">Your own daily goal.</string>
+    <string name="dashboard_goal_usual">Daily goal, set from how much you usually study.</string>
+    <string name="dashboard_goal_less">Lower the daily goal</string>
+    <string name="dashboard_goal_more">Raise the daily goal</string>
+    <string name="dashboard_goal_auto">Set it for me</string>
+    <string name="dashboard_week">Last 7 days</string>
+    <string name="dashboard_week_total">Total: %1$d min</string>
+    <string name="dashboard_week_average">Average on days you studied: %1$d min</string>
+    <plurals name="dashboard_week_days">
+        <item quantity="one">Studied on %1$d day</item>
+        <item quantity="other">Studied on %1$d days</item>
+    </plurals>
+    <string name="dashboard_bar">%1$s: %2$d min</string>
+    <string name="dashboard_earned">Reached: %1$s</string>
+    <string name="dashboard_next">Next: %1$s</string>
+    <string name="dashboard_mark_first">first day of study</string>
+    <string name="dashboard_mark_seven_days">7 days of study</string>
+    <string name="dashboard_mark_five_hours">5 hours in all</string>
+    <string name="dashboard_mark_thirty_days">30 days of study</string>
+    <string name="dashboard_mark_many_hours">25 hours in all</string>
+    <string name="dashboard_model_cloud">%1$s: %2$s (cloud), no backup on this device</string>
+    <string name="dashboard_model_cloud_backup">%1$s: %2$s (cloud), backup installed</string>
 </resources>

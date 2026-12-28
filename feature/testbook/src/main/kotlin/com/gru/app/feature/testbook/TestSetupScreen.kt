@@ -1,6 +1,7 @@
 package com.gru.app.feature.testbook
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
@@ -13,6 +14,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -37,6 +40,9 @@ import com.gru.app.core.model.Level
 import com.gru.app.core.model.QuestionType
 import com.gru.app.core.model.TestConfig
 import com.gru.app.core.model.TestMode
+import com.gru.app.ui.common.ScreenHeader
+import com.gru.app.ui.common.Space
+import com.gru.app.ui.common.readableWidth
 
 private val COUNTS = listOf(3, 5, 10, 15, 20)
 private const val PAGE_DIGITS = 4
@@ -51,17 +57,13 @@ fun TestSetupScreen(
     val setup by viewModel.setup.collectAsStateWithLifecycle()
     LaunchedEffect(viewModel) { viewModel.refresh() }
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-        LazyColumn(Modifier.safeDrawingPadding().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            item {
-                onBack?.let { TextButton(onClick = it) { Text(stringResource(R.string.test_back)) } }
-                Text(
-                    stringResource(R.string.test_setup_title),
-                    Modifier.semantics { heading() },
-                    style = MaterialTheme.typography.headlineMedium,
-                )
-            }
+        LazyColumn(
+            Modifier.safeDrawingPadding().padding(horizontal = Space.medium).readableWidth(),
+            verticalArrangement = Arrangement.spacedBy(Space.medium),
+        ) {
+            item { ScreenHeader(stringResource(R.string.test_setup_title), stringResource(R.string.test_back), onBack) }
             item { Presets(viewModel::use) }
-            item { Modes(setup, viewModel::change) }
+            item { Group { Modes(setup, viewModel::change) } }
             if (setup.mode == TestMode.PAST_PAPER) {
                 paperChoices(setup, viewModel::change)
             } else {
@@ -76,7 +78,7 @@ fun TestSetupScreen(
                     )
                 }
                 item { Pages(setup, viewModel::change) }
-                item { Questions(setup, viewModel::change) }
+                item { Group { Questions(setup, viewModel::change) } }
             }
             item { Timing(setup, viewModel::change) }
             item {
@@ -88,6 +90,17 @@ fun TestSetupScreen(
                 }
             }
         }
+    }
+}
+
+/** Sets one set of choices apart from the next. */
+@Composable
+private fun Group(content: @Composable () -> Unit) {
+    Card(
+        Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+    ) {
+        Box(Modifier.padding(Space.medium)) { content() }
     }
 }
 

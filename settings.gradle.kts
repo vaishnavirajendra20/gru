@@ -64,6 +64,7 @@ include(
     ":ai:speech",
     ":ai:ink",
     ":ai:math",
+    ":ai:cloud",
 )
 
 include(

@@ -130,18 +130,46 @@ private fun named(symbol: String): Measure? =
 
 private val PART = Regex("""^([A-Za-zµΩ°]+)(?:\^?(-?\d))?$""")
 
+private val METRES_PER_SECOND = Regex("""^ms\^?-([12])$""")
+
+/** The unit words a student writes out, as their symbols: "metres per second" is m/s. */
+private val SPELLED =
+    listOf(
+        "kilomet(re|er)s?" to "km",
+        "centimet(re|er)s?" to "cm",
+        "millimet(re|er)s?" to "mm",
+        "met(re|er)s?" to "m",
+        "seconds?|secs?" to "s",
+        "kilograms?|kgs" to "kg",
+        "grams?" to "g",
+        "newtons?" to "N",
+        "joules?" to "J",
+        "watts?" to "W",
+        "volts?" to "V",
+        "amps?|amperes?" to "A",
+        "hertz" to "Hz",
+        "pascals?" to "Pa",
+        "coulombs?" to "C",
+    ).map { (word, symbol) -> Regex("\\b($word)\\b", RegexOption.IGNORE_CASE) to symbol }
+
+private fun spelled(written: String) =
+    SPELLED
+        .fold(written) { all, (word, symbol) -> all.replace(word, symbol) }
+        .replace(Regex("""\s*\bper\s+""", RegexOption.IGNORE_CASE), "/")
+
 object Units {
     /** "m/s^2", "kg m s^-2", "J/(kg K)", "N·m" and "m s⁻¹"; null when any part is not a unit. */
     fun parse(written: String): Measure? {
         val text =
-            written
-                .trim()
+            spelled(written.trim())
                 .replace("²", "^2")
                 .replace("³", "^3")
                 .replace("⁻¹", "^-1")
                 .replace("⁻²", "^-2")
                 .replace('·', ' ')
                 .replace('*', ' ')
+                // "ms^-1" is how metres per second is written at school, not "per millisecond".
+                .replace(METRES_PER_SECOND, "m s^-$1")
         val product = text.takeIf { it.isNotEmpty() && it.length <= MAX_UNIT }?.let(::multiplied)
         // An offset only means something for the unit on its own.
         val alone = PLAIN[text]

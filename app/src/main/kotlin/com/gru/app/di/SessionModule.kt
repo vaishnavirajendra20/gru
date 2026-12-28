@@ -12,11 +12,13 @@ import com.gru.app.core.memory.SessionManager
 import com.gru.app.core.model.LoadConfig
 import com.gru.app.core.model.ModelCatalogue
 import com.gru.app.core.model.ModelPurpose
+import com.gru.app.core.modelmanager.CloudAccess
 import com.gru.app.core.modelmanager.ModelLifecycle
 import com.gru.app.core.modelmanager.ModelManager
 import com.gru.app.core.reliability.PromptRunner
 import com.gru.app.core.reliability.ReliabilityMetrics
 import com.gru.app.core.reliability.StructuredGenerator
+import com.gru.app.isOnline
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -46,10 +48,14 @@ object SessionModule {
         manager: ModelManager,
         lifecycle: ModelLifecycle,
         dispatchers: DispatcherProvider,
+        cloud: CloudAccess,
+        @ApplicationContext context: Context,
     ): WritingModel =
         object : WritingModel {
             override suspend fun <T> use(work: suspend () -> T): T {
                 val asset = ModelCatalogue.models.first { it.asset.purpose == ModelPurpose.QUESTIONS }.asset
+                // The cloud model writes the questions, so there is nothing to load.
+                if (cloud.active() != null && isOnline(context)) return work()
                 val file = withContext(dispatchers.io) { manager.installedFile(asset.id) } ?: return work()
                 return lifecycle.borrowing(asset, file, LoadConfig(contextLength = asset.contextLength), work)
             }

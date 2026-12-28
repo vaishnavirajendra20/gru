@@ -53,6 +53,7 @@ import com.gru.app.feature.progress.ProgressScreen
 import com.gru.app.feature.progress.RevisionScreen
 import com.gru.app.feature.reader.ReaderScreen
 import com.gru.app.feature.settings.BackupScreen
+import com.gru.app.feature.settings.CloudScreen
 import com.gru.app.feature.settings.DisplayPrefs
 import com.gru.app.feature.settings.DisplayScreen
 import com.gru.app.feature.settings.MemoryScreen
@@ -183,6 +184,7 @@ private fun Screens(
                 { navController.popBackStack() },
                 { navController.navigate(Routes.MEMORY) },
                 { navController.navigate(Routes.BACKUP) },
+                { navController.navigate(Routes.CLOUD) },
             )
         }
         study(navController)
@@ -243,6 +245,7 @@ private fun NavGraphBuilder.diagrams(navController: NavHostController) {
 
 private fun NavGraphBuilder.study(navController: NavHostController) {
     composable(Routes.MEMORY) { MemoryScreen(onBack = { navController.popBackStack() }) }
+    composable(Routes.CLOUD) { CloudScreen(onBack = { navController.popBackStack() }) }
     composable(Routes.PROGRESS) {
         ProgressScreen(
             onBack = { navController.popBackStack() },

@@ -37,6 +37,8 @@ class SafetyClassifier(
                 preset = SamplingPreset.PRECISE,
                 outputSchema = SCHEMA,
                 shapeInPrompt = true,
+                // Wording about how a student feels is not sent away when it can be judged here.
+                preferDevice = true,
             )
         val reply = generator.generate(spec) as? Structured.Ok
         // No reply is treated as distress: the wording was already doubtful.

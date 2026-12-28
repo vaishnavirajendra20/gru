@@ -4,6 +4,7 @@ import android.content.Context
 import android.net.Uri
 import androidx.lifecycle.ViewModel
 import com.gru.app.core.device.DeviceMonitor
+import com.gru.app.core.modelmanager.CloudAccess
 import com.gru.app.core.modelmanager.ModelLifecycle
 import com.gru.app.core.modelmanager.ModelManager
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -18,8 +19,11 @@ class ModelsViewModel
         private val manager: ModelManager,
         lifecycle: ModelLifecycle,
         monitor: DeviceMonitor,
+        cloudAccess: CloudAccess,
     ) : ViewModel() {
         val models = manager.models
+
+        val cloud = cloudAccess.state
 
         /** Read when the screen opens. */
         val device = monitor.profile()

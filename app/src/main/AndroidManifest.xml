@@ -2,10 +2,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Fully offline (D-018): no INTERNET permission, and any library's request for it is removed at merge time. -->
-    <uses-permission
-        android:name="android.permission.INTERNET"
-        tools:node="remove" />
+    <!-- Used only by the cloud model a user adds their own key for and switches on (D-128). Nothing else connects. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
     <!-- Asked for when the student first taps Speak; audio stays in memory and is never saved (D-101). -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />

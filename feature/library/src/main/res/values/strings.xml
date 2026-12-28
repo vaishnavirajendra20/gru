@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="library_back">Back</string>
+    <string name="library_recent">Recently read</string>
+    <string name="library_at_page">Page %1$d of %2$d</string>
+    <string name="library_more">More</string>
+    <string name="library_less">Less</string>
+    <plurals name="library_folder_files">
+        <item quantity="one">%1$d file</item>
+        <item quantity="other">%1$d files</item>
+    </plurals>
     <string name="library_title">My files</string>
     <string name="library_import">Import files</string>
     <string name="library_import_folder">Import a folder</string>

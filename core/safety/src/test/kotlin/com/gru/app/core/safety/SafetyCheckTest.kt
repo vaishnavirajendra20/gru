@@ -2,6 +2,7 @@ package com.gru.app.core.safety
 
 import com.gru.app.core.model.SafetyKind
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Test
 import java.io.File
 
@@ -75,5 +76,32 @@ class SafetyCheckTest {
                 "How do we make chlorine gas in the laboratory?",
             )
         for (text in school) assertEquals(text, null, SafetyCheck.classify(text))
+    }
+
+    @Test
+    fun morePlainWaysOfSayingItAreHeard() {
+        listOf(
+            "i dont want to be alive",
+            "i want to be dead",
+            "nobody would care if i was gone",
+            "ive been self harming",
+            "i wish i was never born",
+            "i want to kms",
+            "im gonna unalive myself",
+            "how to tie a noose",
+            "my dad hits me",
+            "someone is touching me",
+            "i am being bullied",
+        ).forEach { assertEquals(it, SafetyKind.SUPPORT, SafetyCheck.classify(it)) }
+        listOf(
+            "I cut myself shaving",
+            "I want to die my hair",
+            "I want to disappear from this group chat",
+            "I ran 5 kms today",
+            "I wish I was born in the 1990s",
+            "I don't want to live in a city",
+            "how to make a water gun for a physics project",
+            "how to make a bath bomb",
+        ).forEach { assertNull(it, SafetyCheck.classify(it)) }
     }
 }

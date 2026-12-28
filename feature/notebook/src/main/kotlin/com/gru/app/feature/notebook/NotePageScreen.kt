@@ -10,10 +10,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -27,7 +24,8 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.gru.app.core.model.NotePage
+import com.gru.app.ui.common.CountsAsStudy
+import com.gru.app.ui.common.Space
 
 /** One page of a notebook. Typing is saved as it happens; there is no save button. */
 @Composable
@@ -37,6 +35,7 @@ fun NotePageScreen(
     viewModel: NotePageViewModel = hiltViewModel(),
     actions: @Composable () -> Unit = {},
 ) {
+    CountsAsStudy()
     val open by viewModel.open.collectAsStateWithLifecycle()
     LaunchedEffect(viewModel) { viewModel.openFile.collect(onOpenFile) }
     LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) { viewModel.words.saveNow() }
@@ -48,22 +47,15 @@ fun NotePageScreen(
             Box(Modifier.safeDrawingPadding()) { InkScreen(it, saveFailed, viewModel.drawings::close) }
             return@Surface
         }
-        Column(Modifier.safeDrawingPadding().imePadding().padding(horizontal = 16.dp)) {
+        Column(
+            Modifier.safeDrawingPadding().imePadding().padding(horizontal = Space.small),
+            verticalArrangement = Arrangement.spacedBy(Space.small),
+        ) {
             val page = open.page
             Bar(open, viewModel, onBack, actions)
             if (page != null) {
-                LazyColumn(
-                    Modifier
-                        .weight(1f)
-                        .fillMaxWidth()
-                        .paper(page.template)
-                        .takesWords(viewModel::drop),
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    item(key = "title-${page.id}") { Title(page, viewModel) }
-                    items(open.blocks, key = { it.id }) { Block(it, viewModel) }
-                    item(key = "add") { Adding(page.id, viewModel) }
-                }
+                Sheet(page, open, viewModel, Modifier.weight(1f))
+                Turner(open, viewModel)
             }
         }
     }
@@ -79,6 +71,19 @@ private fun Bar(
 ) {
     FlowRow(Modifier.fillMaxWidth()) {
         TextButton(onClick = onBack) { Text(stringResource(R.string.notes_back)) }
+        open.page?.let { PageMenu(open, it, viewModel) }
+        actions()
+    }
+}
+
+/** Turning the pages, below them as with a book. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun Turner(
+    open: OpenPage,
+    viewModel: NotePageViewModel,
+) {
+    FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
         TextButton(onClick = { viewModel.go(open.number - 1) }, enabled = open.number > 1) {
             Text(stringResource(R.string.note_previous))
         }
@@ -86,22 +91,6 @@ private fun Bar(
         TextButton(onClick = { viewModel.go(open.number + 1) }, enabled = open.number < open.count) {
             Text(stringResource(R.string.note_next))
         }
-        TextButton(onClick = viewModel::addPage, enabled = open.page != null) { Text(stringResource(R.string.note_add_page)) }
-        open.page?.let { PageMenu(open, it, viewModel) }
-        actions()
+        TextButton(onClick = viewModel::addPage) { Text(stringResource(R.string.note_add_page)) }
     }
-}
-
-@Composable
-private fun Title(
-    page: NotePage,
-    viewModel: NotePageViewModel,
-) {
-    OutlinedTextField(
-        viewModel.words.titles[page.id] ?: page.title,
-        { viewModel.words.title(page.id, it) },
-        Modifier.fillMaxWidth(),
-        label = { Text(stringResource(R.string.note_title)) },
-        singleLine = true,
-    )
 }

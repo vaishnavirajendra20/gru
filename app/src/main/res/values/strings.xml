@@ -20,4 +20,6 @@
     <string name="reminder_channel">Revision reminders</string>
     <string name="reminder_text">You have revision waiting</string>
     <string name="device_hot">This device is hot. Gru is keeping answers shorter and has put background work off until it cools.</string>
+    <string name="cloud_on">Cloud AI is on: what you ask is sent to %1$s.</string>
+    <string name="cloud_failed">%1$s did not answer last time; the model on this device is used when it cannot.</string>
 </resources>

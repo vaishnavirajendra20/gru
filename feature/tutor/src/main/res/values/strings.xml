@@ -26,10 +26,24 @@
     <string name="ask_exported">Saved.</string>
     <string name="ask_export_failed">Could not save the file.</string>
     <string name="ask_you">You</string>
-    <string name="ask_model">Model</string>
+    <string name="ask_model">Tutor</string>
     <string name="ask_summarised">The model now gets a summary of the earlier messages, not the messages themselves.</string>
     <string name="ask_left_out">Earlier messages are no longer sent to the model.</string>
     <string name="ask_add_to_page">Add to page</string>
     <string name="ask_calculated">Checked by calculation: %1$s</string>
     <string name="ask_not_checked">Numbers in the words above are not checked by calculation.</string>
+    <string name="ask_welcome">What would you like to understand today?</string>
+    <string name="ask_subject_maths">Mathematics</string>
+    <string name="ask_start_maths">How do I solve a quadratic equation?</string>
+    <string name="ask_subject_physics">Physics</string>
+    <string name="ask_start_physics">Why does a heavier cart need a bigger push?</string>
+    <string name="ask_subject_chemistry">Chemistry</string>
+    <string name="ask_start_chemistry">What is the difference between an atom and a molecule?</string>
+    <string name="ask_recent">Recent conversations</string>
+    <string name="ask_model_fallback">Model on this device (cloud did not answer)</string>
+    <string name="ask_model_cloud">%1$s (cloud)</string>
+    <string name="ask_error_cloud_key">The cloud key was not accepted. Check it under Settings, Cloud AI.</string>
+    <string name="ask_error_cloud_limit">Your cloud account has reached a limit or needs payment.</string>
+    <string name="ask_error_cloud_model">The cloud did not accept that model. Choose another under Settings, Cloud AI.</string>
+    <string name="ask_error_cloud">The cloud could not be reached. Try again.</string>
 </resources>

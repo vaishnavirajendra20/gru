@@ -4,6 +4,7 @@ import com.gru.app.core.model.AppError
 import com.gru.app.core.model.ChatMessage
 import com.gru.app.core.model.GenerationEvent
 import com.gru.app.core.model.Role
+import com.gru.app.core.safety.ReplyCheck
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.toList
 import kotlinx.serialization.SerializationException
@@ -58,6 +59,11 @@ class StructuredGenerator(
             }
             val reply = text.toString()
             val value = parse(reply)
+            // Not tried again: the caller's own fallback is used, and nothing of the reply is kept.
+            if (value != null && ReplyCheck.unfit(value.toString())) {
+                metrics.record(key, Outcome.FALLBACK)
+                return Structured.Fallback(AppError.InvalidOutput)
+            }
             val problems =
                 if (value == null) {
                     listOf("it is not one JSON object")

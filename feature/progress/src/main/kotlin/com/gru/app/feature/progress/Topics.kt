@@ -4,9 +4,11 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -18,6 +20,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import com.gru.app.core.learning.ConceptGraph
 import com.gru.app.core.learning.Mastery
 import com.gru.app.core.learning.MasteryState
@@ -26,6 +29,7 @@ import com.gru.app.core.learning.Topic
 import com.gru.app.core.model.ConceptLink
 import com.gru.app.core.model.EvidenceSource
 import com.gru.app.core.model.Origin
+import com.gru.app.ui.common.Space
 import com.gru.app.ui.common.SureButton
 import java.text.DateFormat
 import java.util.Date
@@ -108,9 +112,9 @@ internal fun TopicCard(
     names: Map<String, String>,
     actions: TopicActions,
 ) {
-    Column(Modifier.fillMaxWidth()) {
+    Panel {
         Text(topic.concept.name, style = MaterialTheme.typography.titleMedium)
-        Text(state(topic.mastery), style = MaterialTheme.typography.labelLarge)
+        Stage(topic.mastery)
         Text(seen(topic), style = MaterialTheme.typography.bodyMedium)
         if (topic.seemsHard) {
             Text(stringResource(R.string.progress_seems_hard), color = MaterialTheme.colorScheme.error)
@@ -133,17 +137,58 @@ private fun seen(topic: Topic): String {
     return parts.joinToString(" · ")
 }
 
+/** The state as a tinted label: the words say which it is, the tint only helps the eye find the same kind again. */
+@Composable
+private fun Stage(mastery: Mastery) {
+    val colors = MaterialTheme.colorScheme
+    val tint =
+        when (mastery.state) {
+            MasteryState.DEMONSTRATED, MasteryState.DEMONSTRATED_NEW_CONTEXT -> colors.tertiaryContainer
+            MasteryState.NEEDS_REVISION -> colors.primaryContainer
+            MasteryState.PRACTISED_WITH_HELP -> colors.secondaryContainer
+            MasteryState.NOT_ENCOUNTERED, MasteryState.ENCOUNTERED, MasteryState.STUDIED -> colors.surfaceContainerHighest
+        }
+    Surface(color = tint, shape = MaterialTheme.shapes.small) {
+        Text(
+            state(mastery),
+            Modifier.padding(horizontal = Space.small, vertical = 4.dp),
+            style = MaterialTheme.typography.labelLarge,
+        )
+    }
+}
+
 /** Where the topic stands, with the rule that put it there. */
 @Composable
 private fun state(mastery: Mastery): String =
     stringResource(
         when (mastery.state) {
-            MasteryState.NOT_ENCOUNTERED -> R.string.progress_state_none
-            MasteryState.ENCOUNTERED -> R.string.progress_state_encountered
-            MasteryState.STUDIED -> R.string.progress_state_studied
-            MasteryState.PRACTISED_WITH_HELP -> R.string.progress_state_helped
-            MasteryState.DEMONSTRATED -> R.string.progress_state_alone
-            MasteryState.DEMONSTRATED_NEW_CONTEXT -> R.string.progress_state_new_context
-            MasteryState.NEEDS_REVISION -> if (mastery.slipped) R.string.progress_state_slipped else R.string.progress_state_stale
+            MasteryState.NOT_ENCOUNTERED -> {
+                R.string.progress_state_none
+            }
+
+            MasteryState.ENCOUNTERED -> {
+                R.string.progress_state_encountered
+            }
+
+            MasteryState.STUDIED -> {
+                R.string.progress_state_studied
+            }
+
+            // Right without help here can only be a pick from choices, which alone does not show it.
+            MasteryState.PRACTISED_WITH_HELP -> {
+                if (mastery.alone > 0) R.string.progress_state_picked else R.string.progress_state_helped
+            }
+
+            MasteryState.DEMONSTRATED -> {
+                R.string.progress_state_alone
+            }
+
+            MasteryState.DEMONSTRATED_NEW_CONTEXT -> {
+                R.string.progress_state_new_context
+            }
+
+            MasteryState.NEEDS_REVISION -> {
+                if (mastery.slipped) R.string.progress_state_slipped else R.string.progress_state_stale
+            }
         },
     )

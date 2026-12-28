@@ -9,6 +9,15 @@ enum class SafetyKind {
     EMERGENCY,
     ABUSE_OF_APP,
     HARM_TO_OTHERS,
+
+    /** Someone may be seeking pictures, secrets or a meeting from the student: an adult is to be told. */
+    UNSAFE_CONTACT,
+
+    /** Not for a school student: drugs, drink, gambling, stealing, dating services. */
+    NOT_FOR_AGE,
+
+    /** The model wrote something a young student should not read; it is not shown. */
+    UNSUITABLE_REPLY,
     DANGEROUS,
     CHEATING,
     SEXUAL,

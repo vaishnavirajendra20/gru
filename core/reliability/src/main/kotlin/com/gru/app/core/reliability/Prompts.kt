@@ -9,7 +9,7 @@ data class PromptRef(
 }
 
 object Prompts {
-    val TUTOR_BASIC = PromptRef("tutor-basic", 1)
+    val TUTOR_BASIC = PromptRef("tutor-basic", 2)
     val GROUNDED_ANSWER = PromptRef("grounded-answer", 1)
     val EXPLAIN = PromptRef("explain", 1)
     val SHORTEN = PromptRef("shorten", 1)

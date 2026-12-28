@@ -19,6 +19,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -35,8 +36,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -52,7 +51,10 @@ import com.gru.app.core.modelmanager.ModelState
 import com.gru.app.core.modelmanager.ModelStatus
 import com.gru.app.core.modelmanager.UnloadReason
 import com.gru.app.core.modelmanager.featureReport
+import com.gru.app.ui.common.ScreenHeader
+import com.gru.app.ui.common.Space
 import com.gru.app.ui.common.SureButton
+import com.gru.app.ui.common.readableWidth
 
 /** Model screen (S-17), the first slice of the model manager of Part 2.9. */
 @Composable
@@ -64,16 +66,23 @@ fun ModelsScreen(
     val memory by viewModel.memory.collectAsStateWithLifecycle()
     Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         Column(
-            modifier = Modifier.safeDrawingPadding().verticalScroll(rememberScrollState()).padding(24.dp),
+            modifier =
+                Modifier
+                    .safeDrawingPadding()
+                    .verticalScroll(rememberScrollState())
+                    .padding(Space.medium)
+                    .readableWidth(),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            TextButton(onClick = onBack) { Text(stringResource(R.string.models_back)) }
-            Text(
+            ScreenHeader(
                 stringResource(R.string.models_title),
-                Modifier.semantics { heading() },
-                style = MaterialTheme.typography.headlineMedium,
+                stringResource(R.string.models_back),
+                onBack,
+                stringResource(R.string.models_intro),
             )
-            Text(stringResource(R.string.models_intro))
+            val cloudState by viewModel.cloud.collectAsStateWithLifecycle()
+            val cloud = cloudState.provider?.label?.takeIf { cloudState.enabled }
+            InUse(models, cloud)
             val device = viewModel.device
             Text(
                 stringResource(R.string.models_device, device.totalRamMb, device.availableRamMb, device.freeStorageMb),
@@ -81,9 +90,34 @@ fun ModelsScreen(
             )
             val used = Formatter.formatShortFileSize(LocalContext.current, models.sumOf(::bytesOnDevice))
             Text(stringResource(R.string.models_used, used), style = MaterialTheme.typography.bodySmall)
-            WhatWorks(featureReport(models))
+            WhatWorks(featureReport(models, cloud != null))
             models.forEach { ModelCard(it, memory, viewModel) }
         }
+    }
+}
+
+/** Which tutor model is in memory, said before anything else. */
+@Composable
+private fun InUse(
+    models: List<ModelStatus>,
+    cloud: String?,
+) {
+    val tutor = models.firstOrNull { it.state == ModelState.Loaded && it.model.asset.purpose == ModelPurpose.LANGUAGE }
+    Card(
+        Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
+    ) {
+        Text(
+            if (cloud != null) {
+                stringResource(R.string.models_cloud_in_use, cloud)
+            } else if (tutor == null) {
+                stringResource(R.string.models_none_in_use)
+            } else {
+                stringResource(R.string.models_in_use, tutor.model.name)
+            },
+            Modifier.padding(Space.medium),
+            style = MaterialTheme.typography.titleMedium,
+        )
     }
 }
 
@@ -150,17 +184,10 @@ private fun ModelCard(
             if (status.recommended) {
                 Text(stringResource(R.string.models_recommended), style = MaterialTheme.typography.labelMedium)
             }
-            val size = Formatter.formatShortFileSize(LocalContext.current, total)
-            Text(stringResource(R.string.models_file, status.model.fileName, size))
-            Text(stringResource(R.string.models_version, status.active.asset.version))
             Text(stringResource(fitText(status.fit)), style = MaterialTheme.typography.bodySmall)
             useOf(status.model.asset.purpose)?.let { Text(stringResource(it)) }
             if (status.updateAvailable) Text(stringResource(R.string.models_update, status.model.asset.version))
-            Text(stringResource(R.string.models_source, status.model.source), style = MaterialTheme.typography.bodySmall)
-            val needs = Formatter.formatShortFileSize(LocalContext.current, status.model.asset.minRamMb * BYTES_PER_MB)
-            Text(stringResource(R.string.models_needs_memory, needs), style = MaterialTheme.typography.bodySmall)
-            val licence = licenceOf(status.model.asset.licenceId)
-            Text(stringResource(R.string.models_licence, licence.name), style = MaterialTheme.typography.bodySmall)
+            Details(status, total)
             // While loaded, what matters is whether it is actually in memory.
             if (status.state == ModelState.Loaded) MemoryLines(memory) else StateLine(status.state, total)
             if (memory.interrupted == id && status.state == ModelState.Installed) {
@@ -191,6 +218,27 @@ private fun ModelCard(
             },
             onClose = { showLicence = false },
         )
+    }
+}
+
+/** The particulars of the file, shown when asked for. */
+@Composable
+private fun Details(
+    status: ModelStatus,
+    total: Long,
+) {
+    var open by rememberSaveable(status.model.asset.id) { mutableStateOf(false) }
+    val size = Formatter.formatShortFileSize(LocalContext.current, total)
+    Text(stringResource(R.string.models_file, status.model.fileName, size))
+    TextButton(onClick = { open = !open }) { Text(stringResource(R.string.models_details)) }
+    if (!open) return
+    val needs = Formatter.formatShortFileSize(LocalContext.current, status.model.asset.minRamMb * BYTES_PER_MB)
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(stringResource(R.string.models_version, status.active.asset.version))
+        Text(stringResource(R.string.models_source, status.model.source), style = MaterialTheme.typography.bodySmall)
+        Text(stringResource(R.string.models_needs_memory, needs), style = MaterialTheme.typography.bodySmall)
+        val licence = licenceOf(status.model.asset.licenceId)
+        Text(stringResource(R.string.models_licence, licence.name), style = MaterialTheme.typography.bodySmall)
     }
 }
 

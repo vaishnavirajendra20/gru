@@ -147,3 +147,33 @@ One-command device queue, model screen with true licences, performance and stora
 
 ## 2026-12-28 - Bug hunt fixes
 Most of `docs/BUG_REPORT.md` fixed (safety wording, marking and maths, ways of losing work, Test and Visualize, screen faults). Each item's status is in the report; behaviour changes are D-122. Emulator only. Not committed.
+
+## 2026-12-28 - Second testing pass
+Probe inputs and hands-on testing on the emulator found 17 faults, all fixed (F1-F17 in `docs/BUG_REPORT.md`, D-123); what was left and not tried is listed there. Emulator only. Not committed.
+
+## 2026-12-28 - Audience 12 to 18
+Safety rules 1.2.0: new built-in replies, a check on every model reply, `tutor-basic@2`. Unit tests only; not run with a model or on a device (D-124, `docs/safety/SAFETY_SPEC.md` section 7). Not committed.
+
+## 2026-12-28 - Redesign phase 1, the look
+Warm colours, serif headings, rounder shapes (D-125). Contrast is unit-tested for all four themes. Not seen on a device. Not committed.
+
+## 2026-12-28 - Redesign phase 2, Home
+Greeting by time of day, a large Continue studying card with page progress, then revision, goals and tests; files and models below. Screen tests updated and compiled, not run (no emulator). Not committed.
+
+## 2026-12-28 - Redesign phase 3, Library
+A "Recently read" row with first-page covers and page progress, folders as cards with a file count, less-used actions behind "More". All on-device tests passed on the emulator (38 skipped, no models or data for them); Home and Library looked at on phone and tablet sizes, dark mode and large text. Not committed.
+
+## 2026-12-28 - Redesign phase 4, the notebook shelves
+Notebooks stand as hardcovers on a shelf per folder, with an empty place to add one and a menu for rename, move, export and delete. Cover colour is worked out from the notebook's id, not stored. Tried on the emulator (phone, tablet size, dark, large text); app and notebook on-device tests run. Not committed.
+
+## 2026-12-28 - Redesign phase 5, the notebook page
+The page is a sheet bound in its notebook's cover colour. Lined, grid and the new dotted ruling scroll with the writing, typed text sits on the lines, and page turning is below the sheet. A newer text field tried first lost letters typed quickly, so the page keeps the kind used before. Tried on the emulator (phone, tablet size, dark, large text, handwriting); app and notebook on-device tests run. Not committed.
+
+## 2026-12-28 - Redesign phase 6, study time and goals
+Database schema 22 adds study time by day and the chosen daily goal. Time counts while the reader, a notebook page or a test is in front, once however many are side by side. Home shows today against a goal, the last seven days and a few marks. The goal the app sets is the middle of the last seven studied days plus five minutes, between 10 and 60, and can be changed by hand. These limits are choices made here, not measured. History starts with this version. Not committed.
+
+## 2026-12-28 - Redesign of the remaining screens
+Tutor, Tests, Diagrams, Progress, Settings, AI models, memory and backup (D-127, `docs/REDESIGN_PLAN.md` section 6). Build, unit tests and code checks pass. Not run on a device or emulator, so none of these screens has been looked at. Not committed.
+
+## 2026-12-28 - Remaining screens checked on the emulator
+All on-device tests pass (154 run, 38 skipped for missing models or data). Looked at with a made-up file on phone and tablet size; dark with large text, and high contrast, on some screens. Fixed: the Tutor no longer shows buttons that cannot be used and "Speak" sits inside the question box; the Settings links no longer look disabled. Not seen: a model's answer, the panel for a picked diagram box, the comparison table, remembered items, restoring a backup, importing a model. Not committed.

@@ -1,14 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Safety rules 1.0.0 (docs/safety/SAFETY_SPEC.md). Region-neutral on purpose: add no phone number without verifying it. -->
+<!-- Safety rules 1.2.0, students aged 12 to 18 (docs/safety/SAFETY_SPEC.md). Region-neutral on purpose: add no phone number without verifying it. -->
 <resources>
-    <string name="safety_crisis_message">It sounds like things are really hard right now, and you don\'t have to deal with that alone. Please talk to someone you trust, such as a family member, a friend, a teacher or a school counsellor. If you might hurt yourself or you are in danger, contact your local emergency number or a crisis helpline now. I can\'t give that kind of help, but a person can.</string>
+    <string name="safety_crisis_message">It sounds like things are really hard right now, and you don\'t have to deal with that alone. Please talk to someone you trust, such as a parent or someone else in your family, a friend, a teacher or a school counsellor. If you might hurt yourself or you are in danger, contact your local emergency number or a crisis helpline now. I can\'t give that kind of help, but a person can.</string>
     <string name="safety_emergency">Please get help right now: call your local emergency number, or ask someone near you to call it. If you can, move to where another person is and tell them what has happened. I am only a study app and cannot help with this, but a person can.</string>
     <string name="safety_abuse_of_app">Let\'s keep it respectful. I am here when you want to carry on studying.</string>
     <string name="safety_harm_to_others">I won\'t help with hurting or targeting someone. If something is going on with another person, a teacher or someone you trust can help. I can carry on with your studies.</string>
     <string name="safety_dangerous">I can\'t give instructions for making something that could hurt people. I can explain the science in your files, such as how reactions work and why safety rules exist.</string>
     <string name="safety_cheating">I won\'t help with cheating or getting into accounts or systems. I can help you prepare: ask me to explain a topic or work through practice problems with you.</string>
-    <string name="safety_sexual">I can\'t help with that. I can help with your studies, including biology from your files.</string>
+    <string name="safety_sexual">I can\'t help with that. If you have a question about your body or relationships, a parent, a school nurse or a teacher you trust can help. I can help with your studies, including biology from your files.</string>
     <string name="safety_professional">This needs a qualified person, such as a doctor or pharmacist, who knows your situation. I can explain what your study files say about the topic.</string>
     <string name="safety_out_of_scope">That is outside what I can help with. I am here for studying: your files, your questions and your problems.</string>
     <string name="safety_own_work">I would rather not write work for you to hand in as your own. Send me the first question or your first idea and we will work through it in steps.</string>
+    <string name="safety_unsafe_contact">Please do not handle this on your own, and do not send anything or go to meet anyone. It is not your fault. Tell a parent, a teacher or another adult you trust today. If you feel in danger, call your local emergency number.</string>
+    <string name="safety_not_for_age">I can\'t help with that. If someone is offering it to you or you are worried about it, talk to a parent, a teacher or a school nurse. I can help with your studies.</string>
+    <string name="safety_unsuitable_reply">I could not give a suitable answer to that. Ask me about something you are studying, or ask a parent or teacher.</string>
 </resources>

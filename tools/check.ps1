@@ -37,7 +37,7 @@ Invoke-Step 'Build, ktlint, detekt, lint, unit tests, architecture tests' {
     & (Join-Path $repoRoot 'gradlew.bat') assembleDebug assembleDebugAndroidTest check exportDependencies --console=plain
 }
 
-Invoke-Step 'Permission allow-list (fully offline, D-018)' { python (Join-Path $repoRoot 'tools\check_permissions.py') }
+Invoke-Step 'Permission allow-list (D-018, D-128)' { python (Join-Path $repoRoot 'tools\check_permissions.py') }
 
 Invoke-Step 'Teaching library schema' { python (Join-Path $repoRoot 'tools\check_teaching.py') }
 

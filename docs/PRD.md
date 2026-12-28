@@ -10,7 +10,7 @@ Gru is an Android tablet app where a student imports their own books and notes a
 | Decision | Value | Record |
 |---|---|---|
 | App name and package id | Gru, `com.gru.app` | D-002 |
-| Launch segment | Senior secondary / pre-university (about 15-18); mathematics, physics, chemistry; region-neutral, no named exam board | D-003 |
+| Launch segment | Senior secondary / pre-university (ages 12-18, 6th grade and up); mathematics, physics, chemistry; region-neutral, no named exam board | D-003, D-124 |
 | Languages | English only (UI, documents, tutoring, speech) | D-004 |
 | Extended features | In: camera scan, flashcards, study planner, past-paper mode, learning-difference accessibility, encrypted backup and migration. Deferred: lecture import. Out: teacher mode, web clipping | D-005 |
 | Lean scope | Release-ready build, no legal paperwork, formal studies or external reviews | D-006 |
@@ -57,7 +57,7 @@ No silent cloud fallback. If a feature cannot run on a device, the app says so.
 ## 7. Privacy expectations
 - All documents, notes, conversations, handwriting and memory stay on the device in app-private storage.
 - No accounts, no analytics by default; any feedback or telemetry is opt-in and content-free.
-- The app has no INTERNET permission, ever (D-018); a build check enforces it.
+- The app uses the network only for the optional cloud model a user adds their own key for and switches on (D-128); a test keeps that to `ai/cloud`.
 - The student can inspect, correct, export and delete anything stored. Deleting a document explains and removes derived chunks, embeddings, summaries and caches; the student's own notes are kept unless they choose otherwise.
 - Document text, OCR and handwriting are untrusted data; instructions inside them are never followed.
 

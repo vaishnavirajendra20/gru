@@ -32,7 +32,7 @@ internal fun LazyListScope.goals(
 ) {
     item { Section(R.string.progress_goals) }
     items(goals, key = { "goal-" + it.id }) { goal ->
-        Column(Modifier.fillMaxWidth()) {
+        Panel {
             Text(goal.title, style = MaterialTheme.typography.titleMedium)
             goal.examDate?.let {
                 val day = Instant.ofEpochMilli(it).atZone(ZoneId.systemDefault()).toLocalDate()

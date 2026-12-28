@@ -6,6 +6,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -31,12 +32,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.gru.app.core.learning.Reason
+import com.gru.app.ui.common.ScreenHeader
+import com.gru.app.ui.common.Space
+import com.gru.app.ui.common.readableWidth
 
 private val TIMES = listOf(10, 20, 40)
 
@@ -47,7 +49,11 @@ fun RevisionScreen(
 ) {
     val state by model.state.collectAsStateWithLifecycle()
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-        LazyColumn(Modifier.safeDrawingPadding().padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        LazyColumn(
+            Modifier.safeDrawingPadding().padding(horizontal = Space.medium).readableWidth(),
+            contentPadding = PaddingValues(vertical = Space.medium),
+            verticalArrangement = Arrangement.spacedBy(Space.medium),
+        ) {
             item { Head(state, onBack, model::time) }
             sitting(state, model)
             countdowns(state.countdowns)
@@ -65,12 +71,7 @@ private fun Head(
     onTime: (Int) -> Unit,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        TextButton(onClick = onBack) { Text(stringResource(R.string.progress_back)) }
-        Text(
-            stringResource(R.string.revision_title),
-            Modifier.semantics { heading() },
-            style = MaterialTheme.typography.headlineMedium,
-        )
+        ScreenHeader(stringResource(R.string.revision_title), stringResource(R.string.progress_back), onBack)
         Text(stringResource(R.string.revision_time))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             TIMES.forEach {
@@ -99,7 +100,7 @@ private fun LazyListScope.sitting(
 
 private fun LazyListScope.countdowns(all: List<Countdown>) {
     items(all, key = { "exam-" + it.goal.id }) {
-        Column(Modifier.fillMaxWidth()) {
+        Panel {
             Text(it.goal.title, style = MaterialTheme.typography.titleMedium)
             Text(pluralStringResource(R.plurals.revision_days, it.days, it.days))
             if (it.perDay > 0) Text(pluralStringResource(R.plurals.revision_per_day, it.perDay, it.perDay))
@@ -111,7 +112,7 @@ private fun LazyListScope.why(state: RevisionState) {
     if (state.recommendations.isEmpty()) return
     item { Section(R.string.revision_why) }
     items(state.recommendations, key = { "why-" + it.topic.concept.id }) { recommendation ->
-        Column(Modifier.fillMaxWidth()) {
+        Panel {
             Text(recommendation.topic.concept.name, style = MaterialTheme.typography.titleMedium)
             val reasons = recommendation.reasons.map { stringResource(text(it)) }
             Text(reasons.joinToString(" · "))
@@ -126,7 +127,7 @@ private fun LazyListScope.dismissed(
     if (state.dismissed.isEmpty()) return
     item { Section(R.string.revision_dismissed) }
     items(state.dismissed, key = { "gone-" + it.id }) {
-        Column(Modifier.fillMaxWidth()) {
+        Panel {
             Text(it.front)
             TextButton(onClick = { model.bringBack(it) }) { Text(stringResource(R.string.revision_bring_back)) }
         }

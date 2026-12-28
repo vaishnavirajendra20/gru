@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.Gru" parent="android:Theme.Material.Light.NoActionBar" />
+    <style name="Theme.Gru" parent="android:Theme.Material.Light.NoActionBar">
+        <!-- The colour of the theme's background, so that opening the app does not flash. -->
+        <item name="android:windowBackground">#FFFFF8F1</item>
+    </style>
 </resources>

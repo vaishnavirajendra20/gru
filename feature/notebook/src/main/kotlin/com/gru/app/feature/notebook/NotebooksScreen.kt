@@ -1,24 +1,21 @@
 package com.gru.app.feature.notebook
 
-import android.widget.Toast
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -28,22 +25,23 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.gru.app.core.model.Folder
 import com.gru.app.core.model.NoteHit
 import com.gru.app.core.model.Notebook
-import kotlinx.coroutines.launch
+import com.gru.app.core.model.lineage
+import com.gru.app.ui.common.Space
 
 private enum class Naming { NOTEBOOK, FOLDER }
 
@@ -58,39 +56,54 @@ fun NotebooksScreen(
     val query by viewModel.query.collectAsStateWithLifecycle()
     val hits by viewModel.hits.collectAsStateWithLifecycle()
     var naming by remember { mutableStateOf<Naming?>(null) }
+    var shelfFor by rememberSaveable { mutableStateOf<String?>(null) }
+    val newNotebook = { folderId: String? ->
+        shelfFor = folderId
+        naming = Naming.NOTEBOOK
+    }
+    val width = bookWidth()
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-        LazyColumn(Modifier.safeDrawingPadding().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            item {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    onBack?.let { TextButton(onClick = it) { Text(stringResource(R.string.notes_back)) } }
-                    Text(
-                        stringResource(R.string.notes_title),
-                        Modifier.semantics { heading() },
-                        style = MaterialTheme.typography.headlineMedium,
-                    )
-                    OutlinedTextField(
-                        query,
-                        viewModel::search,
-                        Modifier.fillMaxWidth(),
-                        label = { Text(stringResource(R.string.notes_search)) },
-                        singleLine = true,
-                    )
+        BoxWithConstraints(Modifier.safeDrawingPadding().padding(horizontal = Space.medium)) {
+            val perRow = (maxWidth / (width + Space.small)).toInt().coerceAtLeast(1)
+            LazyColumn(
+                verticalArrangement = Arrangement.spacedBy(Space.medium),
+                contentPadding = PaddingValues(vertical = Space.medium),
+            ) {
+                item {
+                    Column(verticalArrangement = Arrangement.spacedBy(Space.small)) {
+                        onBack?.let { TextButton(onClick = it) { Text(stringResource(R.string.notes_back)) } }
+                        Text(
+                            stringResource(R.string.notes_title),
+                            Modifier.semantics { heading() },
+                            style = MaterialTheme.typography.headlineMedium,
+                        )
+                        OutlinedTextField(
+                            query,
+                            viewModel::search,
+                            Modifier.fillMaxWidth(),
+                            label = { Text(stringResource(R.string.notes_search)) },
+                            singleLine = true,
+                        )
+                    }
                 }
-            }
-            if (query.isNotBlank()) {
-                if (hits.isEmpty()) item { Text(stringResource(R.string.notes_nothing_found)) }
-                items(hits) { hit -> Hit(hit) { onOpen(hit.notebookId, hit.pageId) } }
-            } else {
-                item { Folders(shelf, viewModel::show) { naming = it } }
-                val notebooks = shelf.notebooks
-                if (notebooks != null && notebooks.isEmpty()) item { Text(stringResource(R.string.notes_empty)) }
-                items(notebooks.orEmpty(), key = { it.id }) { NotebookCard(it, shelf, viewModel) { onOpen(it.id, null) } }
+                if (query.isNotBlank()) {
+                    if (hits.isEmpty()) item { Text(stringResource(R.string.notes_nothing_found)) }
+                    items(hits) { hit -> Hit(hit) { onOpen(hit.notebookId, hit.pageId) } }
+                } else {
+                    item {
+                        Folders(shelf, viewModel::show) {
+                            if (it == Naming.NOTEBOOK) newNotebook(shelf.folderId) else naming = it
+                        }
+                    }
+                    if (shelf.notebooks?.isEmpty() == true) item { Text(stringResource(R.string.notes_empty)) }
+                    shelves(shelf, perRow, viewModel, { onOpen(it, null) }, newNotebook)
+                }
             }
         }
     }
     when (naming) {
         Naming.NOTEBOOK -> {
-            NameDialog(stringResource(R.string.notes_new), "", viewModel::create) { naming = null }
+            NameDialog(stringResource(R.string.notes_new), "", { viewModel.create(it, shelfFor) }) { naming = null }
         }
 
         Naming.FOLDER -> {
@@ -138,79 +151,49 @@ private fun Folders(
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-private fun NotebookCard(
-    notebook: Notebook,
+/** The shelves, cut into rows as wide as the screen allows, each row on its own board. */
+private fun LazyListScope.shelves(
     shelf: Shelf,
+    perRow: Int,
     viewModel: NotebooksViewModel,
-    onOpen: () -> Unit,
+    onOpen: (String) -> Unit,
+    onNew: (String?) -> Unit,
 ) {
-    var renaming by rememberSaveable { mutableStateOf(false) }
-    var deleting by remember { mutableStateOf(false) }
-    Card(Modifier.fillMaxWidth().clickable(onClick = onOpen)) {
-        Column(Modifier.padding(16.dp)) {
-            Text(notebook.name, style = MaterialTheme.typography.titleMedium)
-            FlowRow {
-                MoveTo(notebook, shelf, viewModel::change)
-                TextButton(onClick = { renaming = true }) { Text(stringResource(R.string.notes_rename)) }
-                Export(notebook, viewModel.exports, pdf = true)
-                Export(notebook, viewModel.exports, pdf = false)
-                TextButton(onClick = { deleting = true }) { Text(stringResource(R.string.notes_delete)) }
-            }
+    val notebooks = shelf.notebooks ?: return
+    shelvesOf(notebooks, shelf.folders, shelf.folderId).forEach { row ->
+        if (shelf.folders.isNotEmpty()) {
+            item(key = "shelf-${row.folderId}") { ShelfName(shelf.folders, row.folderId) }
         }
-    }
-    if (renaming) {
-        NameDialog(stringResource(R.string.notes_rename), notebook.name, { viewModel.change(notebook.copy(name = it)) }) {
-            renaming = false
-        }
-    }
-    if (deleting) {
-        ConfirmDelete(stringResource(R.string.notes_delete_notebook, notebook.name), { viewModel.delete(notebook) }) { deleting = false }
-    }
-}
-
-@Composable
-private fun MoveTo(
-    notebook: Notebook,
-    shelf: Shelf,
-    onChange: (Notebook) -> Unit,
-) {
-    var open by remember { mutableStateOf(false) }
-    val none = stringResource(R.string.notes_top)
-    val name = shelf.folders.firstOrNull { it.id == notebook.folderId }?.name ?: none
-    Box {
-        TextButton(onClick = { open = true }) { Text(stringResource(R.string.notes_in_folder, name)) }
-        DropdownMenu(open, { open = false }) {
-            (listOf(null to none) + shelf.folders.map { it.id to it.name }).forEach { (id, label) ->
-                DropdownMenuItem({ Text(label) }, {
-                    open = false
-                    onChange(notebook.copy(folderId = id))
-                })
+        // The last place of the last row is the empty one.
+        val places: List<Notebook?> = row.notebooks + null
+        places.chunked(perRow).forEachIndexed { index, line ->
+            item(key = "row-${row.folderId}-$index") {
+                Plank {
+                    line.forEach { notebook ->
+                        key(notebook?.id) {
+                            if (notebook == null) {
+                                EmptySlot { onNew(row.folderId) }
+                            } else {
+                                Book(notebook, shelf.folders, viewModel) { onOpen(notebook.id) }
+                            }
+                        }
+                    }
+                }
             }
         }
     }
 }
 
 @Composable
-private fun Export(
-    notebook: Notebook,
-    exports: NotebookExports,
-    pdf: Boolean,
+private fun ShelfName(
+    folders: List<Folder>,
+    folderId: String?,
 ) {
-    val context = LocalContext.current
-    val scope = rememberCoroutineScope()
-    val type = if (pdf) "application/pdf" else "application/zip"
-    val launcher =
-        rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument(type)) { uri ->
-            if (uri == null) return@rememberLauncherForActivityResult
-            scope.launch {
-                val done = exports.write(notebook, uri, pdf)
-                val message = if (done) R.string.notes_exported else R.string.notes_export_failed
-                Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
-            }
-        }
-    TextButton(onClick = { launcher.launch(notebook.name + if (pdf) ".pdf" else ".zip") }) {
-        Text(stringResource(if (pdf) R.string.notes_export_pdf else R.string.notes_export_data))
-    }
+    val name =
+        folders
+            .lineage(folderId)
+            .reversed()
+            .joinToString(" / ") { it.name }
+            .ifEmpty { stringResource(R.string.notes_top) }
+    Text(name, Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge)
 }

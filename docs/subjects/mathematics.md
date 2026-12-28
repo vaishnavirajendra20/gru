@@ -1,4 +1,4 @@
-# Mathematics (senior secondary, about 15-18)
+# Mathematics (content written for 15-18; the app is now for 12-18, D-124)
 
 Status: draft, written for this project. **No subject teacher has reviewed it** (owner decision, 2026-12-25).
 Launch scope: **full verified reasoning** for algebra and arithmetic; best effort for the rest.

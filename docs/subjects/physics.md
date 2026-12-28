@@ -1,4 +1,4 @@
-# Physics (senior secondary, about 15-18)
+# Physics (content written for 15-18; the app is now for 12-18, D-124)
 
 Status: draft, written for this project. **No subject teacher has reviewed it** (owner decision, 2026-12-25).
 Launch scope: **full verified reasoning** for formula substitution, units and rearrangement; best effort for explanations.

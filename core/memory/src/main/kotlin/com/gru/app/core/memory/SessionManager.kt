@@ -35,7 +35,8 @@ class SessionManager(
         conversationId: String,
         role: Role,
         text: String,
-    ) = store.append(conversationId, ids.newId(), role, text, clock.nowMillis())
+        source: String? = null,
+    ) = store.append(conversationId, ids.newId(), role, text, clock.nowMillis(), source)
 
     /** Before answering the same question again. Does nothing if the last message is the student's. */
     suspend fun dropLastReply(conversationId: String) {

@@ -1,5 +1,6 @@
 package com.gru.app.feature.settings
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -14,20 +15,22 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.gru.app.ui.common.ScreenHeader
+import com.gru.app.ui.common.Space
+import com.gru.app.ui.common.StudyCard
+import com.gru.app.ui.common.readableWidth
 
 private val BREAKS = listOf(0, 20, 30, 45)
 
@@ -40,41 +43,100 @@ fun DisplayScreen(
     onBack: () -> Unit,
     onMemory: () -> Unit,
     onBackup: () -> Unit,
+    onCloud: () -> Unit,
 ) {
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         Column(
-            Modifier.safeDrawingPadding().verticalScroll(rememberScrollState()).padding(24.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
+            Modifier
+                .safeDrawingPadding()
+                .verticalScroll(rememberScrollState())
+                .padding(Space.medium)
+                .readableWidth(),
+            verticalArrangement = Arrangement.spacedBy(Space.medium),
         ) {
-            TextButton(onClick = onBack) { Text(stringResource(R.string.display_back)) }
-            Heading(R.string.display_title)
-            OutlinedButton(onClick = onModels) { Text(stringResource(R.string.display_models)) }
-            OutlinedButton(onClick = onMemory) { Text(stringResource(R.string.display_memory)) }
-            OutlinedButton(onClick = onBackup) { Text(stringResource(R.string.display_backup)) }
-            Text(stringResource(R.string.display_theme), style = MaterialTheme.typography.titleMedium)
-            Choices(Theme.entries, prefs.theme, { onChange(prefs.copy(theme = it)) }) { themeName(it) }
-            Toggle(R.string.display_contrast, R.string.display_contrast_note, prefs.highContrast) {
-                onChange(prefs.copy(highContrast = it))
+            ScreenHeader(stringResource(R.string.display_title), stringResource(R.string.display_back), onBack)
+            Appearance(prefs, onChange)
+            Studying(prefs, onChange)
+            StudyCard(stringResource(R.string.display_group_ai)) {
+                Way(R.string.display_models, R.string.display_models_note, onModels)
+                Way(R.string.display_cloud, R.string.display_cloud_note, onCloud)
             }
-            Toggle(R.string.display_spacing, R.string.display_spacing_note, prefs.widerSpacing) {
-                onChange(prefs.copy(widerSpacing = it))
+            StudyCard(stringResource(R.string.display_group_data)) {
+                Way(R.string.display_memory, R.string.display_memory_note, onMemory)
+                Way(R.string.display_backup, R.string.display_backup_note, onBackup)
             }
-            Toggle(R.string.display_font, R.string.display_font_note, prefs.dyslexiaFont) {
-                onChange(prefs.copy(dyslexiaFont = it))
-            }
-            Toggle(R.string.display_calm, R.string.display_calm_note, prefs.calm) { onChange(prefs.copy(calm = it)) }
-            Text(stringResource(R.string.display_break), style = MaterialTheme.typography.titleMedium)
-            Choices(BREAKS, prefs.breakMinutes, { onChange(prefs.copy(breakMinutes = it)) }) {
-                if (it == 0) stringResource(R.string.display_break_never) else pluralStringResource(R.plurals.display_break_minutes, it, it)
-            }
-            Text(stringResource(R.string.display_system), style = MaterialTheme.typography.bodySmall)
+            About()
         }
     }
 }
 
 @Composable
-private fun Heading(title: Int) {
-    Text(stringResource(title), Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineMedium)
+private fun Appearance(
+    prefs: DisplayPrefs,
+    onChange: (DisplayPrefs) -> Unit,
+) {
+    StudyCard(stringResource(R.string.display_group_look)) {
+        Text(stringResource(R.string.display_theme), style = MaterialTheme.typography.titleSmall)
+        Choices(Theme.entries, prefs.theme, { onChange(prefs.copy(theme = it)) }) { themeName(it) }
+        Toggle(R.string.display_contrast, R.string.display_contrast_note, prefs.highContrast) {
+            onChange(prefs.copy(highContrast = it))
+        }
+        Toggle(R.string.display_spacing, R.string.display_spacing_note, prefs.widerSpacing) {
+            onChange(prefs.copy(widerSpacing = it))
+        }
+        Toggle(R.string.display_font, R.string.display_font_note, prefs.dyslexiaFont) {
+            onChange(prefs.copy(dyslexiaFont = it))
+        }
+        Text(stringResource(R.string.display_system), style = MaterialTheme.typography.bodySmall)
+    }
+}
+
+@Composable
+private fun Studying(
+    prefs: DisplayPrefs,
+    onChange: (DisplayPrefs) -> Unit,
+) {
+    StudyCard(stringResource(R.string.display_group_study)) {
+        Toggle(R.string.display_calm, R.string.display_calm_note, prefs.calm) { onChange(prefs.copy(calm = it)) }
+        Text(stringResource(R.string.display_break), style = MaterialTheme.typography.titleSmall)
+        Choices(BREAKS, prefs.breakMinutes, { onChange(prefs.copy(breakMinutes = it)) }) {
+            if (it == 0) stringResource(R.string.display_break_never) else pluralStringResource(R.plurals.display_break_minutes, it, it)
+        }
+    }
+}
+
+/** A way to another screen, with a line saying what is there. The whole row is the button. */
+@Composable
+private fun Way(
+    title: Int,
+    note: Int,
+    onClick: () -> Unit,
+) {
+    Column(
+        Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onClick).padding(vertical = Space.small),
+    ) {
+        Text(
+            stringResource(title),
+            style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.primary,
+        )
+        Text(stringResource(note), style = MaterialTheme.typography.bodySmall)
+    }
+}
+
+@Composable
+private fun About() {
+    val context = LocalContext.current
+    val version =
+        remember(context) {
+            context.packageManager
+                .getPackageInfo(context.packageName, 0)
+                .versionName
+                .orEmpty()
+        }
+    StudyCard(stringResource(R.string.display_group_about), quiet = true) {
+        Text(stringResource(R.string.display_version, version))
+    }
 }
 
 @Composable

@@ -49,23 +49,26 @@ internal fun SessionMenu(
             }
         }
     val hasOne = state.conversationId != null
+    // Only what can be used is offered, so that a first visit is not a row of dead buttons.
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        OutlinedButton(onClick = { viewModel.open(null) }, enabled = hasOne) { Text(stringResource(R.string.ask_new)) }
-        OutlinedButton(onClick = { listed = !listed }, enabled = state.conversations.isNotEmpty()) {
-            Text(stringResource(R.string.ask_past))
+        if (hasOne) OutlinedButton(onClick = { viewModel.open(null) }) { Text(stringResource(R.string.ask_new)) }
+        if (state.conversations.isNotEmpty()) {
+            OutlinedButton(onClick = { listed = !listed }) { Text(stringResource(R.string.ask_past)) }
         }
-        OutlinedButton(
-            onClick = {
-                saved = Saved.NOTHING
-                try {
-                    create.launch("conversation.txt")
-                } catch (_: ActivityNotFoundException) {
-                    saved = Saved.FAILED
-                }
-            },
-            enabled = hasOne && !state.running,
-        ) { Text(stringResource(R.string.ask_export)) }
-        OutlinedButton(onClick = { confirming = true }, enabled = hasOne) { Text(stringResource(R.string.ask_clear)) }
+        if (hasOne) {
+            OutlinedButton(
+                onClick = {
+                    saved = Saved.NOTHING
+                    try {
+                        create.launch("conversation.txt")
+                    } catch (_: ActivityNotFoundException) {
+                        saved = Saved.FAILED
+                    }
+                },
+                enabled = !state.running,
+            ) { Text(stringResource(R.string.ask_export)) }
+            OutlinedButton(onClick = { confirming = true }) { Text(stringResource(R.string.ask_clear)) }
+        }
     }
     if (saved == Saved.OK) Text(stringResource(R.string.ask_exported))
     if (saved == Saved.FAILED) Text(stringResource(R.string.ask_export_failed))

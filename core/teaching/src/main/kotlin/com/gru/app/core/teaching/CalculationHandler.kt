@@ -18,7 +18,8 @@ private const val PLACES = 4
 private fun withDecimal(answer: String): String {
     val (top, bottom) = FRACTION.matchEntire(answer)?.destructured ?: return answer
     val value = top.toBigDecimal().divide(bottom.toBigDecimal(), PLACES, RoundingMode.HALF_UP).stripTrailingZeros()
-    return "$answer (about ${value.toPlainString()})"
+    val exact = value.multiply(bottom.toBigDecimal()).compareTo(top.toBigDecimal()) == 0
+    return if (exact) "$answer (= ${value.toPlainString()})" else "$answer (about ${value.toPlainString()})"
 }
 
 class CalculationHandler(

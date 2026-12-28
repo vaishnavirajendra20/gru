@@ -7,11 +7,13 @@ import androidx.compose.ui.test.DeviceConfigurationOverride
 import androidx.compose.ui.test.ForcedSize
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.test.platform.app.InstrumentationRegistry
@@ -79,8 +81,9 @@ class DashboardScreenTest {
     @Test
     fun anEmptyLibrarySaysWhatToDo() {
         show(DashboardState.Content())
-        compose.onNodeWithText("No files yet. Add one in My files.").assertIsDisplayed()
         compose.onNodeWithText("Open a file and it will be here next time.").assertIsDisplayed()
+        compose.onNodeWithTag("home").performScrollToNode(hasText("No files yet. Add one in My files."))
+        compose.onNodeWithText("No files yet. Add one in My files.").assertIsDisplayed()
     }
 
     @Test
@@ -96,7 +99,7 @@ class DashboardScreenTest {
     fun portraitStacksTheSections() {
         show(content, size = DpSize(600.dp, 960.dp))
         val first = bounds(R.string.dashboard_continue)
-        val second = bounds(R.string.dashboard_recent)
+        val second = bounds(R.string.dashboard_revision)
         assertTrue(second.top >= first.bottom)
         save("portrait")
     }
@@ -104,8 +107,8 @@ class DashboardScreenTest {
     @Test
     fun landscapePutsSectionsSideBySide() {
         show(content, size = DpSize(960.dp, 600.dp))
-        val first = bounds(R.string.dashboard_continue)
-        val second = bounds(R.string.dashboard_recent)
+        val first = bounds(R.string.dashboard_revision)
+        val second = bounds(R.string.dashboard_goals)
         assertEquals(first.top, second.top, 1f)
         assertTrue(second.left >= first.right)
         save("landscape")

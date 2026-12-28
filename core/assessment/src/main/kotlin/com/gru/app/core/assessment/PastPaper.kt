@@ -8,7 +8,12 @@ import com.gru.app.core.model.QuestionType
 import com.gru.app.core.model.Rubric
 import com.gru.app.core.model.RubricPoint
 
-private val QUESTION = Regex("""^\s*(?:Q\.?\s*)?(\d{1,2})[.)]\s+(.*)$""")
+// "1.", "1)", "Q1." or "Question 1:"; a colon only after the word, so that the "2:" of a ratio is not a question.
+private val QUESTION =
+    Regex("""(?i)^\s*(?:Question\s+|Q\.?\s*)?(\d{1,2})(?:[.)]|(?<=Question \d):|(?<=Question \d\d):)\s+(.*)$""")
+
+/** A part numbered "(i)", whose marks add to those of the other parts. */
+private val ROMAN_PART = Regex("""(?i)^\s*\(?(i{1,3}|iv|vi{0,3})\)\s.*""")
 private val OPTION = Regex("""^\s*\(?([a-dA-D])\)\s+(.*)$""")
 
 // "[2]", "(2 marks)" or a "(2)" set apart from the words; the "(2)" of "f(2)" is not marks.
@@ -27,7 +32,10 @@ private val COMMAND =
             """write|give|draw|prove|derive|name|define|why|how|what)\b.*""",
     )
 private val MINUTES = Regex("""(?i)\btime\b[^\n\d]*(\d{1,3})\s*(min|hour|hr)""")
-private val SECTION = Regex("""(?i)^\s*(section|part)\s+[A-Z0-9]\b.*$""")
+
+// Headings and printer's notes, which are no part of any question.
+private val SECTION =
+    Regex("""(?i)^\s*((section|part)\s+[A-Z0-9]\b.*|\[?\s*turn over\s*]?|end of (the )?(paper|questions?)|blank page)\s*$""")
 private val ANSWER_LETTER = Regex("""^\s*\(?([a-dA-D])\)?(?:\s|$)""")
 private val ACCEPT = Regex("""(?i)^\s*(accept|allow)\s*:\s*(.*)$""")
 private val REJECT = Regex("""(?i)^\s*(reject|do not accept|common error)\s*:\s*(.*)$""")
@@ -70,7 +78,7 @@ private fun items(text: String): List<Item> {
                     if (option != null) it.options += option.groupValues[2] else it.text.append('\n').append(words)
                 }
             }
-        if (option != null && marks != null) {
+        if ((option != null || ROMAN_PART.matches(words)) && marks != null) {
             item?.apply { partMarks += marks }
         } else if (marks != null) {
             item?.marks = marks
@@ -181,7 +189,7 @@ private fun question(
         when {
             correct != null -> listOf(RubricPoint(item.options[correct], marks))
             chosen -> emptyList()
-            else -> capped(found?.points.orEmpty(), marks)
+            else -> capped(filled(item, found?.points.orEmpty(), marks), marks)
         }
     val type =
         when {
@@ -212,6 +220,18 @@ private fun correctOption(
     val byLetter = letter?.let { it.lowercase()[0] - 'a' }
     val byWords = options.indexOfFirst { it.equals(line.trim(), ignoreCase = true) }
     return byLetter?.takeIf { it in options.indices } ?: byWords.takeIf { it >= 0 }
+}
+
+/** A scheme that gives one answer for a question worth two means that answer is worth both. */
+private fun filled(
+    item: Item,
+    points: List<RubricPoint>,
+    marks: Int,
+): List<RubricPoint> {
+    val short = marks - points.sumOf { it.marks }
+    // A question in parts may have an answer for only some of them in the scheme, so nothing is added.
+    val only = points.singleOrNull()?.takeIf { short > 0 && item.partMarks == 0 } ?: return points
+    return listOf(only.copy(marks = marks))
 }
 
 /** A scheme may list more ways to earn marks than the question is worth; the marks printed on the paper hold. */

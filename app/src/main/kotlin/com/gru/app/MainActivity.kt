@@ -6,13 +6,16 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.gru.app.core.modelmanager.CloudAccess
 import com.gru.app.feature.settings.Theme
 import com.gru.app.navigation.AppNavHost
 import com.gru.app.navigation.Destination
+import com.gru.app.ui.common.LocalStudyClock
 import com.gru.app.ui.theme.GruTheme
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.channels.Channel
@@ -22,6 +25,10 @@ import javax.inject.Inject
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     @Inject lateinit var display: DisplayStore
+
+    @Inject lateinit var study: StudyRecorder
+
+    @Inject lateinit var cloud: CloudAccess
 
     private val shortcuts = Channel<Destination>(Channel.CONFLATED)
 
@@ -44,7 +51,11 @@ class MainActivity : ComponentActivity() {
                 }
             }
             GruTheme(dark, prefs.highContrast, prefs.widerSpacing, prefs.dyslexiaFont) {
-                WithMicrophone { AppNavHost(prefs, display::save, shortcuts.receiveAsFlow()) }
+                CompositionLocalProvider(LocalStudyClock provides study.clock) {
+                    WithCloudNotice(cloud) {
+                        WithMicrophone { AppNavHost(prefs, display::save, shortcuts.receiveAsFlow()) }
+                    }
+                }
                 BreakReminder(prefs.breakMinutes)
             }
         }

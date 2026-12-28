@@ -19,6 +19,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import com.gru.app.core.model.NotePage
 import com.gru.app.core.model.NoteSnapshot
 import com.gru.app.core.model.PageTemplate
@@ -29,6 +31,7 @@ private val PageTemplate.label
         when (this) {
             PageTemplate.BLANK -> R.string.note_template_blank
             PageTemplate.LINED -> R.string.note_template_lined
+            PageTemplate.DOTTED -> R.string.note_template_dotted
             PageTemplate.GRID -> R.string.note_template_grid
         }
 
@@ -46,10 +49,15 @@ internal fun PageMenu(
         TextButton(onClick = { menu = true }) { Text(stringResource(R.string.note_more)) }
         DropdownMenu(menu, { menu = false }) {
             PageTemplate.entries.forEach { template ->
-                DropdownMenuItem({ Text(stringResource(template.label)) }, {
-                    menu = false
-                    viewModel.change(page.copy(template = template))
-                })
+                DropdownMenuItem(
+                    { Text(stringResource(template.label)) },
+                    {
+                        menu = false
+                        viewModel.change(page.copy(template = template))
+                    },
+                    Modifier.semantics { selected = template == page.template },
+                    trailingIcon = { if (template == page.template) Text("\u2713") },
+                )
             }
             DropdownMenuItem({ Text(stringResource(R.string.note_versions)) }, {
                 menu = false
@@ -98,7 +106,9 @@ private fun Versions(
                             onClose()
                         }
                     }) {
-                        Text(stringResource(R.string.note_version, "${date.format(at)} ${format.format(at)}", words.take(PREVIEW)))
+                        // A page of only handwriting or pictures has no words to show.
+                        val shown = words.take(PREVIEW).ifBlank { stringResource(R.string.note_version_no_text) }
+                        Text(stringResource(R.string.note_version, "${date.format(at)} ${format.format(at)}", shown))
                     }
                 }
             }

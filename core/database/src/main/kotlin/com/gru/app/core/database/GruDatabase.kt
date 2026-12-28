@@ -48,8 +48,10 @@ import java.io.File
         ConceptLinkEntity::class,
         EvidenceEntity::class,
         RevisionEntity::class,
+        StudyDayEntity::class,
+        StudyGoalEntity::class,
     ],
-    version = 21,
+    version = 23,
     exportSchema = true,
 )
 // One accessor for each DAO is all this class holds.
@@ -93,6 +95,8 @@ internal abstract class GruDatabase : RoomDatabase() {
 
     abstract fun learning(): LearningDao
 
+    abstract fun studyTime(): StudyTimeDao
+
     companion object {
         /** Inside the app-private `database` folder of `core/storage`. */
         private const val PATH = "database/gru.db"
@@ -135,6 +139,8 @@ internal abstract class GruDatabase : RoomDatabase() {
                     MIGRATION_18_19,
                     MIGRATION_19_20,
                     MIGRATION_20_21,
+                    MIGRATION_21_22,
+                    MIGRATION_22_23,
                 ).addCallback(createChunkIndex)
                 .build()
         }

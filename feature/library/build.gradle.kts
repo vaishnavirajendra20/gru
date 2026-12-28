@@ -5,8 +5,11 @@ plugins {
 }
 
 dependencies {
+    implementation(project(":core:database"))
     implementation(project(":core:ingestion"))
     implementation(project(":core:retrieval"))
+    implementation(project(":core:storage"))
+    implementation(project(":ui:common"))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.hilt.navigation.compose)

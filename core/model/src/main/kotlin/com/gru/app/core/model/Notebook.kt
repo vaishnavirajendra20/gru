@@ -1,7 +1,7 @@
 package com.gru.app.core.model
 
 /** What is printed behind a notebook page (plan T4.6.1). */
-enum class PageTemplate { BLANK, LINED, GRID }
+enum class PageTemplate { BLANK, LINED, DOTTED, GRID }
 
 /**
  * What a part of a page is. [TEXT], [IMAGE] and [INK] (a drawing, see [InkSheet]) are the student's own; [EXCERPT] is

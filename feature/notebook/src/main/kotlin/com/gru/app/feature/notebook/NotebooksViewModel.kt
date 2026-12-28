@@ -72,9 +72,13 @@ class NotebooksViewModel
             folder.value = folderId
         }
 
-        fun create(name: String) {
+        /** A new notebook on the shelf of [folderId]; null puts it in no folder. */
+        fun create(
+            name: String,
+            folderId: String?,
+        ) {
             if (name.isBlank()) return
-            viewModelScope.launch { store.create(name.trim(), shelf.value.folderId, ids::newId) }
+            viewModelScope.launch { store.create(name.trim(), folderId, ids::newId) }
         }
 
         fun newFolder(name: String) {

@@ -19,6 +19,7 @@ interface ConversationStore {
         role: Role,
         text: String,
         now: Long,
+        source: String? = null,
     )
 
     suspend fun messages(conversationId: String): List<StoredMessage>
@@ -59,10 +60,11 @@ internal class RoomConversationStore(
         role: Role,
         text: String,
         now: Long,
-    ) = dao.append(MessageEntity(messageId, conversationId, role.name, text, null, 0, now, now))
+        source: String?,
+    ) = dao.append(MessageEntity(messageId, conversationId, role.name, text, null, 0, now, now, source))
 
     override suspend fun messages(conversationId: String): List<StoredMessage> =
-        dao.messages(conversationId).map { StoredMessage(it.id, it.position, Role.valueOf(it.role), it.text) }
+        dao.messages(conversationId).map { StoredMessage(it.id, it.position, Role.valueOf(it.role), it.text, it.source) }
 
     override suspend fun deleteMessage(messageId: String) = dao.deleteMessage(messageId)
 

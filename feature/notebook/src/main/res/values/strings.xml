@@ -2,6 +2,8 @@
 <resources>
     <string name="notes_title">Notebooks</string>
     <string name="notes_back">Back</string>
+    <string name="notes_options">Options for %1$s</string>
+    <string name="notes_move_to">Move to %1$s</string>
     <string name="notes_new">New notebook</string>
     <string name="notes_new_folder">New folder</string>
     <string name="notes_name">Name</string>
@@ -12,7 +14,6 @@
     <string name="notes_nothing_found">No notes hold those words.</string>
     <string name="notes_all_folders">All</string>
     <string name="notes_top">No folder</string>
-    <string name="notes_in_folder">Folder: %1$s</string>
     <string name="notes_rename">Rename</string>
     <string name="notes_export_pdf">Export PDF</string>
     <string name="notes_export_data">Export data</string>
@@ -31,9 +32,11 @@
     <string name="note_template_blank">Blank paper</string>
     <string name="note_template_lined">Lined paper</string>
     <string name="note_template_grid">Grid paper</string>
+    <string name="note_template_dotted">Dotted paper</string>
     <string name="note_versions">Earlier versions</string>
     <string name="note_no_versions">No earlier version is kept yet.</string>
     <string name="note_version">%1$s: %2$s</string>
+    <string name="note_version_no_text">no typed text</string>
     <string name="note_delete_page">Delete page</string>
     <string name="note_add_text">Add text</string>
     <string name="note_add_image">Add picture</string>

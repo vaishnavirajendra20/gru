@@ -9,4 +9,5 @@ class DashboardActions(
     val retry: () -> Unit = {},
     val notebooks: () -> Unit = {},
     val progress: () -> Unit = {},
+    val goal: (Int?) -> Unit = {},
 )

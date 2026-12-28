@@ -4,6 +4,8 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -12,6 +14,8 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
@@ -33,6 +37,10 @@ import com.gru.app.core.model.Document
 import com.gru.app.core.model.DocumentState
 import com.gru.app.core.model.MemoryCategory
 import com.gru.app.core.model.MemoryRecord
+import com.gru.app.ui.common.ScreenHeader
+import com.gru.app.ui.common.Space
+import com.gru.app.ui.common.StudyCard
+import com.gru.app.ui.common.readableWidth
 
 @Composable
 fun MemoryScreen(
@@ -50,15 +58,18 @@ fun MemoryScreen(
             if (uri != null) model.export(uri)
         }
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-        LazyColumn(Modifier.safeDrawingPadding().padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        LazyColumn(
+            Modifier.safeDrawingPadding().padding(horizontal = Space.medium).readableWidth(),
+            contentPadding = PaddingValues(vertical = Space.medium),
+            verticalArrangement = Arrangement.spacedBy(Space.medium),
+        ) {
             item {
-                TextButton(onClick = onBack) { Text(stringResource(R.string.memory_back)) }
-                Text(
+                ScreenHeader(
                     stringResource(R.string.memory_title),
-                    Modifier.semantics { heading() },
-                    style = MaterialTheme.typography.headlineMedium,
+                    stringResource(R.string.memory_back),
+                    onBack,
+                    stringResource(if (records.isEmpty()) R.string.memory_empty else R.string.memory_note),
                 )
-                Text(stringResource(if (records.isEmpty()) R.string.memory_empty else R.string.memory_note))
             }
             items(records, key = { it.id }) { record -> Remembered(record, model::edit, model::delete) }
             if (records.isNotEmpty()) {
@@ -69,8 +80,9 @@ fun MemoryScreen(
                 }
             }
             item {
-                Section(R.string.memory_stays_title)
-                Text(stringResource(R.string.memory_stays))
+                StudyCard(stringResource(R.string.memory_stays_title), quiet = true) {
+                    Text(stringResource(R.string.memory_stays))
+                }
             }
             item {
                 Section(R.string.memory_files_title)
@@ -140,6 +152,17 @@ private fun Section(title: Int) {
     Text(stringResource(title), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge)
 }
 
+/** One thing that is kept, with what can be done about it. */
+@Composable
+private fun Entry(content: @Composable ColumnScope.() -> Unit) {
+    Card(
+        Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+    ) {
+        Column(Modifier.padding(Space.medium), content = content)
+    }
+}
+
 @Composable
 private fun File(
     file: Document,
@@ -152,7 +175,7 @@ private fun File(
             DocumentState.IMPORTING -> R.string.memory_file_importing
             DocumentState.FAILED -> R.string.memory_file_failed
         }
-    Column(Modifier.fillMaxWidth()) {
+    Entry {
         Text(file.title, style = MaterialTheme.typography.titleMedium)
         Text(stringResource(state), style = MaterialTheme.typography.bodySmall)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -175,7 +198,7 @@ private fun Remembered(
             MemoryCategory.GOAL -> R.string.memory_goal
             MemoryCategory.MISTAKE -> R.string.memory_mistake
         }
-    Column(Modifier.fillMaxWidth()) {
+    Entry {
         // Preferences are chosen from what the rules understand, so only free text can be rewritten.
         if (record.about.category == MemoryCategory.GOAL) {
             OutlinedTextField(value, { value = it }, Modifier.fillMaxWidth(), label = { Text(stringResource(kind)) })

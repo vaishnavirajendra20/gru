@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.gru.app.core.database.LibraryFeed
 import com.gru.app.core.ingestion.DocumentImporter
+import com.gru.app.core.modelmanager.CloudAccess
 import com.gru.app.core.modelmanager.ModelManager
 import com.gru.app.core.retrieval.EmbeddingIndexer
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -29,13 +30,17 @@ class DashboardViewModel
         private val importer: DocumentImporter,
         private val models: ModelManager,
         private val indexer: EmbeddingIndexer,
+        private val cloud: CloudAccess,
     ) : ViewModel() {
         private val attempt = MutableStateFlow(0)
 
         val state: StateFlow<DashboardState> =
             attempt
                 .flatMapLatest { follow() }
-                .stateIn(viewModelScope, SharingStarted.WhileSubscribed(KEEP_MS), DashboardState.Loading)
+                .combine(cloud.state) { shown, on ->
+                    val name = on.provider?.label?.takeIf { on.enabled }
+                    if (shown is DashboardState.Content) shown.copy(cloud = name) else shown
+                }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(KEEP_MS), DashboardState.Loading)
 
         init {
             refresh()

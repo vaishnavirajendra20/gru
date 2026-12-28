@@ -3,6 +3,7 @@ package com.gru.app.core.assessment
 import com.gru.app.core.verification.Fit
 import com.gru.app.core.verification.Quantity
 import com.gru.app.core.verification.judge
+import kotlin.math.sqrt
 
 private val RELATION = Regex("^\\s*([A-Za-z])\\s*=\\s*([A-Za-z])\\s*([*/+\\-])\\s*([A-Za-z])\\s*$")
 private val NUMBER =
@@ -13,6 +14,11 @@ private val RAISED = Regex("""10([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)""")
 private const val RAISED_DIGITS = "⁰¹²³⁴⁵⁶⁷⁸⁹"
 private val NAMED = Regex("""^[A-Za-z]\s*=\s*""")
 private const val UNIT_WORDS = 4
+private val PI_TIMES = Regex("""(?<![\d.])(\d+(?:\.\d+)?)?\s?π""")
+private val SPACED_MINUS = Regex("""(^|=)\s*-\s+(?=\d)""")
+
+// Only the root of a plain number: "√(9+16)" and "√(2gh)" are left as written.
+private val ROOT = Regex("""(?:√|\bsqrt)\s*(?:\(\s*(\d+(?:\.\d+)?)\s*\)|(\d+(?:\.\d+)?)(?![\d.A-Za-z]))""")
 private val SPACES = Regex("\\s+")
 
 /** Signs written the school way, put the way they are compared. */
@@ -40,6 +46,10 @@ fun isRelation(point: String) = RELATION.matches(point.replace('×', '*').replac
 private fun tidy(text: String) =
     text
         .replace('−', '-')
+        .replace('–', '-')
+        .replace(SPACED_MINUS, "$1-")
+        .replace(PI_TIMES) { (it.groupValues[1].toDoubleOrNull() ?: 1.0).times(Math.PI).toString() }
+        .replace(ROOT) { sqrt((it.groupValues[1] + it.groupValues[2]).toDouble()).toString() }
         .replace(THOUSANDS, "")
         .replace(RAISED) { found ->
             "10^" + found.groupValues[1].map { if (it == '⁻') '-' else '0' + RAISED_DIGITS.indexOf(it) }.joinToString("")
@@ -73,6 +83,14 @@ private fun read(
         ?: quantity(found.value, "")
 }
 
+/** Every number here has a unit, and none is of the kind that was asked for. */
+private fun allOtherKinds(
+    found: List<Quantity>,
+    wanted: Quantity,
+) = found.isNotEmpty() && found.all { it.unit.isNotEmpty() && it.dimension != wanted.dimension }
+
+private fun quantities(text: String) = NUMBER.findAll(text).mapNotNull { read(text, it) }.toList()
+
 /**
  * The number the answer arrives at, judged against [expected]: after its last "=" when it has one, and of the same
  * kind of unit as the right answer when there is such a one.
@@ -83,8 +101,16 @@ fun valueFit(
 ): Fit? {
     val wanted = wanted(expected) ?: return null
     val said = tidy(answer).replace(ASIDE, " ")
-    val end = said.substringAfterLast('=')
-    val found = NUMBER.findAll(end).mapNotNull { read(end, it) }.toList()
+    var found = quantities(said.substringAfterLast('='))
+    // "... = 12 J, using KE = 1/2 m v²": the last "=" is the formula, so the answer is looked for before it.
+    if (wanted.unit.isNotEmpty() && allOtherKinds(found, wanted)) {
+        found =
+            said
+                .split('=')
+                .flatMap(::quantities)
+                .filter { it.dimension == wanted.dimension }
+                .ifEmpty { found }
+    }
     // A unit is compared only when the right answer has one.
     val given =
         if (wanted.unit.isEmpty()) {

@@ -70,4 +70,6 @@
     <string name="diagram_ask">Ask</string>
     <string name="diagram_thinking">Thinking…</string>
     <string name="diagram_no_answer">The tutor could not answer that from the file. A tutor model is needed for this.</string>
+    <string name="diagrams_search">Search diagrams</string>
+    <string name="diagrams_no_match">No diagram has that in its name.</string>
 </resources>

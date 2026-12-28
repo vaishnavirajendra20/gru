@@ -1,5 +1,6 @@
 package com.gru.app.feature.diagram
 
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts.CreateDocument
 import androidx.compose.foundation.layout.Arrangement
@@ -14,7 +15,9 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.MaterialTheme
@@ -55,27 +58,18 @@ fun DiagramScreen(
     val state by viewModel.state.collectAsStateWithLifecycle()
     val diagram = state.diagram ?: return
     var asList by rememberSaveable { mutableStateOf(false) }
-    // While a box is being dragged it is shown where the finger is; the change is made when the finger lifts.
+    // A dragged box is shown where the finger is, and changed when it lifts.
     var dragged by remember { mutableStateOf<Pair<String, Point>?>(null) }
     val shown = dragged?.let { (id, to) -> Edits.move(diagram, id, to) } ?: diagram
     val boxes = remember(shown) { layout(shown) }
     val context = LocalContext.current
-    val colors = MaterialTheme.colorScheme
-    val palette =
-        Palette(
-            colors.background.toArgb(),
-            colors.surfaceVariant.toArgb(),
-            colors.primaryContainer.toArgb(),
-            colors.onSurface.toArgb(),
-            colors.outline.toArgb(),
-            colors.primary.toArgb(),
-        )
+    val palette = palette(MaterialTheme.colorScheme)
     val square = diagram.type == DiagramType.FLOWCHART || diagram.type == DiagramType.TIMELINE
     val painter = remember(palette, square) { Painter(palette, square) { edge -> linkWords(edge, context::getString) } }
     Column(Modifier.fillMaxSize().safeDrawingPadding()) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             TextButton(onClick = onBack) { Text(stringResource(R.string.diagram_back)) }
-            Text(diagram.title, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium, maxLines = 1)
+            Text(diagram.title, Modifier.weight(1f), style = MaterialTheme.typography.titleLarge, maxLines = 1)
         }
         Toolbar(state, diagram, boxes, painter, palette, viewModel, asList) { asList = !asList }
         Notices(state.message, leftOut)
@@ -96,7 +90,10 @@ fun DiagramScreen(
             }
         }
         diagram.nodes.find { it.id == state.picked }?.let { node ->
-            Surface(tonalElevation = 3.dp) {
+            Surface(
+                shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp),
+                color = MaterialTheme.colorScheme.surfaceContainerHigh,
+            ) {
                 NodeDetails(
                     diagram,
                     node,
@@ -112,6 +109,16 @@ fun DiagramScreen(
         }
     }
 }
+
+internal fun palette(colors: ColorScheme) =
+    Palette(
+        colors.background.toArgb(),
+        colors.surfaceVariant.toArgb(),
+        colors.primaryContainer.toArgb(),
+        colors.onSurface.toArgb(),
+        colors.outline.toArgb(),
+        colors.primary.toArgb(),
+    )
 
 @Composable
 private fun Notices(

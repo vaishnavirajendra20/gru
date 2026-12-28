@@ -35,6 +35,9 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.gru.app.core.model.Diagram
 import com.gru.app.core.model.DiagramType
+import com.gru.app.ui.common.ScreenHeader
+import com.gru.app.ui.common.Space
+import com.gru.app.ui.common.readableWidth
 
 /** The saved diagrams, and a form for a new one. */
 @Composable
@@ -58,13 +61,11 @@ fun DiagramsScreen(
             .fillMaxSize()
             .safeDrawingPadding()
             .verticalScroll(rememberScrollState())
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+            .padding(Space.medium)
+            .readableWidth(),
+        verticalArrangement = Arrangement.spacedBy(Space.medium),
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            TextButton(onClick = onBack) { Text(stringResource(R.string.diagram_back)) }
-            Text(stringResource(R.string.diagrams_title), style = MaterialTheme.typography.headlineSmall)
-        }
+        ScreenHeader(stringResource(R.string.diagrams_title), stringResource(R.string.diagram_back), onBack)
         if (adding) {
             NewDiagram(state, onMake = viewModel::make, onCancel = {
                 viewModel.stop()
@@ -72,15 +73,10 @@ fun DiagramsScreen(
             })
         } else {
             Button(onClick = { adding = true }) { Text(stringResource(R.string.diagrams_new)) }
-            if (state.saved.isEmpty()) Text(stringResource(R.string.diagrams_none))
-            state.saved.forEach { diagram ->
-                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    Column(Modifier.weight(1f).clickable { onOpen(diagram.id, 0) }.padding(vertical = 8.dp)) {
-                        Text(diagram.title, style = MaterialTheme.typography.titleMedium)
-                        Text(stringResource(diagram.type.nameRes()), style = MaterialTheme.typography.bodySmall)
-                    }
-                    TextButton(onClick = { doomed = diagram }) { Text(stringResource(R.string.diagrams_delete)) }
-                }
+            if (state.saved.isEmpty()) {
+                Text(stringResource(R.string.diagrams_none))
+            } else {
+                Saved(state.saved, { onOpen(it, 0) }) { doomed = it }
             }
         }
     }

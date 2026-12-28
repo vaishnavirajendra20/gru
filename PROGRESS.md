@@ -5,6 +5,9 @@ A part is DONE only when all tasks are done, Accept criteria pass, tests pass an
 
 **Current position:** Stage 10 gate **passed with limits** (2026-12-26, D-115); Parts 11.1 to 11.6 done on the emulator only (D-116); next is 11.7. Stages 4 to 10 are measured on the emulator and PC only. Still open: the chain from study to suggestion to adjusted teaching has not been run over several real sessions; handwriting has not been tried with a stylus, a tablet or the owner's writing (Q-049 to Q-052); diagrams and voice have not been tried on a tablet or with a live voice (Q-053, Q-054); seed-retrieval refuses 19 of 20 unanswerable questions against a baseline of 20 (rq-unanswerable-12); no testing with people (owner decision). No device needed until the final round (D-010). Known misses are saved for after Stage 11 (owner, 2026-12-26): `docs/REVISIT.md`.
 
+## Owner addition: optional cloud model (D-128, 2026-12-28): DONE-WITH-LIMITS
+- Built and tested with fake servers and on the emulator. Limits: no real key tried (the emulator does not trust this PC network's certificates); full evaluation not rerun (`model_qint8_avx512.onnx` not on this PC, so `check.ps1` stops at the baseline step); age and data terms not reviewed.
+
 ## Before Part 2.15: constrained decoding fix (DONE-WITH-LIMITS, 2026-12-23)
 - The app no longer constrains this model; the conversation summary puts its shape in the prompt (D-032). `check.ps1` passes.
 - EMULATOR-ONLY: four test summaries read sensibly, one with a wrong claim about what the student had done.
@@ -260,6 +263,8 @@ Gate status: NOT PASSED
 - T2.7.1-T2.7.5 (2026-12-23): Part 2.7 done. No feature yet uses document text, citations or Tier A writes, so verification and the guard are tested by unit tests only. `versions.json` systemPrompts 1.2.0; prompt regression datasets NOT run.
 
 - T2.8.1-T2.8.4 (2026-12-23): Part 2.8 built and verified on the emulator only, which has no working GPU or NPU. Power, heat and GPU quality parity are UNVERIFIED.
+
+- Redesign (D-125 to D-127, `docs/REDESIGN_PLAN.md`), owner's request outside the stage plan: all screens done in code, not committed. All screens were seen on the emulator (not with a model loaded, and not on a real device).
 
 ## Open human gates
 No gate blocks work. Open, non-blocking:

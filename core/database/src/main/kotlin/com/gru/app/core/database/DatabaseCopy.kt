@@ -11,7 +11,7 @@ import java.io.File
 object DatabaseCopy {
     /** Where the database sits inside the app's files. */
     const val PATH = "database/gru.db"
-    const val SCHEMA = 21
+    const val SCHEMA = 22
     private const val BUSY_MILLIS = 15_000
 
     /** A whole, consistent copy of [database] in the new file [into], safe while the app is writing. */

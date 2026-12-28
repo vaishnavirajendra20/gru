@@ -2,8 +2,11 @@ package com.gru.app.feature.tutor
 
 import androidx.activity.compose.LocalActivity
 import androidx.annotation.StringRes
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
@@ -18,6 +21,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -27,10 +31,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
@@ -38,10 +41,14 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.gru.app.core.model.AppError
 import com.gru.app.core.model.Role
+import com.gru.app.core.model.StoredMessage
 import com.gru.app.core.safety.safetyMessage
 import com.gru.app.core.voice.VoiceCommand
 import com.gru.app.core.voice.VoiceCommands
 import com.gru.app.ui.common.MathText
+import com.gru.app.ui.common.ScreenHeader
+import com.gru.app.ui.common.Space
+import com.gru.app.ui.common.readableWidth
 
 @Composable
 fun AskScreen(
@@ -56,79 +63,95 @@ fun AskScreen(
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) {
         if (activity?.isChangingConfigurations != true) viewModel.stop()
     }
+    var question by rememberSaveable { mutableStateOf("") }
     val scroll = rememberScrollState()
-    // Follow the newest text as it arrives.
-    LaunchedEffect(state.messages.size, state.answer.length, state.phase) { scroll.animateScrollTo(scroll.maxValue) }
+    val fresh = state.isFresh
+    // Follow the newest text as it arrives; a screen with nothing said yet stays at its top.
+    LaunchedEffect(state.messages.size, state.answer.length, state.phase) {
+        if (!fresh) scroll.animateScrollTo(scroll.maxValue)
+    }
     Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-        Column(modifier = Modifier.safeDrawingPadding().padding(horizontal = 24.dp, vertical = 8.dp)) {
+        Column(modifier = Modifier.safeDrawingPadding().padding(horizontal = Space.medium, vertical = Space.small).readableWidth()) {
             Column(
                 modifier = Modifier.weight(1f).verticalScroll(scroll),
-                verticalArrangement = Arrangement.spacedBy(16.dp),
+                verticalArrangement = Arrangement.spacedBy(Space.medium),
             ) {
-                TextButton(onClick = onBack) { Text(stringResource(R.string.ask_back)) }
-                Text(
+                ScreenHeader(
                     stringResource(R.string.ask_title),
-                    Modifier.semantics { heading() },
-                    style = MaterialTheme.typography.headlineMedium,
+                    stringResource(R.string.ask_back),
+                    onBack,
+                    stringResource(R.string.ask_note),
                 )
-                Text(stringResource(R.string.ask_note), style = MaterialTheme.typography.bodySmall)
                 SessionMenu(state, viewModel)
+                if (fresh) Landing(state, onSuggest = { question = it }, onOpen = viewModel::open)
                 Transcript(state, onKeep)
                 Reply(state)
             }
-            Composer(state, viewModel, onOpenModels)
+            Composer(state, question, { question = it }, viewModel, onOpenModels)
         }
     }
 }
+
+private val AskState.isFresh
+    get() = messages.isEmpty() && answer.isEmpty() && safety == null && phase == AskPhase.IDLE
 
 /** The question box and its buttons stay in view however long the conversation is. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun Composer(
     state: AskState,
+    question: String,
+    onQuestion: (String) -> Unit,
     viewModel: AskViewModel,
     onOpenModels: () -> Unit,
 ) {
-    var question by rememberSaveable { mutableStateOf("") }
-    LocalMic.current { said ->
-        when (VoiceCommands.parse(said)) {
-            VoiceCommand.STOP -> {
-                viewModel.stop()
-            }
+    Surface(
+        shape = MaterialTheme.shapes.large,
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+    ) {
+        Column(Modifier.padding(Space.small)) {
+            LocalMic.current { said ->
+                when (VoiceCommands.parse(said)) {
+                    VoiceCommand.STOP -> {
+                        viewModel.stop()
+                    }
 
-            VoiceCommand.SEND -> {
-                if (viewModel.send(question)) question = ""
-            }
+                    VoiceCommand.SEND -> {
+                        if (viewModel.send(question)) onQuestion("")
+                    }
 
-            else -> {
-                question = listOf(question, said).filter(String::isNotBlank).joinToString(" ")
+                    else -> {
+                        onQuestion(listOf(question, said).filter(String::isNotBlank).joinToString(" "))
+                    }
+                }
             }
-        }
-    }
-    OutlinedTextField(
-        value = question,
-        onValueChange = { question = it },
-        label = { Text(stringResource(R.string.ask_question)) },
-        modifier = Modifier.fillMaxWidth(),
-        maxLines = 4,
-    )
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        if (state.running) {
-            Button(onClick = viewModel::stop) { Text(stringResource(R.string.ask_stop)) }
-        } else {
-            Button(
-                onClick = {
-                    viewModel.send(question)
-                    question = ""
-                },
-                enabled = question.isNotBlank(),
-            ) { Text(stringResource(R.string.ask_send)) }
-        }
-        if (state.canRetry) {
-            OutlinedButton(onClick = viewModel::retry) { Text(stringResource(R.string.ask_retry)) }
-        }
-        if (state.error == AppError.ModelMissing) {
-            TextButton(onClick = onOpenModels) { Text(stringResource(R.string.ask_models)) }
+            OutlinedTextField(
+                value = question,
+                onValueChange = onQuestion,
+                label = { Text(stringResource(R.string.ask_question)) },
+                modifier = Modifier.fillMaxWidth(),
+                maxLines = 4,
+            )
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(Space.small)) {
+                if (state.running) {
+                    Button(onClick = viewModel::stop) { Text(stringResource(R.string.ask_stop)) }
+                } else {
+                    Button(
+                        onClick = {
+                            viewModel.send(question)
+                            onQuestion("")
+                        },
+                        enabled = question.isNotBlank(),
+                    ) { Text(stringResource(R.string.ask_send)) }
+                }
+                if (state.canRetry) {
+                    OutlinedButton(onClick = viewModel::retry) { Text(stringResource(R.string.ask_retry)) }
+                }
+                if (state.error == AppError.ModelMissing) {
+                    TextButton(onClick = onOpenModels) { Text(stringResource(R.string.ask_models)) }
+                }
+            }
         }
     }
 }
@@ -144,23 +167,74 @@ private fun Transcript(
         Text(stringResource(note), style = MaterialTheme.typography.bodySmall)
     }
     SelectionContainer {
-        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(Space.medium)) {
             var asked = ""
             state.messages.forEach { message ->
-                if (message.role == Role.USER) asked = message.text
-                Column {
-                    val who = if (message.role == Role.USER) R.string.ask_you else R.string.ask_model
-                    Text(stringResource(who), style = MaterialTheme.typography.labelMedium)
-                    if (message.role == Role.USER) Text(message.text) else MathText(message.text)
-                    if (message.role != Role.USER) {
-                        Checks(asked, message.text)
-                        LocalSpeaker.current(message.text, false)
-                    }
-                    if (onKeep != null && message.role != Role.USER) {
-                        TextButton(onClick = { onKeep(message.text) }) { Text(stringResource(R.string.ask_add_to_page)) }
-                    }
+                if (message.role == Role.USER) {
+                    asked = message.text
+                    Asked(message.text)
+                } else {
+                    Answered(asked, message, onKeep)
                 }
             }
+        }
+    }
+}
+
+/** What the student wrote: a tinted slip on their side of the page. */
+@Composable
+private fun Asked(text: String) {
+    Box(Modifier.fillMaxWidth().padding(start = 40.dp), contentAlignment = Alignment.CenterEnd) {
+        Surface(shape = MaterialTheme.shapes.medium, color = MaterialTheme.colorScheme.secondaryContainer) {
+            Column(Modifier.padding(horizontal = Space.medium, vertical = Space.small)) {
+                Text(stringResource(R.string.ask_you), style = MaterialTheme.typography.labelMedium)
+                Text(text, style = MaterialTheme.typography.bodyLarge)
+            }
+        }
+    }
+}
+
+/** What the model wrote: the full width of a sheet, so that long working reads comfortably. */
+@Composable
+private fun Answered(
+    asked: String,
+    message: StoredMessage,
+    onKeep: ((String) -> Unit)?,
+) {
+    val text = message.text
+    Sheet {
+        Text(
+            whoWrote(message.source),
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.tertiary,
+        )
+        MathText(text)
+        Checks(asked, text)
+        LocalSpeaker.current(text, false)
+        if (onKeep != null) {
+            TextButton(onClick = { onKeep(text) }) { Text(stringResource(R.string.ask_add_to_page)) }
+        }
+    }
+}
+
+@Composable
+private fun whoWrote(source: String?): String =
+    when (source) {
+        null -> stringResource(R.string.ask_model)
+        StoredMessage.ON_DEVICE_FALLBACK -> stringResource(R.string.ask_model_fallback)
+        else -> stringResource(R.string.ask_model_cloud, source)
+    }
+
+@Composable
+private fun Sheet(content: @Composable ColumnScope.() -> Unit) {
+    Surface(
+        Modifier.fillMaxWidth(),
+        shape = MaterialTheme.shapes.medium,
+        color = MaterialTheme.colorScheme.surfaceContainerLowest,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+    ) {
+        ProvideTextStyle(MaterialTheme.typography.bodyLarge) {
+            Column(Modifier.padding(Space.medium), verticalArrangement = Arrangement.spacedBy(Space.small), content = content)
         }
     }
 }
@@ -168,7 +242,12 @@ private fun Transcript(
 @Composable
 private fun Reply(state: AskState) {
     state.safety?.let { Text(stringResource(safetyMessage(it))) }
-    if (state.answer.isNotEmpty()) MathText(state.answer)
+    if (state.answer.isNotEmpty()) {
+        Sheet {
+            Text(whoWrote(state.source), style = MaterialTheme.typography.labelMedium)
+            MathText(state.answer)
+        }
+    }
     when (state.phase) {
         AskPhase.THINKING -> {
             Status(R.string.ask_thinking)
@@ -207,5 +286,9 @@ private fun messageFor(error: AppError): Int =
         AppError.ModelMissing -> R.string.ask_error_no_model
         AppError.PromptTooLong -> R.string.ask_error_long
         AppError.OutOfMemory -> R.string.ask_error_memory
+        AppError.CloudKeyRefused -> R.string.ask_error_cloud_key
+        AppError.CloudLimit -> R.string.ask_error_cloud_limit
+        AppError.CloudModelRefused -> R.string.ask_error_cloud_model
+        AppError.CloudUnavailable -> R.string.ask_error_cloud
         else -> R.string.ask_error_other
     }

@@ -28,4 +28,6 @@ data class PromptSpec(
      * prompt. The reply is still validated against [outputSchema].
      */
     val shapeInPrompt: Boolean = false,
+    /** See [com.gru.app.core.model.GenerationRequest.preferDevice]. */
+    val preferDevice: Boolean = false,
 )

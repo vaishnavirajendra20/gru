@@ -26,6 +26,7 @@ import com.gru.app.core.model.SessionChats
 import com.gru.app.core.model.SourceRef
 import com.gru.app.core.model.StudyAction
 import com.gru.app.core.model.included
+import com.gru.app.core.modelmanager.CloudAccess
 import com.gru.app.core.modelmanager.LifecycleState
 import com.gru.app.core.modelmanager.ModelLifecycle
 import com.gru.app.core.modelmanager.ModelManager
@@ -104,6 +105,7 @@ class ReaderViewModel
         private val library: LibraryStore,
         chunks: ChunkContext,
         lifecycle: ModelLifecycle,
+        cloud: CloudAccess,
         dispatcher: ActionDispatcher,
         val teaching: TeachingSettings,
         annotationStore: AnnotationStore,
@@ -136,9 +138,12 @@ class ReaderViewModel
         val index = indexer.status
 
         val model: StateFlow<ModelNote> =
-            combine(models.models, lifecycle.status) { all, status ->
+            combine(models.models, lifecycle.status, cloud.state) { all, status, online ->
                 val language = all.filter { it.model.asset.purpose == ModelPurpose.LANGUAGE }
                 when {
+                    // With the cloud on, a question can be asked without any model loaded here.
+                    online.enabled -> ModelNote.NONE
+
                     status.state == LifecycleState.LOADING -> ModelNote.LOADING
 
                     language.any { it.state is ModelState.Checking || it.state == ModelState.Loading } -> ModelNote.LOADING

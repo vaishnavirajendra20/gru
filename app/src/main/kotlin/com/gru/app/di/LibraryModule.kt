@@ -5,6 +5,7 @@ import com.gru.app.ai.embedding.OnnxEmbeddingProvider
 import com.gru.app.ai.math.Pix2TextProvider
 import com.gru.app.ai.ocr.PaddleOcrProvider
 import com.gru.app.core.aiapi.EmbeddingProvider
+import com.gru.app.core.aiapi.LanguageModelProvider
 import com.gru.app.core.aiapi.MathRecognitionProvider
 import com.gru.app.core.aiapi.OcrProvider
 import com.gru.app.core.common.AppResult
@@ -229,18 +230,18 @@ object LibraryModule {
     fun groundedAnswerer(
         router: RoutedRetriever,
         generator: StructuredGenerator,
-        lifecycle: ModelLifecycle,
+        model: LanguageModelProvider,
         metrics: ReliabilityMetrics,
         chunks: ChunkContext,
     ): GroundedAnswerer =
         GroundedAnswerer(
             router::retrieve,
             generator,
-            { lifecycle.capabilities()?.modelId },
+            { model.capabilities()?.modelId },
             metrics,
             ContextAssembler({ id, at -> chunks.neighbours(id, at) }, {
-                lifecycle.capabilities()?.contextLength
-            }) { text -> (lifecycle.countTokens(text) as? AppResult.Ok)?.value ?: text.length },
+                model.capabilities()?.contextLength
+            }) { text -> (model.countTokens(text) as? AppResult.Ok)?.value ?: text.length },
             retrieveAbout = router::concept,
         )
 

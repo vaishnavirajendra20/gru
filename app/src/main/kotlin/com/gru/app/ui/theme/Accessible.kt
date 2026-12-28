@@ -61,6 +61,9 @@ internal val HighContrastLight =
         outlineVariant = Ink,
         error = Red,
         onError = Paper,
+        inverseSurface = Ink,
+        inverseOnSurface = Paper,
+        inversePrimary = Yellow,
     )
 
 internal val HighContrastDark =
@@ -88,6 +91,9 @@ internal val HighContrastDark =
         outlineVariant = Paper,
         error = PaleRed,
         onError = Ink,
+        inverseSurface = Paper,
+        inverseOnSurface = Ink,
+        inversePrimary = Blue,
     )
 
 /** OpenDyslexic (SIL Open Font License; the licence is in assets/licences). */

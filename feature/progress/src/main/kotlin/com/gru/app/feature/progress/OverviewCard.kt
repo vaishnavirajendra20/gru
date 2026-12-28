@@ -3,16 +3,11 @@ package com.gru.app.feature.progress
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import com.gru.app.core.learning.Overview
 import java.text.DateFormat
 import java.util.Date
@@ -20,7 +15,7 @@ import java.util.Date
 /** The whole record in counts, each of which can be checked against the topics below. */
 @Composable
 internal fun OverviewCard(overview: Overview) {
-    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+    Panel {
         Section(R.string.overview_title)
         Text(stringResource(R.string.overview_practised, overview.practised))
         Text(stringResource(R.string.overview_shown, overview.shown))

@@ -6,7 +6,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -15,7 +15,6 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -35,6 +34,8 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.gru.app.core.model.ModelPurpose
 import com.gru.app.core.retrieval.IndexStatus
+import com.gru.app.ui.common.Space
+import com.gru.app.ui.common.StudyCard
 
 @Composable
 fun DashboardScreen(
@@ -42,15 +43,27 @@ fun DashboardScreen(
     viewModel: DashboardViewModel = hiltViewModel(),
     calm: Boolean = false,
     study: StudyViewModel = hiltViewModel(),
+    time: StudyTimeViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val now by study.state.collectAsStateWithLifecycle()
+    val week by time.week.collectAsStateWithLifecycle()
     LaunchedEffect(Unit) { study.load() }
     DashboardContent(
         state,
-        DashboardActions(actions.open, actions.library, actions.ask, actions.models, viewModel::retry, actions.notebooks, actions.progress),
+        DashboardActions(
+            actions.open,
+            actions.library,
+            actions.ask,
+            actions.models,
+            viewModel::retry,
+            actions.notebooks,
+            actions.progress,
+            time::setGoal,
+        ),
         calm,
         now,
+        week,
     )
 }
 
@@ -60,6 +73,7 @@ fun DashboardContent(
     actions: DashboardActions,
     calm: Boolean = false,
     study: StudyNow = StudyNow(),
+    week: StudyWeek? = null,
 ) {
     Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         when (state) {
@@ -75,7 +89,7 @@ fun DashboardContent(
             }
 
             is DashboardState.Content -> {
-                Sections(state, actions, calm, study)
+                Sections(state, actions, calm, study, week)
             }
         }
     }
@@ -88,34 +102,50 @@ private fun Centred(content: @Composable ColumnScope.() -> Unit) {
     }
 }
 
-/** One column on a narrow screen, two or three on a tablet. */
+/** One column on a narrow screen, two or three on a tablet. What to study comes before what is on the device. */
 @Composable
 private fun Sections(
     state: DashboardState.Content,
     actions: DashboardActions,
     calm: Boolean,
     study: StudyNow,
+    week: StudyWeek?,
 ) {
     LazyVerticalGrid(
         columns = GridCells.Adaptive(320.dp),
-        modifier = Modifier.safeDrawingPadding().padding(horizontal = 24.dp),
-        horizontalArrangement = Arrangement.spacedBy(16.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
+        modifier = Modifier.safeDrawingPadding().padding(horizontal = Space.large).testTag("home"),
+        contentPadding = PaddingValues(bottom = Space.large),
+        horizontalArrangement = Arrangement.spacedBy(Space.medium),
+        verticalArrangement = Arrangement.spacedBy(Space.medium),
     ) {
-        item(span = { GridItemSpan(maxLineSpan) }) { Header(actions) }
-        item { ContinueCard(state.reading, actions) }
+        item(span = { GridItemSpan(maxLineSpan) }) { Welcome(actions) }
+        item(span = { GridItemSpan(maxLineSpan) }) { ContinueCard(state.reading, actions) }
+        // Time studied is left off the shorter Home.
+        if (!calm && week != null) {
+            item { TodayCard(week, actions.goal) }
+            item { WeekCard(week) }
+        }
+        item { Revision(study) }
         // Kept short: where the student was, and what to revise (UX spec 7).
-        if (calm) {
-            item { Revision(study) }
-        } else {
-            item { RecentCard(state, actions) }
-            item { StatusCard(state, actions) }
-            item { ImportsCard(state, actions) }
+        if (!calm) {
             item { Goals(study) }
-            item { Revision(study) }
             item { Tests(study) }
+            item(span = { GridItemSpan(maxLineSpan) }) { Behind() }
+            item { RecentCard(state, actions) }
+            item { ImportsCard(state, actions) }
+            item { StatusCard(state, actions) }
         }
     }
+}
+
+/** Marks off the part about files and models, which is looked at less often. */
+@Composable
+private fun Behind() {
+    Text(
+        stringResource(R.string.dashboard_device),
+        Modifier.padding(top = Space.medium).semantics { heading() },
+        style = MaterialTheme.typography.titleLarge,
+    )
 }
 
 @Composable
@@ -143,50 +173,12 @@ private fun Tests(study: StudyNow) {
 }
 
 @Composable
-private fun Header(actions: DashboardActions) {
-    Column(Modifier.padding(top = 24.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(
-            stringResource(R.string.dashboard_title),
-            Modifier.semantics { heading() },
-            style = MaterialTheme.typography.headlineMedium,
-        )
-        // Three buttons do not fit side by side on a narrow screen; they wrap rather than break a word.
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button(onClick = actions.library) { Text(stringResource(R.string.dashboard_library)) }
-            OutlinedButton(onClick = actions.ask) { Text(stringResource(R.string.dashboard_ask)) }
-            OutlinedButton(onClick = actions.notebooks) { Text(stringResource(R.string.dashboard_notebooks)) }
-            OutlinedButton(onClick = actions.progress) { Text(stringResource(R.string.dashboard_progress)) }
-        }
-    }
-}
-
-@Composable
 private fun Section(
     @StringRes title: Int,
+    quiet: Boolean = false,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    Card(Modifier.fillMaxWidth().testTag("section$title")) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(stringResource(title), style = MaterialTheme.typography.titleMedium)
-            content()
-        }
-    }
-}
-
-@Composable
-private fun ContinueCard(
-    reading: Reading?,
-    actions: DashboardActions,
-) {
-    Section(R.string.dashboard_continue) {
-        if (reading == null) {
-            Text(stringResource(R.string.dashboard_nothing_open))
-        } else {
-            Text(reading.title, style = MaterialTheme.typography.bodyLarge)
-            Text(stringResource(R.string.dashboard_page, reading.page, reading.pageCount))
-            Button(onClick = { actions.open(reading.id) }) { Text(stringResource(R.string.dashboard_resume)) }
-        }
-    }
+    StudyCard(stringResource(title), Modifier.testTag("section$title"), quiet, content)
 }
 
 @Composable
@@ -194,7 +186,7 @@ private fun RecentCard(
     state: DashboardState.Content,
     actions: DashboardActions,
 ) {
-    Section(R.string.dashboard_recent) {
+    Section(R.string.dashboard_recent, quiet = true) {
         if (state.recent.isEmpty()) Text(stringResource(R.string.dashboard_no_files))
         state.recent.forEach { document ->
             Text(document.title, Modifier.fillMaxWidth().clickable { actions.open(document.id) }.padding(vertical = 8.dp))
@@ -207,29 +199,54 @@ private fun StatusCard(
     state: DashboardState.Content,
     actions: DashboardActions,
 ) {
-    Section(R.string.dashboard_status) {
+    Section(R.string.dashboard_status, quiet = true) {
         Text(stringResource(R.string.dashboard_offline))
-        ModelPurpose.entries.forEach { purpose ->
-            val name =
-                when (purpose) {
-                    ModelPurpose.LANGUAGE -> R.string.dashboard_model_language
-                    ModelPurpose.SEARCH -> R.string.dashboard_model_search
-                    ModelPurpose.READING -> R.string.dashboard_model_reading
-                    ModelPurpose.FORMULA -> R.string.dashboard_model_formula
-                    ModelPurpose.QUESTIONS -> R.string.dashboard_model_questions
-                    ModelPurpose.HANDWRITING -> R.string.dashboard_model_handwriting
-                    ModelPurpose.SPEECH -> R.string.dashboard_model_speech
-                }
-            val readiness =
-                when (state.models[purpose] ?: Readiness.MISSING) {
-                    Readiness.READY -> R.string.dashboard_model_ready
-                    Readiness.ADDING -> R.string.dashboard_model_adding
-                    Readiness.MISSING -> R.string.dashboard_model_missing
-                }
-            Text(stringResource(R.string.dashboard_model, stringResource(name), stringResource(readiness)))
-        }
+        ModelPurpose.entries.forEach { ModelLine(it, state) }
         OutlinedButton(onClick = actions.models) { Text(stringResource(R.string.dashboard_models)) }
     }
+}
+
+@StringRes
+private fun nameOf(purpose: ModelPurpose): Int =
+    when (purpose) {
+        ModelPurpose.LANGUAGE -> R.string.dashboard_model_language
+        ModelPurpose.SEARCH -> R.string.dashboard_model_search
+        ModelPurpose.READING -> R.string.dashboard_model_reading
+        ModelPurpose.FORMULA -> R.string.dashboard_model_formula
+        ModelPurpose.QUESTIONS -> R.string.dashboard_model_questions
+        ModelPurpose.HANDWRITING -> R.string.dashboard_model_handwriting
+        ModelPurpose.SPEECH -> R.string.dashboard_model_speech
+    }
+
+/** One line of the status card: what a kind of model is for and whether it is there. */
+@Composable
+private fun ModelLine(
+    purpose: ModelPurpose,
+    state: DashboardState.Content,
+) {
+    val name = nameOf(purpose)
+    val readiness =
+        when (state.models[purpose] ?: Readiness.MISSING) {
+            Readiness.READY -> R.string.dashboard_model_ready
+            Readiness.ADDING -> R.string.dashboard_model_adding
+            Readiness.MISSING -> R.string.dashboard_model_missing
+        }
+    val cloud = state.cloud?.takeIf { purpose == ModelPurpose.LANGUAGE || purpose == ModelPurpose.QUESTIONS }
+    Text(
+        when {
+            cloud == null -> {
+                stringResource(R.string.dashboard_model, stringResource(name), stringResource(readiness))
+            }
+
+            state.models[purpose] == Readiness.READY -> {
+                stringResource(R.string.dashboard_model_cloud_backup, stringResource(name), cloud)
+            }
+
+            else -> {
+                stringResource(R.string.dashboard_model_cloud, stringResource(name), cloud)
+            }
+        },
+    )
 }
 
 @Composable
@@ -237,7 +254,7 @@ private fun ImportsCard(
     state: DashboardState.Content,
     actions: DashboardActions,
 ) {
-    Section(R.string.dashboard_imports) {
+    Section(R.string.dashboard_imports, quiet = true) {
         state.jobs.forEach { job ->
             val line =
                 when {

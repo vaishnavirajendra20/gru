@@ -13,6 +13,7 @@ const val LEFT_OUT = "leftOut"
 object Routes {
     const val HOME = "home"
     const val MODELS = "models"
+    const val CLOUD = "cloud"
     const val MEMORY = "memory"
     const val BACKUP = "backup"
     const val PROGRESS = "progress"

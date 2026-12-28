@@ -1,7 +1,9 @@
 package com.gru.app.feature.testbook
 
 import android.os.SystemClock
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
@@ -13,9 +15,9 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -27,9 +29,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
@@ -39,7 +45,10 @@ import com.gru.app.core.assessment.TestSession
 import com.gru.app.core.assessment.asAsked
 import com.gru.app.core.model.Question
 import com.gru.app.core.model.QuestionType
+import com.gru.app.ui.common.CountsAsStudy
+import com.gru.app.ui.common.Space
 import com.gru.app.ui.common.SureButton
+import com.gru.app.ui.common.readableWidth
 
 /** What a keyboard makes awkward to type in maths and science. */
 private val SYMBOLS = listOf("×", "÷", "²", "³", "√", "π", "^", "→", "Δ", "θ", "λ", "μ", "Ω", "°")
@@ -58,6 +67,7 @@ fun TakeTestScreen(
     var at by rememberSaveable { mutableIntStateOf(0) }
     var confirming by rememberSaveable { mutableStateOf(false) }
     var askedAt by remember { mutableLongStateOf(0L) }
+    CountsAsStudy()
     val questions = session.paper.questions
     val question = questions[at.coerceIn(questions.indices)]
     val move = { to: Int ->
@@ -72,7 +82,8 @@ fun TakeTestScreen(
                 .safeDrawingPadding()
                 .imePadding()
                 .verticalScroll(rememberScrollState())
-                .padding(16.dp),
+                .padding(Space.medium)
+                .readableWidth(),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -80,8 +91,9 @@ fun TakeTestScreen(
                 millisLeft?.let { Clock(it) }
             }
             Text(stringResource(R.string.test_question_of, at + 1, questions.size), style = MaterialTheme.typography.labelLarge)
+            QuestionMap(questions.map { !session.answer(it.id).blank }, at, move)
             Fewer(session)
-            Asked(if (session.mayShowKey(question.id)) question else question.asAsked())
+            QuestionSheet(if (session.mayShowKey(question.id)) question else question.asAsked())
             Answer(session, question, viewModel)
             if (session.mayShowKey(question.id)) {
                 Text(stringResource(R.string.test_key, question.answerKey))
@@ -109,6 +121,19 @@ fun TakeTestScreen(
             }
             if (session.assistance.watched) Text(stringResource(R.string.test_watched), style = MaterialTheme.typography.bodySmall)
         }
+    }
+}
+
+/** The question on a sheet of its own, so that it is the first thing seen. */
+@Composable
+private fun QuestionSheet(question: Question) {
+    Surface(
+        Modifier.fillMaxWidth(),
+        shape = MaterialTheme.shapes.medium,
+        color = MaterialTheme.colorScheme.surfaceContainerLowest,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+    ) {
+        Box(Modifier.padding(Space.medium)) { Asked(question) }
     }
 }
 
@@ -147,7 +172,7 @@ private fun Clock(millis: Long) {
 @Composable
 private fun Asked(question: Question) {
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(question.text, style = MaterialTheme.typography.titleMedium)
+        Text(question.text, style = MaterialTheme.typography.titleLarge)
         if (question.extension) Text(stringResource(R.string.test_extension), style = MaterialTheme.typography.bodySmall)
         if (question.rubric.marks > 0) {
             Text(stringResource(R.string.test_marks, question.rubric.marks), style = MaterialTheme.typography.bodySmall)
@@ -163,11 +188,20 @@ private fun Answer(
 ) {
     val answer = session.answer(question.id)
     question.options.forEachIndexed { index, option ->
-        FilterChip(
-            answer.choice == index,
-            { viewModel.enter(question, AnswerInput(InputMethod.CHOICE, choice = index)) },
-            { Text(option) },
-        )
+        val chosen = answer.choice == index
+        Surface(
+            selected = chosen,
+            onClick = { viewModel.enter(question, AnswerInput(InputMethod.CHOICE, choice = index)) },
+            modifier = Modifier.fillMaxWidth().semantics { role = Role.RadioButton },
+            shape = MaterialTheme.shapes.medium,
+            color = if (chosen) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surface,
+            border = BorderStroke(if (chosen) 2.dp else 1.dp, MaterialTheme.colorScheme.outline),
+        ) {
+            Row(Modifier.padding(Space.medium), verticalAlignment = Alignment.CenterVertically) {
+                RadioButton(selected = chosen, onClick = null)
+                Text(option, Modifier.padding(start = Space.small), style = MaterialTheme.typography.bodyLarge)
+            }
+        }
     }
     // A statement judged true or false also asks for the reason, in words.
     if (question.options.isEmpty() || question.type == QuestionType.TRUE_FALSE) {

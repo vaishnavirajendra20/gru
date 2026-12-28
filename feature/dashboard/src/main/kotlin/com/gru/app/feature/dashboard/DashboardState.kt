@@ -33,6 +33,8 @@ sealed interface DashboardState {
         val reading: Reading? = null,
         val recent: List<Document> = emptyList(),
         val models: Map<ModelPurpose, Readiness> = emptyMap(),
+        /** The company answering while a cloud model is switched on. */
+        val cloud: String? = null,
         val jobs: List<ImportJob> = emptyList(),
         val index: IndexStatus = IndexStatus.Unknown,
     ) : DashboardState

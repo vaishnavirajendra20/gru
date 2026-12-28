@@ -21,11 +21,21 @@ data class GenerationRequest(
     val sampling: SamplingParams = SamplingParams(),
     val stopSequences: List<String> = emptyList(),
     val outputSchema: String? = null,
+    /** Answer on this device when a local model is there, even if a cloud model is switched on. */
+    val preferDevice: Boolean = false,
 )
 
 enum class CompletionReason { END_OF_TEXT, STOP_SEQUENCE, MAX_TOKENS }
 
 sealed interface GenerationEvent {
+    /**
+     * Sent before the first token when a cloud model is switched on. [cloud] names the company that is answering;
+     * null means the local model is answering in its place.
+     */
+    data class AnsweredBy(
+        val cloud: String?,
+    ) : GenerationEvent
+
     data class Token(
         val text: String,
     ) : GenerationEvent

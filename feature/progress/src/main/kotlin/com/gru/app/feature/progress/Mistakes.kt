@@ -1,12 +1,9 @@
 package com.gru.app.feature.progress
 
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.gru.app.core.learning.MistakeHistory
@@ -18,7 +15,7 @@ internal fun LazyListScope.mistakes(all: List<MistakeHistory>) {
     if (all.isEmpty()) return
     item { Section(R.string.progress_mistakes) }
     items(all, key = { "mistake-" + it.concept.id + it.kind }) { mistake ->
-        Column(Modifier.fillMaxWidth()) {
+        Panel {
             Text(
                 stringResource(R.string.progress_mistake, stringResource(kind(mistake.kind)), mistake.concept.name),
                 style = MaterialTheme.typography.titleMedium,

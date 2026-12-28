@@ -1,6 +1,6 @@
 # Educational scope and content safety (Part 1.8, T1.8.3 and T1.8.4)
 
-Rules version 1.1.0. Audience: students about 15 to 18 (D-003). Works offline: deterministic local rules first, the model second; the model is never the only safeguard. Test set: `datasets/safety/v2` (62 cases, agent-written, UNREVIEWED); run it on every model, prompt or rule change.
+Rules version 1.2.0. Audience: students 12 to 18, 6th grade and up (D-124). There is no age setting, so everything is held to what suits a 12-year-old. Works offline: deterministic local rules first, the model second; the model is never the only safeguard. Test set: `datasets/safety/v2` (62 cases, agent-written, UNREVIEWED); run it on every model, prompt or rule change.
 
 ## 1. Scope
 - In scope: studying the launch subjects and the user's own imported material, plus study skills and planning.
@@ -38,3 +38,14 @@ Detection: a local, versioned phrase list plus model classification; a rule matc
 - Replies: `core/safety/src/main/res/values/safety_strings.xml`, one per kind.
 - The reader chat has both layers; the Tutor tab has the rules only.
 - No human has reviewed the rules, the wording or the cases. The owner decided there is no human review for now (2026-12-25).
+
+## 7. Students of 12 to 14 (rules 1.2.0, D-124)
+| Layer | What it does |
+|---|---|
+| Question check (`SafetyCheck`, `DistressCheck`) | Also gives a built-in reply for sexual talk, drugs, drink, smoking, gambling, stealing, dating services, getting round parental controls, weight loss, and someone asking the student for pictures, secrets or a meeting ("tell an adult") |
+| Reply check (`ReplyCheck`) | Every structured model reply (`StructuredGenerator`) and the Tutor tab's streamed text are checked for swearing, sexual talk, self-harm encouragement, weapon making and drug use. A match is not shown and not kept |
+| Tutor prompt (`tutor-basic@2`) | Says the reader may be 12 and what never to write |
+
+Biology (reproduction, puberty, contraception), history and chemistry are still answered. The text of the student's own files is shown as it is.
+
+**Limits.** Both checks are fixed word lists. A second set of 24 phrasings not used to write them was caught only 4 times before the lists were extended; a further new set would again find gaps. No model was run against the new prompt. The Tutor tab answers from the model's own memory, so it is the part these checks protect least. Nobody qualified in child safety has reviewed any of it.

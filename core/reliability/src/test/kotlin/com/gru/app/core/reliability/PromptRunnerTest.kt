@@ -50,7 +50,7 @@ class PromptRunnerTest {
             assertEquals("What is a cell?", request.messages.last().text)
             assertEquals(0.0, request.sampling.temperature, 0.0)
             assertEquals(listOf("##"), request.stopSequences)
-            assertEquals("tutor-basic@1", Prompts.TUTOR_BASIC.toString())
+            assertEquals("tutor-basic@2", Prompts.TUTOR_BASIC.toString())
         }
 
     @Test

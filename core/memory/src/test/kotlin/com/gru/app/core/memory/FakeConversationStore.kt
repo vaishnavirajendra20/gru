@@ -24,9 +24,10 @@ internal class FakeConversationStore : ConversationStore {
         role: Role,
         text: String,
         now: Long,
+        source: String?,
     ) {
         val all = messages.getOrPut(conversationId) { mutableListOf() }
-        all += StoredMessage(messageId, (all.lastOrNull()?.position ?: 0) + 1, role, text)
+        all += StoredMessage(messageId, (all.lastOrNull()?.position ?: 0) + 1, role, text, source)
     }
 
     override suspend fun messages(conversationId: String): List<StoredMessage> = messages[conversationId].orEmpty().toList()

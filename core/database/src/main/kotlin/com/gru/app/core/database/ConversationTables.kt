@@ -34,6 +34,8 @@ internal data class MessageEntity(
     val position: Int,
     val createdAt: Long,
     val updatedAt: Long,
+    /** Null for the local model; see StoredMessage.source. */
+    val source: String? = null,
 )
 
 @Entity(

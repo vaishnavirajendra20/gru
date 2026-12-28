@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -20,14 +21,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.gru.app.core.learning.Agreement
 import com.gru.app.core.learning.SharedDefinition
 import com.gru.app.core.model.StudyConcept
+import com.gru.app.ui.common.ScreenHeader
+import com.gru.app.ui.common.Space
+import com.gru.app.ui.common.readableWidth
 
 /** What the student's files say about the same things, and how two of them differ. */
 @Composable
@@ -37,17 +39,18 @@ fun FilesScreen(
 ) {
     val state by model.state.collectAsStateWithLifecycle()
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-        LazyColumn(Modifier.safeDrawingPadding().padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        LazyColumn(
+            Modifier.safeDrawingPadding().padding(horizontal = Space.medium).readableWidth(),
+            contentPadding = PaddingValues(vertical = Space.medium),
+            verticalArrangement = Arrangement.spacedBy(Space.medium),
+        ) {
             item {
-                Column {
-                    TextButton(onClick = onBack) { Text(stringResource(R.string.progress_back)) }
-                    Text(
-                        stringResource(R.string.files_title),
-                        Modifier.semantics { heading() },
-                        style = MaterialTheme.typography.headlineMedium,
-                    )
-                    if (state.loading) Text(stringResource(R.string.progress_loading))
-                }
+                ScreenHeader(
+                    stringResource(R.string.files_title),
+                    stringResource(R.string.progress_back),
+                    onBack,
+                    stringResource(R.string.progress_loading).takeIf { state.loading },
+                )
             }
             definitions(state, model::prefer)
             items(state.otherNames, key = { "name-" + it.first.id + it.second.id }) {
@@ -73,7 +76,7 @@ private fun Definition(
     titles: Map<String, String>,
     onPrefer: (String, String) -> Unit,
 ) {
-    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+    Panel {
         Text(shared.concept.name, style = MaterialTheme.typography.titleMedium)
         Text(
             stringResource(
@@ -124,7 +127,7 @@ private fun Group(
     title: String,
     concepts: List<StudyConcept>,
 ) {
-    Column(Modifier.fillMaxWidth()) {
+    Panel {
         Text(title, style = MaterialTheme.typography.titleMedium)
         Text(concepts.joinToString { it.name }.ifEmpty { stringResource(R.string.files_nothing) })
     }

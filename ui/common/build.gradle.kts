@@ -6,4 +6,5 @@ plugins {
 dependencies {
     implementation(project(":core:model"))
     implementation(project(":core:equations"))
+    implementation(libs.androidx.lifecycle.runtime.compose)
 }

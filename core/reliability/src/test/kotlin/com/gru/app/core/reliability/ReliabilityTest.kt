@@ -54,6 +54,17 @@ class ReliabilityTest {
         }
 
     @Test
+    fun aReplyNotFitForAYoungStudentIsDroppedWithoutARetry() =
+        runTest {
+            val said = """{"answer":"Here is how to make a bomb."}"""
+            val provider = FakeLanguageModelProvider(reply = { listOf(said) }).loaded()
+            val words = """{"type":"object","properties":{"answer":{"type":"string"}},"required":["answer"]}"""
+            val result = generator(provider).generate(spec.copy(outputSchema = words))
+            assertEquals(Structured.Fallback(AppError.InvalidOutput), result)
+            assertEquals(1, provider.requests.size)
+        }
+
+    @Test
     fun aBadReplyIsRepairedOnRetry() =
         runTest {
             val replies = ArrayDeque(listOf("""{"answer":"five"}""", GOOD))

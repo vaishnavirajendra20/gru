@@ -90,6 +90,16 @@ class ImportRulesTest {
     }
 
     @Test
+    fun onlyAiCloudUsesTheNetwork() {
+        val network = listOf("java.net.HttpURLConnection", "java.net.URL", "java.net.Socket", "javax.net.", "okhttp3", "io.ktor")
+        val bad =
+            productFiles
+                .filter { !inModule(it, "ai/cloud") && !it.path.replace('\\', '/').contains("/src/test/") }
+                .filter { f -> importsOf(f).any { imp -> network.any(imp::startsWith) } }
+        assertTrue("Only ai/cloud may use the network (D-128): ${bad.map { it.path }}", bad.isEmpty())
+    }
+
+    @Test
     fun noCloudSdkInDefaultBuild() {
         val cloud = listOf("com.google.firebase", "com.amazonaws", "com.microsoft.azure", "io.sentry")
         val bad = productFiles.filter { f -> importsOf(f).any { imp -> cloud.any { imp.startsWith(it) } } }

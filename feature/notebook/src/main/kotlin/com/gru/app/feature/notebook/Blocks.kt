@@ -19,10 +19,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedCard
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -64,11 +64,11 @@ internal fun Block(
     Column(Modifier.fillMaxWidth()) {
         when (block.kind) {
             BlockKind.TEXT -> {
-                OutlinedTextField(
+                PaperText(
                     viewModel.words.blocks[block.id] ?: block.text,
                     { viewModel.words.block(block.id, it) },
-                    Modifier.fillMaxWidth(),
-                    label = { Text(stringResource(R.string.note_text)) },
+                    stringResource(R.string.note_text),
+                    MaterialTheme.typography.bodyLarge,
                 )
             }
 
@@ -190,11 +190,17 @@ internal fun Adding(
                 }
             }
         }
-    FlowRow(Modifier.padding(vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        OutlinedButton(onClick = { viewModel.act { viewModel.content.addText(pageId) } }) {
+    // Filled with the colour of the paper, so that the ruling does not run through the words.
+    val paper = ButtonDefaults.outlinedButtonColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest)
+    FlowRow(
+        Modifier.padding(vertical = 8.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        OutlinedButton(colors = paper, onClick = { viewModel.act { viewModel.content.addText(pageId) } }) {
             Text(stringResource(R.string.note_add_text))
         }
-        OutlinedButton(onClick = {
+        OutlinedButton(colors = paper, onClick = {
             viewModel.act {
                 if (!viewModel.drawings.add(pageId, !hasStylus())) {
                     Toast.makeText(context, R.string.note_drawing_no_room, Toast.LENGTH_LONG).show()
@@ -203,7 +209,7 @@ internal fun Adding(
         }) {
             Text(stringResource(R.string.note_add_drawing))
         }
-        OutlinedButton(onClick = {
+        OutlinedButton(colors = paper, onClick = {
             pick.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
         }) { Text(stringResource(R.string.note_add_image)) }
     }

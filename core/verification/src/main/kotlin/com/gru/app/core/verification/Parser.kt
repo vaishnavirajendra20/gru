@@ -11,7 +11,9 @@ private val SIGNS =
 private val INVERSE = Regex("""\b(sin|cos|tan)\s*(\^\s*\(?\s*[-−]\s*1\s*\)?|⁻¹)""")
 private val ARC = Regex("""\barc(sin|cos|tan)""")
 private val SCIENTIFIC = Regex("""(?<![A-Za-z_\d.])(\d+(?:\.\d+)?)[eE]([+\-−]?\d+)""")
-private val DEGREES = Regex("""(\d+(?:\.\d+)?)\s*°""")
+
+// Not the "°C" or "°F" of a temperature.
+private val DEGREES = Regex("""(\d+(?:\.\d+)?)\s*°(?![CF])""")
 
 /** Forms that are one thing to a student and several tokens to the reader: sin^-1, 1.6e-19 and 30°. */
 private fun school(text: String) =

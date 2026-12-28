@@ -6,6 +6,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -14,8 +15,10 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
@@ -30,14 +33,17 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.gru.app.core.model.MistakeKind
 import com.gru.app.core.model.TestAttempt
+import com.gru.app.ui.common.ScreenHeader
+import com.gru.app.ui.common.Space
 import com.gru.app.ui.common.SureButton
+import com.gru.app.ui.common.readableWidth
+import java.text.DateFormat
+import java.util.Date
 
 /** Plan Part 7.9: the saved tests, and everything from choosing one to reading its marking. */
 @Composable
@@ -108,7 +114,10 @@ private fun Waiting(
     onStop: () -> Unit,
 ) {
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-        Column(Modifier.safeDrawingPadding().padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        Column(
+            Modifier.safeDrawingPadding().padding(Space.large).readableWidth(),
+            verticalArrangement = Arrangement.spacedBy(Space.medium),
+        ) {
             CircularProgressIndicator()
             Text(words)
             TextButton(onClick = onStop) { Text(stringResource(R.string.test_stop)) }
@@ -142,17 +151,18 @@ private fun Shelf(
     val load = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> uri?.let(viewModel::restore) }
     val kinds = stringArrayResource(R.array.test_mistakes)
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-        LazyColumn(Modifier.safeDrawingPadding().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        LazyColumn(
+            Modifier.safeDrawingPadding().padding(horizontal = Space.medium).readableWidth(),
+            contentPadding = PaddingValues(bottom = Space.large),
+            verticalArrangement = Arrangement.spacedBy(Space.medium),
+        ) {
             item {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    onBack?.let { TextButton(onClick = it) { Text(stringResource(R.string.test_back)) } }
-                    Text(
-                        stringResource(R.string.testbook_title),
-                        Modifier.semantics { heading() },
-                        style = MaterialTheme.typography.headlineMedium,
-                    )
-                    Button(onClick = { viewModel.go(Place.Setup) }) { Text(stringResource(R.string.test_setup_title)) }
-                    OutlinedButton(onClick = viewModel::practise) { Text(stringResource(R.string.test_practise)) }
+                Column(verticalArrangement = Arrangement.spacedBy(Space.small)) {
+                    ScreenHeader(stringResource(R.string.testbook_title), stringResource(R.string.test_back), onBack)
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(Space.small)) {
+                        Button(onClick = { viewModel.go(Place.Setup) }) { Text(stringResource(R.string.test_setup_title)) }
+                        OutlinedButton(onClick = viewModel::practise) { Text(stringResource(R.string.test_practise)) }
+                    }
                     FlowRow {
                         TextButton(onClick = { save.launch("gru-testbook.json") }, enabled = book.entries.isNotEmpty()) {
                             Text(stringResource(R.string.test_backup))
@@ -193,10 +203,13 @@ private fun Saved(
     viewModel: TestbookViewModel,
 ) {
     val id = entry.test.id
-    Card(Modifier.fillMaxWidth()) {
-        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(entry.test.title, style = MaterialTheme.typography.titleMedium)
-            Text(stringResource(R.string.test_saved_count, entry.test.questions.size, entry.marked.size))
+    Card(
+        Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+    ) {
+        Column(Modifier.padding(Space.medium), verticalArrangement = Arrangement.spacedBy(Space.small)) {
+            Text(entry.test.title, style = MaterialTheme.typography.titleLarge)
+            About(entry)
             entry.marked.forEach { attempt ->
                 // Marking that was stopped part way is finished before the result is shown.
                 Past(attempt) {
@@ -207,12 +220,34 @@ private fun Saved(
                     }
                 }
             }
-            FlowRow {
-                TextButton(onClick = { viewModel.go(Place.Taking(id)) }) { Text(stringResource(R.string.test_take)) }
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(Space.small)) {
+                Button(onClick = { viewModel.go(Place.Taking(id)) }) { Text(stringResource(R.string.test_take)) }
                 TextButton(onClick = { viewModel.another(entry) }) { Text(stringResource(R.string.test_another)) }
                 SureButton(stringResource(R.string.test_delete)) { viewModel.delete(id) }
             }
         }
+    }
+}
+
+/** How big the test is, how it is taken, and where the student is with it. */
+@Composable
+private fun About(entry: Entry) {
+    val config = entry.test.config
+    val modes = stringArrayResource(R.array.test_modes)
+    val minutes = config.minutes?.let { stringResource(R.string.test_timed, it) }
+    Text(
+        listOfNotNull(modes[config.mode.ordinal], minutes).joinToString(" · "),
+        style = MaterialTheme.typography.labelLarge,
+        color = MaterialTheme.colorScheme.tertiary,
+    )
+    Text(stringResource(R.string.test_saved_count, entry.test.questions.size, entry.marked.size))
+    // The latest marked attempt, as a bar; an attempt that could not be marked has none.
+    entry.marked
+        .filter { it.outOf > 0 }
+        .maxByOrNull { it.submittedAt ?: 0L }
+        ?.let { LinearProgressIndicator({ it.marks.toFloat() / it.outOf }, Modifier.fillMaxWidth()) }
+    if (entry.attempts.any { it.submittedAt == null }) {
+        Text(stringResource(R.string.test_unfinished), style = MaterialTheme.typography.bodyMedium)
     }
 }
 
@@ -221,5 +256,14 @@ private fun Past(
     attempt: TestAttempt,
     onOpen: () -> Unit,
 ) {
-    TextButton(onClick = onOpen) { Text(stringResource(R.string.test_attempt, attempt.marks, attempt.outOf)) }
+    TextButton(onClick = onOpen) {
+        val result =
+            if (attempt.outOf > 0) {
+                stringResource(R.string.test_attempt, attempt.marks, attempt.outOf)
+            } else {
+                stringResource(R.string.test_attempt_unmarked)
+            }
+        val day = attempt.submittedAt?.let { DateFormat.getDateInstance().format(Date(it)) }
+        Text(listOfNotNull(result, day).joinToString(" · "))
+    }
 }

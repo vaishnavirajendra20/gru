@@ -84,6 +84,8 @@
     <string name="test_another">New test like this</string>
     <string name="test_delete">Delete</string>
     <string name="test_total">Marks: %1$d of %2$d</string>
+    <string name="test_nothing_marked">No marks given: nothing here could be marked without a mark scheme.</string>
+    <string name="test_attempt_unmarked">See result</string>
     <string name="test_hide_marks">Hide marks</string>
     <string name="test_show_marks">Show marks</string>
     <string name="test_you_wrote">Your answer: %1$s</string>
@@ -113,4 +115,8 @@
         <item quantity="one">Only %1$d of the %2$d question asked for could be made from these pages.</item>
         <item quantity="other">Only %1$d of the %2$d questions asked for could be made from these pages.</item>
     </plurals>
+    <string name="test_timed">%1$d min</string>
+    <string name="test_unfinished">Started and not submitted. Take it carries on where you were.</string>
+    <string name="test_map_answered">Question %1$d, answered</string>
+    <string name="test_map_blank">Question %1$d, not answered</string>
 </resources>

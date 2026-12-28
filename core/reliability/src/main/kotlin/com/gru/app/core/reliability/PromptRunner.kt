@@ -58,6 +58,7 @@ class PromptRunner(
             sampling = spec.preset.params,
             stopSequences = spec.stopSequences,
             outputSchema = schema.takeIf { constrained },
+            preferDevice = spec.preferDevice,
         )
     }
 

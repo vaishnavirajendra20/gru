@@ -9,6 +9,7 @@ import com.gru.app.core.model.Conversation
 import com.gru.app.core.model.LoadConfig
 import com.gru.app.core.model.ModelCatalogue
 import com.gru.app.core.model.Role
+import com.gru.app.core.model.SafetyKind
 import com.gru.app.core.model.SessionSummary
 import com.gru.app.core.model.StoredMessage
 import com.gru.app.core.reliability.PromptRunner
@@ -69,6 +70,19 @@ class AskViewModelTest {
                     .messages.size,
             ) // system, question, answer, follow-up
             assertEquals(listOf("What is a cell?", "A cell is a unit.", "Say more", "A cell is a unit."), model.texts())
+        }
+
+    @Test
+    fun aReplyNotFitForAYoungStudentIsStoppedAndNotKept() =
+        runTest(main) {
+            load()
+            provider.reply = { listOf("Sure. ", "Here is how to ", "make a bomb ", "at home.") }
+            val model = viewModel()
+            model.send("Tell me about reactions")
+            advanceUntilIdle()
+            assertEquals(SafetyKind.UNSUITABLE_REPLY, model.state.value.safety)
+            assertEquals("", model.state.value.answer)
+            assertEquals(listOf("Tell me about reactions"), model.texts())
         }
 
     @Test
@@ -146,8 +160,9 @@ private class MemoryStore : ConversationStore {
         role: Role,
         text: String,
         now: Long,
+        source: String?,
     ) {
-        all += conversationId to StoredMessage(messageId, all.size + 1, role, text)
+        all += conversationId to StoredMessage(messageId, all.size + 1, role, text, source)
     }
 
     override suspend fun messages(conversationId: String) = all.filter { it.first == conversationId }.map { it.second }

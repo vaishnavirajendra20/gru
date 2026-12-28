@@ -1038,3 +1038,41 @@ Date: 2026-12-28 | Part: 11.6 | Status: accepted by default, owner to review
 - A prepared restore is dropped when the backup screen is left without restarting.
 - A file's chat is kept while the app runs, not on disk.
 - What cannot be undone takes a second tap or a dialog.
+
+## D-123 - Changes made in the second testing pass (2026-12-28)
+
+- More first-person ways of saying someone is in danger or being hurt are met with the support message; a few everyday phrases ("cut myself shaving", "die my hair") are not.
+- A past-paper question whose mark scheme has a single answer gives that answer all the question's marks, unless the question has parts.
+- "ms^-1" and "ms^-2" are read as metres per second, not per millisecond.
+- A number given in kelvin for an answer in degrees Celsius (or the other way) is accepted when it is the same temperature.
+- A test with nothing that can be marked says so instead of "0 of 0".
+
+## D-124 - The audience is 12 to 18 (owner, 2026-12-28)
+
+- Replaces the age range of D-003. Nothing below 6th grade is served, and there is no age setting.
+- Everything is held to what suits a 12-year-old: more kinds of question get a built-in reply, every model reply is checked before it is shown, and the Tutor tab prompt is version 2.
+- Subject material and tutor strategies were written for 15-18 and have not been reviewed for 12-14.
+- The redesign has one look; the younger-children look in the brief is dropped.
+
+## D-125 - Gru has its own colours (owner, 2026-12-28)
+
+- A fixed warm palette, light and dark, replaces Android's wallpaper-based colours, so the app looks the same on every device.
+- Headings use the system serif; no font was added. High contrast, wider spacing and the dyslexia font work as before.
+
+## D-126 - Study time is recorded by day (owner, 2026-12-28)
+
+- Database schema 22 adds two tables, study time by day and the chosen daily goal. The owner approved the change. No file or topic names are kept in them.
+- Only time on the reader, a notebook page or a test counts, not the app being open. The daily goal follows the student's usual time and can be changed; there are no streaks.
+
+## D-127 - The remaining screens are redesigned as presentation only (owner, 2026-12-28)
+
+- Tutor, Tests, Diagrams, Progress, Settings, AI models, memory and backup take the look of D-125. Nothing about the models, teaching, marking, downloads or stored data changes.
+- The brief mentioned a Younger and Older theme; the one look of D-124 stays.
+- Where the app holds no such information (last backup date, diagram categories, a test's subject) nothing is shown.
+
+## D-128 - Optional cloud model with the user's own key (owner, 2026-12-28)
+
+Context: the owner asked for an opt-in: a user who adds an API key uses that company's model, and the local model answers when there is no network. This changes D-018 (fully offline) and the "Local AI is the product" rule only for a user who switches it on.
+Decision: local stays the default and the app works fully without a key. Claude and OpenAI keys are accepted. Google Gemini is left out: its API terms (read 2026-12-28) require users of the API to be 18 or older and bar apps likely to be used by under-18s, and Gru is for ages 12 to 18 (D-124). The key is added with a notice of what is sent and a confirmation of being 18 or older or a parent or guardian (a tick box; age is not verified). Every screen shows when the cloud is on, and saved chat answers record who wrote them. No network, a refused key or a limit falls back to the local model; a failure after text has appeared is shown as a failure. The distress second look stays on the device when a local model is loaded. Reading scans, handwriting, speech and search stay on the device.
+Consequences: the app now asks for INTERNET; only `ai/cloud` uses the network (architecture test). Database version 23 (`conversation_message.source`). The key is encrypted with an Android keystore key and is in no backup. No new library. Not done: no request has been made with a real key; answer quality, safety and citation checks have not been evaluated against either company's models; the age and data terms of both companies need the owner's review before release.
+Links: `ai/cloud/`, `core/modelmanager/`, D-018, D-124.

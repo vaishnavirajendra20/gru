@@ -43,6 +43,26 @@ internal fun picture(
     return bitmap
 }
 
+private const val SMALL_SIDE = 480f
+
+/** A small picture of the whole diagram, for a list of them. */
+internal fun thumbnail(
+    painter: Painter,
+    background: Int,
+    diagram: Diagram,
+    boxes: List<Box>,
+): Bitmap {
+    val (left, top, width, height) = bounds(boxes)
+    val scale = min(1f, SMALL_SIDE / maxOf(width, height))
+    val bitmap = createBitmap(ceil(width * scale).toInt().coerceAtLeast(1), ceil(height * scale).toInt().coerceAtLeast(1))
+    val canvas = Canvas(bitmap)
+    canvas.drawColor(background)
+    canvas.scale(scale, scale)
+    canvas.translate(-left, -top)
+    painter.draw(canvas, diagram, boxes)
+    return bitmap
+}
+
 internal fun writePng(
     bitmap: Bitmap,
     out: OutputStream,

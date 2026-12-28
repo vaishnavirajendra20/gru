@@ -37,7 +37,34 @@ private fun stem(word: String) = SUFFIX.replace(word, "").takeIf { it.length >= 
 
 private val FIGURE = Regex("(?<![\\p{L}\\d.])\\d+(?:\\.\\d+)?")
 
-private fun numbers(text: String) = FIGURE.findAll(text).map { it.value }.toSet()
+private val THOUSAND = Regex("(?<=\\d),(?=\\d{3}(?!\\d))")
+
+/** Each number once, however it is written: 1,000 is 1000 and 9.80 is 9.8. */
+private fun numbers(text: String) =
+    FIGURE
+        .findAll(text.replace(THOUSAND, ""))
+        .map {
+            it.value
+                .toBigDecimal()
+                .stripTrailingZeros()
+                .toPlainString()
+        }.toSet()
+
+private val IN_WORDS =
+    listOf("zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten")
+private val ORDINALS = listOf("first", "second", "third")
+
+/** A student may write "two" or "first" where the book has 2 or 1. */
+private fun inFigures(answer: String) =
+    WORD.replace(answer.lowercase()) { word ->
+        val count = IN_WORDS.indexOf(word.value)
+        val place = ORDINALS.indexOf(word.value)
+        when {
+            count >= 0 -> "$count ${word.value}"
+            place >= 0 -> "${place + 1} ${word.value}"
+            else -> word.value
+        }
+    }
 
 private fun words(text: String) = WORD.findAll(text.lowercase()).map { it.value }.toList()
 
@@ -81,7 +108,7 @@ fun match(
     val share = wanted.count { it in all }.toDouble() / wanted.size
     // Numbers are too short to be content words, so they are held to separately.
     val asked = numbers(statement)
-    val given = numbers(answer)
+    val given = numbers(inFigures(answer))
     val otherNumbers = asked.isNotEmpty() && given.isNotEmpty() && !given.containsAll(asked)
     val opposite =
         otherNumbers || opposed(words(statement).toSet(), words(closest).toSet()) || negated(statement) != negated(closest)

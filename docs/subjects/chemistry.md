@@ -1,4 +1,4 @@
-# Chemistry (senior secondary, about 15-18)
+# Chemistry (content written for 15-18; the app is now for 12-18, D-124)
 
 Status: draft, written for this project. **No subject teacher has reviewed it** (owner decision, 2026-12-25).
 Launch scope: **full verified reasoning** for formula masses, moles and equation balancing; best effort for the rest.
