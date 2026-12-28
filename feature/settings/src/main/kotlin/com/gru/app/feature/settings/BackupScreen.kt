@@ -14,10 +14,8 @@ import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedSecureTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -38,6 +36,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.gru.app.ui.common.GruButton
+import com.gru.app.ui.common.GruOutlinedButton
 import com.gru.app.ui.common.ScreenHeader
 import com.gru.app.ui.common.Space
 import com.gru.app.ui.common.readableWidth
@@ -148,7 +148,7 @@ private fun Actions(
         )
     }
     // The keyboard is put away first, or it would hide what happens next.
-    Button(
+    GruButton(
         onClick = {
             focus.clearFocus()
             onSave()
@@ -158,7 +158,7 @@ private fun Actions(
     ) { Text(stringResource(R.string.backup_save)) }
     HorizontalDivider()
     Text(stringResource(R.string.backup_bring), style = MaterialTheme.typography.titleMedium)
-    OutlinedButton(
+    GruOutlinedButton(
         onClick = {
             focus.clearFocus()
             onRestore()
@@ -188,7 +188,7 @@ private fun Outcome(
         is BackupState.Ready -> {
             Text(stringResource(R.string.backup_ready), announced)
             Text(stringResource(R.string.backup_leave_cancels))
-            Button(onClick = onRestart) { Text(stringResource(R.string.backup_restart)) }
+            GruButton(onClick = onRestart) { Text(stringResource(R.string.backup_restart)) }
         }
 
         is BackupState.Failed -> {

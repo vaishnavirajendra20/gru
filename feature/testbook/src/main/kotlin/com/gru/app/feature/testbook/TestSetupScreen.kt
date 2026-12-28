@@ -13,9 +13,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -40,6 +37,8 @@ import com.gru.app.core.model.Level
 import com.gru.app.core.model.QuestionType
 import com.gru.app.core.model.TestConfig
 import com.gru.app.core.model.TestMode
+import com.gru.app.ui.common.GruButton
+import com.gru.app.ui.common.GruCard
 import com.gru.app.ui.common.ScreenHeader
 import com.gru.app.ui.common.Space
 import com.gru.app.ui.common.readableWidth
@@ -84,7 +83,7 @@ fun TestSetupScreen(
             item {
                 Column(Modifier.padding(bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     setup.problems.forEach { Text(stringResource(it.words()), color = MaterialTheme.colorScheme.error) }
-                    Button(onClick = { onStart(setup.config) }, enabled = setup.problems.isEmpty()) {
+                    GruButton(onClick = { onStart(setup.config) }, enabled = setup.problems.isEmpty()) {
                         Text(stringResource(R.string.test_make))
                     }
                 }
@@ -96,9 +95,9 @@ fun TestSetupScreen(
 /** Sets one set of choices apart from the next. */
 @Composable
 private fun Group(content: @Composable () -> Unit) {
-    Card(
+    GruCard(
         Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
     ) {
         Box(Modifier.padding(Space.medium)) { content() }
     }

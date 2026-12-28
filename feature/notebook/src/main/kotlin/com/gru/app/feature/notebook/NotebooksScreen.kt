@@ -14,12 +14,8 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -41,6 +37,11 @@ import com.gru.app.core.model.Folder
 import com.gru.app.core.model.NoteHit
 import com.gru.app.core.model.Notebook
 import com.gru.app.core.model.lineage
+import com.gru.app.ui.common.EmptyState
+import com.gru.app.ui.common.GruButton
+import com.gru.app.ui.common.GruCard
+import com.gru.app.ui.common.GruOutlinedButton
+import com.gru.app.ui.common.SearchField
 import com.gru.app.ui.common.Space
 
 private enum class Naming { NOTEBOOK, FOLDER }
@@ -77,17 +78,11 @@ fun NotebooksScreen(
                             Modifier.semantics { heading() },
                             style = MaterialTheme.typography.headlineMedium,
                         )
-                        OutlinedTextField(
-                            query,
-                            viewModel::search,
-                            Modifier.fillMaxWidth(),
-                            label = { Text(stringResource(R.string.notes_search)) },
-                            singleLine = true,
-                        )
+                        SearchField(query, viewModel::search, stringResource(R.string.notes_search))
                     }
                 }
                 if (query.isNotBlank()) {
-                    if (hits.isEmpty()) item { Text(stringResource(R.string.notes_nothing_found)) }
+                    if (hits.isEmpty()) item { EmptyState(stringResource(R.string.notes_nothing_found)) }
                     items(hits) { hit -> Hit(hit) { onOpen(hit.notebookId, hit.pageId) } }
                 } else {
                     item {
@@ -95,7 +90,7 @@ fun NotebooksScreen(
                             if (it == Naming.NOTEBOOK) newNotebook(shelf.folderId) else naming = it
                         }
                     }
-                    if (shelf.notebooks?.isEmpty() == true) item { Text(stringResource(R.string.notes_empty)) }
+                    if (shelf.notebooks?.isEmpty() == true) item { EmptyState(stringResource(R.string.notes_empty)) }
                     shelves(shelf, perRow, viewModel, { onOpen(it, null) }, newNotebook)
                 }
             }
@@ -119,7 +114,7 @@ private fun Hit(
     hit: NoteHit,
     onOpen: () -> Unit,
 ) {
-    Card(Modifier.fillMaxWidth().clickable(onClick = onOpen)) {
+    GruCard(Modifier.fillMaxWidth().clickable(onClick = onOpen)) {
         Column(Modifier.padding(16.dp)) {
             Text(stringResource(R.string.notes_hit, hit.notebookName, hit.position + 1), style = MaterialTheme.typography.titleSmall)
             if (hit.pageTitle.isNotBlank()) Text(hit.pageTitle)
@@ -137,8 +132,8 @@ private fun Folders(
 ) {
     Column {
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button(onClick = { onNew(Naming.NOTEBOOK) }) { Text(stringResource(R.string.notes_new)) }
-            OutlinedButton(onClick = { onNew(Naming.FOLDER) }) { Text(stringResource(R.string.notes_new_folder)) }
+            GruButton(onClick = { onNew(Naming.NOTEBOOK) }) { Text(stringResource(R.string.notes_new)) }
+            GruOutlinedButton(onClick = { onNew(Naming.FOLDER) }) { Text(stringResource(R.string.notes_new_folder)) }
         }
         if (shelf.folders.isNotEmpty()) {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

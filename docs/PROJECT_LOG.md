@@ -177,3 +177,9 @@ Tutor, Tests, Diagrams, Progress, Settings, AI models, memory and backup (D-127,
 
 ## 2026-12-28 - Remaining screens checked on the emulator
 All on-device tests pass (154 run, 38 skipped for missing models or data). Looked at with a made-up file on phone and tablet size; dark with large text, and high contrast, on some screens. Fixed: the Tutor no longer shows buttons that cannot be used and "Speak" sits inside the question box; the Settings links no longer look disabled. Not seen: a model's answer, the panel for a picked diagram box, the comparison table, remembered items, restoring a backup, importing a model. Not committed.
+
+## 2026-12-28 - Visual design system, all phases
+The owner's specification (D-129, `docs/REDESIGN_PLAN.md` section 7). Build, unit tests and code checks pass; all on-device tests pass on the emulator (155 run, 38 skipped for missing models or data). Two tests were updated for the new Progress place. Looked at on phone and tablet size in light and dark, with large text and high contrast on some screens. Fixed after looking: second buttons that read as switched off. Seen: a made-up file through import, a test, its result and a mind map. Not seen: a model's answer, a real device. Not committed.
+
+## 2026-12-28 - Home dashboard redesign
+D-130. Build, unit tests and code checks pass. On the emulator all on-device tests passed (156 run, 0 failures, 38 skipped), and Home was looked at on phone and tablet sizes, light and dark, and with large text; Continue, a notebook and a revision topic opened the right places. That look led to three fixes: an edge around the page picture, a week chart scaled to the longest day, and one tile to a row with large text. After those, the build checks and the Home screen tests passed again. Not tried on a real device. Not committed.

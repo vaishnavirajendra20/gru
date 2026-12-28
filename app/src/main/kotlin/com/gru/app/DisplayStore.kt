@@ -30,6 +30,7 @@ class DisplayStore
                 putBoolean(FONT, prefs.dyslexiaFont)
                 putBoolean(CALM, prefs.calm)
                 putInt(BREAK, prefs.breakMinutes)
+                prefs.sidebarOpen?.let { putBoolean(SIDEBAR, it) }
             }
             now.value = prefs
         }
@@ -42,6 +43,7 @@ class DisplayStore
                 dyslexiaFont = kept.getBoolean(FONT, false),
                 calm = kept.getBoolean(CALM, false),
                 breakMinutes = kept.getInt(BREAK, 0),
+                sidebarOpen = if (kept.contains(SIDEBAR)) kept.getBoolean(SIDEBAR, true) else null,
             )
 
         private companion object {
@@ -51,5 +53,6 @@ class DisplayStore
             const val FONT = "font"
             const val CALM = "calm"
             const val BREAK = "break"
+            const val SIDEBAR = "sidebar"
         }
     }

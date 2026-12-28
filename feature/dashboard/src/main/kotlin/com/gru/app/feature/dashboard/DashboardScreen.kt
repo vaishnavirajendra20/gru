@@ -1,5 +1,6 @@
 package com.gru.app.feature.dashboard
 
+import android.graphics.Bitmap
 import androidx.annotation.StringRes
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -14,10 +15,8 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -32,8 +31,11 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.gru.app.core.model.Document
 import com.gru.app.core.model.ModelPurpose
 import com.gru.app.core.retrieval.IndexStatus
+import com.gru.app.ui.common.GruButton
+import com.gru.app.ui.common.GruOutlinedButton
 import com.gru.app.ui.common.Space
 import com.gru.app.ui.common.StudyCard
 
@@ -60,10 +62,13 @@ fun DashboardScreen(
             actions.notebooks,
             actions.progress,
             time::setGoal,
+            actions.openSource,
+            actions.notebook,
         ),
         calm,
         now,
         week,
+        viewModel::cover,
     )
 }
 
@@ -74,6 +79,7 @@ fun DashboardContent(
     calm: Boolean = false,
     study: StudyNow = StudyNow(),
     week: StudyWeek? = null,
+    cover: suspend (Document) -> Bitmap? = { null },
 ) {
     Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         when (state) {
@@ -84,12 +90,12 @@ fun DashboardContent(
             DashboardState.Failed -> {
                 Centred {
                     Text(stringResource(R.string.dashboard_failed))
-                    Button(onClick = actions.retry) { Text(stringResource(R.string.dashboard_retry)) }
+                    GruButton(onClick = actions.retry) { Text(stringResource(R.string.dashboard_retry)) }
                 }
             }
 
             is DashboardState.Content -> {
-                Sections(state, actions, calm, study, week)
+                Sections(state, actions, calm, study, week, cover)
             }
         }
     }
@@ -110,26 +116,28 @@ private fun Sections(
     calm: Boolean,
     study: StudyNow,
     week: StudyWeek?,
+    cover: suspend (Document) -> Bitmap?,
 ) {
     LazyVerticalGrid(
         columns = GridCells.Adaptive(320.dp),
-        modifier = Modifier.safeDrawingPadding().padding(horizontal = Space.large).testTag("home"),
+        modifier = Modifier.safeDrawingPadding().padding(horizontal = Space.medium).testTag("home"),
         contentPadding = PaddingValues(bottom = Space.large),
         horizontalArrangement = Arrangement.spacedBy(Space.medium),
         verticalArrangement = Arrangement.spacedBy(Space.medium),
     ) {
         item(span = { GridItemSpan(maxLineSpan) }) { Welcome(actions) }
-        item(span = { GridItemSpan(maxLineSpan) }) { ContinueCard(state.reading, actions) }
+        item(span = { GridItemSpan(maxLineSpan) }) { ContinueCard(state.reading, state.readingFile, cover, actions) }
         // Time studied is left off the shorter Home.
         if (!calm && week != null) {
             item { TodayCard(week, actions.goal) }
             item { WeekCard(week) }
         }
-        item { Revision(study) }
+        item { RevisionSection(study.topics, actions) }
         // Kept short: where the student was, and what to revise (UX spec 7).
         if (!calm) {
-            item { Goals(study) }
-            item { Tests(study) }
+            item { GoalsSection(study.goals) }
+            item(span = { GridItemSpan(maxLineSpan) }) { NotebooksSection(study.notebooks, actions) }
+            item(span = { GridItemSpan(maxLineSpan) }) { Tests(study) }
             item(span = { GridItemSpan(maxLineSpan) }) { Behind() }
             item { RecentCard(state, actions) }
             item { ImportsCard(state, actions) }
@@ -146,22 +154,6 @@ private fun Behind() {
         Modifier.padding(top = Space.medium).semantics { heading() },
         style = MaterialTheme.typography.titleLarge,
     )
-}
-
-@Composable
-private fun Goals(study: StudyNow) {
-    Section(R.string.dashboard_goals) {
-        if (study.goals.isEmpty()) Text(stringResource(R.string.dashboard_goals_later))
-        study.goals.forEach { Text(it) }
-    }
-}
-
-@Composable
-private fun Revision(study: StudyNow) {
-    Section(R.string.dashboard_revision) {
-        if (study.topics.isEmpty()) Text(stringResource(R.string.dashboard_revision_later))
-        study.topics.forEach { Text(it) }
-    }
 }
 
 @Composable
@@ -202,7 +194,7 @@ private fun StatusCard(
     Section(R.string.dashboard_status, quiet = true) {
         Text(stringResource(R.string.dashboard_offline))
         ModelPurpose.entries.forEach { ModelLine(it, state) }
-        OutlinedButton(onClick = actions.models) { Text(stringResource(R.string.dashboard_models)) }
+        GruOutlinedButton(onClick = actions.models) { Text(stringResource(R.string.dashboard_models)) }
     }
 }
 
@@ -266,7 +258,7 @@ private fun ImportsCard(
         }
         Text(indexText(state.index))
         if (state.jobs.isNotEmpty()) {
-            OutlinedButton(onClick = actions.library) { Text(stringResource(R.string.dashboard_library)) }
+            GruOutlinedButton(onClick = actions.library) { Text(stringResource(R.string.dashboard_library)) }
         }
     }
 }

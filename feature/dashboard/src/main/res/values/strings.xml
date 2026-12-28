@@ -5,7 +5,7 @@
     <string name="dashboard_evening">Good evening</string>
     <string name="dashboard_device">Files and device</string>
     <string name="dashboard_library">My files</string>
-    <string name="dashboard_ask">Ask a question</string>
+    <string name="dashboard_ask">Ask Tutor</string>
     <string name="dashboard_failed">Your library could not be read.</string>
     <string name="dashboard_retry">Try again</string>
     <string name="dashboard_continue">Continue studying</string>
@@ -36,9 +36,9 @@
     <string name="dashboard_index_working">Indexing: %1$d of %2$d</string>
     <string name="dashboard_index_paused">Indexing paused at %1$d of %2$d</string>
     <string name="dashboard_index_keywords">Search finds words only.</string>
-    <string name="dashboard_goals">Current goals</string>
+    <string name="dashboard_goals">Goals and exams</string>
     <string name="dashboard_goals_later">No goals yet. Add one in Progress and revision.</string>
-    <string name="dashboard_revision">Suggested revision</string>
+    <string name="dashboard_revision">Topics to revisit</string>
     <string name="dashboard_revision_later">Nothing to revise yet.</string>
     <string name="dashboard_tests">Recent tests</string>
     <string name="dashboard_tests_later">No marked tests yet.</string>
@@ -55,11 +55,11 @@
     <string name="dashboard_goal_more">Raise the daily goal</string>
     <string name="dashboard_goal_auto">Set it for me</string>
     <string name="dashboard_week">Last 7 days</string>
-    <string name="dashboard_week_total">Total: %1$d min</string>
-    <string name="dashboard_week_average">Average on days you studied: %1$d min</string>
+    <string name="dashboard_week_total">in total</string>
+    <string name="dashboard_week_average">a day, when you studied</string>
     <plurals name="dashboard_week_days">
-        <item quantity="one">Studied on %1$d day</item>
-        <item quantity="other">Studied on %1$d days</item>
+        <item quantity="one">day studied</item>
+        <item quantity="other">days studied</item>
     </plurals>
     <string name="dashboard_bar">%1$s: %2$d min</string>
     <string name="dashboard_earned">Reached: %1$s</string>
@@ -71,4 +71,26 @@
     <string name="dashboard_mark_many_hours">25 hours in all</string>
     <string name="dashboard_model_cloud">%1$s: %2$s (cloud), no backup on this device</string>
     <string name="dashboard_model_cloud_backup">%1$s: %2$s (cloud), backup installed</string>
+    <string name="dashboard_minutes">%1$d min</string>
+    <string name="dashboard_percent">%1$d%%</string>
+    <string name="dashboard_goal_to_go">%1$d min to go.</string>
+    <string name="dashboard_week_none">No study time in the last 7 days yet. It counts while you read, write notes or take a test.</string>
+    <string name="dashboard_your_notebooks">Your notebooks</string>
+    <string name="dashboard_no_notebooks">No notebooks yet. Make one in Notebooks.</string>
+    <string name="dashboard_exam_today">Today</string>
+    <plurals name="dashboard_exam_days">
+        <item quantity="one">In %1$d day</item>
+        <item quantity="other">In %1$d days</item>
+    </plurals>
+    <string name="dashboard_why_mistake">A recent answer went wrong.</string>
+    <string name="dashboard_why_slipped">It was right before and slipped since.</string>
+    <string name="dashboard_why_stale">Not practised for a while.</string>
+    <string name="dashboard_why_hard">It may be giving you trouble.</string>
+    <string name="dashboard_why_not_shown">Not yet answered on your own.</string>
+    <string name="dashboard_why_needed">Another topic builds on it.</string>
+    <string name="dashboard_why_exam">It is in one of your goals.</string>
+    <string name="dashboard_state_started">Started</string>
+    <string name="dashboard_state_practised">Practised</string>
+    <string name="dashboard_state_shown">Shown</string>
+    <string name="dashboard_state_revise">Revise</string>
 </resources>

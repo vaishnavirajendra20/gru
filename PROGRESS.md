@@ -265,6 +265,8 @@ Gate status: NOT PASSED
 - T2.8.1-T2.8.4 (2026-12-23): Part 2.8 built and verified on the emulator only, which has no working GPU or NPU. Power, heat and GPU quality parity are UNVERIFIED.
 
 - Redesign (D-125 to D-127, `docs/REDESIGN_PLAN.md`), owner's request outside the stage plan: all screens done in code, not committed. All screens were seen on the emulator (not with a model loaded, and not on a real device).
+- Visual design system (owner's second specification, D-129, `docs/REDESIGN_PLAN.md` section 7): all phases done in code and checked on the emulator, not on a real device or with a model loaded. Not committed.
+- Home dashboard redesign (D-130): done and checked on the emulator; not tried on a real device. Not committed.
 
 ## Open human gates
 No gate blocks work. Open, non-blocking:

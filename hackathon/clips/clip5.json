@@ -1,0 +1,33 @@
+{
+ "recording": "../raw/clip5.mp4",
+ "out": "clip5_tests.mp4",
+ "number": 5,
+ "total": 9,
+ "seconds": 29.07,
+ "cuts": [],
+ "speed": 1.0,
+ "title": "Tests and marking",
+ "subtitle": "Practise from your own chapters",
+ "points": [
+  {
+   "at": 2,
+   "icon": "file",
+   "text": "Tests made from your files"
+  },
+  {
+   "at": 7,
+   "icon": "chart",
+   "text": "Pick question kinds and levels"
+  },
+  {
+   "at": 20,
+   "icon": "check",
+   "text": "Marked, with reasons"
+  },
+  {
+   "at": 24.5,
+   "icon": "target",
+   "text": "Shows what you missed"
+  }
+ ]
+}

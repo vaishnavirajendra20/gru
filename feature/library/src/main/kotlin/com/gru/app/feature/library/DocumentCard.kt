@@ -9,8 +9,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -30,6 +28,8 @@ import com.gru.app.core.model.Filing
 import com.gru.app.core.model.Folder
 import com.gru.app.core.model.ImportJob
 import com.gru.app.core.model.ImportStage
+import com.gru.app.ui.common.GruButton
+import com.gru.app.ui.common.GruCard
 import com.gru.app.ui.common.Space
 
 internal fun actionsFor(
@@ -75,7 +75,7 @@ internal fun DocumentCard(
     val filing = state.filings[document.id] ?: Filing(document.id)
     var more by rememberSaveable(document.id) { mutableStateOf(false) }
     val ready = document.state == DocumentState.READY
-    Card(modifier = Modifier.fillMaxWidth()) {
+    GruCard(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(Space.medium), verticalArrangement = Arrangement.spacedBy(Space.small)) {
             Row(horizontalArrangement = Arrangement.spacedBy(Space.medium)) {
                 Cover(document, cover, Modifier.width(SMALL_COVER))
@@ -88,7 +88,7 @@ internal fun DocumentCard(
             FlowRow(horizontalArrangement = Arrangement.spacedBy(Space.small)) {
                 ImportButtons(document, job, actions)
                 if (ready) {
-                    Button(onClick = actions.open) { Text(stringResource(R.string.library_open)) }
+                    GruButton(onClick = actions.open) { Text(stringResource(R.string.library_open)) }
                     if (job == null && document.textPages < document.pageCount) {
                         TextButton(onClick = actions.read) { Text(stringResource(R.string.library_read_scans)) }
                     }
@@ -126,13 +126,13 @@ private fun ImportButtons(
 
         document.state == DocumentState.FAILED -> {
             if (job != null && canRetry(document.error)) {
-                Button(onClick = actions.retry) { Text(stringResource(R.string.library_retry)) }
+                GruButton(onClick = actions.retry) { Text(stringResource(R.string.library_retry)) }
             }
         }
 
         job != null -> {
             if (canRetry(job.error)) {
-                Button(onClick = actions.retry) { Text(stringResource(R.string.library_retry)) }
+                GruButton(onClick = actions.retry) { Text(stringResource(R.string.library_retry)) }
             }
             TextButton(onClick = actions.cancel) { Text(stringResource(R.string.library_dismiss)) }
         }

@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -23,6 +22,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.gru.app.ui.common.EmptyState
+import com.gru.app.ui.common.GruButton
 import com.gru.app.ui.common.ScreenHeader
 import com.gru.app.ui.common.Space
 import com.gru.app.ui.common.readableWidth
@@ -49,7 +50,7 @@ fun ProgressScreen(
                         onBack,
                         stringResource(if (state.loading) R.string.progress_loading else R.string.progress_note),
                     )
-                    Button(onClick = onRevise) { Text(stringResource(R.string.revision_open)) }
+                    GruButton(onClick = onRevise) { Text(stringResource(R.string.revision_open)) }
                     TextButton(onClick = onFiles) { Text(stringResource(R.string.files_open)) }
                 }
             }
@@ -67,7 +68,7 @@ private fun LazyListScope.topics(
     actions: TopicActions,
 ) {
     item { Section(R.string.progress_topics) }
-    if (!state.loading && state.topics.isEmpty()) item { Text(stringResource(R.string.progress_topics_empty)) }
+    if (!state.loading && state.topics.isEmpty()) item { EmptyState(stringResource(R.string.progress_topics_empty)) }
     val names = state.topics.associate { it.concept.id to it.concept.name }
     items(state.topics, key = { "topic-" + it.concept.id }) { TopicCard(it, state.graph, names, actions) }
 }

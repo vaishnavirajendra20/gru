@@ -1,0 +1,33 @@
+{
+ "recording": "../raw/clip2.mp4",
+ "out": "clip2_your_library.mp4",
+ "number": 2,
+ "total": 9,
+ "seconds": 21.9,
+ "cuts": [],
+ "speed": 1.0,
+ "title": "Your library",
+ "subtitle": "All your study material in one place",
+ "points": [
+  {
+   "at": 2,
+   "icon": "file",
+   "text": "PDF, Word, slides, scans"
+  },
+  {
+   "at": 5,
+   "icon": "folder",
+   "text": "Folders, subjects and tags"
+  },
+  {
+   "at": 9,
+   "icon": "search",
+   "text": "Search every file"
+  },
+  {
+   "at": 16,
+   "icon": "target",
+   "text": "Jump to the right page"
+  }
+ ]
+}

@@ -74,7 +74,7 @@ Store listing, legal paperwork, formal studies, iOS, web, cloud sync, accounts, 
 
 ### Main navigation
 
-A rail on the left in windows 600 dp wide or more; a bottom bar on narrower windows (only on the main screens, and hidden while the keyboard is up).
+In windows 600 dp wide or more, a dark sidebar (260 dp with names, 76 dp with icons only) under the headings Learning, Practice and System, and a header with the path to the screen and a light and dark switch. The sidebar starts open from 840 dp; the choice is remembered. A file, notebook page or diagram has no header and the sidebar starts closed there. On narrower windows, a bottom bar (only on the main screens, and hidden while the keyboard is up).
 
 | Order | Tab | Opens | Keyboard |
 |---|---|---|---|
@@ -84,7 +84,8 @@ A rail on the left in windows 600 dp wide or more; a bottom bar on narrower wind
 | 4 | Tutor | Ask a question | Ctrl+4 |
 | 5 | Tests | Testbook | Ctrl+5 |
 | 6 | Diagrams | Diagrams | Ctrl+6 |
-| 7 | Settings | Settings | Ctrl+7 |
+| 7 | Progress | Progress and revision (sidebar only; from Home on a phone) | Ctrl+7 |
+| 8 | Settings | Settings | Ctrl+8 |
 
 ### Screen map
 
@@ -114,23 +115,22 @@ flowchart LR
 
 ### 3.1 Home (dashboard)
 
-One column on a narrow window, two or three on a tablet.
-
-**Header buttons:** My files, Ask a question, Notebooks, Progress and revision.
+One column on a narrow window, two or three on a tablet. A time-of-day greeting, then four tiles: My files, Ask Tutor, Notebooks, Progress and revision.
 
 | Card | What it shows |
 |---|---|
-| Continue studying | Last file opened, "Page X of Y", a Continue button |
-| Recent files | Up to 5 ready files |
-| AI models and connection | "Works offline: nothing leaves this device", then each model group (Tutor, Search by meaning, Reading scans, Reading equations in scans, Writing test questions, Reading handwriting, Speaking questions) as installed, being added or not installed; an AI models button |
-| Importing and indexing | Running imports with page counts, search index state |
-| Current goals | Goals added in Progress |
-| Suggested revision | Topics worth revising |
+| Continue studying | The last file opened: its first page, folder, "Page X of Y", a progress bar and Continue |
+| Today | A ring of today's study time against the daily goal, which can be moved |
+| Last 7 days | Total, average and days studied, a bar for each day with today marked, and the marks reached |
+| Topics to revisit | Up to 3 topics with why and where each stands; a tap opens the passage, or Progress when none is kept |
+| Goals and exams | Up to 3, the nearest exam first, with days left |
+| Your notebooks | Up to 4, those opened lately first; a tap opens one |
 | Recent tests | Marks of recent marked tests |
+| Recent files | Up to 5 ready files |
+| Importing and indexing | Running imports with page counts, search index state |
+| AI models and connection | "Works offline.", each model group as installed, being added or not installed, and an AI models button |
 
-With **Less on screen** turned on, only Continue studying and Suggested revision are shown. If the library cannot be read, a message and Try again appear.
-
-Home also shows the time studied: today against a daily goal that can be changed, the last seven days as a graph, and a few marks reached in all. Time counts while reading, writing notes or taking a test. "Less on screen" hides it.
+Time counts while reading, writing notes or taking a test. With **Less on screen** turned on, only the greeting, Continue studying and Topics to revisit are shown. If the library cannot be read, a message and Try again appear.
 
 ### 3.2 My files (Library)
 

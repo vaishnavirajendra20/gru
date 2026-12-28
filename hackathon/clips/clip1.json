@@ -1,0 +1,28 @@
+{
+ "recording": "../raw/clip1.mp4",
+ "out": "clip1_meet_gru.mp4",
+ "number": 1,
+ "total": 9,
+ "seconds": 14.47,
+ "cuts": [],
+ "speed": 1.0,
+ "title": "Meet Gru",
+ "subtitle": "Your study companion",
+ "points": [
+  {
+   "at": 1.5,
+   "icon": "chart",
+   "text": "Built for ages 12 to 18"
+  },
+  {
+   "at": 4.5,
+   "icon": "file",
+   "text": "Learns from your material"
+  },
+  {
+   "at": 8,
+   "icon": "lock",
+   "text": "AI that runs on the device"
+  }
+ ]
+}

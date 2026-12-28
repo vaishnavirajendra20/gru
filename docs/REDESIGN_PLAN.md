@@ -55,3 +55,36 @@ Presentation only: no database, model, teaching or marking change. Shared pieces
 | Memory, Backup | Cards per entry; "Make a backup" and "Restore a backup" set apart |
 
 Not built, because the app has no such thing: diagram categories, a date of the last backup (it is not kept), a "Younger" and "Older" theme switch (D-124 keeps one look), test subjects (tests have no subject), goals on Progress beyond the exam goals already there.
+
+## 7. Visual design system (owner's specification; all phases built, D-129)
+
+Built in one pass at the owner's request, following the proposals below. Not built: circular progress rings (the bars stayed), an animated change between light and dark, a header search, notifications and a profile.
+
+### What existed before
+- Theme: `app/.../ui/theme` holds four colour schemes (warm light and dark, two high contrast), system serif headings, the dyslexia font, wider spacing and shapes of 6 to 28 dp.
+- Light or dark: System, Light or Dark in Settings, kept in `DisplayStore`.
+- Navigation: a Material rail from 600 dp, a bottom bar below it, seven places. Ctrl with a number follows their order. Progress is opened from Home, not from the rail.
+- Shared pieces: `ui/common` (`Space`, `StudyCard`, `ScreenHeader`, `readableWidth`, `SureButton`). No top header, no in-app notifications, no profile, no search across the whole app.
+
+### Proposed answers where the specification and the app differ
+| Point | Proposal |
+|---|---|
+| Younger and older themes | One look, the professional blue one (D-124 stays). Amber for revision reminders |
+| White label on dark-theme blue #3B82F6 | 3.7:1, too faint for button labels. Use a dark label on it (5.3:1) |
+| Green #16A34A as text on white | 3.3:1. Keep it for bars and icons; a darker green for words |
+| Progress in the sidebar | Add it under Practice; Settings moves from Ctrl+7 to Ctrl+8 |
+| Header search, notifications, profile | Left out: the app has nothing behind them. Library search stays where it is |
+| Sidebar on 600 to 840 dp | Starts collapsed (76 dp); open (260 dp) above that; the choice is remembered |
+| High contrast, wider spacing, dyslexia font | Keep working; the dyslexia font replaces Inter when on |
+
+This replaces the warm palette and serif headings of D-125, so it is recorded as a new decision when phase 1 starts.
+
+### Phases (one at a time, each ends with all checks and a report)
+| Phase | What changes | Main files |
+|---|---|---|
+| 1. Theme | Palette, Inter and JetBrains Mono, type sizes, 8 to 12 dp corners, spacing steps, contrast test | `app/.../ui/theme`, `res/font`, window colour, `ContrastTest` |
+| 2. Navigation | Dark grouped sidebar that collapses, bottom bar restyle, 60 dp header with the light and dark switch | `app/.../navigation`, `DisplayStore` |
+| 3. Shared pieces | Cards with borders, status colours, progress, empty and loading states, search field | `ui/common` |
+| 4. Screens | Home, Progress, Settings; then Tutor, Tests, Diagrams | the `feature` modules |
+| 5. Library and Notes | New colours and type only; books and shelves stay | `feature/library`, `feature/notebook` |
+| 6. Check | Emulator: phone, tablet, dark, large text, high contrast | none |

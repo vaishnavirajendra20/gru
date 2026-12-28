@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.Card
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -31,6 +30,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.gru.app.core.model.Document
+import com.gru.app.ui.common.GruCard
 import com.gru.app.ui.common.Space
 
 private val BOOK_WIDTH = 144.dp
@@ -62,7 +62,7 @@ private fun Book(
     onOpen: () -> Unit,
 ) {
     val pages = read.document.pageCount
-    Card(onClick = onOpen, modifier = Modifier.width(BOOK_WIDTH)) {
+    GruCard(onClick = onOpen, modifier = Modifier.width(BOOK_WIDTH)) {
         Cover(read.document, cover, Modifier.fillMaxWidth())
         Column(Modifier.padding(Space.small), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             // Always two lines, so that the books stand level.

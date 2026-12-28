@@ -17,4 +17,6 @@ data class DisplayPrefs(
     val calm: Boolean = false,
     /** Minutes of study after which a break is suggested; 0 for never. */
     val breakMinutes: Int = 0,
+    /** Whether the sidebar shows names; null to decide by how wide the window is. */
+    val sidebarOpen: Boolean? = null,
 )

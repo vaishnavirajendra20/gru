@@ -86,7 +86,7 @@ class AccessibilityTest {
         val instrumentation = InstrumentationRegistry.getInstrumentation()
         val now = android.os.SystemClock.uptimeMillis()
         val pressed =
-            KeyEvent(now, now, KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_7, 0, KeyEvent.META_CTRL_ON or KeyEvent.META_CTRL_LEFT_ON)
+            KeyEvent(now, now, KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_8, 0, KeyEvent.META_CTRL_ON or KeyEvent.META_CTRL_LEFT_ON)
         instrumentation.sendKeySync(pressed)
         instrumentation.sendKeySync(KeyEvent.changeAction(pressed, KeyEvent.ACTION_UP))
         rule.waitForIdle()

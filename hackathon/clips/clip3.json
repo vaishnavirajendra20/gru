@@ -1,0 +1,36 @@
+{
+ "recording": "../raw/clip3.mp4",
+ "out": "clip3_explain_anything.mp4",
+ "number": 3,
+ "total": 9,
+ "seconds": 25.53,
+ "cuts": [
+  7.7,
+  17.53
+ ],
+ "speed": 1.0,
+ "title": "Explain anything",
+ "subtitle": "Answers from your own notes",
+ "points": [
+  {
+   "at": 2,
+   "icon": "pen",
+   "text": "Highlight and tap Explain"
+  },
+  {
+   "at": 5,
+   "icon": "target",
+   "text": "Or Expand and Shorten"
+  },
+  {
+   "at": 9.5,
+   "icon": "file",
+   "text": "Shows the line and page used"
+  },
+  {
+   "at": 19,
+   "icon": "check",
+   "text": "Drops what your file can't back"
+  }
+ ]
+}

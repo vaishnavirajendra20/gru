@@ -17,9 +17,7 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.material3.Surface
@@ -45,6 +43,8 @@ import com.gru.app.core.model.StoredMessage
 import com.gru.app.core.safety.safetyMessage
 import com.gru.app.core.voice.VoiceCommand
 import com.gru.app.core.voice.VoiceCommands
+import com.gru.app.ui.common.GruButton
+import com.gru.app.ui.common.GruOutlinedButton
 import com.gru.app.ui.common.MathText
 import com.gru.app.ui.common.ScreenHeader
 import com.gru.app.ui.common.Space
@@ -135,9 +135,9 @@ private fun Composer(
             )
             FlowRow(horizontalArrangement = Arrangement.spacedBy(Space.small)) {
                 if (state.running) {
-                    Button(onClick = viewModel::stop) { Text(stringResource(R.string.ask_stop)) }
+                    GruButton(onClick = viewModel::stop) { Text(stringResource(R.string.ask_stop)) }
                 } else {
-                    Button(
+                    GruButton(
                         onClick = {
                             viewModel.send(question)
                             onQuestion("")
@@ -146,7 +146,7 @@ private fun Composer(
                     ) { Text(stringResource(R.string.ask_send)) }
                 }
                 if (state.canRetry) {
-                    OutlinedButton(onClick = viewModel::retry) { Text(stringResource(R.string.ask_retry)) }
+                    GruOutlinedButton(onClick = viewModel::retry) { Text(stringResource(R.string.ask_retry)) }
                 }
                 if (state.error == AppError.ModelMissing) {
                     TextButton(onClick = onOpenModels) { Text(stringResource(R.string.ask_models)) }
@@ -206,7 +206,7 @@ private fun Answered(
         Text(
             whoWrote(message.source),
             style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.tertiary,
+            color = MaterialTheme.colorScheme.primary,
         )
         MathText(text)
         Checks(asked, text)

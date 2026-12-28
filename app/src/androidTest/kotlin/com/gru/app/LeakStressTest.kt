@@ -53,7 +53,8 @@ class LeakStressTest {
         val old = mutableListOf<WeakReference<MainActivity>>()
         var warm = 0L
         repeat(ROUNDS) { round ->
-            Destination.entries.forEach(::open)
+            // The narrow bar leaves some places to Home.
+            Destination.entries.filter { it.inBar }.forEach(::open)
             open(Destination.entries.first())
             rule.activityRule.scenario.onActivity { old += WeakReference(it) }
             rule.activityRule.scenario.recreate()

@@ -1,0 +1,33 @@
+{
+ "recording": "../raw/clip8.mp4",
+ "out": "clip8_progress.mp4",
+ "number": 8,
+ "total": 9,
+ "seconds": 22.97,
+ "cuts": [],
+ "speed": 1.0,
+ "title": "Progress and revision",
+ "subtitle": "Remember it for the exam",
+ "points": [
+  {
+   "at": 2,
+   "icon": "chart",
+   "text": "Progress topic by topic"
+  },
+  {
+   "at": 5.5,
+   "icon": "target",
+   "text": "Goals and exam dates"
+  },
+  {
+   "at": 15,
+   "icon": "file",
+   "text": "Revision cards"
+  },
+  {
+   "at": 20,
+   "icon": "check",
+   "text": "Rate how well you knew it"
+  }
+ ]
+}

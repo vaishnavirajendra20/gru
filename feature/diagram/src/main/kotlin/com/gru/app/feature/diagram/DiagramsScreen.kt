@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
@@ -35,6 +34,8 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.gru.app.core.model.Diagram
 import com.gru.app.core.model.DiagramType
+import com.gru.app.ui.common.EmptyState
+import com.gru.app.ui.common.GruButton
 import com.gru.app.ui.common.ScreenHeader
 import com.gru.app.ui.common.Space
 import com.gru.app.ui.common.readableWidth
@@ -72,9 +73,9 @@ fun DiagramsScreen(
                 adding = false
             })
         } else {
-            Button(onClick = { adding = true }) { Text(stringResource(R.string.diagrams_new)) }
+            GruButton(onClick = { adding = true }) { Text(stringResource(R.string.diagrams_new)) }
             if (state.saved.isEmpty()) {
-                Text(stringResource(R.string.diagrams_none))
+                EmptyState(stringResource(R.string.diagrams_none))
             } else {
                 Saved(state.saved, { onOpen(it, 0) }) { doomed = it }
             }
@@ -135,7 +136,7 @@ private fun NewDiagram(
         Text(stringResource(R.string.diagrams_making))
     }
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        Button(
+        GruButton(
             enabled = file != null && !state.making,
             onClick = {
                 val both = (first.trim() to second.trim()).takeIf { it.first.isNotEmpty() && it.second.isNotEmpty() }

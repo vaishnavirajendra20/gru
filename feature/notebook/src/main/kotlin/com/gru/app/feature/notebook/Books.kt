@@ -44,7 +44,9 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.gru.app.core.model.Folder
 import com.gru.app.core.model.Notebook
+import com.gru.app.ui.common.LETTERING
 import com.gru.app.ui.common.Space
+import com.gru.app.ui.common.coverOf
 import kotlinx.coroutines.launch
 
 private val NARROW = 64.dp

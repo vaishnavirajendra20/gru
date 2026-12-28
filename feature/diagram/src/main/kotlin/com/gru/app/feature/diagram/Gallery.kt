@@ -13,10 +13,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -35,6 +32,9 @@ import androidx.compose.ui.unit.dp
 import com.gru.app.core.diagram.layout
 import com.gru.app.core.model.Diagram
 import com.gru.app.core.model.DiagramType
+import com.gru.app.ui.common.EmptyState
+import com.gru.app.ui.common.GruCard
+import com.gru.app.ui.common.SearchField
 import com.gru.app.ui.common.Space
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -51,15 +51,9 @@ internal fun Saved(
     onDelete: (Diagram) -> Unit,
 ) {
     var search by rememberSaveable { mutableStateOf("") }
-    OutlinedTextField(
-        search,
-        { search = it },
-        Modifier.fillMaxWidth(),
-        label = { Text(stringResource(R.string.diagrams_search)) },
-        singleLine = true,
-    )
+    SearchField(search, { search = it }, stringResource(R.string.diagrams_search))
     val shown = all.filter { it.title.contains(search.trim(), ignoreCase = true) }
-    if (shown.isEmpty()) Text(stringResource(R.string.diagrams_no_match))
+    if (shown.isEmpty()) EmptyState(stringResource(R.string.diagrams_no_match))
     FlowRow(
         horizontalArrangement = Arrangement.spacedBy(Space.medium),
         verticalArrangement = Arrangement.spacedBy(Space.medium),
@@ -75,10 +69,10 @@ private fun Tile(
     onOpen: (String) -> Unit,
     onDelete: (Diagram) -> Unit,
 ) {
-    Card(
+    GruCard(
         onClick = { onOpen(diagram.id) },
         modifier = modifier,
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
     ) {
         Column(Modifier.padding(Space.medium), verticalArrangement = Arrangement.spacedBy(Space.small)) {
             Thumbnail(diagram)
@@ -86,7 +80,7 @@ private fun Tile(
             Text(
                 stringResource(diagram.type.nameRes()),
                 style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.tertiary,
+                color = MaterialTheme.colorScheme.primary,
             )
             TextButton(onClick = { onDelete(diagram) }) { Text(stringResource(R.string.diagrams_delete)) }
         }

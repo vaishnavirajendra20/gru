@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -21,6 +20,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.gru.app.ui.common.GruOutlinedButton
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -51,12 +51,12 @@ internal fun SessionMenu(
     val hasOne = state.conversationId != null
     // Only what can be used is offered, so that a first visit is not a row of dead buttons.
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        if (hasOne) OutlinedButton(onClick = { viewModel.open(null) }) { Text(stringResource(R.string.ask_new)) }
+        if (hasOne) GruOutlinedButton(onClick = { viewModel.open(null) }) { Text(stringResource(R.string.ask_new)) }
         if (state.conversations.isNotEmpty()) {
-            OutlinedButton(onClick = { listed = !listed }) { Text(stringResource(R.string.ask_past)) }
+            GruOutlinedButton(onClick = { listed = !listed }) { Text(stringResource(R.string.ask_past)) }
         }
         if (hasOne) {
-            OutlinedButton(
+            GruOutlinedButton(
                 onClick = {
                     saved = Saved.NOTHING
                     try {
@@ -67,7 +67,7 @@ internal fun SessionMenu(
                 },
                 enabled = !state.running,
             ) { Text(stringResource(R.string.ask_export)) }
-            OutlinedButton(onClick = { confirming = true }) { Text(stringResource(R.string.ask_clear)) }
+            GruOutlinedButton(onClick = { confirming = true }) { Text(stringResource(R.string.ask_clear)) }
         }
     }
     if (saved == Saved.OK) Text(stringResource(R.string.ask_exported))

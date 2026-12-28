@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
@@ -46,6 +45,8 @@ import com.gru.app.core.assessment.asAsked
 import com.gru.app.core.model.Question
 import com.gru.app.core.model.QuestionType
 import com.gru.app.ui.common.CountsAsStudy
+import com.gru.app.ui.common.GruButton
+import com.gru.app.ui.common.Mono
 import com.gru.app.ui.common.Space
 import com.gru.app.ui.common.SureButton
 import com.gru.app.ui.common.readableWidth
@@ -103,7 +104,7 @@ fun TakeTestScreen(
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 TextButton(onClick = { move(at - 1) }, enabled = at > 0) { Text(stringResource(R.string.test_previous)) }
                 TextButton(onClick = { move(at + 1) }, enabled = at < questions.lastIndex) { Text(stringResource(R.string.test_next)) }
-                Button(onClick = {
+                GruButton(onClick = {
                     val now = SystemClock.elapsedRealtime()
                     if (!confirming) {
                         confirming = true
@@ -166,6 +167,7 @@ private fun Clock(millis: Long) {
     Text(
         stringResource(R.string.test_time_left, seconds / SECONDS_PER_MINUTE, seconds % SECONDS_PER_MINUTE),
         Modifier.padding(top = 12.dp),
+        style = MaterialTheme.typography.titleMedium.copy(fontFamily = Mono),
     )
 }
 

@@ -25,20 +25,5 @@ internal fun shelvesOf(
     return listOf(loose) + folders.map { folder -> ShelfRow(folder.id, notebooks.filter { it.folderId == folder.id }) }
 }
 
-/** Deep cloth colours, all dark enough for the cream lettering. */
-internal val COVERS =
-    listOf(
-        Color(0xFF8A3B12),
-        Color(0xFF1F5C57),
-        Color(0xFF2C4570),
-        Color(0xFF6B3358),
-        Color(0xFF4F5B22),
-        Color(0xFF5A4030),
-    )
-internal val LETTERING = Color(0xFFFFF4E6)
-
 /** The shelf boards, a mid brown that stands out by day and does not glare at night. */
 internal val WOOD = Color(0xFF8A6A48)
-
-/** The same notebook always has the same colour; it is worked out, not stored. */
-internal fun coverOf(id: String): Color = COVERS[id.hashCode().mod(COVERS.size)]

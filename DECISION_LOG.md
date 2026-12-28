@@ -1076,3 +1076,16 @@ Context: the owner asked for an opt-in: a user who adds an API key uses that com
 Decision: local stays the default and the app works fully without a key. Claude and OpenAI keys are accepted. Google Gemini is left out: its API terms (read 2026-12-28) require users of the API to be 18 or older and bar apps likely to be used by under-18s, and Gru is for ages 12 to 18 (D-124). The key is added with a notice of what is sent and a confirmation of being 18 or older or a parent or guardian (a tick box; age is not verified). Every screen shows when the cloud is on, and saved chat answers record who wrote them. No network, a refused key or a limit falls back to the local model; a failure after text has appeared is shown as a failure. The distress second look stays on the device when a local model is loaded. Reading scans, handwriting, speech and search stay on the device.
 Consequences: the app now asks for INTERNET; only `ai/cloud` uses the network (architecture test). Database version 23 (`conversation_message.source`). The key is encrypted with an Android keystore key and is in no backup. No new library. Not done: no request has been made with a real key; answer quality, safety and citation checks have not been evaluated against either company's models; the age and data terms of both companies need the owner's review before release.
 Links: `ai/cloud/`, `core/modelmanager/`, D-018, D-124.
+
+## D-129 - Blue study workspace, Inter and a dark sidebar (owner, 2026-12-28)
+
+- The owner's visual design specification replaces the warm palette and serif headings of D-125. One look remains (D-124): the specification's younger theme was not built.
+- Inter and JetBrains Mono (variable fonts, SIL OFL 1.1, from github.com/google/fonts) are packed in the app; the owner approved the download.
+- Wide windows have a dark sidebar with three groups and a header with the path and a light and dark switch. Progress is a sidebar place, so Settings is now Ctrl+8.
+- The label on the dark theme's blue is dark, not white, to be readable. Header search, notifications and a profile were left out: the app has nothing behind them.
+
+## D-130 - Home redesigned; opened notebooks are remembered (owner, 2026-12-28)
+
+- The owner approved a plan for Home: shortcut tiles, the last file with its first page, a goal ring, a smaller week chart, revision topics that open their passage, exams with days left, and notebooks.
+- The ids of the last eight notebooks opened are kept in the app's private preferences, not in the database, and are not in a backup.
+- Subjects, chapters and goal progress are not stored, so Home shows none.

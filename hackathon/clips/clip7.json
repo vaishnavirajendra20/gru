@@ -1,0 +1,35 @@
+{
+ "recording": "../raw/clip7.mp4",
+ "out": "clip7_handwriting.mp4",
+ "number": 7,
+ "total": 9,
+ "seconds": 30.92,
+ "cuts": [
+  14.1
+ ],
+ "speed": 1.2,
+ "title": "Handwriting",
+ "subtitle": "Solve it the way you like",
+ "points": [
+  {
+   "at": 1,
+   "icon": "pen",
+   "text": "Write it by hand"
+  },
+  {
+   "at": 10,
+   "icon": "lock",
+   "text": "Reads only when you ask"
+  },
+  {
+   "at": 16,
+   "icon": "check",
+   "text": "You confirm what it read"
+  },
+  {
+   "at": 27,
+   "icon": "target",
+   "text": "Marks the first wrong line"
+  }
+ ]
+}

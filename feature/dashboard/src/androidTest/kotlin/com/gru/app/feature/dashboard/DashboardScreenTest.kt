@@ -17,10 +17,13 @@ import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.test.platform.app.InstrumentationRegistry
+import com.gru.app.core.learning.MasteryState
+import com.gru.app.core.learning.Reason
 import com.gru.app.core.model.Document
 import com.gru.app.core.model.DocumentState
 import com.gru.app.core.model.ImportJob
 import com.gru.app.core.model.ModelPurpose
+import com.gru.app.core.model.Notebook
 import com.gru.app.core.model.ReadingProgress
 import com.gru.app.core.retrieval.IndexStatus
 import org.junit.Assert.assertEquals
@@ -93,6 +96,25 @@ class DashboardScreenTest {
         compose.onNodeWithText("Page 7 of 40").assertIsDisplayed()
         compose.onNodeWithText("Continue").performClick()
         assertEquals("a", opened)
+    }
+
+    @Test
+    fun aTopicAndANotebookOpenFromHome() {
+        var passage = ""
+        var notebook = ""
+        val study =
+            StudyNow(
+                topics = listOf(RevisionTopic("Inertia", Reason.MISTAKE, MasteryState.NEEDS_REVISION, "a", "at rest")),
+                notebooks = listOf(Notebook("n", "Physics")),
+            )
+        val actions = DashboardActions(openSource = { id, words -> passage = "$id: $words" }, notebook = { notebook = it })
+        compose.setContent { MaterialTheme { DashboardContent(content, actions, study = study) } }
+        compose.onNodeWithTag("home").performScrollToNode(hasText("Inertia"))
+        compose.onNodeWithText("Inertia").performClick()
+        compose.onNodeWithTag("home").performScrollToNode(hasText("Physics"))
+        compose.onNodeWithText("Physics").performClick()
+        assertEquals("a: at rest", passage)
+        assertEquals("n", notebook)
     }
 
     @Test

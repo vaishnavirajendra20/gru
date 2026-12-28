@@ -10,4 +10,7 @@ class DashboardActions(
     val notebooks: () -> Unit = {},
     val progress: () -> Unit = {},
     val goal: (Int?) -> Unit = {},
+    /** A passage in a file, by the words to find there. */
+    val openSource: (String, String) -> Unit = { _, _ -> },
+    val notebook: (String) -> Unit = {},
 )

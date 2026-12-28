@@ -1,0 +1,33 @@
+{
+ "recording": "../raw/clip9.mp4",
+ "out": "clip9_private_accessible.mp4",
+ "number": 9,
+ "total": 9,
+ "seconds": 17.37,
+ "cuts": [],
+ "speed": 1.0,
+ "title": "Private and accessible",
+ "subtitle": "Made for every learner",
+ "points": [
+  {
+   "at": 1.5,
+   "icon": "lock",
+   "text": "Offline, no account needed"
+  },
+  {
+   "at": 4,
+   "icon": "moon",
+   "text": "Dark mode and high contrast"
+  },
+  {
+   "at": 7.5,
+   "icon": "pen",
+   "text": "Dyslexia-friendly font"
+  },
+  {
+   "at": 13,
+   "icon": "folder",
+   "text": "Files stay on your device"
+  }
+ ]
+}

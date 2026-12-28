@@ -9,10 +9,8 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -29,6 +27,8 @@ import com.gru.app.core.model.AppError
 import com.gru.app.core.model.Latex
 import com.gru.app.core.model.ReadLine
 import com.gru.app.core.model.ReadingKind
+import com.gru.app.ui.common.GruButton
+import com.gru.app.ui.common.GruOutlinedButton
 import com.gru.app.ui.common.SureButton
 
 /** Below this the student is asked to look at the line. */
@@ -81,14 +81,14 @@ private fun Choices(
         style = MaterialTheme.typography.labelMedium,
     )
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        Button(onClick = { viewModel.read(session.shown, ReadingKind.TEXT, chosen) }) {
+        GruButton(onClick = { viewModel.read(session.shown, ReadingKind.TEXT, chosen) }) {
             Text(stringResource(R.string.read_words))
         }
-        Button(onClick = { viewModel.read(session.shown, ReadingKind.MATHS, chosen) }) {
+        GruButton(onClick = { viewModel.read(session.shown, ReadingKind.MATHS, chosen) }) {
             Text(stringResource(R.string.read_maths))
         }
         if (chosen != null) {
-            OutlinedButton(onClick = { session.selected = wholeLines(session.shown, chosen) }) {
+            GruOutlinedButton(onClick = { session.selected = wholeLines(session.shown, chosen) }) {
                 Text(stringResource(R.string.read_whole_lines))
             }
         }
@@ -120,7 +120,7 @@ private fun Lines(
     if (state.confirmed) {
         Text(stringResource(R.string.read_confirmed))
     } else if (state.drawings.any { it.reading.lines.isNotEmpty() }) {
-        Button(onClick = viewModel::confirm) { Text(stringResource(R.string.read_confirm)) }
+        GruButton(onClick = viewModel::confirm) { Text(stringResource(R.string.read_confirm)) }
     }
     SureButton(stringResource(R.string.read_delete), onSure = viewModel::delete)
 }

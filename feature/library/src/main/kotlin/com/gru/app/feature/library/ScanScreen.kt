@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -39,6 +38,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.gru.app.core.ingestion.Corner
 import com.gru.app.core.ingestion.Quad
+import com.gru.app.ui.common.GruButton
 
 /** Cuts the page out of each photo and collects the pages into one document. */
 @OptIn(ExperimentalLayoutApi::class)
@@ -73,14 +73,14 @@ internal fun ScanScreen(
             if (photo != null) {
                 Text(stringResource(R.string.library_scan_hint), style = MaterialTheme.typography.bodySmall)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Button(onClick = viewModel::keepPage, enabled = !state.busy) { Text(stringResource(R.string.library_scan_use)) }
+                    GruButton(onClick = viewModel::keepPage, enabled = !state.busy) { Text(stringResource(R.string.library_scan_use)) }
                     TextButton(onClick = { viewModel.adjust(Quad.FULL) }) { Text(stringResource(R.string.library_scan_whole)) }
                     TextButton(onClick = viewModel::discardPage) { Text(stringResource(R.string.library_scan_discard)) }
                 }
             } else {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Button(onClick = onPhoto, enabled = !state.busy) { Text(stringResource(R.string.library_scan_another)) }
-                    Button(onClick = { viewModel.finish(name) }, enabled = !state.busy && state.pages.isNotEmpty()) {
+                    GruButton(onClick = onPhoto, enabled = !state.busy) { Text(stringResource(R.string.library_scan_another)) }
+                    GruButton(onClick = { viewModel.finish(name) }, enabled = !state.busy && state.pages.isNotEmpty()) {
                         Text(stringResource(R.string.library_scan_done))
                     }
                     TextButton(onClick = leave) { Text(stringResource(R.string.library_cancel)) }

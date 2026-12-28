@@ -11,8 +11,6 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -30,6 +28,7 @@ import androidx.compose.ui.unit.dp
 import com.gru.app.core.model.Question
 import com.gru.app.core.model.TestAttempt
 import com.gru.app.core.model.TestPaper
+import com.gru.app.ui.common.GruCard
 import com.gru.app.ui.common.ScreenHeader
 import com.gru.app.ui.common.Space
 import com.gru.app.ui.common.readableWidth
@@ -59,9 +58,9 @@ fun ResultScreen(
                 }
             }
             itemsIndexed(test.questions, key = { _, question -> question.id }) { index, question ->
-                Card(
+                GruCard(
                     Modifier.fillMaxWidth(),
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+                    color = MaterialTheme.colorScheme.surfaceContainerLow,
                 ) {
                     Box(Modifier.padding(Space.medium)) { Marked(index + 1, question, attempt, marksShown) }
                 }
@@ -77,9 +76,9 @@ private fun Score(
     shown: Boolean,
     onToggle: () -> Unit,
 ) {
-    Card(
+    GruCard(
         Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
+        color = MaterialTheme.colorScheme.primaryContainer,
     ) {
         Column(Modifier.padding(Space.large), verticalArrangement = Arrangement.spacedBy(Space.small)) {
             if (shown && attempt.outOf > 0) {

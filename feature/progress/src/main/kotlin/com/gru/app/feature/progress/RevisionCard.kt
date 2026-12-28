@@ -7,10 +7,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -25,6 +22,9 @@ import androidx.compose.ui.unit.dp
 import com.gru.app.core.learning.Grade
 import com.gru.app.core.model.RevisionItem
 import com.gru.app.core.model.RevisionKind
+import com.gru.app.ui.common.GruButton
+import com.gru.app.ui.common.GruCard
+import com.gru.app.ui.common.GruOutlinedButton
 
 /** One thing to recall: think first, then look, then say how it went. */
 @OptIn(ExperimentalLayoutApi::class)
@@ -35,23 +35,23 @@ internal fun RevisionCard(
     model: RevisionViewModel,
 ) {
     var editing by rememberSaveable(item.id) { mutableStateOf(false) }
-    Card(Modifier.fillMaxWidth()) {
+    GruCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             if (item.kind == RevisionKind.CONCEPT) Text(stringResource(R.string.revision_what_is))
             Text(item.front, style = MaterialTheme.typography.titleLarge)
             if (shown) {
                 Text(item.back)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedButton(onClick = { model.grade(item, Grade.AGAIN) }) {
+                    GruOutlinedButton(onClick = { model.grade(item, Grade.AGAIN) }) {
                         Text(stringResource(R.string.revision_again))
                     }
-                    OutlinedButton(onClick = { model.grade(item, Grade.HARD) }) {
+                    GruOutlinedButton(onClick = { model.grade(item, Grade.HARD) }) {
                         Text(stringResource(R.string.revision_hard))
                     }
-                    Button(onClick = { model.grade(item, Grade.GOOD) }) { Text(stringResource(R.string.revision_good)) }
+                    GruButton(onClick = { model.grade(item, Grade.GOOD) }) { Text(stringResource(R.string.revision_good)) }
                 }
             } else {
-                Button(onClick = model::show) { Text(stringResource(R.string.revision_show)) }
+                GruButton(onClick = model::show) { Text(stringResource(R.string.revision_show)) }
             }
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 TextButton(onClick = { model.putOff(item) }) { Text(stringResource(R.string.revision_later)) }

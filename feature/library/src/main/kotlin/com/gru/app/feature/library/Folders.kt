@@ -6,8 +6,6 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -24,6 +22,7 @@ import androidx.compose.ui.res.stringResource
 import com.gru.app.core.model.Folder
 import com.gru.app.core.model.canMove
 import com.gru.app.core.model.lineage
+import com.gru.app.ui.common.GruCard
 import com.gru.app.ui.common.Space
 
 /** "Science / Physics", or what stands for no folder. */
@@ -49,10 +48,10 @@ internal fun FolderCard(
     var removing by rememberSaveable(folder.id) { mutableStateOf(false) }
     var more by rememberSaveable(folder.id) { mutableStateOf(false) }
     val inside = state.filings.values.count { it.folderId == folder.id && !it.archived }
-    Card(
+    GruCard(
         onClick = { browse.change { it.copy(folderId = folder.id, search = "") } },
         modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
+        color = MaterialTheme.colorScheme.secondaryContainer,
     ) {
         Column(modifier = Modifier.padding(Space.medium), verticalArrangement = Arrangement.spacedBy(Space.small)) {
             Text(folder.name, style = MaterialTheme.typography.headlineSmall)

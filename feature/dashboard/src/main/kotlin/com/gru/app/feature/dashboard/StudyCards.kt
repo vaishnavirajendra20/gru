@@ -1,65 +1,72 @@
 package com.gru.app.feature.dashboard
 
-import androidx.compose.foundation.background
+import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.gru.app.ui.common.GruOutlinedButton
+import com.gru.app.ui.common.LocalStatusColors
 import com.gru.app.ui.common.Space
 import com.gru.app.ui.common.StudyCard
-import java.time.LocalDate
-import java.time.format.TextStyle
 
-private val BARS = 72.dp
-private val BAR_LEAST = 3.dp
+private val RING = 96.dp
+private val RING_THICK = 9.dp
+private const val PERCENT = 100
 
 /** Today against the daily goal, which can be moved. Falling short is not remarked on. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun TodayCard(
     week: StudyWeek,
     onGoal: (Int?) -> Unit,
 ) {
     StudyCard(stringResource(R.string.dashboard_today), Modifier.testTag("section${R.string.dashboard_today}")) {
-        Text(
-            stringResource(R.string.dashboard_today_of, week.today, week.goal),
-            style = MaterialTheme.typography.headlineSmall,
-        )
-        LinearProgressIndicator({ (week.today.toFloat() / week.goal).coerceAtMost(1f) }, Modifier.fillMaxWidth())
-        if (week.today >= week.goal) Text(stringResource(R.string.dashboard_goal_met))
-        Text(
-            stringResource(if (week.ownGoal) R.string.dashboard_goal_own else R.string.dashboard_goal_usual),
-            style = MaterialTheme.typography.bodySmall,
-        )
+        val met = week.today >= week.goal
+        Row(horizontalArrangement = Arrangement.spacedBy(Space.medium), verticalAlignment = Alignment.CenterVertically) {
+            Ring(week, met)
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Space.small)) {
+                Text(
+                    stringResource(R.string.dashboard_today_of, week.today, week.goal),
+                    style = MaterialTheme.typography.headlineSmall,
+                )
+                Text(
+                    if (met) {
+                        stringResource(R.string.dashboard_goal_met)
+                    } else {
+                        stringResource(R.string.dashboard_goal_to_go, week.goal - week.today)
+                    },
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+                Quiet(stringResource(if (week.ownGoal) R.string.dashboard_goal_own else R.string.dashboard_goal_usual))
+            }
+        }
         FlowRow(horizontalArrangement = Arrangement.spacedBy(Space.small)) {
             val less = stringResource(R.string.dashboard_goal_less)
             val more = stringResource(R.string.dashboard_goal_more)
-            OutlinedButton(
+            GruOutlinedButton(
                 onClick = { onGoal(week.goal - OWN_GOAL_STEP) },
                 Modifier.semantics { contentDescription = less },
                 enabled = week.goal > OWN_GOAL_LEAST,
             ) { Text("−") }
-            OutlinedButton(
+            GruOutlinedButton(
                 onClick = { onGoal(week.goal + OWN_GOAL_STEP) },
                 Modifier.semantics { contentDescription = more },
                 enabled = week.goal < OWN_GOAL_MOST,
@@ -71,59 +78,27 @@ internal fun TodayCard(
     }
 }
 
-/** The last seven days as figures and bars, and the marks reached so far. */
+/** How much of the goal is done, filling up from nothing; green once it is all done. */
 @Composable
-internal fun WeekCard(week: StudyWeek) {
-    StudyCard(stringResource(R.string.dashboard_week), Modifier.testTag("section${R.string.dashboard_week}")) {
-        Text(stringResource(R.string.dashboard_week_total, week.total))
-        Text(stringResource(R.string.dashboard_week_average, week.average))
-        Text(pluralStringResource(R.plurals.dashboard_week_days, week.days, week.days))
-        Bars(week)
-        if (week.earned.isNotEmpty()) {
-            val names = week.earned.map { stringResource(it.title) }
-            Text(stringResource(R.string.dashboard_earned, names.joinToString(", ")), style = MaterialTheme.typography.bodySmall)
-        }
-        week.next?.let {
-            Text(stringResource(R.string.dashboard_next, stringResource(it.title)), style = MaterialTheme.typography.bodySmall)
-        }
+private fun Ring(
+    week: StudyWeek,
+    met: Boolean,
+) {
+    val share = (week.today.toFloat() / week.goal).coerceAtMost(1f)
+    val filled = remember { Animatable(0f) }
+    LaunchedEffect(share) { filled.animateTo(share) }
+    Box(contentAlignment = Alignment.Center) {
+        CircularProgressIndicator(
+            progress = { filled.value },
+            modifier = Modifier.size(RING),
+            color = if (met) LocalStatusColors.current.success else MaterialTheme.colorScheme.primary,
+            trackColor = MaterialTheme.colorScheme.secondaryContainer,
+            strokeWidth = RING_THICK,
+            gapSize = 0.dp,
+        )
+        Text(
+            stringResource(R.string.dashboard_percent, (share * PERCENT).toInt()),
+            style = MaterialTheme.typography.titleMedium,
+        )
     }
 }
-
-@Composable
-private fun Bars(week: StudyWeek) {
-    val most = maxOf(week.goal, week.minutes.max())
-    val locale = LocalLocale.current.platformLocale
-    Row(Modifier.fillMaxWidth().padding(top = Space.small), horizontalArrangement = Arrangement.spacedBy(Space.small)) {
-        week.minutes.forEachIndexed { at, minutes ->
-            val day = LocalDate.ofEpochDay(week.firstDay + at).dayOfWeek
-            val said = stringResource(R.string.dashboard_bar, day.getDisplayName(TextStyle.FULL, locale), minutes)
-            Column(
-                Modifier.weight(1f).clearAndSetSemantics { contentDescription = said },
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                Box(Modifier.height(BARS), contentAlignment = Alignment.BottomCenter) {
-                    Box(
-                        Modifier
-                            .fillMaxWidth()
-                            .height((BARS * (minutes.toFloat() / most)).coerceAtLeast(BAR_LEAST))
-                            .background(
-                                if (minutes > 0) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
-                                RoundedCornerShape(4.dp),
-                            ),
-                    )
-                }
-                Text(day.getDisplayName(TextStyle.NARROW, locale), style = MaterialTheme.typography.labelSmall)
-            }
-        }
-    }
-}
-
-private val Achievement.title
-    get() =
-        when (this) {
-            Achievement.FIRST_DAY -> R.string.dashboard_mark_first
-            Achievement.SEVEN_DAYS -> R.string.dashboard_mark_seven_days
-            Achievement.FIVE_HOURS -> R.string.dashboard_mark_five_hours
-            Achievement.THIRTY_DAYS -> R.string.dashboard_mark_thirty_days
-            Achievement.TWENTY_FIVE_HOURS -> R.string.dashboard_mark_many_hours
-        }

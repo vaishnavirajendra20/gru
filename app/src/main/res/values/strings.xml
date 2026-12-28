@@ -22,4 +22,17 @@
     <string name="device_hot">This device is hot. Gru is keeping answers shorter and has put background work off until it cools.</string>
     <string name="cloud_on">Cloud AI is on: what you ask is sent to %1$s.</string>
     <string name="cloud_failed">%1$s did not answer last time; the model on this device is used when it cannot.</string>
+    <string name="nav_progress">Progress</string>
+    <string name="nav_group_learning">LEARNING</string>
+    <string name="nav_group_practice">PRACTICE</string>
+    <string name="nav_group_system">SYSTEM</string>
+    <string name="sidebar_collapse">Collapse the sidebar</string>
+    <string name="sidebar_expand">Expand the sidebar</string>
+    <string name="theme_switch">Dark theme</string>
+    <string name="crumb_revision">Revision</string>
+    <string name="crumb_files">Across your files</string>
+    <string name="crumb_models">AI models</string>
+    <string name="crumb_memory">What Gru remembers</string>
+    <string name="crumb_backup">Backup</string>
+    <string name="crumb_cloud">Cloud AI</string>
 </resources>

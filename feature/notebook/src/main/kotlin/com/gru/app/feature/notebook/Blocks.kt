@@ -5,6 +5,7 @@ import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -191,16 +192,26 @@ internal fun Adding(
             }
         }
     // Filled with the colour of the paper, so that the ruling does not run through the words.
-    val paper = ButtonDefaults.outlinedButtonColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest)
+    val paper =
+        ButtonDefaults.outlinedButtonColors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
+            contentColor = MaterialTheme.colorScheme.primary,
+        )
+    val edge = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
     FlowRow(
         Modifier.padding(vertical = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        OutlinedButton(colors = paper, onClick = { viewModel.act { viewModel.content.addText(pageId) } }) {
+        OutlinedButton(
+            shape = MaterialTheme.shapes.small,
+            colors = paper,
+            border = edge,
+            onClick = { viewModel.act { viewModel.content.addText(pageId) } },
+        ) {
             Text(stringResource(R.string.note_add_text))
         }
-        OutlinedButton(colors = paper, onClick = {
+        OutlinedButton(shape = MaterialTheme.shapes.small, colors = paper, border = edge, onClick = {
             viewModel.act {
                 if (!viewModel.drawings.add(pageId, !hasStylus())) {
                     Toast.makeText(context, R.string.note_drawing_no_room, Toast.LENGTH_LONG).show()
@@ -209,7 +220,7 @@ internal fun Adding(
         }) {
             Text(stringResource(R.string.note_add_drawing))
         }
-        OutlinedButton(colors = paper, onClick = {
+        OutlinedButton(shape = MaterialTheme.shapes.small, colors = paper, border = edge, onClick = {
             pick.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
         }) { Text(stringResource(R.string.note_add_image)) }
     }

@@ -1,6 +1,8 @@
 package com.gru.app.ui.common
 
 import android.os.SystemClock
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -35,5 +37,6 @@ fun SureButton(
         },
         modifier = modifier,
         enabled = enabled,
+        colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
     ) { Text(if (askedAt == 0L) label else stringResource(R.string.sure_again, label)) }
 }

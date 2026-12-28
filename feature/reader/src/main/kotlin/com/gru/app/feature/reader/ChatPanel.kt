@@ -13,12 +13,10 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AssistChip
-import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.InputChip
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -52,6 +50,8 @@ import com.gru.app.core.retrieval.Counting
 import com.gru.app.core.retrieval.GroundedResult
 import com.gru.app.core.retrieval.IndexStatus
 import com.gru.app.core.safety.safetyMessage
+import com.gru.app.ui.common.GruButton
+import com.gru.app.ui.common.GruOutlinedButton
 import com.gru.app.ui.common.MathText
 
 private val MAKES = setOf(StudyAction.TEST, StudyAction.VISUALIZE, StudyAction.PRACTICE_QUESTION)
@@ -132,13 +132,13 @@ private fun Notices(
 
         ModelNote.NOT_LOADED -> {
             Note(stringResource(R.string.chat_model_not_loaded))
-            Button(onClick = viewModel::loadModel) { Text(stringResource(R.string.chat_load)) }
+            GruButton(onClick = viewModel::loadModel) { Text(stringResource(R.string.chat_load)) }
         }
 
         ModelNote.NOT_INSTALLED, ModelNote.FAILED -> {
             val text = if (model == ModelNote.FAILED) R.string.chat_model_failed else R.string.chat_model_missing
             Note(stringResource(text))
-            Button(onClick = onOpenModels) { Text(stringResource(R.string.chat_models)) }
+            GruButton(onClick = onOpenModels) { Text(stringResource(R.string.chat_models)) }
         }
     }
 }
@@ -386,9 +386,9 @@ private fun Composer(
     LocalMic.current(onSaid)
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         if (last?.running == true) {
-            Button(onClick = chat::stop) { Text(stringResource(R.string.chat_stop)) }
+            GruButton(onClick = chat::stop) { Text(stringResource(R.string.chat_stop)) }
         } else {
-            Button(
+            GruButton(
                 onClick = {
                     chat.ask(chat.draft)
                     chat.draft = ""
@@ -396,7 +396,7 @@ private fun Composer(
                 enabled = chat.draft.isNotBlank(),
             ) { Text(stringResource(R.string.chat_send)) }
             if (last != null && (last.stopped || last.result is GroundedResult.Failed)) {
-                OutlinedButton(onClick = chat::retry) { Text(stringResource(R.string.chat_retry)) }
+                GruOutlinedButton(onClick = chat::retry) { Text(stringResource(R.string.chat_retry)) }
             } else if (last?.result is GroundedResult.Unverified) {
                 TextButton(onClick = chat::retry) { Text(stringResource(R.string.chat_retry)) }
             }

@@ -2,4 +2,5 @@
 <resources>
     <string name="equation_copy">Copy equation</string>
     <string name="sure_again">%1$s — tap again</string>
+    <string name="search_clear">Clear search</string>
 </resources>

@@ -27,6 +27,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.gru.app.core.learning.Agreement
 import com.gru.app.core.learning.SharedDefinition
 import com.gru.app.core.model.StudyConcept
+import com.gru.app.ui.common.EmptyState
 import com.gru.app.ui.common.ScreenHeader
 import com.gru.app.ui.common.Space
 import com.gru.app.ui.common.readableWidth
@@ -66,7 +67,7 @@ private fun LazyListScope.definitions(
     onPrefer: (String, String) -> Unit,
 ) {
     item { Section(R.string.files_defined_twice) }
-    if (state.definitions.isEmpty() && !state.loading) item { Text(stringResource(R.string.files_none)) }
+    if (state.definitions.isEmpty() && !state.loading) item { EmptyState(stringResource(R.string.files_none)) }
     items(state.definitions, key = { "defined-" + it.concept.id }) { Definition(it, state.titles, onPrefer) }
 }
 

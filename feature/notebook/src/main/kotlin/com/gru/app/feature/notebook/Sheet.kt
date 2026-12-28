@@ -28,6 +28,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.gru.app.core.model.NotePage
 import com.gru.app.ui.common.Space
+import com.gru.app.ui.common.coverOf
 
 private val BINDING = 10.dp
 private const val TURN_MS = 220

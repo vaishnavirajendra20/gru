@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -14,6 +13,7 @@ import androidx.compose.ui.unit.dp
 import com.gru.app.core.model.HelpMove
 import com.gru.app.core.model.SearchHit
 import com.gru.app.core.retrieval.GroundedResult
+import com.gru.app.ui.common.GruOutlinedButton
 import com.gru.app.ui.common.MathText
 
 private const val FULL_SOLUTION = 6
@@ -73,7 +73,7 @@ internal fun HelpButtons(
 ) {
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         if (result.level < FULL_SOLUTION) {
-            OutlinedButton(onClick = { chat.ask(problem, HelpMove.NEXT) }) { Text(stringResource(helpLabel(HelpMove.NEXT))) }
+            GruOutlinedButton(onClick = { chat.ask(problem, HelpMove.NEXT) }) { Text(stringResource(helpLabel(HelpMove.NEXT))) }
             TextButton(onClick = { chat.ask(problem, HelpMove.STUCK) }) { Text(stringResource(helpLabel(HelpMove.STUCK))) }
             TextButton(
                 onClick = {
@@ -85,7 +85,7 @@ internal fun HelpButtons(
             TextButton(onClick = { chat.ask(problem, HelpMove.SHOW) }) { Text(stringResource(helpLabel(HelpMove.SHOW))) }
         }
         result.practice?.let { similar ->
-            OutlinedButton(onClick = { chat.ask(similar) }) { Text(stringResource(R.string.chat_hint_practice, similar)) }
+            GruOutlinedButton(onClick = { chat.ask(similar) }) { Text(stringResource(R.string.chat_hint_practice, similar)) }
         }
     }
 }

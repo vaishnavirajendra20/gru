@@ -3,10 +3,10 @@ package com.gru.app
 import androidx.compose.material3.ColorScheme
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
+import com.gru.app.ui.theme.GruDark
+import com.gru.app.ui.theme.GruLight
 import com.gru.app.ui.theme.HighContrastDark
 import com.gru.app.ui.theme.HighContrastLight
-import com.gru.app.ui.theme.WarmDark
-import com.gru.app.ui.theme.WarmLight
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -52,13 +52,13 @@ class ContrastTest {
 
     @Test
     fun everydayColoursCanBeRead() {
-        assertEquals(emptySet<String>(), weak(WarmLight, 4.5f))
-        assertEquals(emptySet<String>(), weak(WarmDark, 4.5f))
+        assertEquals(emptySet<String>(), weak(GruLight, 4.5f))
+        assertEquals(emptySet<String>(), weak(GruDark, 4.5f))
     }
 
     /** The edge of a button or a box to type in is seen at 3 to 1. */
     @Test
     fun outlinesCanBeSeen() {
-        listOf(WarmLight, WarmDark).forEach { assertEquals(true, ratio(it.outline, it.surface) >= 3f) }
+        listOf(GruLight, GruDark).forEach { assertEquals(true, ratio(it.outline, it.surface) >= 3f) }
     }
 }

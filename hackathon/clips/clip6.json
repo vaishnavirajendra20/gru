@@ -1,0 +1,28 @@
+{
+ "recording": "../raw/clip6.mp4",
+ "out": "clip6_diagrams.mp4",
+ "number": 6,
+ "total": 9,
+ "seconds": 18.97,
+ "cuts": [],
+ "speed": 1.0,
+ "title": "Diagrams",
+ "subtitle": "See how ideas connect",
+ "points": [
+  {
+   "at": 2,
+   "icon": "chart",
+   "text": "Mind maps and concept maps"
+  },
+  {
+   "at": 7,
+   "icon": "file",
+   "text": "Built from your own file"
+  },
+  {
+   "at": 13,
+   "icon": "search",
+   "text": "Tap a box to see its source"
+  }
+ ]
+}

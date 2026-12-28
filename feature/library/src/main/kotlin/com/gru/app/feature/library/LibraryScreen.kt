@@ -18,11 +18,8 @@ import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyGridScope
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
-import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedCard
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -55,6 +52,10 @@ import com.gru.app.core.model.MATCH_END
 import com.gru.app.core.model.MATCH_START
 import com.gru.app.core.model.SearchHit
 import com.gru.app.core.retrieval.IndexStatus
+import com.gru.app.ui.common.EmptyState
+import com.gru.app.ui.common.GruButton
+import com.gru.app.ui.common.GruOutlinedButton
+import com.gru.app.ui.common.SearchField
 import com.gru.app.ui.common.Space
 import java.io.File
 
@@ -112,7 +113,7 @@ fun LibraryScreen(
                     ExportNotice(exported)
                     IndexNotice(index)
                     if (open != null) FolderTrail(state, browse)
-                    if (documents.isEmpty()) Text(stringResource(R.string.library_empty))
+                    if (documents.isEmpty()) EmptyState(stringResource(R.string.library_empty))
                 }
             }
             folderItems(state, browse)
@@ -187,8 +188,8 @@ private fun Tools(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        OutlinedButton(onClick = onNewFolder) { Text(stringResource(R.string.library_new_folder)) }
-        if (canExport) OutlinedButton(onClick = onExportAll) { Text(stringResource(R.string.library_export_all)) }
+        GruOutlinedButton(onClick = onNewFolder) { Text(stringResource(R.string.library_new_folder)) }
+        if (canExport) GruOutlinedButton(onClick = onExportAll) { Text(stringResource(R.string.library_export_all)) }
     }
 }
 
@@ -327,9 +328,9 @@ private fun AddButtons(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Button(onClick = add.files) { Text(stringResource(R.string.library_import)) }
-        OutlinedButton(onClick = add.folder) { Text(stringResource(R.string.library_import_folder)) }
-        OutlinedButton(onClick = onScan) { Text(stringResource(R.string.library_scan)) }
+        GruButton(onClick = add.files) { Text(stringResource(R.string.library_import)) }
+        GruOutlinedButton(onClick = add.folder) { Text(stringResource(R.string.library_import_folder)) }
+        GruOutlinedButton(onClick = onScan) { Text(stringResource(R.string.library_scan)) }
     }
 }
 
@@ -338,13 +339,7 @@ private fun SearchBox(
     query: String,
     onSearch: (String) -> Unit,
 ) {
-    OutlinedTextField(
-        value = query,
-        onValueChange = onSearch,
-        label = { Text(stringResource(R.string.library_search)) },
-        singleLine = true,
-        modifier = Modifier.fillMaxWidth(),
-    )
+    SearchField(query, onSearch, stringResource(R.string.library_search))
 }
 
 @Composable

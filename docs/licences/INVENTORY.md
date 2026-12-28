@@ -24,6 +24,7 @@ Updated 2026-12-28. Libraries are listed automatically in `dependencies.md` (`to
 | Maths engine | own code | project | - | - | - | D-009 |
 | App icon | own drawable | project | - | - | - | repository |
 | OpenDyslexic Regular and Bold (`app/src/main/res/font`) | bundled, chosen in settings (Part 4.9); owner approved 2026-12-24 | SIL OFL 1.1, Reserved Font Name "OpenDyslexic" | yes, not sold on its own | yes (a changed font must be renamed) | licence text (in `assets/licences`), credit in settings | OFL.txt at github.com/antijingoist/opendyslexic, commit 1824da5; files unchanged |
+| Inter and JetBrains Mono, variable (`ui/common/src/main/res/font`) | bundled, the app's face and its technical text (D-129); owner approved 2026-12-28 | SIL OFL 1.1 | yes, not sold on their own | yes | licence texts (in `assets/licences`) | github.com/google/fonts, `ofl/inter` and `ofl/jetbrainsmono`; files unchanged, renamed |
 | Other fonts, sounds | system fonts; no sounds | - | - | - | - | repository |
 | Datasets in repo | project-written | CC0 | - | not shipped | - | manifests |
 | Excluded | LFM2.5/LFM3 (revenue limit), Qwen2.5 3B (non-commercial), piper-tts and Symja (GPL/LGPL), TrOCR maths model (CC BY-NC) | | | | | |

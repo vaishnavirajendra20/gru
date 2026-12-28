@@ -17,12 +17,8 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -51,6 +47,10 @@ import com.gru.app.core.modelmanager.ModelState
 import com.gru.app.core.modelmanager.ModelStatus
 import com.gru.app.core.modelmanager.UnloadReason
 import com.gru.app.core.modelmanager.featureReport
+import com.gru.app.ui.common.GruButton
+import com.gru.app.ui.common.GruCard
+import com.gru.app.ui.common.GruOutlinedButton
+import com.gru.app.ui.common.Mono
 import com.gru.app.ui.common.ScreenHeader
 import com.gru.app.ui.common.Space
 import com.gru.app.ui.common.SureButton
@@ -103,9 +103,9 @@ private fun InUse(
     cloud: String?,
 ) {
     val tutor = models.firstOrNull { it.state == ModelState.Loaded && it.model.asset.purpose == ModelPurpose.LANGUAGE }
-    Card(
+    GruCard(
         Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
+        color = MaterialTheme.colorScheme.primaryContainer,
     ) {
         Text(
             if (cloud != null) {
@@ -124,7 +124,7 @@ private fun InUse(
 /** Each part of the app as it is now, and what would change it. */
 @Composable
 private fun WhatWorks(report: List<FeatureState>) {
-    Card(modifier = Modifier.fillMaxWidth()) {
+    GruCard(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(stringResource(R.string.works_title), style = MaterialTheme.typography.titleLarge)
             report.forEach { state ->
@@ -178,7 +178,7 @@ private fun ModelCard(
         rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
             if (uri != null) viewModel.import(id, uri)
         }
-    Card(modifier = Modifier.fillMaxWidth()) {
+    GruCard(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(status.model.name, style = MaterialTheme.typography.titleLarge)
             if (status.recommended) {
@@ -196,7 +196,7 @@ private fun ModelCard(
             status.error?.let { Text(stringResource(messageFor(it)), color = MaterialTheme.colorScheme.error) }
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (!status.licenceAccepted) {
-                    Button(onClick = { showLicence = true }) { Text(stringResource(R.string.models_read_licence)) }
+                    GruButton(onClick = { showLicence = true }) { Text(stringResource(R.string.models_read_licence)) }
                 } else {
                     Actions(status, viewModel) { picker.launch(arrayOf("*/*")) }
                 }
@@ -229,12 +229,18 @@ private fun Details(
 ) {
     var open by rememberSaveable(status.model.asset.id) { mutableStateOf(false) }
     val size = Formatter.formatShortFileSize(LocalContext.current, total)
-    Text(stringResource(R.string.models_file, status.model.fileName, size))
+    Text(
+        stringResource(R.string.models_file, status.model.fileName, size),
+        style = MaterialTheme.typography.bodySmall.copy(fontFamily = Mono),
+    )
     TextButton(onClick = { open = !open }) { Text(stringResource(R.string.models_details)) }
     if (!open) return
     val needs = Formatter.formatShortFileSize(LocalContext.current, status.model.asset.minRamMb * BYTES_PER_MB)
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(stringResource(R.string.models_version, status.active.asset.version))
+        Text(
+            stringResource(R.string.models_version, status.active.asset.version),
+            style = MaterialTheme.typography.bodySmall.copy(fontFamily = Mono),
+        )
         Text(stringResource(R.string.models_source, status.model.source), style = MaterialTheme.typography.bodySmall)
         Text(stringResource(R.string.models_needs_memory, needs), style = MaterialTheme.typography.bodySmall)
         val licence = licenceOf(status.model.asset.licenceId)
@@ -305,11 +311,11 @@ private fun Actions(
     val id = status.model.asset.id
     when (status.state) {
         ModelState.NotInstalled -> {
-            Button(onClick = onImport) { Text(stringResource(R.string.models_import)) }
+            GruButton(onClick = onImport) { Text(stringResource(R.string.models_import)) }
         }
 
         is ModelState.Importing -> {
-            OutlinedButton(onClick = viewModel::cancelImport) { Text(stringResource(R.string.models_cancel)) }
+            GruOutlinedButton(onClick = viewModel::cancelImport) { Text(stringResource(R.string.models_cancel)) }
         }
 
         ModelState.Installed -> {
@@ -319,7 +325,7 @@ private fun Actions(
         }
 
         ModelState.Loaded -> {
-            Button(onClick = viewModel::unload) { Text(stringResource(R.string.models_unload)) }
+            GruButton(onClick = viewModel::unload) { Text(stringResource(R.string.models_unload)) }
         }
 
         is ModelState.Checking, ModelState.Loading -> {}
@@ -335,13 +341,13 @@ private fun LoadButton(
     var asking by rememberSaveable { mutableStateOf(false) }
     when (fit) {
         Fit.GOOD -> {
-            Button(onClick = { onLoad(false) }) { Text(stringResource(R.string.models_load)) }
+            GruButton(onClick = { onLoad(false) }) { Text(stringResource(R.string.models_load)) }
         }
 
         Fit.UNSUPPORTED -> {}
 
         else -> {
-            OutlinedButton(onClick = { asking = true }) { Text(stringResource(R.string.models_load_anyway)) }
+            GruOutlinedButton(onClick = { asking = true }) { Text(stringResource(R.string.models_load_anyway)) }
         }
     }
     if (asking) {
@@ -374,11 +380,11 @@ private fun VersionActions(
 ) {
     val id = status.model.asset.id
     if (status.updateAvailable) {
-        Button(onClick = onImport) { Text(stringResource(R.string.models_import_update)) }
+        GruButton(onClick = onImport) { Text(stringResource(R.string.models_import_update)) }
     }
     status.other?.let { other ->
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedButton(onClick = { viewModel.switchVersion(id) }) {
+            GruOutlinedButton(onClick = { viewModel.switchVersion(id) }) {
                 Text(stringResource(R.string.models_switch, other.asset.version))
             }
             SureButton(stringResource(R.string.models_remove_other, other.asset.version)) { viewModel.removeOther(id) }

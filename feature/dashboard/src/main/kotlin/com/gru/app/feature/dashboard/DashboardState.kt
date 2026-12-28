@@ -20,6 +20,8 @@ data class Reading(
     val title: String,
     val page: Int,
     val pageCount: Int,
+    /** The folder the file is kept in, with those above it; null when in none. */
+    val folder: String? = null,
 )
 
 enum class Readiness { READY, ADDING, MISSING }
@@ -31,6 +33,8 @@ sealed interface DashboardState {
 
     data class Content(
         val reading: Reading? = null,
+        /** The file [reading] is of, for drawing its first page. */
+        val readingFile: Document? = null,
         val recent: List<Document> = emptyList(),
         val models: Map<ModelPurpose, Readiness> = emptyMap(),
         /** The company answering while a cloud model is switched on. */
@@ -61,6 +65,7 @@ fun dashboardOf(
                     ready.getValue(it.documentId).pageCount,
                 )
             },
+        readingFile = last?.let { ready.getValue(it.documentId) },
         recent = ready.values.sortedByDescending { opened[it.id] ?: it.createdAt }.take(RECENT),
         models = models.groupBy { it.model.asset.purpose }.mapValues { (purpose, all) -> readiness(purpose, all) },
         jobs = jobs,

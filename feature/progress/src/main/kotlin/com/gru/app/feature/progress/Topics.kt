@@ -29,6 +29,7 @@ import com.gru.app.core.learning.Topic
 import com.gru.app.core.model.ConceptLink
 import com.gru.app.core.model.EvidenceSource
 import com.gru.app.core.model.Origin
+import com.gru.app.ui.common.LocalStatusColors
 import com.gru.app.ui.common.Space
 import com.gru.app.ui.common.SureButton
 import java.text.DateFormat
@@ -141,14 +142,23 @@ private fun seen(topic: Topic): String {
 @Composable
 private fun Stage(mastery: Mastery) {
     val colors = MaterialTheme.colorScheme
+    val status = LocalStatusColors.current
+    // Green for shown, amber for due again, blue for being learnt.
     val tint =
         when (mastery.state) {
-            MasteryState.DEMONSTRATED, MasteryState.DEMONSTRATED_NEW_CONTEXT -> colors.tertiaryContainer
-            MasteryState.NEEDS_REVISION -> colors.primaryContainer
+            MasteryState.DEMONSTRATED, MasteryState.DEMONSTRATED_NEW_CONTEXT -> status.successContainer
+            MasteryState.NEEDS_REVISION -> colors.tertiaryContainer
             MasteryState.PRACTISED_WITH_HELP -> colors.secondaryContainer
             MasteryState.NOT_ENCOUNTERED, MasteryState.ENCOUNTERED, MasteryState.STUDIED -> colors.surfaceContainerHighest
         }
-    Surface(color = tint, shape = MaterialTheme.shapes.small) {
+    val words =
+        when (tint) {
+            status.successContainer -> status.onSuccessContainer
+            colors.tertiaryContainer -> colors.onTertiaryContainer
+            colors.secondaryContainer -> colors.onSecondaryContainer
+            else -> colors.onSurface
+        }
+    Surface(color = tint, contentColor = words, shape = MaterialTheme.shapes.small) {
         Text(
             state(mastery),
             Modifier.padding(horizontal = Space.small, vertical = 4.dp),

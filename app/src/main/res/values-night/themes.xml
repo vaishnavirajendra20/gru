@@ -2,6 +2,6 @@
 <resources>
     <style name="Theme.Gru" parent="android:Theme.Material.NoActionBar">
         <!-- The colour of the theme's background, so that opening the app does not flash. -->
-        <item name="android:windowBackground">#FF19120D</item>
+        <item name="android:windowBackground">#FF0B0E14</item>
     </style>
 </resources>

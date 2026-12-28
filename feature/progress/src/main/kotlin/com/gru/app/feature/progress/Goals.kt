@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -21,6 +20,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.gru.app.core.model.LearningGoal
+import com.gru.app.ui.common.GruButton
 import com.gru.app.ui.common.SureButton
 import java.time.Instant
 import java.time.ZoneId
@@ -62,7 +62,7 @@ private fun NewGoal(onAdd: (String, String, Boolean) -> Boolean) {
         )
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             FilterChip(important, { important = !important }, { Text(stringResource(R.string.progress_goal_important)) })
-            Button(enabled = title.isNotBlank(), onClick = {
+            GruButton(enabled = title.isNotBlank(), onClick = {
                 wrong = !onAdd(title, date, important)
                 if (!wrong) {
                     title = ""

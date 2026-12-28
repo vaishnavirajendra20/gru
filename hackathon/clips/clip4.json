@@ -1,0 +1,35 @@
+{
+ "recording": "../raw/clip4.mp4",
+ "out": "clip4_hints_first.mp4",
+ "number": 4,
+ "total": 9,
+ "seconds": 23.9,
+ "cuts": [
+  7.67
+ ],
+ "speed": 1.0,
+ "title": "Hints first",
+ "subtitle": "Learn it, don't just copy it",
+ "points": [
+  {
+   "at": 1.5,
+   "icon": "search",
+   "text": "Ask a problem"
+  },
+  {
+   "at": 8.5,
+   "icon": "target",
+   "text": "Hints, one step at a time"
+  },
+  {
+   "at": 12.5,
+   "icon": "file",
+   "text": "Points you back to your notes"
+  },
+  {
+   "at": 19,
+   "icon": "check",
+   "text": "Catches the wrong step"
+  }
+ ]
+}

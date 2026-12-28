@@ -7,11 +7,8 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -32,6 +29,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.gru.app.core.model.StudyAction
 import com.gru.app.core.retrieval.GroundedResult
 import com.gru.app.core.safety.safetyMessage
+import com.gru.app.ui.common.GruCard
+import com.gru.app.ui.common.GruOutlinedButton
 import kotlinx.coroutines.launch
 
 private val OFFERED =
@@ -64,7 +63,7 @@ internal fun Actions(
     )
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         OFFERED.forEach { (action, name) ->
-            OutlinedButton(onClick = { viewModel.run(action, read.drawings, problem) }, enabled = !state.busy) {
+            GruOutlinedButton(onClick = { viewModel.run(action, read.drawings, problem) }, enabled = !state.busy) {
                 Text(stringResource(name))
             }
         }
@@ -86,9 +85,9 @@ internal fun Actions(
 
 @Composable
 private fun Answered(answer: Answer) {
-    Card(
+    GruCard(
         Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
+        color = MaterialTheme.colorScheme.secondaryContainer,
     ) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(stringResource(R.string.act_app_says), style = MaterialTheme.typography.labelMedium)

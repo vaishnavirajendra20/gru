@@ -3,6 +3,9 @@ package com.gru.app.feature.notebook
 import androidx.compose.ui.graphics.luminance
 import com.gru.app.core.model.Folder
 import com.gru.app.core.model.Notebook
+import com.gru.app.ui.common.COVERS
+import com.gru.app.ui.common.LETTERING
+import com.gru.app.ui.common.coverOf
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test

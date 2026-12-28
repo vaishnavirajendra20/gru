@@ -13,9 +13,11 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBarDefaults
-import androidx.compose.material3.NavigationRailDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -29,9 +31,11 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
@@ -58,12 +62,18 @@ import com.gru.app.feature.settings.DisplayPrefs
 import com.gru.app.feature.settings.DisplayScreen
 import com.gru.app.feature.settings.MemoryScreen
 import com.gru.app.feature.settings.ModelsScreen
+import com.gru.app.feature.settings.Theme
 import com.gru.app.feature.testbook.TestbookScreen
 import com.gru.app.feature.tutor.AskScreen
 import kotlinx.coroutines.flow.Flow
 
 /** As much of a sentence as the reader is asked to find. */
 private const val QUOTE_FOUND = 60
+
+/** From this width the sidebar starts open. */
+private val ROOMY = 840.dp
+
+private const val HALF = 0.5f
 
 /** Navigation host. Feature graphs are added here as feature modules appear. */
 @Composable
@@ -91,37 +101,80 @@ fun AppNavHost(
     }
     val latest by rememberUpdatedState(go)
     LaunchedEffect(shortcuts) { shortcuts.collect { latest(it) } }
-    Frame(route, go) { modifier -> Screens(navController, prefs, onPrefs, modifier) }
+    Frame(route, prefs, onPrefs, go) { modifier -> Screens(navController, prefs, onPrefs, modifier) }
 }
 
-/** A rail beside the screens on a wide window; on a narrow one a bar under the top-level screens (UX spec 2). */
+/**
+ * A sidebar and a header round the screens on a wide window; on a narrow one a bar under the top-level screens
+ * (UX spec 2).
+ */
 @Composable
 private fun Frame(
     route: String?,
+    prefs: DisplayPrefs,
+    onPrefs: (DisplayPrefs) -> Unit,
     onGo: (Destination) -> Unit,
     content: @Composable (Modifier) -> Unit,
 ) {
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         BoxWithConstraints {
-            val rail = maxWidth >= WIDE
-            val typing = WindowInsets.ime.getBottom(LocalDensity.current) > 0
-            val bar = !rail && !typing && Destination.entries.any { it.route == route }
-            Row(Modifier.fillMaxSize()) {
-                if (rail) AppRail(route, onGo)
-                Column(Modifier.weight(1f).fillMaxHeight()) {
-                    // What the rail or bar already keeps clear of the system's edges is not kept clear twice.
-                    val taken =
-                        when {
-                            rail -> NavigationRailDefaults.windowInsets.only(WindowInsetsSides.Start)
-                            bar -> NavigationBarDefaults.windowInsets.only(WindowInsetsSides.Bottom)
-                            else -> WindowInsets(0)
-                        }
-                    HotNotice()
-                    content(Modifier.weight(1f).consumeWindowInsets(taken))
-                    if (bar) AppBottomBar(route, onGo)
-                }
+            if (maxWidth >= WIDE) {
+                Wide(route, maxWidth >= ROOMY, prefs, onPrefs, onGo, content)
+            } else {
+                Narrow(route, onGo, content)
             }
         }
+    }
+}
+
+@Composable
+private fun Wide(
+    route: String?,
+    roomy: Boolean,
+    prefs: DisplayPrefs,
+    onPrefs: (DisplayPrefs) -> Unit,
+    onGo: (Destination) -> Unit,
+    content: @Composable (Modifier) -> Unit,
+) {
+    val crumb = crumbFor(route)
+    // A file, a page or a diagram wants the width, so names are put away there unless asked for while on it.
+    var openHere by rememberSaveable(route) { mutableStateOf(false) }
+    val open = if (crumb == null) openHere else prefs.sidebarOpen ?: roomy
+    val dark = MaterialTheme.colorScheme.background.luminance() < HALF
+    // The status bar stays on the page's own colour, so that its icons can be read above the dark sidebar.
+    Row(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.statusBars)) {
+        Sidebar(
+            route = crumb?.place?.route,
+            open = open,
+            highContrast = prefs.highContrast,
+            onOpen = { if (crumb == null) openHere = it else onPrefs(prefs.copy(sidebarOpen = it)) },
+            onGo = onGo,
+        )
+        val beside = WindowInsets.safeDrawing.only(WindowInsetsSides.Start + WindowInsetsSides.Bottom)
+        Column(Modifier.weight(1f).fillMaxHeight().consumeWindowInsets(beside.only(WindowInsetsSides.Start))) {
+            crumb?.let {
+                TopHeader(it, dark, { on -> onPrefs(prefs.copy(theme = if (on) Theme.DARK else Theme.LIGHT)) }, onGo)
+            }
+            HotNotice()
+            content(Modifier.weight(1f))
+        }
+    }
+}
+
+@Composable
+private fun Narrow(
+    route: String?,
+    onGo: (Destination) -> Unit,
+    content: @Composable (Modifier) -> Unit,
+) {
+    val typing = WindowInsets.ime.getBottom(LocalDensity.current) > 0
+    val bar = !typing && Destination.entries.any { it.inBar && it.route == route }
+    Column(Modifier.fillMaxSize()) {
+        // What the bar already keeps clear of the system's edges is not kept clear twice.
+        val taken = if (bar) NavigationBarDefaults.windowInsets.only(WindowInsetsSides.Bottom) else WindowInsets(0)
+        HotNotice()
+        content(Modifier.weight(1f).consumeWindowInsets(taken))
+        if (bar) AppBottomBar(route, onGo)
     }
 }
 
@@ -143,6 +196,8 @@ private fun Screens(
                     models = { navController.navigate(Routes.MODELS) },
                     notebooks = { navController.navigate(Routes.NOTEBOOKS) },
                     progress = { navController.navigate(Routes.PROGRESS) },
+                    openSource = { id, quote -> navController.navigate(Routes.reader(id, quote.take(QUOTE_FOUND))) },
+                    notebook = { navController.navigate(Routes.notebook(it, null)) },
                 ),
                 calm = prefs.calm,
             )
@@ -169,13 +224,7 @@ private fun Screens(
                 calm = prefs.calm,
             )
         }
-        composable(Routes.NOTEBOOKS) {
-            NotebooksScreen(
-                onBack = { navController.popBackStack() },
-                onOpen = { id, page -> navController.navigate(Routes.notebook(id, page)) },
-            )
-        }
-        composable(Routes.NOTEBOOK) { NotebookWithTutor(navController) }
+        notes(navController)
         composable(Routes.SETTINGS) {
             DisplayScreen(
                 prefs,
@@ -196,6 +245,7 @@ private fun Screens(
 @Composable
 private fun NotebookWithTutor(navController: NavHostController) {
     val notes: NotePageViewModel = hiltViewModel()
+    hiltViewModel<OpenedNotebookViewModel>()
     var asking by rememberSaveable { mutableStateOf(false) }
     val tutor = @Composable {
         AskScreen(
@@ -241,6 +291,16 @@ private fun NavGraphBuilder.diagrams(navController: NavHostController) {
             leftOut = entry.arguments?.getString(LEFT_OUT)?.toIntOrNull() ?: 0,
         )
     }
+}
+
+private fun NavGraphBuilder.notes(navController: NavHostController) {
+    composable(Routes.NOTEBOOKS) {
+        NotebooksScreen(
+            onBack = { navController.popBackStack() },
+            onOpen = { id, page -> navController.navigate(Routes.notebook(id, page)) },
+        )
+    }
+    composable(Routes.NOTEBOOK) { NotebookWithTutor(navController) }
 }
 
 private fun NavGraphBuilder.study(navController: NavHostController) {

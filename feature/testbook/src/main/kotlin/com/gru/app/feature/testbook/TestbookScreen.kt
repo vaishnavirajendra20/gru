@@ -13,14 +13,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -38,6 +34,10 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.gru.app.core.model.MistakeKind
 import com.gru.app.core.model.TestAttempt
+import com.gru.app.ui.common.EmptyState
+import com.gru.app.ui.common.GruButton
+import com.gru.app.ui.common.GruCard
+import com.gru.app.ui.common.GruOutlinedButton
 import com.gru.app.ui.common.ScreenHeader
 import com.gru.app.ui.common.Space
 import com.gru.app.ui.common.SureButton
@@ -160,8 +160,8 @@ private fun Shelf(
                 Column(verticalArrangement = Arrangement.spacedBy(Space.small)) {
                     ScreenHeader(stringResource(R.string.testbook_title), stringResource(R.string.test_back), onBack)
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(Space.small)) {
-                        Button(onClick = { viewModel.go(Place.Setup) }) { Text(stringResource(R.string.test_setup_title)) }
-                        OutlinedButton(onClick = viewModel::practise) { Text(stringResource(R.string.test_practise)) }
+                        GruButton(onClick = { viewModel.go(Place.Setup) }) { Text(stringResource(R.string.test_setup_title)) }
+                        GruOutlinedButton(onClick = viewModel::practise) { Text(stringResource(R.string.test_practise)) }
                     }
                     FlowRow {
                         TextButton(onClick = { save.launch("gru-testbook.json") }, enabled = book.entries.isNotEmpty()) {
@@ -173,7 +173,7 @@ private fun Shelf(
                     }
                     book.notice?.let { Note(it) }
                     Mistakes(book, kinds, viewModel::filter)
-                    if (book.shown.isEmpty()) Text(stringResource(R.string.test_none_saved))
+                    if (book.shown.isEmpty()) EmptyState(stringResource(R.string.test_none_saved))
                 }
             }
             items(book.shown, key = { it.test.id }) { entry ->
@@ -203,9 +203,9 @@ private fun Saved(
     viewModel: TestbookViewModel,
 ) {
     val id = entry.test.id
-    Card(
+    GruCard(
         Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
     ) {
         Column(Modifier.padding(Space.medium), verticalArrangement = Arrangement.spacedBy(Space.small)) {
             Text(entry.test.title, style = MaterialTheme.typography.titleLarge)
@@ -221,7 +221,7 @@ private fun Saved(
                 }
             }
             FlowRow(horizontalArrangement = Arrangement.spacedBy(Space.small)) {
-                Button(onClick = { viewModel.go(Place.Taking(id)) }) { Text(stringResource(R.string.test_take)) }
+                GruButton(onClick = { viewModel.go(Place.Taking(id)) }) { Text(stringResource(R.string.test_take)) }
                 TextButton(onClick = { viewModel.another(entry) }) { Text(stringResource(R.string.test_another)) }
                 SureButton(stringResource(R.string.test_delete)) { viewModel.delete(id) }
             }
@@ -238,7 +238,7 @@ private fun About(entry: Entry) {
     Text(
         listOfNotNull(modes[config.mode.ordinal], minutes).joinToString(" · "),
         style = MaterialTheme.typography.labelLarge,
-        color = MaterialTheme.colorScheme.tertiary,
+        color = MaterialTheme.colorScheme.primary,
     )
     Text(stringResource(R.string.test_saved_count, entry.test.questions.size, entry.marked.size))
     // The latest marked attempt, as a bar; an attempt that could not be marked has none.

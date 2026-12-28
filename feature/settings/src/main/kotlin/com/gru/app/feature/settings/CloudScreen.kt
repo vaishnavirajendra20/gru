@@ -15,11 +15,9 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.clearText
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedSecureTextField
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
@@ -39,6 +37,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.gru.app.core.model.AppError
 import com.gru.app.core.model.CloudProvider
 import com.gru.app.core.modelmanager.CloudState
+import com.gru.app.ui.common.GruButton
+import com.gru.app.ui.common.GruOutlinedButton
 import com.gru.app.ui.common.ScreenHeader
 import com.gru.app.ui.common.Space
 import com.gru.app.ui.common.StudyCard
@@ -96,7 +96,7 @@ private fun Saved(
                 color = MaterialTheme.colorScheme.error,
             )
         }
-        OutlinedButton(onClick = viewModel::remove) { Text(stringResource(R.string.cloud_remove)) }
+        GruOutlinedButton(onClick = viewModel::remove) { Text(stringResource(R.string.cloud_remove)) }
     }
 }
 
@@ -122,7 +122,7 @@ private fun Add(
             }
         }
         KeyField(form, viewModel::typeKey)
-        OutlinedButton(onClick = viewModel::listModels, enabled = form.canList) {
+        GruOutlinedButton(onClick = viewModel::listModels, enabled = form.canList) {
             Text(stringResource(R.string.cloud_list))
         }
         FlowRow(horizontalArrangement = Arrangement.spacedBy(Space.small)) {
@@ -145,7 +145,7 @@ private fun Add(
             Checkbox(form.agreed, onCheckedChange = null)
             Text(stringResource(R.string.cloud_agree), Modifier.weight(1f))
         }
-        Button(onClick = viewModel::connect, enabled = form.canConnect) { Text(stringResource(R.string.cloud_connect)) }
+        GruButton(onClick = viewModel::connect, enabled = form.canConnect) { Text(stringResource(R.string.cloud_connect)) }
         if (form.busy) Text(stringResource(R.string.cloud_checking))
         form.error?.let { Text(stringResource(problem(it)), color = MaterialTheme.colorScheme.error) }
     }
