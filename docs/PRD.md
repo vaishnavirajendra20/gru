@@ -1,6 +1,6 @@
 # Product Requirements Document: Gru
 
-Status: draft for owner approval (Part 1.1). Sources: `docs/PRODUCT_BRIEF.md` (the owner's description), master plan v2.1 sections 1, 1A, 2, 7-13A, and decisions D-002 to D-006.
+Status: draft for owner approval (Part 1.1). Sources: `docs/PRODUCT_BRIEF.md` (the owner's description), the product specification, and decisions D-002 to D-006.
 Feature IDs and acceptance criteria are in `docs/features/FEATURES.md`; numeric targets are in `docs/features/QUALITY_TARGETS.md`.
 
 ## 1. Product summary

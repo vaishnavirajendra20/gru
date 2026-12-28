@@ -35,7 +35,7 @@ Setup: Pixel 8 AVD, x86_64, Android 37 image, 4 cores, about 3.8 GB RAM, CPU onl
 | Time to first token, 5 grounded prompts | 9.3 to 14.2 s | 2.4 to 3.6 s |
 | Decode tokens/s, 5 grounded prompts | 0.28 to 0.42 | 7.5 to 16 |
 | Peak resident memory | 1.21 GB | 1.65 GB (includes repeated reloads) |
-| Grounded answers correct (of 5, agent reading) | 5 | 5 |
+| Grounded answers correct (of 5, own reading) | 5 | 5 |
 | Structured prompts valid against schema (of 2) | not judged (cut off; both began by repeating the schema) | 0 (one misplaced the values, one repeated the schema) |
 | Next request works after cancel | yes | yes |
 

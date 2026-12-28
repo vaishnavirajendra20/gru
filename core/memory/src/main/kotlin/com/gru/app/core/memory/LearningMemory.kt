@@ -23,7 +23,7 @@ enum class Need {
     PLANNING,
 }
 
-/** What is remembered that bears on one request (master plan 4.5): [lines] say it in words the student can read. */
+/** What is remembered that bears on one request: [lines] say it in words the student can read. */
 data class Recall(
     val level: Depth? = null,
     /** True for "hints first", false for "answers straight away", null when nothing was said. */
@@ -83,7 +83,7 @@ class LearningMemory(
         remember(candidate)
     }
 
-    /** Only what bears on this kind of request, and on this file (master plan 4.7). */
+    /** Only what bears on this kind of request, and on this file. */
     suspend fun recall(
         need: Need,
         documentId: String,

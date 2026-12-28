@@ -1,6 +1,6 @@
 package com.gru.app.core.model
 
-/** The kinds of question a test can hold (master plan 8.1). */
+/** The kinds of question a test can hold. */
 enum class QuestionType {
     MCQ,
     TRUE_FALSE,
@@ -19,7 +19,7 @@ enum class QuestionType {
 
 enum class TestMode { LEARN, PRACTICE, EXAM, PAST_PAPER }
 
-/** The six levels of master plan 8.2. */
+/** The six levels of difficulty. */
 enum class Level { RECALL, UNDERSTANDING, APPLICATION, ANALYSIS, EVALUATION, TRANSFER }
 
 /** Not one score: the level, what must be known first, and how many steps of reasoning it takes (T7.6.1). */
@@ -75,7 +75,7 @@ data class Rubric(
     val marks get() = points.sumOf { it.marks }
 }
 
-/** One question with its hidden key (master plan 8.3). */
+/** One question with its hidden key. */
 data class Question(
     val id: String,
     val type: QuestionType,

@@ -1,6 +1,6 @@
 # Candidate feature decisions (D-005)
 
-Master plan: section 13A. Owner choice recorded 2026-12-22 (in chat): the four default-in groups are in scope.
+Product specification: section 13A. Owner choice recorded 2026-12-22 (in chat): the four default-in groups are in scope.
 
 | Candidate feature | Decision | Stage / part | Notes |
 |---|---|---|---|
@@ -14,4 +14,4 @@ Master plan: section 13A. Owner choice recorded 2026-12-22 (in chat): the four d
 | Teacher or parent mode | **OUT** | none | |
 | Web clipping or online sources | **OUT** | none | |
 
-The part numbers above follow `AI_BUILD_PLAN.md` and may shift slightly when Stage 3 and Stage 10 are planned in detail; the decision (in or out) does not.
+The part numbers above follow the build plan and may shift slightly when Stage 3 and Stage 10 are planned in detail; the decision (in or out) does not.

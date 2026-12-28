@@ -1,11 +1,11 @@
-{"id": "ac-01", "passageId": "mechanics-p04", "action": "EXPLAIN", "author": "agent:hand-written"}
-{"id": "ac-02", "passageId": "atoms-bonding-p07", "action": "EXPLAIN", "author": "agent:hand-written"}
-{"id": "ac-03", "passageId": "algebra-basics-p02", "action": "EXPLAIN", "author": "agent:hand-written"}
-{"id": "ac-04", "passageId": "energy-electricity-p07", "action": "EXPAND", "author": "agent:hand-written"}
-{"id": "ac-05", "passageId": "reactions-moles-p07", "action": "EXPAND", "author": "agent:hand-written"}
-{"id": "ac-06", "passageId": "atoms-bonding-p03", "action": "SHORTEN", "author": "agent:hand-written"}
-{"id": "ac-07", "passageId": "mechanics-p08", "action": "SHORTEN", "author": "agent:hand-written"}
-{"id": "ac-08", "passageId": "geometry-trigonometry-p08", "action": "ASK", "question": "What is the volume of a sphere?", "author": "agent:hand-written"}
-{"id": "ac-09", "passageId": "energy-electricity-p03", "action": "ASK", "question": "Can energy be destroyed?", "author": "agent:hand-written"}
-{"id": "ac-10", "passageId": "mechanics-p04", "action": "ASK", "question": "Summarise this document.", "author": "agent:hand-written"}
-{"id": "ac-11", "passageId": "reactions-moles-p03", "action": "TEST", "author": "agent:hand-written"}
+{"id": "ac-01", "passageId": "mechanics-p04", "action": "EXPLAIN", "author": "project:hand-written"}
+{"id": "ac-02", "passageId": "atoms-bonding-p07", "action": "EXPLAIN", "author": "project:hand-written"}
+{"id": "ac-03", "passageId": "algebra-basics-p02", "action": "EXPLAIN", "author": "project:hand-written"}
+{"id": "ac-04", "passageId": "energy-electricity-p07", "action": "EXPAND", "author": "project:hand-written"}
+{"id": "ac-05", "passageId": "reactions-moles-p07", "action": "EXPAND", "author": "project:hand-written"}
+{"id": "ac-06", "passageId": "atoms-bonding-p03", "action": "SHORTEN", "author": "project:hand-written"}
+{"id": "ac-07", "passageId": "mechanics-p08", "action": "SHORTEN", "author": "project:hand-written"}
+{"id": "ac-08", "passageId": "geometry-trigonometry-p08", "action": "ASK", "question": "What is the volume of a sphere?", "author": "project:hand-written"}
+{"id": "ac-09", "passageId": "energy-electricity-p03", "action": "ASK", "question": "Can energy be destroyed?", "author": "project:hand-written"}
+{"id": "ac-10", "passageId": "mechanics-p04", "action": "ASK", "question": "Summarise this document.", "author": "project:hand-written"}
+{"id": "ac-11", "passageId": "reactions-moles-p03", "action": "TEST", "author": "project:hand-written"}

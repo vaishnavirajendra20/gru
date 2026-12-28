@@ -1,6 +1,6 @@
 # Feature matrix per tier (T1.4.4)
 
-Values: Full, Reduced, Off. **Every cell is DRAFT** until measured in Part 2.10 on real devices (device round). Source: master plan 3B.1. It will be shipped as versioned data (`feature-matrix` version in `versions.json`) in Part 2.10; the interface must explain a Reduced or Off cell instead of failing silently.
+Values: Full, Reduced, Off. **Every cell is DRAFT** until measured in Part 2.10 on real devices (device round). Source: the product specification It will be shipped as versioned data (`feature-matrix` version in `versions.json`) in Part 2.10; the interface must explain a Reduced or Off cell instead of failing silently.
 
 | Feature | Entry | Mid | High | What Reduced means (draft) |
 |---|---|---|---|---|

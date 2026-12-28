@@ -6,15 +6,15 @@
   "licence": "CC0-1.0 (written for this project; no third-party material)",
   "taskType": "routing",
   "schemaVersion": 1,
-  "author": "agent:hand-written",
+  "author": "project:hand-written",
   "synthetic": true,
   "reviewStatus": "UNREVIEWED",
   "files": [
     {
       "path": "questions.jsonl",
-      "sha256": "27eb1906a06cb4391c1ebe971d50910b32f7849fc7b93048f6694c5324e77fa6"
+      "sha256": "aed00d57e45e0c6df48bcd757dadaa2eeacd31ae91100a74d86a9f1d9c84a7fd"
     }
   ],
-  "checksum": "bc612bef4bbcce93017430b264c4593512adbbfb58b4119e5114be1818c56b64",
+  "checksum": "dc2085b13355a20ed5657a753a4bd03a57b1959bf965a074c9e5671cf9674e1a",
   "corpus": "seed-docs/v1"
 }

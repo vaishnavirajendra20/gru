@@ -1,6 +1,6 @@
 # Audit of the automatic groundedness judgments (T3.10.4)
 
-Self-review by the agent, 2026-12-24: nobody was available for HG-EXPERT, which is optional. All 44 answers of the
+Self-review, 2026-12-24: nobody was available for HG-EXPERT, which is optional. All 44 answers of the
 baseline run (`predictions.jsonl`) were read against the gold passages.
 
 **Result:** the automatic score (at least half of the answer's longer words and numbers appear in the right passages)

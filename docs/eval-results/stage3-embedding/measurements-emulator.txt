@@ -1,4 +1,4 @@
-# Embedding measurements, x86_64 emulator, airplane mode (EMULATOR-ONLY). Non-English questions are agent translations, UNREVIEWED, four per language. The batch=8 line is from a one-off padded-run probe that called ONNX Runtime directly; it was removed afterwards because runtime code belongs in ai/*.
+# Embedding measurements, x86_64 emulator, airplane mode (EMULATOR-ONLY). Non-English questions are our own translations, UNREVIEWED, four per language. The batch=8 line is from a one-off padded-run probe that called ONNX Runtime directly; it was removed afterwards because runtime code belongs in ai/*.
 EMBEDDING firstMs=417
 EMBEDDING single chunks=200 meanTokens=41 perSecond=90
 EMBEDDING thermal=NONE powerSave=false battery=100 charging=true

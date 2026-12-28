@@ -121,12 +121,12 @@ def main():
     for name, make in made.items():
         (d / "documents" / name).write_bytes(make(*docs[name.split(".")[0]]))
     rows = [{"id": f"lib-{i:02d}", "question": q, "expectedPassageIds": ids, "mustAbstain": False,
-             "author": "agent:hand-written"} for i, (q, ids) in enumerate(CROSS, 1)]
+             "author": "project:hand-written"} for i, (q, ids) in enumerate(CROSS, 1)]
     write_jsonl(d / "questions.jsonl", rows)
     manifest = write_dataset(
         "seed-library", 1,
         "The seed passages as Markdown, Word, PDF, slides, plain text and scan files, and questions that need two files.",
-        "retrieval", ["questions.jsonl"] + [f"documents/{n}" for n in made], author="agent:hand-written",
+        "retrieval", ["questions.jsonl"] + [f"documents/{n}" for n in made], author="project:hand-written",
         corpus="seed-docs/v1")
     print(len(rows), manifest["checksum"][:12])
 

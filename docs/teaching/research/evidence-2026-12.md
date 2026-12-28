@@ -1,6 +1,6 @@
 # Teaching evidence used in Part 5.8 (2026-12-25)
 
-"Read" means the page was fetched and read by the agent; "summary" means only a search result was seen. Effect sizes are
+"Read" means the page was fetched and read in the project; "summary" means only a search result was seen. Effect sizes are
 from studies of people teaching or of other software, mostly not of a small on-device model. None has been measured in this app.
 
 | Finding | Source | Seen | What the app does |

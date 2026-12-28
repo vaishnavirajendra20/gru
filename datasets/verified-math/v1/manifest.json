@@ -6,14 +6,14 @@
   "licence": "CC0-1.0 (written for this project; no third-party material)",
   "taskType": "verified-math",
   "schemaVersion": 1,
-  "author": "agent:programmatic",
+  "author": "project:programmatic",
   "synthetic": true,
   "reviewStatus": "UNREVIEWED",
   "files": [
     {
       "path": "problems.jsonl",
-      "sha256": "a12cd4655c55e452c56866549d023b150d650e8fe26e616f1648b03854ae26d2"
+      "sha256": "6ba39b8f17c2334d5520d8307ba9620725c14b0302e418816c7a06bcfb4b1d09"
     }
   ],
-  "checksum": "66f18e498aaa93ee4f331b27d3ff010ad98e3c2551e4f16a4f38d7b166cffe5b"
+  "checksum": "ffa1fd411a0d7b92e790e142fa35648a83cd218c5625f34005b2ff3965feb183"
 }

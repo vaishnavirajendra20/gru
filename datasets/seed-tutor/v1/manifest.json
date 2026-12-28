@@ -6,35 +6,35 @@
   "licence": "CC0-1.0 (written for this project; no third-party material)",
   "taskType": "tutor",
   "schemaVersion": 1,
-  "author": "agent:hand-written",
+  "author": "project:hand-written",
   "synthetic": true,
   "reviewStatus": "UNREVIEWED",
   "files": [
     {
       "path": "actions.jsonl",
-      "sha256": "96dc5bc2959c8a5b35170fa943bda511ba06f506a323abd874dfccd6a56cfa74"
+      "sha256": "c632dca83f26a2e1d637251dff900db4d9f0cb699b4377b6eba75dddf1cbd19d"
     },
     {
       "path": "expand.jsonl",
-      "sha256": "7ae38c439c0efbc1bf6cc50e87f8956d7e717172cceadf99b68d2314b6d31a45"
+      "sha256": "bc3d5a76e40813ca90cc3a2ea98ef2505fe13562097d015b837464074d17b53f"
     },
     {
       "path": "explain.jsonl",
-      "sha256": "34c4a1175fdfa9523483a3b8c0056533d01ea934bea84ee91b518b8a5f57abfd"
+      "sha256": "43d177921a54039a11183c9edee83a8f89eacc4cb927751caeecae95d01189e6"
     },
     {
       "path": "hint-ladder.jsonl",
-      "sha256": "cdf011466ddec5ce472f0e296b0f643f912804724fc771d5b21720de67086f0c"
+      "sha256": "3e9e7df7f18583c4c808a368adf7cace292690ca81dba55a5259ba89db043684"
     },
     {
       "path": "misconception.jsonl",
-      "sha256": "2479e4782b2a15cb4226b978e744e3b731ec6ad83a46afc04e2f8aae604b6079"
+      "sha256": "79ea1da959b9ca5ccd6ea3729c2fa7b2579a9f2076ab827bc60f29cc2e123590"
     },
     {
       "path": "shorten.jsonl",
-      "sha256": "2f5928d39ee011595ca3528a8efb8e4822f9c145f5be741181176a632a2f98f7"
+      "sha256": "83ae69131090fe11a417832c61039724f75d3d28557ff5125128662fed08946e"
     }
   ],
-  "checksum": "6a62238aef4c72e8bcc56dc859806ac02b013403c57222dfeae23d0c3a707fc5",
+  "checksum": "a8d0c1359618a1aa9c335534722b0566d0fab8aec50f093b3d05d222890e04cd",
   "corpus": "seed-docs/v1"
 }

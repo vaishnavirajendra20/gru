@@ -1,10 +1,10 @@
-{"id": "gr-01", "question": "How do I find momentum", "expectedFacts": ["mass"], "mustAbstain": false, "expectedPassageIds": ["mechanics-p09"], "author": "agent:hand-written"}
-{"id": "gr-02", "question": "How can I work out how fast something is speeding up?", "expectedFacts": ["velocity"], "mustAbstain": false, "expectedPassageIds": ["mechanics-p02"], "author": "agent:hand-written"}
-{"id": "gr-03", "question": "What number is the Avogadro constant?", "expectedFacts": ["6.02"], "mustAbstain": false, "expectedPassageIds": ["reactions-moles-p04"], "author": "agent:hand-written"}
-{"id": "gr-04", "question": "Why don't the forces in an action and reaction pair cancel out?", "expectedFacts": ["different"], "mustAbstain": false, "expectedPassageIds": ["mechanics-p06"], "author": "agent:hand-written"}
-{"id": "gr-05", "question": "What happens to an object that nothing pushes?", "expectedFacts": ["rest", "constant"], "mustAbstain": false, "expectedPassageIds": ["mechanics-p04"], "author": "agent:hand-written"}
-{"id": "gr-06", "question": "How strong is gravity near the ground?", "expectedFacts": ["9.8"], "mustAbstain": false, "expectedPassageIds": ["mechanics-p07"], "author": "agent:hand-written"}
-{"id": "gr-07", "question": "How do I get the number of moles from a mass?", "expectedFacts": ["molar mass"], "mustAbstain": false, "expectedPassageIds": ["reactions-moles-p05"], "author": "agent:hand-written"}
-{"id": "gr-08", "question": "How heavy something is, how is that worked out?", "expectedFacts": ["gravitational"], "mustAbstain": false, "expectedPassageIds": ["mechanics-p07"], "author": "agent:hand-written"}
-{"id": "gr-09", "question": "What do you get when an acid meets a base?", "expectedFacts": ["salt", "water"], "mustAbstain": false, "expectedPassageIds": ["reactions-moles-p07"], "author": "agent:hand-written"}
-{"id": "gr-10", "question": "How big is the space inside a ball?", "expectedFacts": ["4/3"], "mustAbstain": false, "expectedPassageIds": ["geometry-trigonometry-p08"], "author": "agent:hand-written"}
+{"id": "gr-01", "question": "How do I find momentum", "expectedFacts": ["mass"], "mustAbstain": false, "expectedPassageIds": ["mechanics-p09"], "author": "project:hand-written"}
+{"id": "gr-02", "question": "How can I work out how fast something is speeding up?", "expectedFacts": ["velocity"], "mustAbstain": false, "expectedPassageIds": ["mechanics-p02"], "author": "project:hand-written"}
+{"id": "gr-03", "question": "What number is the Avogadro constant?", "expectedFacts": ["6.02"], "mustAbstain": false, "expectedPassageIds": ["reactions-moles-p04"], "author": "project:hand-written"}
+{"id": "gr-04", "question": "Why don't the forces in an action and reaction pair cancel out?", "expectedFacts": ["different"], "mustAbstain": false, "expectedPassageIds": ["mechanics-p06"], "author": "project:hand-written"}
+{"id": "gr-05", "question": "What happens to an object that nothing pushes?", "expectedFacts": ["rest", "constant"], "mustAbstain": false, "expectedPassageIds": ["mechanics-p04"], "author": "project:hand-written"}
+{"id": "gr-06", "question": "How strong is gravity near the ground?", "expectedFacts": ["9.8"], "mustAbstain": false, "expectedPassageIds": ["mechanics-p07"], "author": "project:hand-written"}
+{"id": "gr-07", "question": "How do I get the number of moles from a mass?", "expectedFacts": ["molar mass"], "mustAbstain": false, "expectedPassageIds": ["reactions-moles-p05"], "author": "project:hand-written"}
+{"id": "gr-08", "question": "How heavy something is, how is that worked out?", "expectedFacts": ["gravitational"], "mustAbstain": false, "expectedPassageIds": ["mechanics-p07"], "author": "project:hand-written"}
+{"id": "gr-09", "question": "What do you get when an acid meets a base?", "expectedFacts": ["salt", "water"], "mustAbstain": false, "expectedPassageIds": ["reactions-moles-p07"], "author": "project:hand-written"}
+{"id": "gr-10", "question": "How big is the space inside a ball?", "expectedFacts": ["4/3"], "mustAbstain": false, "expectedPassageIds": ["geometry-trigonometry-p08"], "author": "project:hand-written"}

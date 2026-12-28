@@ -1,6 +1,6 @@
 # Data handling rules
 
-Master plan 17A.3: study data never includes private study content.
+Product specification 17A.3: study data never includes private study content.
 - Record no names, ages, schools or contact details. Use participant codes P01, P02, and so on.
 - Participants use only the fake book in the prototype. They are asked not to bring or type their own study material or personal information; if they do, do not write it down.
 - No audio, video or screen recording of the participant. Facilitator notes on paper or in the issue log only.

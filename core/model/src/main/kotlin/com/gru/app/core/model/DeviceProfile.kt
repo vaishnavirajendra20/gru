@@ -1,6 +1,6 @@
 package com.gru.app.core.model
 
-/** Test and planning category of a device. Not a promise of support (master plan 3.6). */
+/** Test and planning category of a device. Not a promise of support. */
 enum class DeviceTier { UNSUPPORTED, ENTRY, MID, HIGH }
 
 /**

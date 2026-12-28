@@ -11,4 +11,4 @@ Questions: Is anything wrong for students aged 15 to 18? Would a hint at each le
 | Date | Reviewer | Comment | Action |
 |---|---|---|---|
 
-Self-review (agent, 2026-12-22): sources were read only where listed; interleaving of problem types and feedback-style evidence are weak and labelled; no testing on students.
+Self-review (2026-12-22): sources were read only where listed; interleaving of problem types and feedback-style evidence are weak and labelled; no testing on students.

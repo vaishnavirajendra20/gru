@@ -1,7 +1,7 @@
 # Usability test kit 1 (Part 1.2, T1.2.3)
 
-Purpose: check that a student can do the core reader-plus-tutor tasks with the prototype (and later the real app). Master plan 17A.1.
-Status: READY, NOT RUN. Sessions with real students are queued for the final tester round (D-010, `docs/device-queue.md` entry Q-009). The agent never asks the owner to arrange a session before then.
+Purpose: check that a student can do the core reader-plus-tutor tasks with the prototype (and later the real app). Product specification 17A.1.
+Status: READY, NOT RUN. Sessions with real students are queued for the final tester round (D-010, `docs/device-queue.md` entry Q-009). We never asks the owner to arrange a session before then.
 
 Files
 - `TASKS.md`: the tasks, success criteria and the script the facilitator reads.

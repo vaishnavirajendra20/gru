@@ -1,25 +1,34 @@
-# Local AI Learning Environment
+# Gru
 
-A tablet-first (Android, Kotlin, Jetpack Compose) learning app powered by on-device AI. Students import their own books and notes and get source-grounded explanations, hint-first tutoring, generated tests with feedback, handwriting analysis on request, editable diagrams, voice interaction and long-term learning memory, all working offline.
+**Think BETTER. Learn BETTER. Become BETTER.**
 
-| File | Purpose |
-|---|---|
-| `AI_Local_Learning_Environment_Master_Plan.txt` | Product specification (v2.1). Read-only source of truth for what to build. |
-| `AI_BUILD_PLAN.md` | Execution plan for AI agents: 12 stages, 122 parts, in order. |
-| `PROGRESS.md` | Live progress tracker. |
-| `DECISION_LOG.md` | Decisions and their evidence. |
-| `AGENTS.md` / `CLAUDE.md` | Entry points for AI agents. |
+Gru is an Android tablet study app with on-device AI, for students aged 12 to 18 (maths, physics and chemistry). You bring your own books and notes, and Gru helps you learn from them.
 
-Built release-ready for private, on-device study use; no copyrighted material shipped.
+## Features
 
-## Build and check
+- Import PDF, Word, slides, pictures and camera scans, and search across them
+- Explain, expand or shorten a highlighted passage, with quotes and page numbers from your file
+- Hints before solutions, and a pointer to where your working went wrong
+- Tests built from your chapters, with feedback and a testbook
+- Mind maps, concept maps and flowcharts
+- Handwriting, read only when you ask
+- Progress tracking and revision cards
+- Works offline with no account; voice input, read aloud, dark mode, high contrast, dyslexia-friendly font
+
+An optional cloud mode uses your own API key. It is off by default.
+
+## Try it
+
+Download the APK from the [latest release](https://github.com/vaishnavirajendra20/gru/releases/latest). Android 8.0 or later, 64-bit.
+
+The AI models are not inside the APK. The app's **AI models** screen lists each file it needs; copy the files to your device and import them there.
+
+Gru has been tested on an emulator and a PC only, not yet on a real tablet.
+
+## Build from source
 
 ```powershell
-powershell -File tools\check.ps1          # build, ktlint, detekt, lint, tests, architecture rules, licence report
-powershell -File tools\device_check.ps1   # instrumented tests on an attached device
-powershell -File tools\env_check.ps1      # verify the development environment
+.\gradlew assembleDebug
 ```
 
-See `docs/engineering/CONTRIBUTING.md` for the full workflow. Module layout and dependency rules: `AI_BUILD_PLAN.md` section 6.
-
-Status: see `PROGRESS.md`.
+`tools\check.ps1` runs the build, linting, tests, architecture rules and licence report. See [docs/APPLICATION_GUIDE.md](docs/APPLICATION_GUIDE.md) for how the app works.

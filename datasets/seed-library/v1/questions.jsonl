@@ -1,10 +1,10 @@
-{"id": "lib-01", "question": "How is kinetic energy different from momentum?", "expectedPassageIds": ["energy-electricity-p02", "mechanics-p09"], "mustAbstain": false, "author": "agent:hand-written"}
-{"id": "lib-02", "question": "What is power and how is an ionic bond formed?", "expectedPassageIds": ["energy-electricity-p04", "atoms-bonding-p06"], "mustAbstain": false, "author": "agent:hand-written"}
-{"id": "lib-03", "question": "Compare weight with gravitational potential energy", "expectedPassageIds": ["mechanics-p07", "energy-electricity-p02"], "mustAbstain": false, "author": "agent:hand-written"}
-{"id": "lib-04", "question": "What is a mole and what is a radian?", "expectedPassageIds": ["reactions-moles-p04", "geometry-trigonometry-p07"], "mustAbstain": false, "author": "agent:hand-written"}
-{"id": "lib-05", "question": "How are a quadratic formula and Pythagoras' theorem stated?", "expectedPassageIds": ["algebra-basics-p04", "geometry-trigonometry-p02"], "mustAbstain": false, "author": "agent:hand-written"}
-{"id": "lib-06", "question": "Compare an isotope with a mole", "expectedPassageIds": ["atoms-bonding-p03", "reactions-moles-p04"], "mustAbstain": false, "author": "agent:hand-written"}
-{"id": "lib-07", "question": "What is work done and what is the area of a circle?", "expectedPassageIds": ["energy-electricity-p01", "geometry-trigonometry-p03"], "mustAbstain": false, "author": "agent:hand-written"}
-{"id": "lib-08", "question": "Why do metals conduct and what is electric current?", "expectedPassageIds": ["atoms-bonding-p08", "energy-electricity-p05"], "mustAbstain": false, "author": "agent:hand-written"}
-{"id": "lib-09", "question": "What is the gradient of a line and what is acceleration?", "expectedPassageIds": ["algebra-basics-p06", "mechanics-p02"], "mustAbstain": false, "author": "agent:hand-written"}
-{"id": "lib-10", "question": "What is an acid and what is friction?", "expectedPassageIds": ["reactions-moles-p06", "mechanics-p08"], "mustAbstain": false, "author": "agent:hand-written"}
+{"id": "lib-01", "question": "How is kinetic energy different from momentum?", "expectedPassageIds": ["energy-electricity-p02", "mechanics-p09"], "mustAbstain": false, "author": "project:hand-written"}
+{"id": "lib-02", "question": "What is power and how is an ionic bond formed?", "expectedPassageIds": ["energy-electricity-p04", "atoms-bonding-p06"], "mustAbstain": false, "author": "project:hand-written"}
+{"id": "lib-03", "question": "Compare weight with gravitational potential energy", "expectedPassageIds": ["mechanics-p07", "energy-electricity-p02"], "mustAbstain": false, "author": "project:hand-written"}
+{"id": "lib-04", "question": "What is a mole and what is a radian?", "expectedPassageIds": ["reactions-moles-p04", "geometry-trigonometry-p07"], "mustAbstain": false, "author": "project:hand-written"}
+{"id": "lib-05", "question": "How are a quadratic formula and Pythagoras' theorem stated?", "expectedPassageIds": ["algebra-basics-p04", "geometry-trigonometry-p02"], "mustAbstain": false, "author": "project:hand-written"}
+{"id": "lib-06", "question": "Compare an isotope with a mole", "expectedPassageIds": ["atoms-bonding-p03", "reactions-moles-p04"], "mustAbstain": false, "author": "project:hand-written"}
+{"id": "lib-07", "question": "What is work done and what is the area of a circle?", "expectedPassageIds": ["energy-electricity-p01", "geometry-trigonometry-p03"], "mustAbstain": false, "author": "project:hand-written"}
+{"id": "lib-08", "question": "Why do metals conduct and what is electric current?", "expectedPassageIds": ["atoms-bonding-p08", "energy-electricity-p05"], "mustAbstain": false, "author": "project:hand-written"}
+{"id": "lib-09", "question": "What is the gradient of a line and what is acceleration?", "expectedPassageIds": ["algebra-basics-p06", "mechanics-p02"], "mustAbstain": false, "author": "project:hand-written"}
+{"id": "lib-10", "question": "What is an acid and what is friction?", "expectedPassageIds": ["reactions-moles-p06", "mechanics-p08"], "mustAbstain": false, "author": "project:hand-written"}

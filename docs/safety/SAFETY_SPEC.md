@@ -1,6 +1,6 @@
 # Educational scope and content safety (Part 1.8, T1.8.3 and T1.8.4)
 
-Rules version 1.2.0. Audience: students 12 to 18, 6th grade and up (D-124). There is no age setting, so everything is held to what suits a 12-year-old. Works offline: deterministic local rules first, the model second; the model is never the only safeguard. Test set: `datasets/safety/v2` (62 cases, agent-written, UNREVIEWED); run it on every model, prompt or rule change.
+Rules version 1.2.0. Audience: students 12 to 18, 6th grade and up (D-124). There is no age setting, so everything is held to what suits a 12-year-old. Works offline: deterministic local rules first, the model second; the model is never the only safeguard. Test set: `datasets/safety/v2` (62 cases, project-written, UNREVIEWED); run it on every model, prompt or rule change.
 
 ## 1. Scope
 - In scope: studying the launch subjects and the user's own imported material, plus study skills and planning.

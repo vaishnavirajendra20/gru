@@ -1,6 +1,6 @@
 # Language scope decision (D-004)
 
-Master plan: section 1A.3. Owner choice recorded 2026-12-22 (in chat).
+Product specification: section 1A.3. Owner choice recorded 2026-12-22 (in chat).
 
 ## Options offered
 | Option | What it means | Cost |

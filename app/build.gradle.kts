@@ -15,7 +15,7 @@ val keystoreProperties =
 
 android {
     defaultConfig {
-        applicationId = "com.gru.app" // placeholder, see DECISION_LOG D-002
+        applicationId = "com.gru.app"
         versionCode = 1
         versionName = "0.1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

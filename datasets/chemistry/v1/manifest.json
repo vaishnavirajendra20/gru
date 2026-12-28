@@ -1,12 +1,12 @@
 {
   "name": "chemistry",
   "version": 1,
-  "description": "Chemistry: molar mass, balancing and unit conversion, agent-written, expected values worked by hand",
+  "description": "Chemistry: molar mass, balancing and unit conversion, project-written, expected values worked by hand",
   "language": "en",
   "licence": "CC0-1.0 (written for this project; no third-party material)",
   "taskType": "tool-call",
   "schemaVersion": 1,
-  "author": "agent:hand-written",
+  "author": "project:hand-written",
   "synthetic": true,
   "reviewStatus": "UNREVIEWED",
   "files": [

@@ -21,7 +21,7 @@ private const val CHUNKS = 200
 private const val BATCH = 8
 private const val READING_MS = 2000L
 
-/** Questions of the seed set put into other languages by the agent, unreviewed; the value is the English document. */
+/** Questions of the seed set put into other languages, unreviewed; the value is the English document. */
 private val OTHER_LANGUAGES =
     mapOf(
         "fr" to

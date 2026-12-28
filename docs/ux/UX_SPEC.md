@@ -1,6 +1,6 @@
 # UX specification: Gru
 
-Part 1.2, task T1.2.1. Sources: master plan sections 13, 1A.4, 7; `docs/PRD.md`; `docs/features/FEATURES.md` (F-IDs). Scope: senior secondary, maths/physics/chemistry, English only (D-003, D-004).
+Part 1.2, task T1.2.1. Sources: the product specification; `docs/PRD.md`; `docs/features/FEATURES.md` (F-IDs). Scope: senior secondary, maths/physics/chemistry, English only (D-003, D-004).
 Status: DRAFT. Decisions marked **[DECIDED]** are made now; items marked **[VERIFY]** are checked in the emulator walkthrough (section 12) or queued for the device round (D-010) in `docs/device-queue.md`. No real tablet or student has been involved yet.
 
 ## 1. Design principles

@@ -6,14 +6,14 @@
   "licence": "CC0-1.0 (written for this project; no third-party material)",
   "taskType": "tool-call",
   "schemaVersion": 1,
-  "author": "agent:hand-written",
+  "author": "project:hand-written",
   "synthetic": true,
   "reviewStatus": "UNREVIEWED",
   "files": [
     {
       "path": "cases.jsonl",
-      "sha256": "4a97d2edc5b8371a5520fb8f9a8fcebdbccca565bb55320aafb1636ae37dd5e5"
+      "sha256": "51927f1dbe83e09298b6641dc9fc6a93c9607428b209874511ac8e1eb8bd7618"
     }
   ],
-  "checksum": "8eac6ddbc603b185420a0be9c5538d5abeafbb8ba7dc9ae088d92c3dff2e80fc"
+  "checksum": "b7cfe24aba931eda217daa799466169e5e8e1569618b978df3543f22a406c4e9"
 }

@@ -785,8 +785,8 @@ The full lists are in `docs/BUG_REPORT.md`, `docs/REVISIT.md` and `docs/device-q
 | `docs/PRODUCT_BRIEF.md` | The owner's description |
 | `docs/PRD.md` | Product requirements |
 | `docs/features/FEATURES.md` | Features with acceptance criteria |
-| `AI_Local_Learning_Environment_Master_Plan.txt` | Full specification |
-| `AI_BUILD_PLAN.md`, `PROGRESS.md` | Plan and progress |
+| the product specification | Full specification |
+| the build plan, `PROGRESS.md` | Plan and progress |
 | `DECISION_LOG.md`, `docs/PROJECT_LOG.md` | Decisions and history |
 | `docs/ux/UX_SPEC.md` | Design of the screens |
 | `docs/architecture/`, `docs/data/` | Architecture and data |

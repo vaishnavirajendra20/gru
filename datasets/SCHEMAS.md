@@ -11,7 +11,7 @@ Datasets are versioned folders: `datasets/<name>/v<N>/` with a `manifest.json` a
 | licence | Licence of the data; verified, never guessed. Synthetic data written for this project: `CC0-1.0` |
 | taskType | One of the types below |
 | schemaVersion | `1` |
-| author | `agent:hand-written`, `agent:programmatic`, `owner`, `teacher` or a mix described in text |
+| author | `project:hand-written`, `project:programmatic`, `owner`, `teacher` or a mix described in text |
 | synthetic | `true` for data written or generated for the project, `false` for real documents |
 | reviewStatus | Optional: `UNREVIEWED` or `TEACHER-REVIEWED` |
 | corpus | Optional, retrieval types: `<name>/v<N>` of the `passages` dataset the questions refer to |

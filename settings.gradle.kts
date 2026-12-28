@@ -29,7 +29,7 @@ dependencyResolutionManagement {
 
 rootProject.name = "gru"
 
-// Module graph: see AI_BUILD_PLAN.md section 6. Dependency rules are enforced by :tools:arch-tests.
+// Dependency rules are enforced by :tools:arch-tests.
 include(":app")
 include(":benchmark")
 

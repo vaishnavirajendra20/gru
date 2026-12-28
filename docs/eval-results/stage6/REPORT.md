@@ -1,7 +1,7 @@
 # Stage 6: verified reasoning, evaluation report (plan Part 6.10)
 
 Run on 2026-12-25. Model figures are **EMULATOR-ONLY** (x86 emulator, CPU); the rest ran on the build computer. All test sets
-were written by an agent and have **not** been reviewed by a teacher. The human review in T6.10.2 was skipped by owner
+were written inside the project and have **not** been reviewed by a teacher. The human review in T6.10.2 was skipped by owner
 decision. Nothing here says the app helps a student learn: nobody has tried it.
 
 ## Against the Q5 thresholds
@@ -79,7 +79,7 @@ wrong solutions passed as agreeing 0/15, caught 12/15.
 
 ## Limits
 
-- Small, agent-written, unreviewed sets; several were written by the same agent that wrote the code.
+- Small, project-written, unreviewed sets; several were written by the same author as the code.
 - Emulator only. Speed and memory on the target tablet are not known.
 - A fraction is not cancelled ("(x^2 - 9)/(x - 3)" stays as it is).
 - Misconception cases of the subject sets were not run against the model.

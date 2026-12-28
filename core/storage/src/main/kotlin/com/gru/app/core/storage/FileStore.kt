@@ -12,7 +12,7 @@ import java.nio.file.StandardCopyOption
 import java.security.MessageDigest
 import java.util.UUID
 
-/** Top-level folders (master plan 4.2). */
+/** Top-level folders. */
 enum class StorageArea(
     val folder: String,
 ) {

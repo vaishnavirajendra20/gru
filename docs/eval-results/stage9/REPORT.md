@@ -12,7 +12,7 @@ no student and no teacher.** Times are EMULATOR-ONLY.
 | Links whose sentence does not bear them out (causes included, 22 of them) | none | the audit in `SourceLinkTest` |
 | Extra links from the small model (Qwen3.5 0.8B), 36 passages | 2 kept, **neither matching the labelled links**, 191 s, peak 1.3 GB | `Stage9GateTest`, `device.txt` |
 
-The labels were made by the agent that wrote the rules: a rough guide only. A sentence being in the file does not show
+The labels were made in the project that wrote the rules: a rough guide only. A sentence being in the file does not show
 the link is the right reading of it; nobody has checked that (HG-EXPERT). **The model's extra links are not worth the
 time as they stand**; the option is off by default and its links are drawn dashed.
 

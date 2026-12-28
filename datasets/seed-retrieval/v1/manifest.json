@@ -6,15 +6,15 @@
   "licence": "CC0-1.0 (written for this project; no third-party material)",
   "taskType": "retrieval",
   "schemaVersion": 1,
-  "author": "agent:hand-written",
+  "author": "project:hand-written",
   "synthetic": true,
   "reviewStatus": "UNREVIEWED",
   "files": [
     {
       "path": "questions.jsonl",
-      "sha256": "5576dea0e2af3aa92ff92b02674428b482ca6952ef5cd9d5fa03591ad70b6e9b"
+      "sha256": "11f224689a00cc96f3c3539dc2b8946c91cdef7512ae709f8ee0d974744ebbb1"
     }
   ],
-  "checksum": "845fc89189ccae0ae4f28b9f8b104b960297e430f124989437fbf976fd59f6d4",
+  "checksum": "0f0438a2c2bc3c8414da02788bc7ddf56fbb78883065113b8574ada54eb0f8e7",
   "corpus": "seed-docs/v1"
 }

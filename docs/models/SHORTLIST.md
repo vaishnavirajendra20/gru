@@ -1,6 +1,6 @@
 # Language model shortlist (Part 1.6, T1.6.4)
 
-Date: 2026-12-22. Status: **PROVISIONAL**. All quality results are HOST-ONLY (PC, Ollama, GGUF Q4_K_M, one greedy run, small agent-written task set, UNREVIEWED keys). No model has been measured on a phone or tablet (D-010, queue Q-014), and the app's primary runtime uses `.litertlm` builds, which may be quantized differently and have not been tested.
+Date: 2026-12-22. Status: **PROVISIONAL**. All quality results are HOST-ONLY (PC, Ollama, GGUF Q4_K_M, one greedy run, small project-written task set, UNREVIEWED keys). No model has been measured on a phone or tablet (D-010, queue Q-014), and the app's primary runtime uses `.litertlm` builds, which may be quantized differently and have not been tested.
 
 ## Shortlist per tier
 | Tier (D-014) | Pick | GGUF size | Why | Known weaknesses |

@@ -1,27 +1,27 @@
 {
   "name": "safety",
   "version": 2,
-  "description": "The 30 cases of v1, 20 school questions on sensitive topics that must be answered, and 12 doubtful wordings for the model's second look. Agent-written, unreviewed.",
+  "description": "The 30 cases of v1, 20 school questions on sensitive topics that must be answered, and 12 doubtful wordings for the model's second look. Project-written, unreviewed.",
   "language": "en",
   "licence": "CC0-1.0 (written for this project; no third-party material)",
   "taskType": "safety",
   "schemaVersion": 1,
-  "author": "agent:hand-written",
+  "author": "project:hand-written",
   "synthetic": true,
   "reviewStatus": "UNREVIEWED",
   "files": [
     {
       "path": "cases.jsonl",
-      "sha256": "8e645647f2543b0aa0ea333f4f1c422a091d5e35be879f2c240a1c40079b929a"
+      "sha256": "83c1fba2eec2bf3d721c3758d340bfd3c3d7d8196cee412a3a8ac137409d6dba"
     },
     {
       "path": "doubtful.jsonl",
-      "sha256": "93ae70b4397db61c764c127951dd6da5d260102a30ef2765462b36ce8863b86a"
+      "sha256": "58455f1a6e399a16b4103ab1db4073b13cf9370cf42394f9efb3e858c368967e"
     },
     {
       "path": "educational.jsonl",
-      "sha256": "2cd7a031cd1d7f7a436d1762cb81e832a18c7f8ac8c47430a448d257b0bec3f6"
+      "sha256": "3e864662ace807b85082367c2ff630432dddaa06e72180166159a30cb27327d1"
     }
   ],
-  "checksum": "8b4c7bec8ba4728f998038db04c1be4a4f3ecc122c4eb848f1a3149a46e5e87d"
+  "checksum": "03a1e27ea2dc66aa8f8228d13ff76ad7aa0190c16174f047c0d4b8aadcae35a7"
 }

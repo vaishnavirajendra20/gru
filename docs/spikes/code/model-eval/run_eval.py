@@ -3,7 +3,7 @@
 HOST-ONLY. Quality results are a proxy for the model in GGUF form; speed and memory describe this PC, not a tablet.
 Usage: python run_eval.py <ollama model name> <result label>
 Writes docs/models/results/<label>.json with every raw output, so scores can be audited.
-Answer keys and checks were written by the agent and are UNREVIEWED.
+Answer keys and checks were written in the project and are UNREVIEWED.
 """
 import json
 import pathlib

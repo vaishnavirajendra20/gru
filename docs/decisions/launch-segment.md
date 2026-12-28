@@ -1,6 +1,6 @@
 # Launch segment decision (D-003)
 
-Master plan: section 1A.1. Owner choice recorded 2026-12-22 (in chat). Revisit only through `DECISION_LOG.md`.
+Product specification: section 1A.1. Owner choice recorded 2026-12-22 (in chat). Revisit only through `DECISION_LOG.md`.
 
 ## Options offered
 

@@ -6,7 +6,7 @@
   "licence": "CC0-1.0 (written for this project; no third-party material)",
   "taskType": "retrieval",
   "schemaVersion": 1,
-  "author": "agent:hand-written",
+  "author": "project:hand-written",
   "synthetic": true,
   "reviewStatus": "UNREVIEWED",
   "files": [
@@ -36,9 +36,9 @@
     },
     {
       "path": "questions.jsonl",
-      "sha256": "b9250a9df4dce6e791e88e3798d6cc475e711ee22ad5617a6aec5c8745a69b90"
+      "sha256": "7b2e0fb26c46a7c29ab3bb6fcd87afe29337f7e45da53462110ac0771e500bcd"
     }
   ],
-  "checksum": "5111e3b8ff03110df253095ecf7bd0ae65a2d739783d0556bad8c0939da0ef1e",
+  "checksum": "d96da0fc8515cd21c26969e4010762df59a9793dd66bf73dc39c4e0d3af7719f",
   "corpus": "seed-docs/v1"
 }

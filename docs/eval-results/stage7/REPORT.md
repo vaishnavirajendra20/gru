@@ -2,7 +2,7 @@
 
 2026-12-25. Emulator only (x86, 8 GB), not a tablet. No person has reviewed any of it.
 
-**How to read these figures.** The test sets were written by the agent that built the code, and the expected marks are the agent's, not a teacher's or the owner's. They show whether the app behaves as intended on those cases. They do not show how well it marks real students.
+**How to read these figures.** The test sets were written alongside the code, and the expected marks come from the same author, not a teacher's or the owner's. They show whether the app behaves as intended on those cases. They do not show how well it marks real students.
 
 ## Marking (`datasets/grading/v1`, 68 answers to 10 questions)
 

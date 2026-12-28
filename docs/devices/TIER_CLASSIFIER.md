@@ -1,6 +1,6 @@
 # Tier classifier design (T1.4.3)
 
-Code: `core/device` (`DeviceTier`, `DeviceProfile`, `TierClassifier`; unit tests in `TierClassifierTest`). Every threshold is **DRAFT** until measured (Part 1.5, Part 2.10, device round). Tiers are for testing and planning, not support promises (master plan 3.6).
+Code: `core/device` (`DeviceTier`, `DeviceProfile`, `TierClassifier`; unit tests in `TierClassifierTest`). Every threshold is **DRAFT** until measured (Part 1.5, Part 2.10, device round). Tiers are for testing and planning, not support promises (the product specification).
 
 ## Inputs (`DeviceProfile`)
 Total RAM, RAM available at idle, free storage, CPU core count, 64-bit support, Android API level, whether the platform reports a thermal status, and an optional benchmark score. The collector (Android side, written in Part 2.10) fills it from `ActivityManager.MemoryInfo`, `StatFs`, `Build`, `PowerManager.getCurrentThermalStatus`. `tools\device_info.ps1` records the same facts for the matrix.

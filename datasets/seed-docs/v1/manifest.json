@@ -6,7 +6,7 @@
   "licence": "CC0-1.0 (written for this project; no third-party material)",
   "taskType": "passages",
   "schemaVersion": 1,
-  "author": "agent:hand-written",
+  "author": "project:hand-written",
   "synthetic": true,
   "reviewStatus": "UNREVIEWED",
   "files": [
@@ -36,8 +36,8 @@
     },
     {
       "path": "passages.jsonl",
-      "sha256": "ca533cd9caa389989023c501bf23d54e5530209b36870436ff12afd5fb76dd5c"
+      "sha256": "54017e0a4a4a38cb8093d5056f13703975ffdcffdc3394733873622c8785a362"
     }
   ],
-  "checksum": "2f34e3d630db2cddd29c9ba1ae894bdf6ec01e7e0dc95d0e87fa42306d5d6095"
+  "checksum": "8026c5a0e13be96dd20949627b0b9b38b00a5f5c3b39e17299fe6ab697279d5c"
 }

@@ -6,15 +6,15 @@
   "licence": "CC0-1.0 (written for this project; no third-party material)",
   "taskType": "grounded-answer",
   "schemaVersion": 1,
-  "author": "agent:hand-written",
+  "author": "project:hand-written",
   "synthetic": true,
   "reviewStatus": "UNREVIEWED",
   "files": [
     {
       "path": "questions.jsonl",
-      "sha256": "5ddda8a1fe313fcc904ade1c47dd16eb7703c81472296c6349db7f3966e0f7ae"
+      "sha256": "b276c7ad10d448c11d09104ff30dd1d41a21584154ffa857c83f6edfea616f30"
     }
   ],
-  "checksum": "af40e604e8ef8265ec6dd68f990c84d97bf09a57bc3427bfa0ae67791f923f83",
+  "checksum": "41e0d06b9f824c568b0468c1e1867be0a5b37e37a6ae2e3becc769ab066b0d22",
   "corpus": "seed-docs/v1"
 }

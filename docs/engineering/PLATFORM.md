@@ -1,12 +1,12 @@
 # Platform decision (Part 1.3)
 
-Decisions D-012 (platform) and D-013 (SDK levels and library versions) in `DECISION_LOG.md`. Master plan section 3.1. Facts below were read from official documentation, Maven metadata or the library files on 2026-12-22; anything not verified is marked UNVERIFIED.
+Decisions D-012 (platform) and D-013 (SDK levels and library versions) in `DECISION_LOG.md`. Product specification section 3.1. Facts below were read from official documentation, Maven metadata or the library files on 2026-12-22; anything not verified is marked UNVERIFIED.
 
 ## 1. Platform (T1.3.1)
 Android first, Kotlin, Jetpack Compose, Room over SQLite, app-private files, WorkManager for long jobs (master 3.1). Nothing in the product is built for iOS, web or desktop (PRD out-of-scope list).
 
 ### Platform-specific code lives behind interfaces
-Android-only or vendor-specific code is allowed only in the modules named here, behind interfaces owned by a `core` module (provider names follow `AI_BUILD_PLAN.md` section 8.1; exact signatures are finalised in Parts 1.10 and 2.7), so a different platform or vendor can replace it. The architecture tests already forbid vendor types outside `ai/*`, Room outside `core:database` and file writes outside `core:storage`.
+Android-only or vendor-specific code is allowed only in the modules named here, behind interfaces owned by a `core` module (provider names follow the build plan section 8.1; exact signatures are finalised in Parts 1.10 and 2.7), so a different platform or vendor can replace it. The architecture tests already forbid vendor types outside `ai/*`, Room outside `core:database` and file writes outside `core:storage`.
 
 | Interface (owner module) | Android implementation (module) | Why it must be replaceable |
 |---|---|---|

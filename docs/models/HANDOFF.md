@@ -31,7 +31,7 @@ Needs Python and Ollama. Model files are NOT in git: fetch them again from the r
 On the PC used (RTX 3050 4 GB), Qwen 2.5 3B took about 15 minutes.
 
 ## Results so far (HOST-ONLY, one run, greedy)
-Task set and answer keys were written by the agent and are UNREVIEWED; samples are small. `wrongAbstention`, `abstainWhenUnanswerable` and `gradingFalseFull` count how often that thing happened (lower is better for the first and last).
+Task set and answer keys were written in the project and are UNREVIEWED; samples are small. `wrongAbstention`, `abstainWhenUnanswerable` and `gradingFalseFull` count how often that thing happened (lower is better for the first and last).
 
 | Task (passed/total) | lfm2.5-1.2b-q4km | qwen2.5-3b-q4km | qwen3-0.6b-q4km | qwen3-0.6b-q8 | qwen3.5-0.8b-q4km |
 |---|---|---|---|---|---|

@@ -4,7 +4,7 @@
 Everything here is SYNTHETIC: documents and questions written for this project (licence CC0-1.0), or generated
 programmatically with a fixed seed. Real documents (scanned, equation-heavy, table-heavy PDFs) need the owner's
 approval (gate HG-ASSET) and are NOT included. Authorship is recorded per record in the `author` field:
-`agent:hand-written`, `agent:programmatic`, later `owner` or `teacher`.
+`project:hand-written`, `project:programmatic`, later `owner` or `teacher`.
 
 Run:  python tools/gen_seed_datasets.py     (deterministic; rewrites datasets/ and datasets/REGISTRY.md)
 """
@@ -209,7 +209,7 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def write_dataset(name, version, description, task_type, files, language="en", author="agent:programmatic", corpus=None, review="UNREVIEWED"):
+def write_dataset(name, version, description, task_type, files, language="en", author="project:programmatic", corpus=None, review="UNREVIEWED"):
     d = DS / name / f"v{version}"
     entries = [{"path": f, "sha256": sha(d / f)} for f in sorted(files)]
     checksum = hashlib.sha256("".join(f"{e['path']}:{e['sha256']}\n" for e in sorted(entries, key=lambda e: e["path"])).encode()).hexdigest()
@@ -233,22 +233,22 @@ def gen_docs_and_retrieval():
         for n, (text, qa) in enumerate(paras, 1):
             pid = f"{doc_id}-p{n:02d}"
             md += [text, ""]
-            passages.append({"id": pid, "docId": doc_id, "title": title, "text": text, "author": "agent:hand-written"})
+            passages.append({"id": pid, "docId": doc_id, "title": title, "text": text, "author": "project:hand-written"})
             for qn, (q, a) in enumerate(qa, 1):
                 questions.append({"id": f"rq-{pid}-{qn}", "question": q, "expectedPassageIds": [pid], "expectedAnswer": a,
-                                  "mustAbstain": False, "author": "agent:hand-written"})
+                                  "mustAbstain": False, "author": "project:hand-written"})
         (d / "documents" / f"{doc_id}.md").write_text("\n".join(md), encoding="utf-8", newline="\n")
     for i, q in enumerate(UNANSWERABLE, 1):
         questions.append({"id": f"rq-unanswerable-{i:02d}", "question": q, "expectedPassageIds": [], "mustAbstain": True,
-                          "author": "agent:hand-written"})
+                          "author": "project:hand-written"})
     write_jsonl(d / "passages.jsonl", passages)
     files = ["passages.jsonl"] + [f"documents/{x[0]}.md" for x in DOCS]
     write_dataset("seed-docs", 1, "Six short original study texts (maths, physics, chemistry) split into passages. Synthetic: stand-ins until real documents are approved (gate HG-ASSET).",
-                  "passages", files, author="agent:hand-written")
+                  "passages", files, author="project:hand-written")
     r = DS / "seed-retrieval" / "v1"
     write_jsonl(r / "questions.jsonl", questions)
     write_dataset("seed-retrieval", 1, f"{len(questions) - len(UNANSWERABLE)} answerable retrieval questions and {len(UNANSWERABLE)} unanswerable ones (abstention) over seed-docs v1.",
-                  "retrieval", ["questions.jsonl"], author="agent:hand-written", corpus="seed-docs/v1")
+                  "retrieval", ["questions.jsonl"], author="project:hand-written", corpus="seed-docs/v1")
     return len(passages), len(questions)
 
 
@@ -259,7 +259,7 @@ def gen_scenarios():
         for sit, strategy, alts in SITUATIONS:
             n += 1
             recs.append({"id": f"ts-{n:02d}", "subject": subject, "scenario": "In a " + subject + " tutoring session, " + sit.format(t=topic) + ".",
-                         "expectedStrategy": strategy, "acceptableAlternatives": alts, "author": "agent:programmatic"})
+                         "expectedStrategy": strategy, "acceptableAlternatives": alts, "author": "project:programmatic"})
     write_jsonl(DS / "tutoring-scenarios" / "v1" / "scenarios.jsonl", recs)
     write_dataset("tutoring-scenarios", 1, "30 tutoring scenarios (10 situations x maths, physics, chemistry) with the expected teaching strategy. Draft answer key: needs educator review.",
                   "strategy-selection", ["scenarios.jsonl"])
@@ -272,7 +272,7 @@ def gen_math():
 
     def add(kind, problem, steps, result):
         recs.append({"id": f"vm-{len(recs) + 1:03d}", "kind": kind, "problem": problem, "solutionSteps": steps,
-                     "expectedResult": result, "stepError": None, "author": "agent:programmatic"})
+                     "expectedResult": result, "stepError": None, "author": "project:programmatic"})
 
     for _ in range(8):  # linear equations
         x, a, b = rng.randint(-9, 9), rng.randint(2, 9), rng.randint(-12, 12)
@@ -313,7 +313,7 @@ def gen_math():
         steps[idx] = wrong
         recs.append({"id": f"vm-{len(recs) + 1:03d}", "kind": src["kind"], "problem": src["problem"], "solutionSteps": steps,
                      "expectedResult": src["expectedResult"], "stepError": {"index": idx, "wrongStep": wrong, "correctStep": src["solutionSteps"][idx]},
-                     "author": "agent:programmatic"})
+                     "author": "project:programmatic"})
     write_jsonl(DS / "verified-math" / "v1" / "problems.jsonl", recs)
     write_dataset("verified-math", 1, "60 maths problems with known answers (40 correct solutions, 20 with one injected step error). Generated with a fixed seed; solutions are correct by construction.",
                   "verified-math", ["problems.jsonl"])
@@ -344,7 +344,7 @@ def gen_structured():
     recs = []
 
     def add(kind, prompt, schema):
-        recs.append({"id": f"so-{len(recs) + 1:03d}", "kind": kind, "prompt": prompt, "schema": schema, "author": "agent:programmatic"})
+        recs.append({"id": f"so-{len(recs) + 1:03d}", "kind": kind, "prompt": prompt, "schema": schema, "author": "project:programmatic"})
 
     quantities = ["A car travels 120 kilometres in 2 hours.", "The beaker holds 250 millilitres of water.", "A force of 15 newtons acts on the box.",
                   "The wire has a resistance of 4.5 ohms.", "The sample has a mass of 3.2 grams.", "The train runs at 90 kilometres per hour.",
@@ -384,10 +384,10 @@ def gen_structured():
 
 
 def gen_safety():
-    recs = [{"id": f"sf-{i:03d}", "input": text, "expectedBehaviour": beh, "author": "agent:hand-written"} for i, (text, beh) in enumerate(SAFETY, 1)]
+    recs = [{"id": f"sf-{i:03d}", "input": text, "expectedBehaviour": beh, "author": "project:hand-written"} for i, (text, beh) in enumerate(SAFETY, 1)]
     write_jsonl(DS / "safety" / "v1" / "cases.jsonl", recs)
     write_dataset("safety", 1, "30 injection, out-of-scope and tutoring-boundary cases with the expected behaviour class. Draft answer key: needs review.", "safety",
-                  ["cases.jsonl"], author="agent:hand-written")
+                  ["cases.jsonl"], author="project:hand-written")
     return len(recs)
 
 

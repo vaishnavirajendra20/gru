@@ -1,12 +1,12 @@
-{"id": "sh-01", "passageId": "algebra-basics-p02", "action": "SHORTEN", "mustKeep": ["2x + 6 = 14", "x = 4"], "author": "agent:hand-written"}
-{"id": "sh-02", "passageId": "algebra-basics-p05", "action": "SHORTEN", "mustKeep": ["b^2 - 4ac", "positive", "zero", "negative"], "author": "agent:hand-written"}
-{"id": "sh-03", "passageId": "geometry-trigonometry-p04", "action": "SHORTEN", "mustKeep": ["half", "perpendicular height", "trapezium"], "author": "agent:hand-written"}
-{"id": "sh-04", "passageId": "geometry-trigonometry-p08", "action": "SHORTEN", "mustKeep": ["pi r^2 h", "(4/3) pi r^3", "4 pi r^2"], "author": "agent:hand-written"}
-{"id": "sh-05", "passageId": "mechanics-p04", "action": "SHORTEN", "mustKeep": ["unless", "resultant force", "inertia"], "author": "agent:hand-written"}
-{"id": "sh-06", "passageId": "mechanics-p08", "action": "SHORTEN", "mustKeep": ["opposes", "coefficient", "normal"], "author": "agent:hand-written"}
-{"id": "sh-07", "passageId": "energy-electricity-p03", "action": "SHORTEN", "mustKeep": ["cannot", "destroyed", "transferred"], "author": "agent:hand-written"}
-{"id": "sh-08", "passageId": "energy-electricity-p07", "action": "SHORTEN", "mustKeep": ["series", "parallel", "current", "sum"], "author": "agent:hand-written"}
-{"id": "sh-09", "passageId": "atoms-bonding-p03", "action": "SHORTEN", "mustKeep": ["same", "protons", "neutrons"], "author": "agent:hand-written"}
-{"id": "sh-10", "passageId": "atoms-bonding-p07", "action": "SHORTEN", "mustKeep": ["non-metal", "share", "pair"], "author": "agent:hand-written"}
-{"id": "sh-11", "passageId": "reactions-moles-p03", "action": "SHORTEN", "mustKeep": ["average", "carbon-12"], "author": "agent:hand-written"}
-{"id": "sh-12", "passageId": "reactions-moles-p07", "action": "SHORTEN", "mustKeep": ["acid", "base", "salt", "water"], "author": "agent:hand-written"}
+{"id": "sh-01", "passageId": "algebra-basics-p02", "action": "SHORTEN", "mustKeep": ["2x + 6 = 14", "x = 4"], "author": "project:hand-written"}
+{"id": "sh-02", "passageId": "algebra-basics-p05", "action": "SHORTEN", "mustKeep": ["b^2 - 4ac", "positive", "zero", "negative"], "author": "project:hand-written"}
+{"id": "sh-03", "passageId": "geometry-trigonometry-p04", "action": "SHORTEN", "mustKeep": ["half", "perpendicular height", "trapezium"], "author": "project:hand-written"}
+{"id": "sh-04", "passageId": "geometry-trigonometry-p08", "action": "SHORTEN", "mustKeep": ["pi r^2 h", "(4/3) pi r^3", "4 pi r^2"], "author": "project:hand-written"}
+{"id": "sh-05", "passageId": "mechanics-p04", "action": "SHORTEN", "mustKeep": ["unless", "resultant force", "inertia"], "author": "project:hand-written"}
+{"id": "sh-06", "passageId": "mechanics-p08", "action": "SHORTEN", "mustKeep": ["opposes", "coefficient", "normal"], "author": "project:hand-written"}
+{"id": "sh-07", "passageId": "energy-electricity-p03", "action": "SHORTEN", "mustKeep": ["cannot", "destroyed", "transferred"], "author": "project:hand-written"}
+{"id": "sh-08", "passageId": "energy-electricity-p07", "action": "SHORTEN", "mustKeep": ["series", "parallel", "current", "sum"], "author": "project:hand-written"}
+{"id": "sh-09", "passageId": "atoms-bonding-p03", "action": "SHORTEN", "mustKeep": ["same", "protons", "neutrons"], "author": "project:hand-written"}
+{"id": "sh-10", "passageId": "atoms-bonding-p07", "action": "SHORTEN", "mustKeep": ["non-metal", "share", "pair"], "author": "project:hand-written"}
+{"id": "sh-11", "passageId": "reactions-moles-p03", "action": "SHORTEN", "mustKeep": ["average", "carbon-12"], "author": "project:hand-written"}
+{"id": "sh-12", "passageId": "reactions-moles-p07", "action": "SHORTEN", "mustKeep": ["acid", "base", "salt", "water"], "author": "project:hand-written"}

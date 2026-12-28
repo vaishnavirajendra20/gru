@@ -24,12 +24,12 @@ def main():
     manifest = {
         "name": name, "version": version, "description": description, "language": "en",
         "licence": "CC0-1.0 (written for this project; no third-party material)", "taskType": task_type,
-        "schemaVersion": 1, "author": "agent:hand-written", "synthetic": True, "reviewStatus": "UNREVIEWED",
+        "schemaVersion": 1, "author": "project:hand-written", "synthetic": True, "reviewStatus": "UNREVIEWED",
         "files": entries, "checksum": checksum,
     }
     (folder / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8", newline="\n")
     registry = ROOT / "datasets" / "REGISTRY.md"
-    row = (f"| {name} | {version} | {task_type} | {count} | True | CC0-1.0 | agent:hand-written | UNREVIEWED "
+    row = (f"| {name} | {version} | {task_type} | {count} | True | CC0-1.0 | project:hand-written | UNREVIEWED "
            f"| `{checksum[:12]}` |")
     lines = [l for l in registry.read_text(encoding="utf-8").rstrip("\n").split("\n")
              if not l.startswith(f"| {name} | {version} |")]

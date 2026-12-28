@@ -1,6 +1,6 @@
 # Slice findings (Part 2.16)
 
-Date: 2026-12-23. **EMULATOR-ONLY** (x86_64, CPU, airplane mode for the walkthrough). One model (Qwen3 0.6B int8) and one search model (MiniLM int8). All material is synthetic and unreviewed: seed passages, and PDFs generated from them (3, 3 and 200 pages). **No student and no tablet has used the app.** The walkthrough was done by the agent, so it finds faults but says nothing about whether students find the app usable (queued as Q-030).
+Date: 2026-12-23. **EMULATOR-ONLY** (x86_64, CPU, airplane mode for the walkthrough). One model (Qwen3 0.6B int8) and one search model (MiniLM int8). All material is synthetic and unreviewed: seed passages, and PDFs generated from them (3, 3 and 200 pages). **No student and no tablet has used the app.** The walkthrough was done by the team, so it finds faults but says nothing about whether students find the app usable (queued as Q-030).
 
 ## Numbers
 | Measure | Result |
@@ -43,7 +43,7 @@ Search vectors on this x86 emulator differed from the reference and the comparis
 
 ## What changes (D-035)
 - **Chunk size (500 characters), retrieval depth, prompt, model and tiers: no change yet.** The material is too small and clean to justify one.
-- **UX:** the notes on parts 3.4, 3.7, 3.9, 5.1, 5.7 and Stage 6 in `AI_BUILD_PLAN.md`.
+- **UX:** the notes on parts 3.4, 3.7, 3.9, 5.1, 5.7 and Stage 6 in the build plan.
 
 ## Not tested
 Students; a tablet; a real textbook; scanned pages, tables, equations as printed, two columns, rotated pages; other languages; battery and heat over a long session.

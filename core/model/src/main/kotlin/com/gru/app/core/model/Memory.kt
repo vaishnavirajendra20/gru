@@ -1,6 +1,6 @@
 package com.gru.app.core.model
 
-/** What kind of thing is remembered about the student (master plan 4.1). */
+/** What kind of thing is remembered about the student. */
 enum class MemoryCategory { PREFERENCE, GOAL, MISTAKE }
 
 /** How it is known, weakest first: a weaker source never replaces what a stronger one said. */

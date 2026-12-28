@@ -1,6 +1,6 @@
 # Diagram relations, v1
 
-The relations that the six documents in `../../seed-docs/v1` state, marked by the agent that wrote the extractor
+The relations that the six documents in `../../seed-docs/v1` state, marked by the same author as the extractor
 (2026-12-26), not by a teacher or student. `dev` documents were looked at while writing the rules; `test` documents
 were labelled before the rules were written and not used to shape them. The list is small and one person's view of
 what counts, so the figures are a rough guide only (HG-EXPERT not done).

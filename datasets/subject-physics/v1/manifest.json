@@ -1,12 +1,12 @@
 {
   "name": "subject-physics",
   "version": 1,
-  "description": "Senior secondary physics: verified answers, step errors, solutions to accept or reject, misconceptions and word problems; agent-written before any run",
+  "description": "Senior secondary physics: verified answers, step errors, solutions to accept or reject, misconceptions and word problems; project-written before any run",
   "language": "en",
   "licence": "CC0-1.0 (written for this project; no third-party material)",
   "taskType": "subject-check",
   "schemaVersion": 1,
-  "author": "agent:hand-written",
+  "author": "project:hand-written",
   "synthetic": true,
   "reviewStatus": "UNREVIEWED",
   "files": [

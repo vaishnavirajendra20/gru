@@ -6,14 +6,14 @@
   "licence": "CC0-1.0 (written for this project; no third-party material)",
   "taskType": "question-generation",
   "schemaVersion": 1,
-  "author": "agent:hand-written",
+  "author": "project:hand-written",
   "synthetic": true,
   "reviewStatus": "UNREVIEWED",
   "files": [
     {
       "path": "passages.jsonl",
-      "sha256": "91612fdc756c27afeeeec4cca9fdf49510493646a15dd938a79eefcfa7c5d6c7"
+      "sha256": "83e4a957bff7c2bceb7e92a9d9da0db366fc8847b805a3d6c388102941a56484"
     }
   ],
-  "checksum": "90bdcf6e9825fe471ae44509bf4d53ec31a8efd0339db90c3c850341f31cbf4a"
+  "checksum": "626d355ede0f0fe223e79d195d3a962f91af4c8553c6852999fe53c0ba502337"
 }

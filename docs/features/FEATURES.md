@@ -1,6 +1,6 @@
 # Feature list with acceptance criteria
 
-Each feature has an ID, the master plan section it traces to, the plan part that builds it, and a testable Given/When/Then criterion. Numeric thresholds refer to `QUALITY_TARGETS.md` (Q1-Q12 and added targets). Device-dependent checks are queued per D-010 and are marked "(device)"; until the Device Validation Round they are tested on host or emulator only.
+Each feature has an ID, the product specification section it traces to, the plan part that builds it, and a testable Given/When/Then criterion. Numeric thresholds refer to `QUALITY_TARGETS.md` (Q1-Q12 and added targets). Device-dependent checks are queued per D-010 and are marked "(device)"; until the Device Validation Round they are tested on host or emulator only.
 Scope: senior secondary, mathematics/physics/chemistry, English only (D-003, D-004). Flags: **[13A]** is an extended feature decided in D-005.
 
 ## A. Platform and foundation

@@ -16,7 +16,7 @@ powershell -File tools\eval.ps1 -Dataset seed-retrieval/v1 -Component bm25-basel
 python tools/eval_tutor_all.py
 ```
 
-Runs every tutor suite with the real model on a device or emulator (`GRU_MODELS` holds the model) and fails when a figure is worse than `docs/eval-results/stage5/tutor-baseline.json` by more than one case. Run it on every model, prompt, rule or strategy change. Accept a new baseline with `--accept` only after reading the answers, and record why. The cases are small and agent-written: the figures catch regressions, they do not show that the tutor teaches well.
+Runs every tutor suite with the real model on a device or emulator (`GRU_MODELS` holds the model) and fails when a figure is worse than `docs/eval-results/stage5/tutor-baseline.json` by more than one case. Run it on every model, prompt, rule or strategy change. Accept a new baseline with `--accept` only after reading the answers, and record why. The cases are small and project-written: the figures catch regressions, they do not show that the tutor teaches well.
 
 ## Statistical hygiene
 
@@ -28,7 +28,7 @@ Runs every tutor suite with the real model on a device or emulator (`GRU_MODELS`
 ## Add a dataset
 
 1. Pick a task type from `datasets/SCHEMAS.md`. Put files in `datasets/<name>/v1/`.
-2. Every record needs `id`, `author` and the required fields. Record who or what authored it (`agent:hand-written`, `agent:programmatic`, `owner`, `teacher`).
+2. Every record needs `id`, `author` and the required fields. Record who or what authored it (`project:hand-written`, `project:programmatic`, `owner`, `teacher`).
 3. Write `manifest.json` with licence (verified), `synthetic`, file hashes and the checksum (see how `tools/gen_seed_datasets.py` computes them, or copy a generated manifest).
 4. Add a row to `datasets/REGISTRY.md`.
 5. Run `./gradlew :tools:eval:test` (validates every committed seed set) and an eval run.

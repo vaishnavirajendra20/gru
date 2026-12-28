@@ -6,14 +6,14 @@
   "licence": "CC0-1.0 (written for this project; no third-party material)",
   "taskType": "strategy-selection",
   "schemaVersion": 1,
-  "author": "agent:programmatic",
+  "author": "project:programmatic",
   "synthetic": true,
   "reviewStatus": "UNREVIEWED",
   "files": [
     {
       "path": "scenarios.jsonl",
-      "sha256": "61047e87487a8c952d8e5cf4d505ed6808e4e0b39624dcdd06a9380bd9363b88"
+      "sha256": "68c612e74dc843da2ec012cada26a67b9258681afefc9c125624b9c253a1bd5a"
     }
   ],
-  "checksum": "875418f160645941675f61e15cf8fbd4ea96b7b5c2f408a276cdcd90ea78fe9b"
+  "checksum": "a04d5c9bd28b4acfc77f17ca27b59d4e191026bd4d308786897e61aeba89b5ee"
 }

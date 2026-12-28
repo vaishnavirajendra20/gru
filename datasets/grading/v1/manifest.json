@@ -1,19 +1,19 @@
 {
   "name": "grading",
   "version": 1,
-  "description": "Student answers with the marks expected, written by the agent with the answers, not marked by a person.",
+  "description": "Student answers with the marks expected, written together with the answers, not marked by a person.",
   "language": "en",
   "licence": "CC0-1.0 (written for this project; no third-party material)",
   "taskType": "grading",
   "schemaVersion": 1,
-  "author": "agent:hand-written",
+  "author": "project:hand-written",
   "synthetic": true,
   "reviewStatus": "UNREVIEWED",
   "files": [
     {
       "path": "answers.jsonl",
-      "sha256": "5b2603799b53e2362153180d5eee4592f4570f46e805886a790d86b8caabbb56"
+      "sha256": "9e7d32c9cccbe31194c79fc85d42864f80c751d29da1b7a369db7d6a07702d1d"
     }
   ],
-  "checksum": "000b4aa5d281ee77733e922fc614ba8fb62b08246a373edf8af06350e19c9aa8"
+  "checksum": "5ff8f4462b359718dfb917c83dc31fc4e32078e7fbff79991431f8d65d85f7d6"
 }
